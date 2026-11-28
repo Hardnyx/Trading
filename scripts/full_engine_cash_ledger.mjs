@@ -48,15 +48,18 @@ function timestamp(value,label){
     Number.isFinite(Date.parse(value)),'Missing timezone-aware '+label);
   return Date.parse(value);
 }
-const sortedDays=calendar=>{
-  check(Array.isArray(calendar)&&calendar.length>1&&
+const sortedDays=(calendar,minimum)=>{
+  check(Array.isArray(calendar)&&calendar.length>=minimum&&
     calendar.every((d,i)=>day(d)&&(!i||calendar[i-1]<d)),
     'Invalid or unsorted observed exchange calendar');
   return new Map(calendar.map((date,i)=>[date,i]));
 };
-export function verifyAccountInputs({calendar,assets,decisions,flows=[],initialCapital=100000,
- costs=DEFAULT_EXECUTION,mandate={}}){
-  const session=sortedDays(calendar);
+export function verifyAccountInputs(inputs){
+  return verifyInputs(inputs,null);
+}
+function verifyInputs({calendar,assets,decisions,flows=[],initialCapital=100000,
+ costs=DEFAULT_EXECUTION,mandate={}},development){
+  const session=sortedDays(calendar,development?1:2);
   check(positive(initialCapital),'Invalid initial cash capital');
   check(mandate.referenceCurrency===undefined||mandate.referenceCurrency==='USD',
     'Account currency conversion requires original FX settlement');
@@ -115,9 +118,13 @@ export function verifyAccountInputs({calendar,assets,decisions,flows=[],initialC
     }
     assetMap.set(asset.symbol,{prices,index,events,splits});
   }
-  check(assetMap.has('SPY')&&calendar.every(d=>assetMap.get('SPY').prices.has(d)),
+  const benchmarkDates=development
+    ?development.benchmarkHistory.map(row=>row.date)
+    :[...(assetMap.get('SPY')?.prices.keys()??[])];
+  const benchmarkSessions=new Set(benchmarkDates);
+  check(calendar.every(d=>benchmarkSessions.has(d)),
     'Benchmark calendar lacks a matching raw SPY close');
-  const allSpySessions=[...assetMap.get('SPY').prices.keys()]
+  const allSpySessions=benchmarkDates
     .filter(date=>date>=calendar[0]&&date<=calendar.at(-1)).sort();
   check(JSON.stringify(allSpySessions)===JSON.stringify(calendar),
     'Observed exchange calendar omits or inserts an original SPY trading session');
@@ -131,19 +138,26 @@ export function verifyAccountInputs({calendar,assets,decisions,flows=[],initialC
     check(i+1<calendar.length,'Next-session execution has not yet been observed');
     const execute=calendar[i+1];
     check(d.execute===execute,'Execution must use the FIRST observed session after the decision');
-    check(d.publication?.verified===true&&
-      /^[a-f0-9]{40}$/.test(d.publication.first_commit||'')&&
-      /^[a-f0-9]{64}$/.test(d.forecast_sha256||''),
-      'First forecast publication and immutable identity must be audited');
-    const issued=timestamp(d.issued_at,'forecast issue'),
-      published=timestamp(d.publication.committed_at,'first publication');
-    check(issued>=nyOpenUtc(d.cut)+6.5*3600000&&
-      issued<=published&&published<nyOpenUtc(execute),
-      'Sealed forecast must be issued after the cut close and published before next-session opening');
+    if(development){
+      check(!d.publication&&!d.issued_at&&!d.forecast_sha256&&
+        /^[a-f0-9]{64}$/.test(d.development_decision_sha256||''),
+        'Development decision must identify its reconstruction without a publication claim');
+    }else{
+      check(!d.development_decision_sha256&&d.publication?.verified===true&&
+        /^[a-f0-9]{40}$/.test(d.publication.first_commit||'')&&
+        /^[a-f0-9]{64}$/.test(d.forecast_sha256||''),
+        'First forecast publication and immutable identity must be audited');
+      const issued=timestamp(d.issued_at,'forecast issue'),
+        published=timestamp(d.publication.committed_at,'first publication');
+      check(issued>=nyOpenUtc(d.cut)+6.5*3600000&&
+        issued<=published&&published<nyOpenUtc(execute),
+        'Sealed forecast must be issued after the cut close and published before next-session opening');
+    }
     check(d.model_status==='proposed'||d.model_status==='hold',
       'No feasible proposal was available at the decision cut');
-    check(d.account_basis===undefined||
-      (d.account_basis==='settled-investable-only'&&
+    const segregated=d.account_basis==='settled-investable-only';
+    check(development?segregated&&!d.research_cohort:
+      d.account_basis===undefined||(segregated&&
        d.research_cohort==='continuous-account-research-v2'),
       'Unregistered account basis or research cohort');
     const publishedWeights=weights(d.positions);
@@ -187,12 +201,20 @@ function closePrices(state,date,assets){
   }
   return result;
 }
-export function replayCashAccount({
+export function replayCashAccount(inputs) {
+  return replay(inputs,null);
+}
+export function replayDevelopmentCashAccount(inputs,benchmarkHistory) {
+  check(Array.isArray(benchmarkHistory)&&benchmarkHistory.every(row=>day(row.date)&&positive(row.close)),
+    'Development replay requires an observed SPY session reference');
+  return replay(inputs,{benchmarkHistory});
+}
+function replay({
   id='full-engine-cash-book',calendar,assets,decisions,flows=[],
   initialCapital=100000,costs=DEFAULT_EXECUTION,mandate={},
-}) {
-  const {assetMap,execs,flowByDate,withholding}=verifyAccountInputs({
-    calendar,assets,decisions,flows,initialCapital,costs,mandate});
+},development) {
+  const {assetMap,execs,flowByDate,withholding}=verifyInputs({
+    calendar,assets,decisions,flows,initialCapital,costs,mandate},development);
   let state={units:{},cash:initialCapital,receivables:[]};
   let lastNav=initialCapital,previousPrices={};
   const nav=[],journal=[],decisionsObserved=[],issues=[];
@@ -201,6 +223,7 @@ export function replayCashAccount({
     const dayState={cash:state.cash,units:{...state.units},
       receivables:state.receivables.map(r=>({...r}))};
     const postings=[];
+    let decisionReceipt=null;
     const stats={price_pnl:0,entitlements:0,withheld:0,interest:0,
       external_net:0,trading_cost:0,trade_notional:0};
     try{
@@ -261,25 +284,26 @@ export function replayCashAccount({
       check(dayState.cash>=-epsilon(lastNav),'Insufficient settled cash for withdrawals');
       let marked=valuation(dayState,date,assetMap);
       const decision=execs.get(date);
+      const trace=decision&&(development
+        ?{development_decision_sha256:decision.development_decision_sha256}
+        :{first_publication:decision.publication.first_commit,
+          original_forecast_sha256:decision.forecast_sha256});
       if(decision && decision.model_status==='hold'){
         const capital=marked.nav;
-        const receipt={cut:decision.cut,execute:date,
-          first_publication:decision.publication.first_commit,
-          original_forecast_sha256:decision.forecast_sha256,
+        decisionReceipt={cut:decision.cut,execute:date,...trace,
           decision_kind:'hold',published_weights:[...decision.publishedWeights]
             .map(([symbol,weight])=>({symbol,weight})),
           target_weights:null,shadow_trade_count:0,trading_cost:0,
           notional:0,before_nav:capital,after_nav:capital};
-        decisionsObserved.push(receipt);
         postings.push({type:'hold-no-trade',date,cut:decision.cut,
-          forecast_sha256:decision.forecast_sha256});
+          ...(development?trace:{forecast_sha256:decision.forecast_sha256})});
       }
       if(decision && decision.model_status!=='hold'){
         const capital=marked.nav,investable=capital-marked.receivables,
           target=[...decision.target].map(([symbol,weight])=>({symbol,weight}));
         // The composer does not optimize dividend claims. Only an explicitly
         // separate research cohort may trade the settled investable subaccount.
-        check(marked.receivables<=epsilon(capital)||
+        check(marked.receivables<=epsilon(capital)||development||
           (decision.account_basis==='settled-investable-only'&&
            decision.research_cohort==='continuous-account-research-v2'),
           'Receivables require a registered settled-investable research decision');
@@ -319,10 +343,9 @@ export function replayCashAccount({
         marked=valuation(dayState,date,assetMap);
         check(Math.abs(marked.nav-(capital-plan.total))<=epsilon(capital),
           'Trade settlement violated the self-financing identity');
-        decisionsObserved.push({cut:decision.cut,execute:date,
+        decisionReceipt={cut:decision.cut,execute:date,
           decision_kind:'rebalance',
-          first_publication:decision.publication.first_commit,
-          original_forecast_sha256:decision.forecast_sha256,
+          ...trace,
           target_weights:target,shadow_trade_count:tradeRows.length,
           trading_cost:plan.total,notional:stats.trade_notional,
           account_basis:decision.account_basis??'total-nav-no-receivables',
@@ -330,7 +353,7 @@ export function replayCashAccount({
           investable_before:investable,
           segregated_dividend_receivables:capital-investable,
           investable_after:plan.investableCapital,
-          before_nav:capital,after_nav:marked.nav});
+          before_nav:capital,after_nav:marked.nav};
       }
       const components=stats.price_pnl+stats.entitlements-
         stats.withheld+stats.interest+stats.external_net-stats.trading_cost;
@@ -352,6 +375,7 @@ export function replayCashAccount({
         realized_cash_interest:stats.interest,trade_cost:stats.trading_cost,
         trade_notional:stats.trade_notional,
         identity_residual:marked.nav-(nav.at(-1)?.nav??initialCapital)-components});
+      if(decisionReceipt)decisionsObserved.push(decisionReceipt);
     }catch(error){
       status='incomplete';
       blockedOn=date;
@@ -359,7 +383,8 @@ export function replayCashAccount({
       break;
     }
   }
-  return {schema:'full-engine-cash-account-research-v1',id,
+  return {schema:development?'historical-development-cash-account-v1':
+    'full-engine-cash-account-research-v1',id,
     status,issues,blocked_on:blockedOn,
     capital:initialCapital,observed_through:nav.at(-1)?.date||null,
     calendar_sessions:calendar.length,accounted_sessions:nav.length,

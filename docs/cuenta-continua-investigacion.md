@@ -41,3 +41,21 @@ El motor v0.35.0 no modifica su ley de retornos ni optimiza los derechos como ac
 La cohorte anterior `continuous-account-research-v1` sigue rechazando derechos pendientes. Esta modificación es deliberadamente incompatible para propósitos de investigación; no se suman sus resultados. Las pruebas comprueban derechos pendientes, asientos repetidos, cálculos de capital y pagos posteriores sin utilizar retornos para elegir un parámetro. Se mantiene pendiente la certificación del origen independiente, la fecha de primera publicación, el calendario oficial y la cuenta continua sobre sellos reales. El reconocimiento contable de un derecho **no acredita que el emisor realmente lo haya pagado**.
 
 **Prueba de extremo a extremo sintética:** el libro se cierra en el ex-date con 10 USD por cobrar, 500 USD de efectivo y 495 USD en acciones. La solicitud de investigación lleva 995 USD invertibles y conserva un NAV total de 1.005 USD; al siguiente cierre, el rebalanceo de 25 % en acciones utiliza únicamente los 995 USD, y la cuenta conserva el derecho hasta su fecha de pago. La prueba compara literalmente el prefijo de NAV anterior con el de la ejecución completa y exige residuo contable nulo. No certifica precios ni dividendos reales.
+
+## Replay del calendario de desarrollo
+
+`scripts/historical_account_replay.mjs` parte de USD 100.000 en efectivo en el primer corte con entradas auditadas. Cada composición recibe las posiciones y el efectivo conciliados al cierre de decisión, con los dividendos por cobrar segregados del capital invertible. El motor conserva el preset de referencia y su presupuesto de búsqueda. Los 22 cortes excluidos mantienen su motivo registrado y la cuenta sigue contabilizando las sesiones intermedias.
+
+El libro aplica cada rebalanceo al cierre de la primera sesión posterior al corte. Usa el historial de SPY del repositorio para identificar las sesiones y requiere cierres en la misma base de participaciones e historia de liquidaciones para cada posición. El manifiesto de junio a septiembre combina los cierres archivados en la foto auditada del 30 de septiembre de 2024 con las distribuciones declaradas por los emisores. Una compra al cierre del ex-date no devenga esa distribución. El efectivo sin intereses observados se contabiliza a tasa cero.
+
+```bash
+node scripts/historical_account_replay.mjs --verify-inputs
+node scripts/historical_account_replay.mjs \
+  --settlements data/historical/full-engine-replay-v1/settlement-june-september-2024.json
+```
+
+La salida predeterminada es `out/historical-account-development.json`. Contiene la decisión, las huellas de la foto, la calibración y el estado patrimonial que la originaron. Conserva la hora de cálculo fuera de la huella reproducible de la decisión. También registra el diario, el NAV por sesión y el primer bloqueo con su fecha. El código de salida 2 indica una ejecución parcial con informe. El argumento `--settlements` admite también un JSON con `assets` en el formato del libro de efectivo, con `history`, `distributions` y `splits` por instrumento. La procedencia y la identidad de esas series se verifican al prepararlas.
+
+**Resultado observado el 28 de noviembre de 2026.** Se ejecutó el compositor en el tramo inicial y se amplió la cobertura de liquidaciones sobre las siete posiciones compradas. Al encadenar ambas ejecuciones, las 15 huellas de solicitud coincidieron con las entradas del motor derivadas de la cuenta continua. El diario concilia 460 sesiones hasta el 30 de septiembre de 2024. Los cierres de junio, agosto y septiembre dieron decisiones de mantener posiciones. El replay independiente que reinicia la cuenta en efectivo había propuesto rebalanceos en los tres cortes. El 1 de octubre queda fuera de la cobertura de precios del manifiesto y es la primera sesión pendiente.
+
+El alcance se limita al periodo de desarrollo. Los cierres proceden de revisiones recuperadas posteriormente y los timestamps conservan la fecha real de recuperación. Las decisiones del replay carecen de sello contemporáneo y quedan excluidas de la confirmación prospectiva.

@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {runHistoricalAccount} from '../scripts/historical_account_replay.mjs';
+import {replayCashAccount,replayDevelopmentCashAccount} from '../scripts/full_engine_cash_ledger.mjs';
+
+const dates=['2024-05-31','2024-06-03','2024-06-28','2024-07-01','2024-07-31','2024-08-01'];
+const [first,firstTrade,excluded,payment,last,lastTrade]=dates;
+const cutCalendar={schema:'historical-cut-calendar-v1',cuts:3,every_cut_accounted:true,rows:[
+  {cut:first,status:'audited-pass'},
+  {cut:excluded,status:'excluded',reason:'stale holdings'},
+  {cut:last,status:'audited-pass'},
+]};
+const history=(prices)=>dates.map((date,i)=>({date,close:prices[i]}));
+const benchmarkHistory=history([400,400,400,400,400,400]);
+const asset={symbol:'AAA',currency:'USD',history:history([100,102,101,105,108,110]),
+  distributions:{complete:true,currency:'USD',coverage_start:first,coverage_end:lastTrade,
+    events:[{kind:'dividend',ex_date:excluded,pay_date:payment,amount_per_share:1}]}};
+const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const loadCut=({cut})=>({snapshot:{price_as_of:cut},sources:{market_sha256:'test'}});
+const makeOrigin=(snapshot,ledger,proposal)=>({cut:snapshot.price_as_of,
+  account_state_sha256:digest(ledger),account_basis:'settled-investable-only',proposal});
+const proposal={status:'proposed',positions:[{symbol:'AAA',weight:0.5},{symbol:'CASH',weight:0.5}]};
+const base={cutCalendar,benchmarkHistory,loadCut};
+
+test('carries executed units and dividend cash across an excluded decision month',()=>{
+  const seen=[];
+  const compose=(snapshot,ledger)=>{
+    seen.push(ledger);
+    return makeOrigin(snapshot,ledger,seen.length===1?proposal:{...proposal,status:'hold'});
+  };
+  const result=runHistoricalAccount({...base,settlementAssets:[asset],compose});
+  assert.equal(result.status,'complete');
+  assert.equal(result.confirmatory_eligible,false);
+  assert.deepEqual(result.cuts.map(x=>x.status),['reconciled','excluded','reconciled']);
+  assert.deepEqual(result.ledger.decisions.map(x=>[x.cut,x.execute,x.decision_kind]),
+    [[first,firstTrade,'rebalance'],[last,lastTrade,'hold']]);
+  assert.ok(seen[1].final_units.AAA>0);
+  assert.equal(seen[1].observed_through,last);
+  assert.equal(seen[1].journal.filter(x=>x.type==='dividend-payment').length,1);
+  assert.equal(seen[1].journal.find(x=>x.type==='dividend-payment').date,payment);
+  assert.deepEqual(result.ledger.final_units,seen[1].final_units);
+  assert.ok(result.ledger.total_trading_cost>0);
+  assert.ok(result.ledger.nav.every(x=>Math.abs(x.identity_residual)<1e-7));
+  assert.ok(result.ledger.decisions.every(x=>!Object.hasOwn(x,'first_publication')));
+});
+
+test('blocks at the first missing settlement and keeps the last reconciled state',()=>{
+  const result=runHistoricalAccount({...base,compose:(m,b)=>makeOrigin(m,b,proposal)});
+  assert.equal(result.status,'blocked');
+  assert.deepEqual(result.blocked,{cut:first,phase:'settlement',date:firstTrade,
+    reason:'Missing settlement evidence for: AAA'});
+  assert.deepEqual(result.cuts.map(x=>x.status),['decision-unsettled','excluded','not-reached']);
+  assert.equal(result.ledger.observed_through,first);
+  assert.equal(result.ledger.final_cash,100000);
+  assert.equal(result.ledger.journal.length,0);
+  assert.equal(result.origins.length,1);
+});
+
+test('blocks before composing at the next cut after a missing held close',()=>{
+  const incomplete={...asset,history:asset.history.filter(row=>row.date!==excluded)};
+  const result=runHistoricalAccount({...base,settlementAssets:[incomplete],
+    compose:(m,b)=>makeOrigin(m,b,proposal)});
+  assert.equal(result.status,'blocked');
+  assert.equal(result.blocked.date,excluded);
+  assert.equal(result.blocked.phase,'decision');
+  assert.equal(result.ledger.observed_through,firstTrade);
+  assert.equal(result.origins.length,1);
+});
+
+test('wall-clock computation times do not change decision or carried-state identities',()=>{
+  const run=generated_at=>runHistoricalAccount({...base,settlementAssets:[asset],
+    compose:(m,b)=>makeOrigin(m,b,{...proposal,generated_at})});
+  const early=run('2026-11-28T20:00:00Z'),late=run('2026-11-29T01:00:00Z');
+  assert.notEqual(early.origins[0].computed_at,late.origins[0].computed_at);
+  assert.deepEqual(early.cuts,late.cuts);
+  assert.deepEqual(early.ledger,late.ledger);
+});
+
+test('retrospective and first-publication receipts are rejected on each other’s entry point',()=>{
+  const spy={...asset,symbol:'SPY',history:benchmarkHistory};
+  const development={cut:first,execute:firstTrade,model_status:'hold',
+    positions:proposal.positions,account_basis:'settled-investable-only',
+    development_decision_sha256:'a'.repeat(64)};
+  const prospective={...development,forecast_sha256:'b'.repeat(64),
+    issued_at:'2024-05-31T21:00:00Z',
+    publication:{verified:true,first_commit:'c'.repeat(40),committed_at:'2024-05-31T22:00:00Z'}};
+  const inputs={calendar:dates.slice(0,2),assets:[spy]};
+  assert.throws(()=>replayCashAccount({...inputs,decisions:[development]}),
+    /First forecast publication/);
+  assert.throws(()=>replayCashAccount({...inputs,decisions:[prospective]}),
+    /First forecast publication/);
+  assert.throws(()=>replayDevelopmentCashAccount({...inputs,decisions:[prospective]},benchmarkHistory),
+    /without a publication claim/);
+});

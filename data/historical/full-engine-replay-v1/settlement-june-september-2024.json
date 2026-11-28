@@ -1,0 +1,67 @@
+{
+ "schema": "historical-development-archive-settlements-v1",
+ "coverage_start": "2024-06-03",
+ "coverage_end": "2024-09-30",
+ "market_sha256": "52d922e281991d5227e73ce26801b264453290f1cbfb2752e6eeb418dcbacf68",
+ "assets": [
+  {
+   "symbol": "FANG",
+   "source_urls": [
+    "https://ir.diamondbackenergy.com/node/16051/pdf",
+    "https://ir.diamondbackenergy.com/static-files/8dab5ce7-d34d-498b-b584-fc35698fd8e0"
+   ],
+   "events": [
+    {"ex_date": "2024-08-15", "pay_date": "2024-08-22", "amount_per_share": 2.34}
+   ]
+  },
+  {
+   "symbol": "IBM",
+   "source_urls": ["https://www.ibm.com/investor/governance/ibm-cash-dividends"],
+   "events": [
+    {"ex_date": "2024-08-09", "pay_date": "2024-09-10", "amount_per_share": 1.67}
+   ]
+  },
+  {
+   "symbol": "LKQ",
+   "source_urls": ["https://investor.lkqcorp.com/stock-info/dividend-history/default.aspx"],
+   "events": [
+    {"ex_date": "2024-08-15", "pay_date": "2024-08-29", "amount_per_share": 0.30}
+   ]
+  },
+  {
+   "symbol": "PNW",
+   "source_urls": ["https://www.pinnaclewest.com/investors/stock-information/dividend-and-stock-history/default.aspx"],
+   "events": [
+    {"ex_date": "2024-08-01", "pay_date": "2024-09-03", "amount_per_share": 0.88}
+   ]
+  },
+  {
+   "symbol": "SGOV",
+   "source_urls": ["https://www.ishares.com/us/literature/tax-information/2024-ishares-etf-distribution-summary-stamped.pdf"],
+   "events": [
+    {"ex_date": "2024-06-03", "pay_date": "2024-06-07", "amount_per_share": 0.439724},
+    {"ex_date": "2024-07-01", "pay_date": "2024-07-05", "amount_per_share": 0.438800},
+    {"ex_date": "2024-08-01", "pay_date": "2024-08-06", "amount_per_share": 0.453250},
+    {"ex_date": "2024-09-03", "pay_date": "2024-09-06", "amount_per_share": 0.443547}
+   ]
+  },
+  {
+   "symbol": "TLT",
+   "source_urls": ["https://www.ishares.com/us/literature/tax-information/2024-ishares-etf-distribution-summary-stamped.pdf"],
+   "events": [
+    {"ex_date": "2024-06-03", "pay_date": "2024-06-07", "amount_per_share": 0.308295},
+    {"ex_date": "2024-07-01", "pay_date": "2024-07-05", "amount_per_share": 0.291104},
+    {"ex_date": "2024-08-01", "pay_date": "2024-08-06", "amount_per_share": 0.314856},
+    {"ex_date": "2024-09-03", "pay_date": "2024-09-06", "amount_per_share": 0.312782}
+   ]
+  },
+  {
+   "symbol": "TROW",
+   "source_urls": ["https://investors.troweprice.com/stock/dividends-history"],
+   "events": [
+    {"ex_date": "2024-06-14", "pay_date": "2024-06-27", "amount_per_share": 1.24},
+    {"ex_date": "2024-09-13", "pay_date": "2024-09-27", "amount_per_share": 1.24}
+   ]
+  }
+ ]
+}

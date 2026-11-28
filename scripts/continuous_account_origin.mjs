@@ -43,20 +43,29 @@ function nextOpen(cut){
  return t;
 }
 /** Convert a cut-matched ledger close into the existing supported account API. */
-function prepareAccountRequest({snapshot,ledger,ledgerBytes,issuedAt},{segregateReceivables=false}={}){
+function prepareAccountRequest({snapshot,ledger,ledgerBytes,issuedAt},
+ {segregateReceivables=false,development=false}={}){
  const cut=snapshot?.price_as_of;
- guard(day(cut)&&postClose(snapshot?.generated_at,cut),
-  'Original market snapshot must be collected after New York close');
- guard(postClose(issuedAt,cut)&&Date.parse(issuedAt)>=Date.parse(snapshot.generated_at)&&
-  Date.parse(issuedAt)<nextOpen(cut),
-  'Account-aware issue must occur after close and before next opening');
+ if(development){
+  guard(day(cut)&&timed(snapshot?.generated_at)&&
+   Date.parse(snapshot.generated_at)>=Date.parse(cut+'T00:00:00Z')&&!issuedAt,
+   'Historical reconstruction requires its actual retrieval time');
+ }else{
+  guard(day(cut)&&postClose(snapshot?.generated_at,cut),
+   'Original market snapshot must be collected after New York close');
+  guard(postClose(issuedAt,cut)&&Date.parse(issuedAt)>=Date.parse(snapshot.generated_at)&&
+   Date.parse(issuedAt)<nextOpen(cut),
+   'Account-aware issue must occur after close and before next opening');
+ }
  guard(snapshot.requested_as_of===cut&&Array.isArray(snapshot.assets)&&
   snapshot.assets.every(a=>(a.history||[]).every(p=>p.date<=cut)),
   'Future market observations or backfilled historical request');
  guard(Buffer.isBuffer(ledgerBytes)&&
   JSON.stringify(JSON.parse(ledgerBytes.toString('utf8')))===JSON.stringify(ledger),
   'Reconciled account differs from its supplied original bytes');
- guard(ledger?.schema==='full-engine-cash-account-research-v1'&&
+ const ledgerSchema=development?'historical-development-cash-account-v1':
+  'full-engine-cash-account-research-v1';
+ guard(ledger?.schema===ledgerSchema&&
   ledger.status==='complete'&&ledger.observed_through===cut&&
   Array.isArray(ledger.nav)&&ledger.nav.length>0&&
   ledger.nav.at(-1).date===cut&&ledger.accounted_sessions===ledger.nav.length&&
@@ -254,4 +263,21 @@ export function composeContinuousAccountResearch(snapshot,prepared){
 }
 export function composeSegregatedAccountResearch(snapshot,prepared){
  return runResearchComposer(snapshot,prepared,true);
+}
+
+export function composeHistoricalDevelopmentAccount(snapshot,ledger){
+ const prepared=prepareAccountRequest({
+  snapshot,ledger,ledgerBytes:Buffer.from(JSON.stringify(ledger)),
+ },{segregateReceivables:true,development:true});
+ const {request,search}=prepared;
+ const proposal=composeMultiStart(snapshot,request.settings,
+  request.overrides,request.rules,search);
+ guard(proposal?.as_of===prepared.cut&&proposal.current_account?.capital>0&&
+  proposal.account_source==='Cantidades y efectivo ingresados',
+  'Composer rejected the reconstructed account state');
+ return {
+  cut:prepared.cut,account_state_sha256:prepared.state_sha256,
+  request_sha256:prepared.request_sha256,account_basis:prepared.account_basis,
+  investable_account_nav:prepared.investable_account_nav,proposal,
+ };
 }
