@@ -157,30 +157,95 @@ function readBenchmark(calendar,root){
   return {history,sources};
 }
 
-export function readArchivedSettlements(manifest,calendar){
+function quoteDate(timestamp){
+  requireThat(Number.isSafeInteger(timestamp),'Invalid settlement quote timestamp');
+  return new Date(timestamp*1000).toISOString().slice(0,10);
+}
+
+export function settlementQuoteSeries(response,symbol){
+  const result=response?.chart?.result;
+  const quote=result?.[0];
+  requireThat(response?.chart?.error===null&&Array.isArray(result)&&result.length===1&&
+    quote?.meta?.symbol===symbol&&quote.meta.currency==='USD'&&
+    quote.meta.exchangeTimezoneName==='America/New_York'&&
+    quote.meta.dataGranularity==='1d'&&
+    Object.keys(quote.events??{}).every(kind=>kind==='dividends'),
+  `Unverified quote identity, currency or corporate action for ${symbol}`);
+  const closes=quote.indicators?.quote?.[0]?.close;
+  requireThat(Array.isArray(quote.timestamp)&&quote.timestamp.length>0&&
+    closes?.length===quote.timestamp.length&&
+    closes.every(value=>Number.isFinite(value)&&value>0),
+  `Missing daily raw close for ${symbol}`);
+  const history=quote.timestamp.map((timestamp,i)=>({
+    date:quoteDate(timestamp),close:Number(closes[i].toFixed(6)),
+  }));
+  requireThat(history.every((row,i)=>i===0||history[i-1].date<row.date),
+    `Unsorted or duplicate daily quotes for ${symbol}`);
+  const dividends=Object.values(quote.events?.dividends??{}).map(row=>({
+    ex_date:quoteDate(row.date),amount_per_share:row.amount,
+  })).sort((a,b)=>a.ex_date.localeCompare(b.ex_date));
+  return {symbol,currency:'USD',history,dividends};
+}
+
+export function reconcileSettlementQuoteExtension(archived,series,receipt,end){
+  const {history,dividends}=series;
+  const first=history[0]?.date;
+  const {archive_cut:bridge}=receipt;
+  requireThat(digest(series)===receipt.series_sha256&&first<bridge&&
+    history.at(-1)?.date===end&&bridge<end,
+  `Quote extension digest or date range differs for ${series.symbol}`);
+  const archivedOverlap=archived.history.filter(row=>row.date>=first&&row.date<=bridge)
+    .map(({date,close})=>({date,close}));
+  requireThat(archivedOverlap.at(-1)?.date===bridge&&
+    digest(archivedOverlap)===digest(history.filter(row=>row.date<=bridge)),
+  `Quote extension disagrees with audited overlap for ${series.symbol}`);
+  return {
+    prices:[...archived.history,...history.filter(row=>row.date>bridge)],
+    distributions:[
+      ...archived.distribution_index.records,
+      ...dividends.filter(row=>row.ex_date>bridge),
+    ],
+  };
+}
+
+export function readArchivedSettlements(manifest,calendar,quoteResponses=new Map()){
   const {coverage_start:start,coverage_end:end,market_sha256:marketHash}=manifest;
   const cut=/^\d{4}-\d\d-\d\d$/;
   requireThat(cut.test(start)&&cut.test(end)&&start<=end,'Invalid settlement coverage');
   const reference=calendar.rows.find(row=>row.cut===end);
-  requireThat(reference?.snapshot_sha256===marketHash,
+  requireThat(reference&&reference.snapshot_sha256===marketHash,
     'Settlement prices must be bound to the audited outcome snapshot');
   const {snapshot}=readAuditedCut(reference);
   const assets=new Map(snapshot.assets.map(asset=>[asset.symbol,asset]));
   return manifest.assets.map(row=>{
-    const asset=assets.get(row.symbol),index=asset?.distribution_index;
+    const extension=row.quote_extension;
+    let asset=assets.get(row.symbol),archiveEnd=end;
+    if(extension){
+      const prior=calendar.rows.find(r=>r.cut===extension.archive_cut);
+      requireThat(!asset&&prior&&prior.snapshot_sha256===extension.archive_market_sha256&&
+        /^https:\/\//.test(extension.source_url)&&quoteResponses.has(row.symbol),
+      `Missing audited bridge or local quote response for ${row.symbol}`);
+      asset=readAuditedCut(prior).snapshot.assets.find(asset=>asset.symbol===row.symbol);
+      archiveEnd=prior.cut;
+    }
+    const index=asset?.distribution_index;
     requireThat(asset?.currency==='USD'&&asset.later_split_factor_undone===1&&
       Array.isArray(asset.splits)&&asset.splits.every(event=>event.date<start||event.date>end)&&
-      index?.complete_ex_date_index===true&&index.coverage_start<=start&&index.coverage_end>=end&&
+      index?.complete_ex_date_index===true&&index.coverage_start<=start&&index.coverage_end>=archiveEnd&&
       Array.isArray(row.source_urls)&&row.source_urls.length>0&&row.source_urls.every(url=>url.startsWith('https://')),
     `Cannot reconcile settlement units or dividend history for ${row.symbol}`);
-    const vendorEvents=index.records.filter(event=>event.ex_date>=start&&event.ex_date<=end);
+    const settled=extension
+      ? reconcileSettlementQuoteExtension(asset,
+        settlementQuoteSeries(quoteResponses.get(row.symbol),row.symbol),extension,end)
+      : {prices:asset.history,distributions:index.records};
+    const vendorEvents=settled.distributions.filter(event=>event.ex_date>=start&&event.ex_date<=end);
     requireThat(Array.isArray(row.events)&&row.events.length===vendorEvents.length&&
       vendorEvents.every(event=>row.events.some(issuer=>issuer.ex_date===event.ex_date&&
         Math.abs(issuer.amount_per_share-event.amount_per_share)<=0.000500001)),
     `Issuer cash distributions differ from archived ex-dates or amounts for ${row.symbol}`);
     return {
       symbol:row.symbol,currency:asset.currency,
-      history:asset.history.filter(price=>price.date>=start&&price.date<=end),
+      history:settled.prices.filter(price=>price.date>=start&&price.date<=end),
       distributions:{complete:true,currency:asset.currency,coverage_start:start,coverage_end:end,
         events:row.events.map(event=>({...event,kind:'dividend'}))},
     };
@@ -191,6 +256,7 @@ function main(){
   const {values}=parseArgs({options:{
     'verify-inputs':{type:'boolean'},
     settlements:{type:'string'},
+    'quote-response':{type:'string',multiple:true,default:[]},
     output:{type:'string',default:'out/historical-account-development.json'},
   }});
   const calendarPath=resolve(ROOT,AUDITS,'calendar.json');
@@ -199,8 +265,15 @@ function main(){
   const settlementBytes=values.settlements?readFileSync(values.settlements):null;
   const settlements=settlementBytes?JSON.parse(settlementBytes):{assets:[]};
   requireThat(Array.isArray(settlements.assets),'Expected an assets array in settlement inputs');
+  const quoteResponses=new Map();
+  for(const path of values['quote-response']){
+    const response=JSON.parse(readFileSync(path));
+    const symbol=response?.chart?.result?.[0]?.meta?.symbol;
+    requireThat(symbol&&!quoteResponses.has(symbol),'Missing or duplicate local quote response identity');
+    quoteResponses.set(symbol,response);
+  }
   const settlementAssets=settlements.schema==='historical-development-archive-settlements-v1'
-    ? readArchivedSettlements(settlements,cutCalendar) : settlements.assets;
+    ? readArchivedSettlements(settlements,cutCalendar,quoteResponses) : settlements.assets;
   if(values['verify-inputs']){
     const rows=cutCalendar.rows.filter(row=>row.status==='audited-pass');
     for(const row of rows)readAuditedCut(row);

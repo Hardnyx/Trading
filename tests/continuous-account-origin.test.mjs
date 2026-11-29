@@ -129,6 +129,8 @@ test('v2 research handoff cannot be silently relabeled as the registered v2 stud
 test('held positions must match the original close and final share balance',()=>{
  const market=snapshot();market.assets[1].price=111;
  assert.throws(()=>run({market}),/matching unadjusted original cut close/);
+ const missing=snapshot();missing.assets.pop();
+ assert.throws(()=>run({market:missing}),/absent from the decision snapshot: AAA/);
  const ledger=book();ledger.final_units.AAA=6;
  assert.throws(()=>run({ledger}),/Original holdings disagree/);
 });

@@ -59,3 +59,21 @@ La salida predeterminada es `out/historical-account-development.json`. Contiene 
 **Resultado observado el 28 de noviembre de 2026.** Se ejecutó el compositor en el tramo inicial y se amplió la cobertura de liquidaciones sobre las siete posiciones compradas. Al encadenar ambas ejecuciones, las 15 huellas de solicitud coincidieron con las entradas del motor derivadas de la cuenta continua. El diario concilia 460 sesiones hasta el 30 de septiembre de 2024. Los cierres de junio, agosto y septiembre dieron decisiones de mantener posiciones. El replay independiente que reinicia la cuenta en efectivo había propuesto rebalanceos en los tres cortes. El 1 de octubre queda fuera de la cobertura de precios del manifiesto y es la primera sesión pendiente.
 
 El alcance se limita al periodo de desarrollo. Los cierres proceden de revisiones recuperadas posteriormente y los timestamps conservan la fecha real de recuperación. Las decisiones del replay carecen de sello contemporáneo y quedan excluidas de la confirmación prospectiva.
+
+## Continuación hasta diciembre de 2025
+
+El manifiesto ampliado cubre las siete posiciones desde su compra en junio de 2024 hasta el 31 de diciembre de 2025. Los cierres de seis instrumentos proceden de la foto auditada de diciembre de 2025. Para LKQ se enlazan la foto auditada de septiembre y una respuesta posterior con cierres diarios en USD. La verificación exige igualdad con los 21 cierres superpuestos, la huella de la serie normalizada y consistencia de fechas exdividendo e importes con el historial y los emisores. El manifiesto registra las fuentes de los importes y fechas de pago. [Manifiesto de liquidaciones](../data/historical/full-engine-replay-v1/settlement-june-2024-december-2025.json)
+
+```bash
+manifest=data/historical/full-engine-replay-v1/settlement-june-2024-december-2025.json
+quote=out/lkq-q4-2025-chart.json
+url=$(node -p "require('./' + process.argv[1]).assets.find(row => row.symbol === 'LKQ').quote_extension.source_url" "$manifest")
+mkdir -p out
+curl --fail --location --user-agent 'Mozilla/5.0' "$url" --output "$quote"
+node scripts/historical_account_replay.mjs --verify-inputs --settlements "$manifest" --quote-response "$quote"
+node scripts/historical_account_replay.mjs --settlements "$manifest" --quote-response "$quote"
+```
+
+Se preservaron las 15 decisiones y las 460 sesiones del tramo previo. El compositor volvió a calcular cinco cortes entre diciembre de 2024 y septiembre de 2025 y mantuvo las siete posiciones en todos. El libro acumuló **774 sesiones**, **20 decisiones conciliadas hasta la sesión siguiente** y **69 cobros de dividendos** por USD 5.683,76. Al cierre del 31 de diciembre de 2025 conciliaba USD 101.197,69 de NAV, con una diferencia diaria máxima de aproximadamente USD 0,0000000033.
+
+La decisión del 31 de diciembre quedó bloqueada. El libro valoró las 232,080957 acciones de LKQ a USD 30,200001 por acción. La foto de decisión excluye LKQ después de su salida del S&P 500, efectiva el 22 de diciembre. Falta admitir en el motor el riesgo y la valoración de una posición arrastrada fuera del universo de nuevas compras, con fuentes fechadas al corte. [Anuncio de S&P Dow Jones Indices](https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf)

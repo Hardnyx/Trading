@@ -124,11 +124,12 @@ function prepareAccountRequest({snapshot,ledger,ledgerBytes,issuedAt},
    'Invalid or duplicate held position');
   seen.add(row.symbol);
   const asset=market.get(row.symbol);
-  guard(asset?.currency==='USD'&&asset.price_date===cut&&positive(asset.price)&&
+  guard(asset,`Held asset is absent from the decision snapshot: ${row.symbol}`);
+  guard(asset.currency==='USD'&&asset.price_date===cut&&positive(asset.price)&&
    asset.history?.at(-1)?.date===cut&&positive(asset.history.at(-1).close)&&
    Math.abs(asset.price-row.raw_close)<=tolerance(asset.price)&&
    Math.abs(asset.history.at(-1).close-row.raw_close)<=tolerance(asset.price),
-   'Held asset has no matching unadjusted original cut close');
+   `Held asset has no matching unadjusted original cut close: ${row.symbol}`);
   guard(Math.abs(row.quantity*row.raw_close-row.market_value)<=tolerance(row.market_value)&&
    ledger.final_units?.[row.symbol]===row.quantity,
    'Original holdings disagree with shares, price or final account units');

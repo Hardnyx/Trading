@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {runHistoricalAccount} from '../scripts/historical_account_replay.mjs';
+import {runHistoricalAccount,settlementQuoteSeries,reconcileSettlementQuoteExtension}
+  from '../scripts/historical_account_replay.mjs';
 import {replayCashAccount,replayDevelopmentCashAccount} from '../scripts/full_engine_cash_ledger.mjs';
 
 const dates=['2024-05-31','2024-06-03','2024-06-28','2024-07-01','2024-07-31','2024-08-01'];
@@ -22,6 +23,30 @@ const makeOrigin=(snapshot,ledger,proposal)=>({cut:snapshot.price_as_of,
   account_state_sha256:digest(ledger),account_basis:'settled-investable-only',proposal});
 const proposal={status:'proposed',positions:[{symbol:'AAA',weight:0.5},{symbol:'CASH',weight:0.5}]};
 const base={cutCalendar,benchmarkHistory,loadCut};
+
+test('local quote extension must match both its digest and every audited overlapping close',()=>{
+  const quoteDays=['2025-09-29','2025-09-30','2025-10-01'];
+  const timestamps=quoteDays.map(date=>Date.parse(date+'T14:30:00Z')/1000);
+  const response={chart:{error:null,result:[{
+    meta:{symbol:'LKQ',currency:'USD',dataGranularity:'1d',exchangeTimezoneName:'America/New_York'},
+    timestamp:timestamps,indicators:{quote:[{close:[30,31,32]}]},
+    events:{dividends:{event:{date:timestamps[2],amount:0.3}}},
+  }]}};
+  const series=settlementQuoteSeries(response,'LKQ');
+  const archived={history:series.history.slice(0,2),distribution_index:{records:[]}};
+  const receipt={archive_cut:quoteDays[1],series_sha256:digest(series)};
+  assert.deepEqual(reconcileSettlementQuoteExtension(archived,series,receipt,quoteDays[2]),{
+    prices:series.history,distributions:[{ex_date:quoteDays[2],amount_per_share:0.3}],
+  });
+  const revised=structuredClone(series);
+  revised.history[0].close=29;
+  assert.throws(()=>reconcileSettlementQuoteExtension(archived,revised,receipt,quoteDays[2]),
+    /digest or date range differs/);
+  assert.throws(()=>reconcileSettlementQuoteExtension(archived,revised,
+    {...receipt,series_sha256:digest(revised)},quoteDays[2]),/audited overlap/);
+  response.chart.result[0].events.splits={event:{date:timestamps[2]}};
+  assert.throws(()=>settlementQuoteSeries(response,'LKQ'),/corporate action/);
+});
 
 test('carries executed units and dividend cash across an excluded decision month',()=>{
   const seen=[];
