@@ -96,3 +96,40 @@ node scripts/historical_account_replay.mjs --settlements "$manifest" --incumbent
 ```
 
 Se conservaron las 20 decisiones y las 774 sesiones anteriores. El motor decidió mantener la cartera el 31 de diciembre de 2025 y el 31 de marzo de 2026, con LKQ representada en ambos cálculos. La decisión de diciembre se concilió en la sesión del 2 de enero. El libro suma **835 sesiones**, **22 decisiones calculadas**, **21 conciliadas hasta la sesión siguiente** y un NAV al 31 de marzo de USD 104.773,37. El 1 de abril es la primera sesión fuera del manifiesto. El caso pertenece al periodo de desarrollo.
+
+## Tramo final del calendario de desarrollo
+
+El manifiesto usa la foto auditada del 30 de septiembre de 2026 y enlaza los cierres de la sesión siguiente mediante huellas y precios brutos superpuestos. Los dividendos con fecha exdividendo en esa sesión se registran como derechos hasta su fecha de pago. Para las decisiones ya archivadas, se conserva la serie ajustada que se usó originalmente. Sus precios brutos hasta cada corte deben coincidir con la serie ampliada. [Manifiesto de liquidaciones](../data/historical/full-engine-replay-v1/settlement-june-2024-october-2026.json)
+
+Los cortes de abril y junio comparten el recibo de hechos financieros de LKQ al 30 de abril. El 10-Q se aceptó a las 15:36:22 de Nueva York. El extractor conservó el BPA diluido anual de USD 2,35 como última observación comparable bajo la etiqueta estándar, e incorporó los hechos trimestrales disponibles. Agosto y septiembre usan los hechos disponibles tras el 10-Q del 30 de julio, con BPA diluido TTM de USD 1,79. [10-Q de abril](https://www.sec.gov/Archives/edgar/data/1065696/000106569626000033/lkq-20260331.htm) · [10-Q de julio](https://www.sec.gov/Archives/edgar/data/1065696/000106569626000044/0001065696-26-000044-index.html)
+
+```bash
+manifest=data/historical/full-engine-replay-v1/settlement-june-2024-october-2026.json
+prior=data/historical/full-engine-replay-v1/settlement-june-2024-march-2026.json
+incumbents=data/historical/full-engine-replay-v1/incumbents-december-2025-september-2026.json
+frozen=out/lkq-through-march-2026-chart.json
+mkdir -p out
+url=$(node -p "require('./' + process.argv[1]).assets.find(row => row.symbol === 'LKQ').quote_extension.source_url" "$prior")
+curl --fail --location --user-agent 'Mozilla/5.0' "$url" --output "$frozen" || exit 1
+quotes=()
+while IFS=$'\t' read -r symbol url; do
+  file="out/settlement-october-2026-$symbol.json"
+  curl --fail --location --user-agent 'Mozilla/5.0' "$url" --output "$file" || exit 1
+  quotes+=(--quote-response "$file")
+done < <(node -e "for (const row of require('./' + process.argv[1]).assets) console.log(row.symbol + '\t' + row.quote_extension.source_url)" "$manifest")
+node scripts/historical_account_replay.mjs --verify-inputs --settlements "$manifest" --incumbents "$incumbents" --frozen-quote-response "$frozen" "${quotes[@]}"
+node scripts/historical_account_replay.mjs --settlements "$manifest" --incumbents "$incumbents" --frozen-quote-response "$frozen" "${quotes[@]}"
+```
+
+**Resultado observado el 29 de noviembre de 2026 en Lima.** Se cotejaron las huellas de las 22 decisiones anteriores y se comprobó la igualdad exacta de las primeras 835 sesiones del libro y sus asientos. Las cuatro decisiones restantes se calcularon con el preset y el presupuesto de búsqueda de referencia.
+
+| Corte de 2026 | Decisión | Sesión conciliada |
+|---|---|---|
+| 30 de abril | Mantener siete posiciones | 1 de mayo |
+| 30 de junio | Mantener siete posiciones | 1 de julio |
+| 31 de agosto | Mantener siete posiciones | 1 de septiembre |
+| 30 de septiembre | Mantener siete posiciones | 1 de octubre |
+
+El libro pasa de 21 a **26 decisiones conciliadas hasta la sesión siguiente**, con **962 sesiones** desde el 30 de noviembre de 2022 hasta el 1 de octubre de 2026. Los 22 cortes excluidos conservan su motivo. En los 26 cortes auditados hubo 25 decisiones de mantener y una propuesta de compra ejecutada al cierre siguiente, el 3 de junio de 2024. Las siete compras tuvieron un costo simulado total de USD 42,73. El libro contabilizó 100 cobros de dividendos por USD 8.033,35. El residuo diario máximo fue de USD 0,0000000034 al redondear por exceso.
+
+Al 1 de octubre el NAV fue USD 102.661,93, con USD 13.031,22 de efectivo liquidado y USD 140,83 en derechos de SGOV y TLT pagaderos el 6 de octubre, fuera del periodo contable. Los importes describen una sola trayectoria retrospectiva. La reconstrucción utiliza series recuperadas posteriormente. Para la confirmación se requieren pronósticos originales con sellos independientes y fuentes verificadas.

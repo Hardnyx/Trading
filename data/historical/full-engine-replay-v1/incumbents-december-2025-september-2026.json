@@ -1,0 +1,66 @@
+{
+ "schema": "historical-development-incumbents-v1",
+ "rows": [
+  {
+   "symbol": "LKQ",
+   "cut": "2025-12-31",
+   "cusip": "501889208",
+   "cik": 1065696,
+   "fundamentals_sha256": "8180eaa5867ba5603af53fb4120ecbf3e8bb357c8a30fa15736b363c5fe94f3f",
+   "adjusted_prices_sha256": "41f90c5388a48d52ed35ab9c54da4cd204673775f89175d42faf5cb50a767c7a",
+   "index_notice_url": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf"
+  },
+  {
+   "symbol": "LKQ",
+   "cut": "2026-03-31",
+   "cusip": "501889208",
+   "cik": 1065696,
+   "fundamentals_sha256": "c8b808fb421bf81fab3b8442d7e4e0d8d100a0f5da306d85b34573086082bf86",
+   "adjusted_prices_sha256": "c388f0a6909560c91e2cf39eab2abf932a4ff2242e9f9820d46f07d859ed26f7",
+   "index_notice_url": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf",
+   "fundamentals_source": "supplemental-sec"
+  },
+  {
+   "symbol": "LKQ",
+   "cut": "2026-04-30",
+   "cusip": "501889208",
+   "cik": 1065696,
+   "fundamentals_sha256": "d26bd139d9d5aec161389d200adeed324348253075049c22e918cc538acf7f8f",
+   "adjusted_prices_sha256": "e878e5c340254689b52db1fcc813f9de3a1177af5860c5672a3b7845357177d5",
+   "index_notice_url": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf",
+   "fundamentals_source": "supplemental-sec"
+  },
+  {
+   "symbol": "LKQ",
+   "cut": "2026-06-30",
+   "cusip": "501889208",
+   "cik": 1065696,
+   "fundamentals_sha256": "d26bd139d9d5aec161389d200adeed324348253075049c22e918cc538acf7f8f",
+   "adjusted_prices_sha256": "2dc6b38e85e44f913a185b694ff73ccef518f5a9a133deb57767982256a8a6fd",
+   "index_notice_url": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf",
+   "fundamentals_source": "supplemental-sec",
+   "fundamentals_cut": "2026-04-30"
+  },
+  {
+   "symbol": "LKQ",
+   "cut": "2026-08-31",
+   "cusip": "501889208",
+   "cik": 1065696,
+   "fundamentals_sha256": "e0e1c29ca736f0d30a9d932528742d3119a57fba5369e2e03d7ad2b07fc342c0",
+   "adjusted_prices_sha256": "785b1fe68918f6e1fc940fac7815172152a8319ed8b2f12d448ae6b38bcfc136",
+   "index_notice_url": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf",
+   "fundamentals_source": "supplemental-sec"
+  },
+  {
+   "symbol": "LKQ",
+   "cut": "2026-09-30",
+   "cusip": "501889208",
+   "cik": 1065696,
+   "fundamentals_sha256": "e0e1c29ca736f0d30a9d932528742d3119a57fba5369e2e03d7ad2b07fc342c0",
+   "adjusted_prices_sha256": "3011a32e74809ebadf973098994bfe73cc9840ea8b6a34575414b3dc1c380f8a",
+   "index_notice_url": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf",
+   "fundamentals_source": "supplemental-sec",
+   "fundamentals_cut": "2026-08-31"
+  }
+ ]
+}

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {runHistoricalAccount,settlementQuoteSeries,reconcileSettlementQuoteExtension,spliceIncumbentHistory}
+import {runHistoricalAccount,settlementQuoteSeries,reconcileSettlementQuoteExtension,
+  spliceIncumbentHistory,incumbentQuoteHistory}
   from '../scripts/historical_account_replay.mjs';
 import {replayCashAccount,replayDevelopmentCashAccount} from '../scripts/full_engine_cash_ledger.mjs';
 
@@ -63,6 +64,25 @@ test('local quote extension must match both its digest and every audited overlap
     {...receipt,series_sha256:digest(revised)},quoteDays[2]),/audited overlap/);
   response.chart.result[0].events.splits={event:{date:timestamps[2]}};
   assert.throws(()=>settlementQuoteSeries(response,'LKQ'),/corporate action/);
+});
+
+test('extending settlement preserves the frozen risk input at earlier cuts',()=>{
+  const [firstDay,oldCut,newCut]=['2026-03-30','2026-03-31','2026-04-01'];
+  const response=(days,close,adjusted)=>({chart:{error:null,result:[{
+    meta:{symbol:'LKQ',currency:'USD',dataGranularity:'1d',exchangeTimezoneName:'America/New_York'},
+    timestamp:days.map(date=>Date.parse(date+'T14:30:00Z')/1000),
+    indicators:{quote:[{close}],adjclose:[{adjclose:adjusted}]},
+  }]}});
+  const frozen=response([firstDay,oldCut],[30,31],[29,30]);
+  const later=response([firstDay,oldCut,newCut],[30,31,32],[28,29,32]);
+  const series=settlementQuoteSeries(later,'LKQ');
+  assert.deepEqual(incumbentQuoteHistory(later,series,frozen,oldCut),[
+    {date:firstDay,close:30,adj_close:29},{date:oldCut,close:31,adj_close:30},
+  ]);
+  assert.deepEqual(incumbentQuoteHistory(later,series,frozen,newCut).map(p=>p.adj_close),
+    [28,29,32]);
+  series.history[0].close=29;
+  assert.throws(()=>incumbentQuoteHistory(later,series,frozen,oldCut),/Frozen raw closes differ/);
 });
 
 test('carries executed units and dividend cash across an excluded decision month',()=>{

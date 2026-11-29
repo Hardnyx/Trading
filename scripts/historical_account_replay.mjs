@@ -213,9 +213,11 @@ export function reconcileSettlementQuoteExtension(archived,series,receipt,end){
 
 export function readArchivedSettlements(manifest,calendar,quoteResponses=new Map()){
   const {coverage_start:start,coverage_end:end,market_sha256:marketHash}=manifest;
+  const marketCut=manifest.market_cut??end;
   const cut=/^\d{4}-\d\d-\d\d$/;
-  requireThat(cut.test(start)&&cut.test(end)&&start<=end,'Invalid settlement coverage');
-  const reference=calendar.rows.find(row=>row.cut===end);
+  requireThat(cut.test(start)&&cut.test(end)&&cut.test(marketCut)&&start<=marketCut&&marketCut<=end,
+    'Invalid settlement coverage');
+  const reference=calendar.rows.find(row=>row.cut===marketCut);
   requireThat(reference&&reference.snapshot_sha256===marketHash,
     'Settlement prices must be bound to the audited outcome snapshot');
   const {snapshot}=readAuditedCut(reference);
@@ -225,10 +227,12 @@ export function readArchivedSettlements(manifest,calendar,quoteResponses=new Map
     let asset=assets.get(row.symbol),archiveEnd=end;
     if(extension){
       const prior=calendar.rows.find(r=>r.cut===extension.archive_cut);
-      requireThat(!asset&&prior&&prior.snapshot_sha256===extension.archive_market_sha256&&
+      requireThat(prior&&(!asset||prior.cut===marketCut)&&prior.cut<=marketCut&&
+        prior.snapshot_sha256===extension.archive_market_sha256&&
         /^https:\/\//.test(extension.source_url)&&quoteResponses.has(row.symbol),
       `Missing audited bridge or local quote response for ${row.symbol}`);
-      asset=readAuditedCut(prior).snapshot.assets.find(asset=>asset.symbol===row.symbol);
+      asset=prior.cut===marketCut?asset:
+        readAuditedCut(prior).snapshot.assets.find(asset=>asset.symbol===row.symbol);
       archiveEnd=prior.cut;
     }
     const index=asset?.distribution_index;
@@ -284,7 +288,20 @@ export function spliceIncumbentHistory(archived,quoted,bridge){
   return history.map(row=>({...row,adj_close:row.adj_close*decisionScale}));
 }
 
-export function readArchivedIncumbents(manifest,settlements,calendar,quoteResponses){
+export function incumbentQuoteHistory(response,series,frozenResponse,cut){
+  if(frozenResponse){
+    const frozen=settlementQuoteSeries(frozenResponse,series.symbol);
+    if(frozen.history.at(-1).date>=cut){
+      const overlap=frozen.history.filter(price=>price.date<=cut);
+      requireThat(digest(overlap)===digest(series.history.filter(price=>price.date<=cut)),
+        `Frozen raw closes differ from settlement evidence for ${series.symbol} at ${cut}`);
+      return adjustedIncumbentQuotes(frozenResponse,frozen).filter(price=>price.date<=cut);
+    }
+  }
+  return adjustedIncumbentQuotes(response,series).filter(price=>price.date<=cut);
+}
+
+export function readArchivedIncumbents(manifest,settlements,calendar,quoteResponses,frozenResponses=new Map()){
   requireThat(manifest?.schema==='historical-development-incumbents-v1'&&Array.isArray(manifest.rows),
     'Invalid development incumbent manifest');
   const output=new Map();
@@ -303,21 +320,24 @@ export function readArchivedIncumbents(manifest,settlements,calendar,quoteRespon
       `Incumbent identity does not match the audited holding for ${symbol}`);
     requireThat(row.fundamentals_source===undefined||row.fundamentals_source==='supplemental-sec',
       `Unknown accounting evidence source for ${symbol}`);
+    const factsCut=row.fundamentals_cut??cut;
+    requireThat(/^\d{4}-\d{2}-\d{2}$/.test(factsCut)&&factsCut<=cut,
+      `Accounting evidence comes from a later cut for ${symbol}`);
     const bytes=row.fundamentals_source==='supplemental-sec'
-      ? readFileSync(resolve(ROOT,`data/historical/full-engine-replay-v1/incumbent-fundamentals-${cut}.json`))
-      : unzip(ROOT,`data/historical/first-cut-fundamentals-v1/${cut}.json.gz`);
+      ? readFileSync(resolve(ROOT,`data/historical/full-engine-replay-v1/incumbent-fundamentals-${factsCut}.json`))
+      : unzip(ROOT,`data/historical/first-cut-fundamentals-v1/${factsCut}.json.gz`);
     const facts=JSON.parse(bytes);
     const member=facts.members.find(asset=>asset.symbol===symbol&&asset.cik===cik&&asset.cusip===cusip);
     requireThat(sha(bytes)===row.fundamentals_sha256&&facts.schema==='first-cut-fundamentals-v1'&&
-      facts.cut===cut&&member?.status==='available'&&
+      facts.cut===factsCut&&member?.status==='available'&&
       member.facts?.eps?.value>0&&Object.values(member.facts).every(fact=>!fact||
         (/^\d{4}-\d{2}-\d{2}$/.test(fact.filed)&&/^\d{4}-\d{2}-\d{2}$/.test(fact.period_end)&&
-         fact.filed<=cut&&fact.period_end<=cut)),
+         fact.filed<=factsCut&&fact.period_end<=factsCut)),
     `Missing dated accounting evidence for ${symbol}`);
     const response=quoteResponses.get(symbol);
     const series=settlementQuoteSeries(response,symbol);
     reconcileSettlementQuoteExtension(previous,series,extension,settlements.coverage_end);
-    const quoted=adjustedIncumbentQuotes(response,series).filter(price=>price.date<=cut);
+    const quoted=incumbentQuoteHistory(response,series,frozenResponses.get(symbol),cut);
     requireThat(quoted.at(-1)?.date===cut&&digest(quoted)===row.adjusted_prices_sha256,
       `Adjusted history digest differs for ${symbol}`);
     const history=spliceIncumbentHistory(previous.history,quoted,prior.cut);
@@ -342,12 +362,24 @@ export function readArchivedIncumbents(manifest,settlements,calendar,quoteRespon
   return output;
 }
 
+function readQuoteResponses(paths){
+  const responses=new Map();
+  for(const path of paths){
+    const response=JSON.parse(readFileSync(path));
+    const symbol=response?.chart?.result?.[0]?.meta?.symbol;
+    requireThat(symbol&&!responses.has(symbol),'Missing or duplicate local quote response identity');
+    responses.set(symbol,response);
+  }
+  return responses;
+}
+
 function main(){
   const {values}=parseArgs({options:{
     'verify-inputs':{type:'boolean'},
     settlements:{type:'string'},
     incumbents:{type:'string'},
     'quote-response':{type:'string',multiple:true,default:[]},
+    'frozen-quote-response':{type:'string',multiple:true,default:[]},
     output:{type:'string',default:'out/historical-account-development.json'},
   }});
   const calendarPath=resolve(ROOT,AUDITS,'calendar.json');
@@ -356,18 +388,13 @@ function main(){
   const settlementBytes=values.settlements?readFileSync(values.settlements):null;
   const settlements=settlementBytes?JSON.parse(settlementBytes):{assets:[]};
   requireThat(Array.isArray(settlements.assets),'Expected an assets array in settlement inputs');
-  const quoteResponses=new Map();
-  for(const path of values['quote-response']){
-    const response=JSON.parse(readFileSync(path));
-    const symbol=response?.chart?.result?.[0]?.meta?.symbol;
-    requireThat(symbol&&!quoteResponses.has(symbol),'Missing or duplicate local quote response identity');
-    quoteResponses.set(symbol,response);
-  }
+  const quoteResponses=readQuoteResponses(values['quote-response']);
+  const frozenResponses=readQuoteResponses(values['frozen-quote-response']);
   const settlementAssets=settlements.schema==='historical-development-archive-settlements-v1'
     ? readArchivedSettlements(settlements,cutCalendar,quoteResponses) : settlements.assets;
   const incumbentBytes=values.incumbents?readFileSync(values.incumbents):null;
   const incumbentsByCut=incumbentBytes
-    ? readArchivedIncumbents(JSON.parse(incumbentBytes),settlements,cutCalendar,quoteResponses)
+    ? readArchivedIncumbents(JSON.parse(incumbentBytes),settlements,cutCalendar,quoteResponses,frozenResponses)
     : new Map();
   if(values['verify-inputs']){
     const rows=cutCalendar.rows.filter(row=>row.status==='audited-pass');
