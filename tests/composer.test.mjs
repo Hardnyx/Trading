@@ -5,6 +5,7 @@ import {
   prepareComposition,
   terminalScenarios,
   evaluateWeights,
+  validWeights,
   DEFAULT_COMPOSITION_RULES,
 } from "../dist/assets/js/composer.mjs?v=0.35.0";
 import { triangularQuantile, buildReturnAnchors } from "../dist/assets/js/return-model.mjs?v=0.35.0";
@@ -52,6 +53,28 @@ function snapshot() {
     macro: [{ id: "DGS3MO", date: asOf, value: 4 }],
   };
 }
+
+test("an incumbent outside the buy universe is simulated without entering new targets", () => {
+  const input = snapshot();
+  const incumbent = input.assets[0];
+  const options = {
+    incumbentOnlySymbols: [incumbent.symbol],
+    account: { enabled: true, cash: 900, positions: [{symbol: incumbent.symbol, quantity: 1}] },
+  };
+  const prepared = prepareComposition(input, options);
+  const index = prepared.assets.findIndex(asset => asset.symbol === incumbent.symbol);
+  assert.ok(index >= 0);
+  assert.ok(prepared.anchors[index].fundamental);
+  assert.ok(prepared.current.positions.some(row => row.symbol === incumbent.symbol));
+  assert.equal(prepared.buyAllowed[index], false);
+  assert.ok(!prepared.anchorUniverse.some(asset => asset.symbol === incumbent.symbol));
+  const weights = prepared.assets.map(asset =>
+    asset.symbol === incumbent.symbol ? 0.1 : asset.symbol === "CASH" ? 0.9 : 0);
+  assert.equal(validWeights(weights, prepared), false);
+  assert.equal(validWeights(weights, {...prepared, buyAllowed: prepared.assets.map(() => true)}), true);
+  const withoutHolding = prepareComposition(input, {...options, account: undefined});
+  assert.ok(!withoutHolding.assets.some(asset => asset.symbol === incumbent.symbol));
+});
 
 test("composition is reproducible, fully invested and respects position, sector and risk limits", () => {
   const input = snapshot(),

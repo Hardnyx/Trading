@@ -113,6 +113,10 @@ export function prepareComposition(
       settings.capital || 100000,
     ),
     existing = new Set(current.positions.map((r) => r.symbol));
+  const incumbentOnly = new Set(settings.incumbentOnlySymbols || []);
+  const references = incumbentOnly.size
+    ? snapshot.assets.filter(asset => !incumbentOnly.has(asset.symbol))
+    : snapshot.assets;
   const eligible = [],
     excluded = [],
     buyAllowed = [],
@@ -139,7 +143,7 @@ export function prepareComposition(
   const anchorContext = { asOf, informationAsOf: info, research: settings.research || {},
     yieldCurve, mandate: policy, driftMode: "fundamental",
     informationCoefficient: settings.informationCoefficient };
-  const constituents = constituentForecasts(snapshot.assets, anchorContext, overrides);
+  const constituents = constituentForecasts(references, anchorContext, overrides);
   for (const original of snapshot.assets) {
     const asset = assetAt(original, asOf, info);
     let reason = null;
@@ -151,6 +155,8 @@ export function prepareComposition(
       reason = "Precio o historia común insuficiente al corte";
     if (!reason && policy.region === "us" && outsideUS(asset))
       reason = "Fuera del mandato: inversión limitada a EE. UU.";
+    if (!reason && incumbentOnly.has(asset.symbol))
+      reason = "Posición existente fuera del universo de nuevas compras";
     if (!reason && Array.isArray(settings.purchaseTypes) && asset.type !== "cash" &&
         !settings.purchaseTypes.includes(asset.type))
       reason = "Fuera de la política: tipo de activo no admitido para nuevas compras";
@@ -265,7 +271,7 @@ export function prepareComposition(
     mandate: policy,
     macroRegimes: macro.rows,
   };
-  const paths = preparePaths(sampled.assets, options, overrides, snapshot.assets);
+  const paths = preparePaths(sampled.assets, options, overrides, references);
   const requiredCash = Math.max(
     policy.minimumCash,
     sum(withdrawalSchedule(policy, asOf).map((r) => r.amount)) /
@@ -288,7 +294,7 @@ export function prepareComposition(
     excluded,
     buyAllowed: sampled.assets.map((asset) => permissionBySymbol.get(asset.symbol)),
     selection: {
-      published: raw.assets.filter(a=>a.type!=="cash"&&a.symbol!=="CASH").length,
+      published: raw.assets.filter(a=>a.type!=="cash"&&a.symbol!=="CASH"&&!incumbentOnly.has(a.symbol)).length,
       eligible: eligible.length,
       simulated: sampled.assets.length,
       forcedResearchCandidates: forcedResearch,

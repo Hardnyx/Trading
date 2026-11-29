@@ -1,0 +1,24 @@
+{
+ "schema": "historical-development-incumbents-v1",
+ "rows": [
+  {
+   "symbol": "LKQ",
+   "cut": "2025-12-31",
+   "cusip": "501889208",
+   "cik": 1065696,
+   "fundamentals_sha256": "8180eaa5867ba5603af53fb4120ecbf3e8bb357c8a30fa15736b363c5fe94f3f",
+   "adjusted_prices_sha256": "41f90c5388a48d52ed35ab9c54da4cd204673775f89175d42faf5cb50a767c7a",
+   "index_notice_url": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf"
+  },
+  {
+   "symbol": "LKQ",
+   "cut": "2026-03-31",
+   "cusip": "501889208",
+   "cik": 1065696,
+   "fundamentals_sha256": "c8b808fb421bf81fab3b8442d7e4e0d8d100a0f5da306d85b34573086082bf86",
+   "adjusted_prices_sha256": "c388f0a6909560c91e2cf39eab2abf932a4ff2242e9f9820d46f07d859ed26f7",
+   "index_notice_url": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf",
+   "fundamentals_source": "supplemental-sec"
+  }
+ ]
+}

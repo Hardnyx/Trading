@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {runHistoricalAccount,settlementQuoteSeries,reconcileSettlementQuoteExtension}
+import {runHistoricalAccount,settlementQuoteSeries,reconcileSettlementQuoteExtension,spliceIncumbentHistory}
   from '../scripts/historical_account_replay.mjs';
 import {replayCashAccount,replayDevelopmentCashAccount} from '../scripts/full_engine_cash_ledger.mjs';
 
@@ -23,6 +23,23 @@ const makeOrigin=(snapshot,ledger,proposal)=>({cut:snapshot.price_as_of,
   account_state_sha256:digest(ledger),account_basis:'settled-investable-only',proposal});
 const proposal={status:'proposed',positions:[{symbol:'AAA',weight:0.5},{symbol:'CASH',weight:0.5}]};
 const base={cutCalendar,benchmarkHistory,loadCut};
+
+test('incumbent risk history reconciles an adjustment factor without joining incompatible returns',()=>{
+  const archived=[{date:'2025-09-29',close:30,adj_close:28},
+    {date:'2025-09-30',close:31,adj_close:29}];
+  const quoted=archived.map(row=>({...row,adj_close:row.adj_close*0.9}));
+  quoted.push({date:'2025-10-01',close:32,adj_close:31});
+  const joined=spliceIncumbentHistory(archived,quoted,'2025-09-30');
+  assert.equal(joined.at(-1).adj_close,32);
+  for(const [i,row] of joined.entries()){
+    const scale=quoted.at(-1).close/quoted.at(-1).adj_close;
+    assert.ok(Math.abs(row.adj_close-quoted[i].adj_close*scale)<1e-10);
+  }
+  const inconsistent=structuredClone(quoted);
+  inconsistent[0].adj_close+=0.01;
+  assert.throws(()=>spliceIncumbentHistory(archived,inconsistent,'2025-09-30'),
+    /does not preserve archived daily returns/);
+});
 
 test('local quote extension must match both its digest and every audited overlapping close',()=>{
   const quoteDays=['2025-09-29','2025-09-30','2025-10-01'];

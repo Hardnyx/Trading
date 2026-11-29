@@ -1,0 +1,161 @@
+{
+ "schema": "historical-development-archive-settlements-v1",
+ "coverage_start": "2024-06-03",
+ "coverage_end": "2026-03-31",
+ "market_sha256": "98693ed2e42f3369e3253b3525de3a3c3abc48fccf0230818fadb2103027be07",
+ "assets": [
+  {
+   "symbol": "FANG",
+   "source_urls": [
+    "https://ir.diamondbackenergy.com/node/16051/pdf",
+    "https://ir.diamondbackenergy.com/static-files/8dab5ce7-d34d-498b-b584-fc35698fd8e0",
+    "https://ir.diamondbackenergy.com/node/16506/html",
+    "https://ir.diamondbackenergy.com/news-releases/news-release-details/diamondback-energy-inc-announces-fourth-quarter-and-full-year-5",
+    "https://ir.diamondbackenergy.com/news-releases/news-release-details/diamondback-energy-inc-announces-first-quarter-2025-financial",
+    "https://ir.diamondbackenergy.com/news-releases/news-release-details/diamondback-energy-inc-announces-second-quarter-2025-financial",
+    "https://ir.diamondbackenergy.com/news-releases/news-release-details/diamondback-energy-inc-announces-third-quarter-2025-financial",
+    "https://ir.diamondbackenergy.com/node/17316/pdf"
+   ],
+   "events": [
+    {"ex_date": "2024-08-15", "pay_date": "2024-08-22", "amount_per_share": 2.34},
+    {"ex_date": "2024-11-14", "pay_date": "2024-11-21", "amount_per_share": 0.9},
+    {"ex_date": "2025-03-06", "pay_date": "2025-03-13", "amount_per_share": 1},
+    {"ex_date": "2025-05-15", "pay_date": "2025-05-22", "amount_per_share": 1},
+    {"ex_date": "2025-08-14", "pay_date": "2025-08-21", "amount_per_share": 1},
+    {"ex_date": "2025-11-13", "pay_date": "2025-11-20", "amount_per_share": 1},
+    {"ex_date": "2026-03-05", "pay_date": "2026-03-12", "amount_per_share": 1.05}
+   ]
+  },
+  {
+   "symbol": "IBM",
+   "source_urls": [
+    "https://www.ibm.com/investor/governance/ibm-cash-dividends"
+   ],
+   "events": [
+    {"ex_date": "2024-08-09", "pay_date": "2024-09-10", "amount_per_share": 1.67},
+    {"ex_date": "2024-11-12", "pay_date": "2024-12-10", "amount_per_share": 1.67},
+    {"ex_date": "2025-02-10", "pay_date": "2025-03-10", "amount_per_share": 1.67},
+    {"ex_date": "2025-05-09", "pay_date": "2025-06-10", "amount_per_share": 1.68},
+    {"ex_date": "2025-08-08", "pay_date": "2025-09-10", "amount_per_share": 1.68},
+    {"ex_date": "2025-11-10", "pay_date": "2025-12-10", "amount_per_share": 1.68},
+    {"ex_date": "2026-02-10", "pay_date": "2026-03-10", "amount_per_share": 1.68}
+   ]
+  },
+  {
+   "symbol": "LKQ",
+   "source_urls": [
+    "https://investor.lkqcorp.com/stock-info/dividend-history/default.aspx"
+   ],
+   "events": [
+    {"ex_date": "2024-08-15", "pay_date": "2024-08-29", "amount_per_share": 0.3},
+    {"ex_date": "2024-11-14", "pay_date": "2024-11-27", "amount_per_share": 0.3},
+    {"ex_date": "2025-03-13", "pay_date": "2025-03-27", "amount_per_share": 0.3},
+    {"ex_date": "2025-05-15", "pay_date": "2025-05-29", "amount_per_share": 0.3},
+    {"ex_date": "2025-08-14", "pay_date": "2025-08-28", "amount_per_share": 0.3},
+    {"ex_date": "2025-11-20", "pay_date": "2025-12-04", "amount_per_share": 0.3},
+    {"ex_date": "2026-03-12", "pay_date": "2026-03-26", "amount_per_share": 0.3}
+   ],
+   "quote_extension": {
+    "archive_cut": "2025-09-30",
+    "archive_market_sha256": "6169fb1252184f76976e9336f3265e9d6f8a67cecbc87a3fb11213c47e0386af",
+    "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/LKQ?period1=1756684800&period2=1775001600&interval=1d&events=div%2Csplits",
+    "series_sha256": "57c7c7a4c9cbdebea3027745ec1b9564d94d0b9e114d96ead55490733834784c"
+   }
+  },
+  {
+   "symbol": "PNW",
+   "source_urls": [
+    "https://www.pinnaclewest.com/investors/stock-information/dividend-and-stock-history/default.aspx"
+   ],
+   "events": [
+    {"ex_date": "2024-08-01", "pay_date": "2024-09-03", "amount_per_share": 0.88},
+    {"ex_date": "2024-11-04", "pay_date": "2024-12-02", "amount_per_share": 0.895},
+    {"ex_date": "2025-02-03", "pay_date": "2025-03-03", "amount_per_share": 0.895},
+    {"ex_date": "2025-05-05", "pay_date": "2025-06-02", "amount_per_share": 0.895},
+    {"ex_date": "2025-08-01", "pay_date": "2025-09-02", "amount_per_share": 0.895},
+    {"ex_date": "2025-11-03", "pay_date": "2025-12-01", "amount_per_share": 0.91},
+    {"ex_date": "2026-02-02", "pay_date": "2026-03-02", "amount_per_share": 0.91}
+   ]
+  },
+  {
+   "symbol": "SGOV",
+   "source_urls": [
+    "https://www.blackrock.com/us/financial-professionals/literature/tax-information/2024-ishares-etf-distribution-summary-stamped-extended.pdf",
+    "https://www.ishares.com/us/literature/tax-information/2025-ishares-distribution-summary-stamped.pdf",
+    "https://www.ishares.com/us/products/314116/ishares-0-3-month-Treasury-bond-etf"
+   ],
+   "events": [
+    {"ex_date": "2024-06-03", "pay_date": "2024-06-07", "amount_per_share": 0.439724},
+    {"ex_date": "2024-07-01", "pay_date": "2024-07-05", "amount_per_share": 0.4388},
+    {"ex_date": "2024-08-01", "pay_date": "2024-08-06", "amount_per_share": 0.45325},
+    {"ex_date": "2024-09-03", "pay_date": "2024-09-06", "amount_per_share": 0.443547},
+    {"ex_date": "2024-10-01", "pay_date": "2024-10-04", "amount_per_share": 0.429639},
+    {"ex_date": "2024-11-01", "pay_date": "2024-11-06", "amount_per_share": 0.415164},
+    {"ex_date": "2024-12-02", "pay_date": "2024-12-05", "amount_per_share": 0.377669},
+    {"ex_date": "2024-12-18", "pay_date": "2024-12-23", "amount_per_share": 0.371954},
+    {"ex_date": "2025-02-03", "pay_date": "2025-02-06", "amount_per_share": 0.363396},
+    {"ex_date": "2025-03-03", "pay_date": "2025-03-06", "amount_per_share": 0.313292},
+    {"ex_date": "2025-04-01", "pay_date": "2025-04-04", "amount_per_share": 0.346022},
+    {"ex_date": "2025-05-01", "pay_date": "2025-05-06", "amount_per_share": 0.334981},
+    {"ex_date": "2025-06-02", "pay_date": "2025-06-05", "amount_per_share": 0.357977},
+    {"ex_date": "2025-07-01", "pay_date": "2025-07-07", "amount_per_share": 0.347169},
+    {"ex_date": "2025-08-01", "pay_date": "2025-08-06", "amount_per_share": 0.362484},
+    {"ex_date": "2025-09-02", "pay_date": "2025-09-05", "amount_per_share": 0.360128},
+    {"ex_date": "2025-10-01", "pay_date": "2025-10-06", "amount_per_share": 0.346643},
+    {"ex_date": "2025-11-03", "pay_date": "2025-11-06", "amount_per_share": 0.347608},
+    {"ex_date": "2025-12-01", "pay_date": "2025-12-04", "amount_per_share": 0.312906},
+    {"ex_date": "2025-12-19", "pay_date": "2025-12-24", "amount_per_share": 0.323046},
+    {"ex_date": "2026-02-02", "pay_date": "2026-02-05", "amount_per_share": 0.309236},
+    {"ex_date": "2026-03-02", "pay_date": "2026-03-05", "amount_per_share": 0.27239}
+   ]
+  },
+  {
+   "symbol": "TLT",
+   "source_urls": [
+    "https://www.blackrock.com/us/financial-professionals/literature/tax-information/2024-ishares-etf-distribution-summary-stamped-extended.pdf",
+    "https://www.ishares.com/us/literature/tax-information/2025-ishares-distribution-summary-stamped.pdf",
+    "https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf"
+   ],
+   "events": [
+    {"ex_date": "2024-06-03", "pay_date": "2024-06-07", "amount_per_share": 0.308295},
+    {"ex_date": "2024-07-01", "pay_date": "2024-07-05", "amount_per_share": 0.291104},
+    {"ex_date": "2024-08-01", "pay_date": "2024-08-06", "amount_per_share": 0.314856},
+    {"ex_date": "2024-09-03", "pay_date": "2024-09-06", "amount_per_share": 0.312782},
+    {"ex_date": "2024-10-01", "pay_date": "2024-10-04", "amount_per_share": 0.315755},
+    {"ex_date": "2024-11-01", "pay_date": "2024-11-06", "amount_per_share": 0.310541},
+    {"ex_date": "2024-12-02", "pay_date": "2024-12-05", "amount_per_share": 0.325021},
+    {"ex_date": "2024-12-18", "pay_date": "2024-12-23", "amount_per_share": 0.351032},
+    {"ex_date": "2025-02-03", "pay_date": "2025-02-06", "amount_per_share": 0.312282},
+    {"ex_date": "2025-03-03", "pay_date": "2025-03-06", "amount_per_share": 0.289817},
+    {"ex_date": "2025-04-01", "pay_date": "2025-04-04", "amount_per_share": 0.325582},
+    {"ex_date": "2025-05-01", "pay_date": "2025-05-06", "amount_per_share": 0.327612},
+    {"ex_date": "2025-06-02", "pay_date": "2025-06-05", "amount_per_share": 0.319532},
+    {"ex_date": "2025-07-01", "pay_date": "2025-07-07", "amount_per_share": 0.328301},
+    {"ex_date": "2025-08-01", "pay_date": "2025-08-06", "amount_per_share": 0.330802},
+    {"ex_date": "2025-09-02", "pay_date": "2025-09-05", "amount_per_share": 0.328083},
+    {"ex_date": "2025-10-01", "pay_date": "2025-10-06", "amount_per_share": 0.310447},
+    {"ex_date": "2025-11-03", "pay_date": "2025-11-06", "amount_per_share": 0.325125},
+    {"ex_date": "2025-12-01", "pay_date": "2025-12-04", "amount_per_share": 0.320648},
+    {"ex_date": "2025-12-19", "pay_date": "2025-12-24", "amount_per_share": 0.342437},
+    {"ex_date": "2026-02-02", "pay_date": "2026-02-05", "amount_per_share": 0.331885},
+    {"ex_date": "2026-03-02", "pay_date": "2026-03-05", "amount_per_share": 0.300633}
+   ]
+  },
+  {
+   "symbol": "TROW",
+   "source_urls": [
+    "https://investors.troweprice.com/stock/dividends-history"
+   ],
+   "events": [
+    {"ex_date": "2024-06-14", "pay_date": "2024-06-27", "amount_per_share": 1.24},
+    {"ex_date": "2024-09-13", "pay_date": "2024-09-27", "amount_per_share": 1.24},
+    {"ex_date": "2024-12-13", "pay_date": "2024-12-27", "amount_per_share": 1.24},
+    {"ex_date": "2025-03-14", "pay_date": "2025-03-28", "amount_per_share": 1.27},
+    {"ex_date": "2025-06-13", "pay_date": "2025-06-27", "amount_per_share": 1.27},
+    {"ex_date": "2025-09-15", "pay_date": "2025-09-29", "amount_per_share": 1.27},
+    {"ex_date": "2025-12-15", "pay_date": "2025-12-30", "amount_per_share": 1.27},
+    {"ex_date": "2026-03-16", "pay_date": "2026-03-30", "amount_per_share": 1.3}
+   ]
+  }
+ ]
+}

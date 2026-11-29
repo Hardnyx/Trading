@@ -77,3 +77,22 @@ node scripts/historical_account_replay.mjs --settlements "$manifest" --quote-res
 Se preservaron las 15 decisiones y las 460 sesiones del tramo previo. El compositor volvió a calcular cinco cortes entre diciembre de 2024 y septiembre de 2025 y mantuvo las siete posiciones en todos. El libro acumuló **774 sesiones**, **20 decisiones conciliadas hasta la sesión siguiente** y **69 cobros de dividendos** por USD 5.683,76. Al cierre del 31 de diciembre de 2025 conciliaba USD 101.197,69 de NAV, con una diferencia diaria máxima de aproximadamente USD 0,0000000033.
 
 La decisión del 31 de diciembre quedó bloqueada. El libro valoró las 232,080957 acciones de LKQ a USD 30,200001 por acción. La foto de decisión excluye LKQ después de su salida del S&P 500, efectiva el 22 de diciembre. Falta admitir en el motor el riesgo y la valoración de una posición arrastrada fuera del universo de nuevas compras, con fuentes fechadas al corte. [Anuncio de S&P Dow Jones Indices](https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf)
+
+## Posiciones fuera del universo hasta marzo de 2026
+
+El modo retrospectivo admite evidencia adicional para posiciones ya existentes que falten en la foto de decisión. El compositor las simula en la cartera de referencia con la misma metodología de riesgo, sin incorporarlas a las referencias transversales ni a los nuevos objetivos. La regla de elegibilidad vigente excluye esas posiciones de un objetivo de rebalanceo y una decisión de mantener conserva las cantidades. El adaptador sólo añade posiciones acreditadas y no sustituye instrumentos en la foto auditada.
+
+Para LKQ, los retornos ajustados concilian sobre las 21 sesiones superpuestas y se reescalan al cierre bruto de cada corte. Para diciembre se emplea el BPA diluido TTM de USD 2,71 de los estados disponibles en octubre. Para marzo se extrajo el BPA diluido de USD 2,35 publicado en el 10-K del 19 de febrero de 2026 con el extractor de hechos existente. El motor recibe únicamente observaciones hasta su fecha de decisión y los pagos posteriores se aplican en el libro. [Manifiesto de posiciones](../data/historical/full-engine-replay-v1/incumbents-december-2025-march-2026.json) · [10-Q de octubre](https://www.sec.gov/Archives/edgar/data/1065696/0001065696-25-000063-index.htm) · [10-K anual](https://www.sec.gov/Archives/edgar/data/1065696/0001065696-26-000012-index.htm)
+
+```bash
+manifest=data/historical/full-engine-replay-v1/settlement-june-2024-march-2026.json
+incumbents=data/historical/full-engine-replay-v1/incumbents-december-2025-march-2026.json
+quote=out/lkq-through-march-2026-chart.json
+url=$(node -p "require('./' + process.argv[1]).assets.find(row => row.symbol === 'LKQ').quote_extension.source_url" "$manifest")
+mkdir -p out
+curl --fail --location --user-agent 'Mozilla/5.0' "$url" --output "$quote"
+node scripts/historical_account_replay.mjs --verify-inputs --settlements "$manifest" --incumbents "$incumbents" --quote-response "$quote"
+node scripts/historical_account_replay.mjs --settlements "$manifest" --incumbents "$incumbents" --quote-response "$quote"
+```
+
+Se conservaron las 20 decisiones y las 774 sesiones anteriores. El motor decidió mantener la cartera el 31 de diciembre de 2025 y el 31 de marzo de 2026, con LKQ representada en ambos cálculos. La decisión de diciembre se concilió en la sesión del 2 de enero. El libro suma **835 sesiones**, **22 decisiones calculadas**, **21 conciliadas hasta la sesión siguiente** y un NAV al 31 de marzo de USD 104.773,37. El 1 de abril es la primera sesión fuera del manifiesto. El caso pertenece al periodo de desarrollo.

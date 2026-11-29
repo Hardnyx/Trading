@@ -44,7 +44,7 @@ function nextOpen(cut){
 }
 /** Convert a cut-matched ledger close into the existing supported account API. */
 function prepareAccountRequest({snapshot,ledger,ledgerBytes,issuedAt},
- {segregateReceivables=false,development=false}={}){
+ {segregateReceivables=false,development=false,incumbentOnlySymbols=[]}={}){
  const cut=snapshot?.price_as_of;
  if(development){
   guard(day(cut)&&timed(snapshot?.generated_at)&&
@@ -149,7 +149,8 @@ function prepareAccountRequest({snapshot,ledger,ledgerBytes,issuedAt},
   (preset.settings.execution.capitalGainsTax??0)===0,
   'Reference economics cannot value this cash-only account');
  const request={...preset,settings:{...preset.settings,
-  capital:investable,baseline:null,account:{enabled:true,cash:last.cash,positions:holdings}}};
+  capital:investable,baseline:null,account:{enabled:true,cash:last.cash,positions:holdings},
+  ...(incumbentOnlySymbols.length?{incumbentOnlySymbols}:{})}};
  const claims=segregateReceivables?ledger.pending_receivables.map(c=>({...c})):[];
  const claimsHash=hash(Buffer.from(JSON.stringify(claims)));
  const contract={cohort_id:segregateReceivables?SEGREGATED_RESEARCH_COHORT:ACCOUNT_RESEARCH_COHORT,
@@ -266,12 +267,19 @@ export function composeSegregatedAccountResearch(snapshot,prepared){
  return runResearchComposer(snapshot,prepared,true);
 }
 
-export function composeHistoricalDevelopmentAccount(snapshot,ledger){
+export function composeHistoricalDevelopmentAccount(snapshot,ledger,incumbents=[]){
+ const present=new Set(snapshot.assets.map(asset=>asset.symbol));
+ const held=new Set(ledger.nav.at(-1).holdings.map(row=>row.symbol));
+ const carried=incumbents.filter(asset=>held.has(asset.symbol));
+ guard(carried.every(asset=>!present.has(asset.symbol))&&
+  new Set(carried.map(asset=>asset.symbol)).size===carried.length,
+  'Incumbent evidence must add a missing held position without replacing the audited market');
+ const market=carried.length?{...snapshot,assets:[...snapshot.assets,...carried]}:snapshot;
  const prepared=prepareAccountRequest({
-  snapshot,ledger,ledgerBytes:Buffer.from(JSON.stringify(ledger)),
- },{segregateReceivables:true,development:true});
+  snapshot:market,ledger,ledgerBytes:Buffer.from(JSON.stringify(ledger)),
+ },{segregateReceivables:true,development:true,incumbentOnlySymbols:carried.map(asset=>asset.symbol)});
  const {request,search}=prepared;
- const proposal=composeMultiStart(snapshot,request.settings,
+ const proposal=composeMultiStart(market,request.settings,
   request.overrides,request.rules,search);
  guard(proposal?.as_of===prepared.cut&&proposal.current_account?.capital>0&&
   proposal.account_source==='Cantidades y efectivo ingresados',

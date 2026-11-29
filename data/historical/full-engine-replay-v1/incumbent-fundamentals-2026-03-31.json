@@ -1,0 +1,102 @@
+{
+ "schema": "first-cut-fundamentals-v1",
+ "cut": "2026-03-31",
+ "source": "SEC Company Facts, latest periodic facts filed through the cut",
+ "company_facts_sha256": "7e127df758014aa7380ad064d7339f6a92b8c6b75d9a1a70bd54f41f020e886e",
+ "company_facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001065696.json",
+ "filing_url": "https://www.sec.gov/Archives/edgar/data/1065696/0001065696-26-000012-index.htm",
+ "members": [
+  {
+   "symbol": "LKQ",
+   "cik": 1065696,
+   "cusip": "501889208",
+   "status": "available",
+   "facts": {
+    "eps": {
+     "value": 2.35,
+     "period_end": "2025-12-31",
+     "filed": "2026-02-19",
+     "tag": "EarningsPerShareDiluted",
+     "method": "TTM"
+    },
+    "continuing_eps": {
+     "value": 2.31,
+     "period_end": "2025-12-31",
+     "filed": "2026-02-19",
+     "tag": "IncomeLossFromContinuingOperationsPerDilutedShare",
+     "method": "TTM"
+    },
+    "revenue": {
+     "value": 13651000000,
+     "period_end": "2025-12-31",
+     "filed": "2026-02-19",
+     "tag": "Revenues",
+     "method": "TTM"
+    },
+    "operating_income": {
+     "value": 993000000,
+     "period_end": "2025-12-31",
+     "filed": "2026-02-19",
+     "tag": "OperatingIncomeLoss",
+     "method": "TTM"
+    },
+    "net_income": {
+     "value": 608000000,
+     "period_end": "2025-12-31",
+     "filed": "2026-02-19",
+     "tag": "NetIncomeLoss",
+     "method": "TTM"
+    },
+    "cfo": {
+     "value": 1063000000,
+     "period_end": "2025-12-31",
+     "filed": "2026-02-19",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "method": "TTM"
+    },
+    "capex": {
+     "value": 216000000,
+     "period_end": "2025-12-31",
+     "filed": "2026-02-19",
+     "tag": "PaymentsToAcquireProductiveAssets",
+     "method": "TTM"
+    },
+    "sbc": null,
+    "buybacks": {
+     "value": 159000000,
+     "period_end": "2025-12-31",
+     "filed": "2026-02-19",
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "method": "TTM"
+    },
+    "cash": {
+     "value": 319000000,
+     "period_end": "2025-12-31",
+     "filed": "2026-02-19",
+     "tag": "CashAndCashEquivalentsAtCarryingValue"
+    },
+    "equity": {
+     "value": 6537000000,
+     "period_end": "2025-12-31",
+     "filed": "2026-02-19",
+     "tag": "StockholdersEquity"
+    },
+    "assets": {
+     "value": 15137000000,
+     "period_end": "2025-12-31",
+     "filed": "2026-02-19",
+     "tag": "Assets"
+    },
+    "long_debt": null,
+    "current_debt": null,
+    "shares": {
+     "value": 255132267,
+     "period_end": "2026-02-13",
+     "filed": "2026-02-19",
+     "tag": "EntityCommonStockSharesOutstanding"
+    }
+   }
+  }
+ ],
+ "original_publication_certified": false
+}
