@@ -1,129 +1,129 @@
 {
  "schema_version": 1,
  "price_kernel_version": "1.0.0",
- "updated_at": "2026-11-30T04:28:59.720Z",
- "sealed": 23,
- "historical_sealed": 23,
+ "updated_at": "2026-12-01T12:07:01.349Z",
+ "sealed": 24,
+ "historical_sealed": 24,
  "excluded_nonprospective": 0,
  "horizons": {
   "1": {
-   "sealed": 23,
-   "scored_origins": 20,
-   "nonoverlapping_origins": 20,
-   "asset_observations": 775,
-   "nonoverlapping_asset_observations": 775,
+   "sealed": 24,
+   "scored_origins": 21,
+   "nonoverlapping_origins": 21,
+   "asset_observations": 814,
+   "nonoverlapping_asset_observations": 814,
    "missing_outcomes": 4,
    "kernel": {
-    "crps": 0.010862680200041637,
-    "var95_exception": 0.10580645161290322,
-    "es_residual": 0.02090971263878111,
-    "mean_error": -0.0011817119898880173,
-    "qlike": -6.455442208492939
+    "crps": 0.010625778195380286,
+    "var95_exception": 0.10073710073710074,
+    "es_residual": 0.01954772824815748,
+    "mean_error": -0.001081620352630346,
+    "qlike": -6.569116616520079
    },
    "ewma_zero_mean": {
-    "crps": 0.010850942246036426,
-    "var95_exception": 0.10967741935483871,
-    "es_residual": 0.02065843818327222,
-    "mean_error": -0.0009761561677229639,
-    "qlike": -6.523022932964451
+    "crps": 0.010614804003100706,
+    "var95_exception": 0.10442260442260443,
+    "es_residual": 0.019334477848624416,
+    "mean_error": -0.0008772057115831182,
+    "qlike": -6.635109880348301
    },
    "portfolios": {
     "PORTFOLIO:reference-decision": {
-     "observations": 20,
+     "observations": 21,
      "kernel": {
-      "crps": 0.0038318133977007333,
-      "var95_exception": 0.15,
-      "es_residual": 0.010347226051304868,
-      "mean_error": -0.001038669539639851,
-      "qlike": -8.337871272372913
+      "crps": 0.0036733434441886407,
+      "var95_exception": 0.14285714285714285,
+      "es_residual": 0.009837772848776096,
+      "mean_error": -0.0010303867014259162,
+      "qlike": -8.56388775198935
      },
      "ewma_zero_mean": {
-      "crps": 0.003809273263646546,
-      "var95_exception": 0.2,
-      "es_residual": 0.009822420592775145,
-      "mean_error": -0.0008956650533461684,
-      "qlike": -8.36089849714588
+      "crps": 0.003649570948727556,
+      "var95_exception": 0.19047619047619047,
+      "es_residual": 0.009332173998481413,
+      "mean_error": -0.0008883382770025584,
+      "qlike": -8.594714075071611
      }
     },
     "PORTFOLIO:risk-comparator": {
-     "observations": 20,
+     "observations": 21,
      "kernel": {
-      "crps": 0.0022655844009522967,
-      "var95_exception": 0.2,
-      "es_residual": 0.008364499045230133,
-      "mean_error": -0.0006134524339143678,
-      "qlike": -8.269250108851665
+      "crps": 0.0021982404073824834,
+      "var95_exception": 0.19047619047619047,
+      "es_residual": 0.007889661001632745,
+      "mean_error": -0.0005481422884250488,
+      "qlike": -8.41171410678414
      },
      "ewma_zero_mean": {
-      "crps": 0.002252209536268825,
-      "var95_exception": 0.15,
-      "es_residual": 0.00785307130351171,
-      "mean_error": -0.0004869103345182882,
-      "qlike": -8.211979781154971
+      "crps": 0.0021903171426486978,
+      "var95_exception": 0.14285714285714285,
+      "es_residual": 0.007406363880618173,
+      "mean_error": -0.0004177425208455586,
+      "qlike": -8.35381809538359
      }
     }
    },
-   "origin_paired_crps_gain": -0.00001232249370296251,
+   "origin_paired_crps_gain": -0.000011535559523627699,
    "origin_block95_crps_gain": [
-    -0.000039677569788351734,
-    0.000007624629077141391
+    -0.000038481945799282296,
+    0.000006046711276050442
    ],
    "status": "ready-for-diagnostic-review"
   },
   "5": {
-   "sealed": 23,
-   "scored_origins": 16,
+   "sealed": 24,
+   "scored_origins": 17,
    "nonoverlapping_origins": 4,
-   "asset_observations": 620,
+   "asset_observations": 659,
    "nonoverlapping_asset_observations": 152,
    "missing_outcomes": 4,
    "kernel": {
-    "crps": 0.02155788362591636,
-    "var95_exception": 0.14838709677419354,
-    "es_residual": 0.06287927598039826,
-    "mean_error": -0.013009405259569758,
-    "qlike": -5.753670605570895
+    "crps": 0.02215727264815095,
+    "var95_exception": 0.13960546282245828,
+    "es_residual": 0.05828536792039555,
+    "mean_error": -0.009650347202030242,
+    "qlike": -5.771644940160521
    },
    "ewma_zero_mean": {
-    "crps": 0.021404673748387018,
-    "var95_exception": 0.14677419354838708,
-    "es_residual": 0.06160919778520824,
-    "mean_error": -0.01173996382096763,
-    "qlike": -5.834996248277122
+    "crps": 0.022053049749055142,
+    "var95_exception": 0.13808801213960548,
+    "es_residual": 0.05718519694050622,
+    "mean_error": -0.008382343389793915,
+    "qlike": -5.830451003541267
    },
    "portfolios": {
     "PORTFOLIO:reference-decision": {
-     "observations": 16,
+     "observations": 17,
      "kernel": {
-      "crps": 0.005171188592482646,
-      "var95_exception": 0.1875,
-      "es_residual": 0.005760816498334051,
-      "mean_error": -0.005011174830975409,
-      "qlike": -8.784316960581357
+      "crps": 0.0057909242538718726,
+      "var95_exception": 0.17647058823529413,
+      "es_residual": 0.005080411367091457,
+      "mean_error": -0.003449795405681534,
+      "qlike": -8.584837695816313
      },
      "ewma_zero_mean": {
-      "crps": 0.0048791070227390786,
-      "var95_exception": 0.0625,
-      "es_residual": 0.0034688346081968996,
-      "mean_error": -0.00411307362816907,
-      "qlike": -8.999014214845143
+      "crps": 0.005582369017101636,
+      "var95_exception": 0.058823529411764705,
+      "es_residual": 0.003048948069488613,
+      "mean_error": -0.0025280865320372286,
+      "qlike": -8.751245202534005
      }
     },
     "PORTFOLIO:risk-comparator": {
-     "observations": 16,
+     "observations": 17,
      "kernel": {
-      "crps": 0.0037772401250427898,
-      "var95_exception": 0.25,
-      "es_residual": 0.014749397741614812,
-      "mean_error": -0.004137047533478332,
-      "qlike": -8.81679522456676
+      "crps": 0.00406091152134951,
+      "var95_exception": 0.23529411764705882,
+      "es_residual": 0.01368206662672521,
+      "mean_error": -0.003214196368645718,
+      "qlike": -8.66817853406624
      },
      "ewma_zero_mean": {
-      "crps": 0.003525490001674725,
-      "var95_exception": 0.25,
-      "es_residual": 0.012044559307092206,
-      "mean_error": -0.0035136012651808264,
-      "qlike": -8.921910273713824
+      "crps": 0.003870058865934973,
+      "var95_exception": 0.23529411764705882,
+      "es_residual": 0.011234199955332725,
+      "mean_error": -0.0025798018997049655,
+      "qlike": -8.705867213800259
      }
     }
    },
@@ -132,28 +132,63 @@
    "status": "accumulating"
   },
   "21": {
-   "sealed": 23,
-   "scored_origins": 0,
-   "nonoverlapping_origins": 0,
-   "asset_observations": 0,
-   "nonoverlapping_asset_observations": 0,
+   "sealed": 24,
+   "scored_origins": 1,
+   "nonoverlapping_origins": 1,
+   "asset_observations": 39,
+   "nonoverlapping_asset_observations": 39,
    "missing_outcomes": 0,
    "kernel": {
-    "crps": null,
-    "var95_exception": null,
-    "es_residual": null,
-    "mean_error": null,
-    "qlike": null
+    "crps": 0.031292260097020436,
+    "var95_exception": 0.02564102564102564,
+    "es_residual": 0.0493000602484034,
+    "mean_error": -0.023825406943791625,
+    "qlike": -5.791633054034596
    },
    "ewma_zero_mean": {
-    "crps": null,
-    "var95_exception": null,
-    "es_residual": null,
-    "mean_error": null,
-    "qlike": null
+    "crps": 0.031233361889459594,
+    "var95_exception": 0.05128205128205128,
+    "es_residual": 0.054631429069355836,
+    "mean_error": -0.018984161953509982,
+    "qlike": -5.155094744591425
    },
-   "portfolios": {},
-   "origin_paired_crps_gain": null,
+   "portfolios": {
+    "PORTFOLIO:reference-decision": {
+     "observations": 1,
+     "kernel": {
+      "crps": 0.0006234919872596356,
+      "var95_exception": 0,
+      "es_residual": -0.0010925427086991442,
+      "mean_error": -0.0006287099107414535,
+      "qlike": -11.85773217821944
+     },
+     "ewma_zero_mean": {
+      "crps": 0.0016634390674188989,
+      "var95_exception": 0,
+      "es_residual": -0.0009621440844744646,
+      "mean_error": 0.0027222725869356507,
+      "qlike": -10.812234382314717
+     }
+    },
+    "PORTFOLIO:risk-comparator": {
+     "observations": 1,
+     "kernel": {
+      "crps": 0.007241815498514132,
+      "var95_exception": 0,
+      "es_residual": -0.0029323041777362183,
+      "mean_error": -0.010657688664393065,
+      "qlike": -7.498979796232759
+     },
+     "ewma_zero_mean": {
+      "crps": 0.005591261047631152,
+      "var95_exception": 0,
+      "es_residual": -0.002978367373686416,
+      "mean_error": -0.008575934185155546,
+      "qlike": -8.223160606346207
+     }
+    }
+   },
+   "origin_paired_crps_gain": -0.00005889820756083762,
    "origin_block95_crps_gain": null,
    "status": "accumulating"
   }
