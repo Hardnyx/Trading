@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
  "protocol": "monthly-complete-stock-signal-v1",
- "updated_at": "2026-11-30T04:29:54.955Z",
+ "updated_at": "2026-12-02T18:33:25.922Z",
  "current_cohort": "ed3bc0efebd31acc4d08b92dfd1f35638a1eb0cbe488a3c0b6ad2f4d31a34025",
- "sealed": 2,
+ "sealed": 3,
  "cohorts": {
   "8f9ae829a773397f8311d7b4a71ec86f13fa31cbed288331a39e6b469e9b8b21": {
    "engine_version": "0.35.0",
@@ -14,15 +14,132 @@
    "horizons": {
     "21": {
      "sealed": 1,
-     "mature_origins": 0,
-     "measured_origins": 0,
-     "nonoverlapping_origins": 0,
-     "expected_stock_outcomes": 0,
+     "mature_origins": 1,
+     "measured_origins": 1,
+     "nonoverlapping_origins": 1,
+     "expected_stock_outcomes": 147,
      "missing_stock_outcomes": 0,
      "excluded_nonprospective": 0,
      "block_months": 1,
-     "statistics": {},
-     "benchmark_statistics": {},
+     "statistics": {
+      "raw_rank_ic": {
+       "origin_count": 1,
+       "mean": 0.050381944706797945,
+       "monthly_block95": null
+      },
+      "yield_rank_ic": {
+       "origin_count": 1,
+       "mean": -0.008262246031326267,
+       "monthly_block95": null
+      },
+      "paired_rank_ic_gain": {
+       "origin_count": 1,
+       "mean": 0.05864419073812421,
+       "monthly_block95": null
+      },
+      "score_standardized_pearson_ic": {
+       "origin_count": 1,
+       "mean": 0.036436186558302636,
+       "monthly_block95": null
+      },
+      "final_alpha_rank_ic": {
+       "origin_count": 1,
+       "mean": 0.0699514163310641,
+       "monthly_block95": null
+      },
+      "anchor_bias": {
+       "origin_count": 1,
+       "mean": -0.012945084619792754,
+       "monthly_block95": null
+      },
+      "anchor_mae": {
+       "origin_count": 1,
+       "mean": 0.06392029225079623,
+       "monthly_block95": null
+      },
+      "anchor_mse": {
+       "origin_count": 1,
+       "mean": 0.006688268750258096,
+       "monthly_block95": null
+      },
+      "equilibrium_bias": {
+       "origin_count": 1,
+       "mean": -0.013345513957016672,
+       "monthly_block95": null
+      },
+      "equilibrium_mae": {
+       "origin_count": 1,
+       "mean": 0.06401522404022404,
+       "monthly_block95": null
+      },
+      "equilibrium_mse": {
+       "origin_count": 1,
+       "mean": 0.006706203060908029,
+       "monthly_block95": null
+      },
+      "zero_bias": {
+       "origin_count": 1,
+       "mean": -0.008588109439760901,
+       "monthly_block95": null
+      },
+      "zero_mae": {
+       "origin_count": 1,
+       "mean": 0.0637166207293811,
+       "monthly_block95": null
+      },
+      "zero_mse": {
+       "origin_count": 1,
+       "mean": 0.0065797280597697395,
+       "monthly_block95": null
+      },
+      "paired_mae_gain_vs_equilibrium": {
+       "origin_count": 1,
+       "mean": 0.00009493178942775844,
+       "monthly_block95": null
+      },
+      "paired_mae_gain_vs_zero": {
+       "origin_count": 1,
+       "mean": -0.00020367152141515717,
+       "monthly_block95": null
+      }
+     },
+     "benchmark_statistics": {
+      "forecast": {
+       "origin_count": 1,
+       "mean": 0.004962937932749111,
+       "monthly_block95": null
+      },
+      "realized_total_return": {
+       "origin_count": 1,
+       "mean": -0.022058412692126717,
+       "monthly_block95": null
+      },
+      "anchor_error": {
+       "origin_count": 1,
+       "mean": -0.027021350624875828,
+       "monthly_block95": null
+      },
+      "zero_error": {
+       "origin_count": 1,
+       "mean": -0.022058412692126717,
+       "monthly_block95": null
+      },
+      "rate_error": {
+       "origin_count": 1,
+       "mean": -0.025476740755940426,
+       "monthly_block95": null
+      },
+      "paired_absolute_error_gain_vs_zero": {
+       "origin_count": 1,
+       "mean": -0.004962937932749111,
+       "monthly_block95": null
+      },
+      "paired_absolute_error_gain_vs_rate": {
+       "origin_count": 1,
+       "mean": -0.0015446098689354017,
+       "monthly_block95": null
+      }
+     },
      "status": "accumulating-unvalidated"
     },
     "63": {
@@ -100,13 +217,61 @@
      "status": "accumulating-unvalidated"
     }
    }
+  },
+  "ed3bc0efebd31acc4d08b92dfd1f35638a1eb0cbe488a3c0b6ad2f4d31a34025": {
+   "engine_version": "0.35.0",
+   "price_kernel_version": "1.0.0",
+   "protocol": "monthly-complete-stock-signal-v1",
+   "sealed": 1,
+   "publication_verified": 0,
+   "horizons": {
+    "21": {
+     "sealed": 1,
+     "mature_origins": 0,
+     "measured_origins": 0,
+     "nonoverlapping_origins": 0,
+     "expected_stock_outcomes": 0,
+     "missing_stock_outcomes": 0,
+     "excluded_nonprospective": 0,
+     "block_months": 1,
+     "statistics": {},
+     "benchmark_statistics": {},
+     "status": "accumulating-unvalidated"
+    },
+    "63": {
+     "sealed": 1,
+     "mature_origins": 0,
+     "measured_origins": 0,
+     "nonoverlapping_origins": 0,
+     "expected_stock_outcomes": 0,
+     "missing_stock_outcomes": 0,
+     "excluded_nonprospective": 0,
+     "block_months": 3,
+     "statistics": {},
+     "benchmark_statistics": {},
+     "status": "accumulating-unvalidated"
+    },
+    "252": {
+     "sealed": 1,
+     "mature_origins": 0,
+     "measured_origins": 0,
+     "nonoverlapping_origins": 0,
+     "expected_stock_outcomes": 0,
+     "missing_stock_outcomes": 0,
+     "excluded_nonprospective": 0,
+     "block_months": 12,
+     "statistics": {},
+     "benchmark_statistics": {},
+     "status": "accumulating-unvalidated"
+    }
+   }
   }
  },
  "predictive_validation": "not-established",
  "automatic_promotion": false,
  "criteria": "Monthly first eligible issuance, immutable inputs and first mature scores. At least 30 matched stocks per diagnostic. Intervals require 20 origins and four consecutive month blocks (1/3/12); pointwise descriptive intervals do not certify skill or authorize parameter changes.",
  "limitations": "No pooling across source-code cohorts. Correlated stocks and overlapping monthly returns are not independent temporal evidence. Missing and delisted outcomes remain visible. Adjusted provider prices are not certified original outcome vintages or broker cash flows. A point anchor is not the simulator distribution.",
- "issuance_status": "already-sealed",
- "current_month": "2026-11",
- "observed_price_as_of": "2026-11-27"
+ "issuance_status": "sealed",
+ "current_month": "2026-12",
+ "observed_price_as_of": "2026-12-01"
 }
