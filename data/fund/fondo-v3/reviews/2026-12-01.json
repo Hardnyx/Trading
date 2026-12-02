@@ -1,0 +1,87 @@
+{
+ "schema": "simulated-fund-review-v2",
+ "date": "2026-12-01",
+ "policy": "fondo-v3",
+ "target": [
+  {
+   "symbol": "VTI",
+   "weight": 0.36
+  },
+  {
+   "symbol": "VXUS",
+   "weight": 0.24
+  },
+  {
+   "symbol": "AGG",
+   "weight": 0.35000000000000003
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "status": "rebalance",
+ "reason": "Rebalancear: desviación máxima 21.9 pp supera el umbral de 5 pp.",
+ "drift": 0.218761,
+ "value": 98383.75,
+ "orders": [
+  {
+   "symbol": "VXUS",
+   "price": 80.760002,
+   "target_weight": 0.24,
+   "target_shares": 292.3737,
+   "target_whole_shares": 292,
+   "held_shares": 397.4213076988032,
+   "trade_shares": -105.0476,
+   "trade_whole_shares": -105
+  },
+  {
+   "symbol": "VTI",
+   "price": 364.420013,
+   "target_weight": 0.36,
+   "target_shares": 97.1905,
+   "target_whole_shares": 97,
+   "held_shares": 132.74863705489273,
+   "trade_shares": -35.5582,
+   "trade_whole_shares": -35
+  },
+  {
+   "symbol": "AGG",
+   "price": 95.230003,
+   "target_weight": 0.35000000000000003,
+   "target_shares": 361.591,
+   "target_whole_shares": 361,
+   "held_shares": 135.58480771184938,
+   "trade_shares": 226.0062,
+   "trade_whole_shares": 226
+  }
+ ],
+ "current": [
+  {
+   "symbol": "VTI",
+   "weight": 0.49171
+  },
+  {
+   "symbol": "VXUS",
+   "weight": 0.32623
+  },
+  {
+   "symbol": "AGG",
+   "weight": 0.131239
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.050821
+  }
+ ],
+ "engine_tilts": "disabled",
+ "research_only": true,
+ "equity_target": 0.6,
+ "volatility": {
+  "month_end": "2026-11-30",
+  "sigma": 0.268792,
+  "sigma_bar": 0.139666,
+  "month_ends": 761
+ },
+ "market_sha256": "7877cac359720c6387e7e5a79a4287a588e8289d15cc0db57f1e43ef1bb21537"
+}

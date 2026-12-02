@@ -2,16 +2,16 @@
  "schema_version": 2,
  "policy": "fondo-v2",
  "adopted_on": "2026-11-14",
- "as_of": "2026-11-27",
+ "as_of": "2026-12-01",
  "inception": "2026-11-13",
  "initial_capital": 100000,
- "value": 97919.96,
- "return_since_inception": -0.0208,
- "drawdown": -0.0208,
- "review_flag": "El riesgo simulado (CVaR 95 % 31.6 %) supera el presupuesto de 30 %: revisar el mandato; no genera operaciones.",
+ "value": 98642.7,
+ "return_since_inception": -0.013573,
+ "drawdown": -0.013573,
+ "review_flag": "El riesgo simulado (CVaR 95 % 30.7 %) supera el presupuesto de 30 %: revisar el mandato; no genera operaciones.",
  "cash": 5000,
- "cash_weight": 0.051062,
- "equity_weight": 0.69054,
+ "cash_weight": 0.050688,
+ "equity_weight": 0.695499,
  "holdings": [
   {
    "symbol": "VTI",
@@ -19,9 +19,9 @@
    "class": "us-equity",
    "shares": 113.174,
    "whole_shares": 113,
-   "price": 359.399994,
-   "value": 40674.73,
-   "weight": 0.415388,
+   "price": 364.420013,
+   "value": 41242.87,
+   "weight": 0.418104,
    "target_weight": 0.42
   },
   {
@@ -30,9 +30,9 @@
    "class": "international-equity",
    "shares": 338.819,
    "whole_shares": 338,
-   "price": 79.519997,
-   "value": 26942.88,
-   "weight": 0.275152,
+   "price": 80.760002,
+   "value": 27363.02,
+   "weight": 0.277395,
    "target_weight": 0.28
   },
   {
@@ -41,9 +41,9 @@
    "class": "mixed-bond",
    "shares": 262.9088,
    "whole_shares": 262,
-   "price": 96.239998,
-   "value": 25302.35,
-   "weight": 0.258398,
+   "price": 95.230003,
+   "value": 25036.81,
+   "weight": 0.253813,
    "target_weight": 0.25
   }
  ],
@@ -79,9 +79,9 @@
  },
  "threshold": 0.05,
  "prices": {
-  "VTI": 359.399994,
-  "VXUS": 79.519997,
-  "AGG": 96.239998
+  "VTI": 364.420013,
+  "VXUS": 80.760002,
+  "AGG": 95.230003
  },
  "names": {
   "VTI": "Vanguard Total Stock Market",
@@ -89,17 +89,17 @@
   "AGG": "iShares Core U.S. Aggregate Bond"
  },
  "last_review": {
-  "date": "2026-11-27",
+  "date": "2026-12-01",
   "status": "hold",
-  "reason": "Mantener: desviación máxima 0.8 pp, dentro del umbral de 5 pp.",
-  "drift": 0.008398,
+  "reason": "Mantener: desviación máxima 0.4 pp, dentro del umbral de 5 pp.",
+  "drift": 0.003813,
   "orders": []
  },
  "benchmarks": {
   "method": "total-return-adjusted-closes",
-  "balanced_60_40": -0.015882,
-  "spy": -0.034532,
-  "tbills": 0.00153
+  "balanced_60_40": -0.011418,
+  "spy": -0.020308,
+  "tbills": -0.00153
  },
  "rebalances": [
   "2026-11-13"
@@ -154,6 +154,11 @@
    "date": "2026-11-27",
    "status": "hold",
    "value": 97919.96
+  },
+  {
+   "date": "2026-12-01",
+   "status": "hold",
+   "value": 98642.7
   }
  ],
  "evidence": {
@@ -185,9 +190,9 @@
  "risk": {
   "method": "engine EWMA price kernel, one year, zero-mean risk only",
   "paths": 2000,
-  "var95": 0.251916,
-  "cvar95": 0.31558,
-  "volatility": 0.177833,
+  "var95": 0.24541,
+  "cvar95": 0.306886,
+  "volatility": 0.171972,
   "budget": 0.3,
   "within_budget": false
  },
@@ -195,63 +200,63 @@
   "schema_version": 2,
   "policy": "fondo-v3",
   "adopted_on": "2026-11-14",
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-01",
   "inception": "2026-11-13",
   "initial_capital": 100000,
-  "value": 97361.48,
-  "return_since_inception": -0.026385,
-  "drawdown": -0.026385,
+  "value": 98383.75,
+  "return_since_inception": -0.016163,
+  "drawdown": -0.016163,
   "review_flag": null,
-  "cash": 5000,
-  "cash_weight": 0.051355,
-  "equity_weight": 0.814622,
+  "cash": 4919.19,
+  "cash_weight": 0.05,
+  "equity_weight": 0.6,
   "holdings": [
    {
     "symbol": "VTI",
     "name": "Vanguard Total Stock Market",
     "class": "us-equity",
-    "shares": 132.7486,
-    "whole_shares": 132,
-    "price": 359.399994,
-    "value": 47709.86,
-    "weight": 0.490028,
-    "target_weight": 0.492643
-   },
-   {
-    "symbol": "VXUS",
-    "name": "Vanguard Total International Stock",
-    "class": "international-equity",
-    "shares": 397.4213,
-    "whole_shares": 397,
-    "price": 79.519997,
-    "value": 31602.94,
-    "weight": 0.324594,
-    "target_weight": 0.328429
+    "shares": 97.1905,
+    "whole_shares": 97,
+    "price": 364.420013,
+    "value": 35418.15,
+    "weight": 0.36,
+    "target_weight": 0.36
    },
    {
     "symbol": "AGG",
     "name": "iShares Core U.S. Aggregate Bond",
     "class": "mixed-bond",
-    "shares": 135.5848,
-    "whole_shares": 135,
-    "price": 96.239998,
-    "value": 13048.68,
-    "weight": 0.134023,
-    "target_weight": 0.128928
+    "shares": 361.591,
+    "whole_shares": 361,
+    "price": 95.230003,
+    "value": 34434.31,
+    "weight": 0.35,
+    "target_weight": 0.35
+   },
+   {
+    "symbol": "VXUS",
+    "name": "Vanguard Total International Stock",
+    "class": "international-equity",
+    "shares": 292.3737,
+    "whole_shares": 292,
+    "price": 80.760002,
+    "value": 23612.1,
+    "weight": 0.24,
+    "target_weight": 0.24
    }
   ],
   "target": [
    {
     "symbol": "VTI",
-    "weight": 0.492643
+    "weight": 0.36
    },
    {
     "symbol": "VXUS",
-    "weight": 0.328429
+    "weight": 0.24
    },
    {
     "symbol": "AGG",
-    "weight": 0.128928
+    "weight": 0.35
    },
    {
     "symbol": "CASH",
@@ -263,12 +268,12 @@
    "usShare": 0.6,
    "cash": 0.05
   },
-  "equity_target": 0.821072,
+  "equity_target": 0.6,
   "volatility": {
-   "month_end": "2026-10-30",
-   "sigma": 0.119094,
-   "sigma_bar": 0.139693,
-   "month_ends": 760
+   "month_end": "2026-11-30",
+   "sigma": 0.268792,
+   "sigma_bar": 0.139666,
+   "month_ends": 761
   },
   "instruments": {
    "us": "VTI",
@@ -277,20 +282,52 @@
   },
   "threshold": 0.05,
   "last_review": {
-   "date": "2026-11-27",
-   "status": "hold",
-   "reason": "Mantener: desviación máxima 0.5 pp, dentro del umbral de 5 pp.",
-   "drift": 0.005095,
-   "orders": []
+   "date": "2026-12-01",
+   "status": "rebalance",
+   "reason": "Rebalancear: desviación máxima 21.9 pp supera el umbral de 5 pp.",
+   "drift": 0.218761,
+   "orders": [
+    {
+     "symbol": "VXUS",
+     "price": 80.760002,
+     "target_weight": 0.24,
+     "target_shares": 292.3737,
+     "target_whole_shares": 292,
+     "held_shares": 397.4213076988032,
+     "trade_shares": -105.0476,
+     "trade_whole_shares": -105
+    },
+    {
+     "symbol": "VTI",
+     "price": 364.420013,
+     "target_weight": 0.36,
+     "target_shares": 97.1905,
+     "target_whole_shares": 97,
+     "held_shares": 132.74863705489273,
+     "trade_shares": -35.5582,
+     "trade_whole_shares": -35
+    },
+    {
+     "symbol": "AGG",
+     "price": 95.230003,
+     "target_weight": 0.35000000000000003,
+     "target_shares": 361.591,
+     "target_whole_shares": 361,
+     "held_shares": 135.58480771184938,
+     "trade_shares": 226.0062,
+     "trade_whole_shares": 226
+    }
+   ]
   },
   "benchmarks": {
    "method": "total-return-adjusted-closes",
-   "balanced_60_40": -0.015882,
-   "spy": -0.034532,
-   "tbills": 0.00153
+   "balanced_60_40": -0.011418,
+   "spy": -0.020308,
+   "tbills": -0.00153
   },
   "rebalances": [
-   "2026-11-13"
+   "2026-11-13",
+   "2026-12-01"
   ],
   "history": [
    {
@@ -342,6 +379,11 @@
     "date": "2026-11-27",
     "status": "hold",
     "value": 97361.48
+   },
+   {
+    "date": "2026-12-01",
+    "status": "rebalance",
+    "value": 98383.75
    }
   ],
   "research_only": true,
