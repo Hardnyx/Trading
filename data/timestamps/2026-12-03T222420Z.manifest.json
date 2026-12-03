@@ -1,0 +1,22 @@
+{
+ "schema": "evidence-timestamp-manifest-v1",
+ "created_utc": "2026-12-03T22:24:20.789764+00:00",
+ "files": [
+  {
+   "path": "data/fund/fondo-v2/reviews/2026-12-03.json",
+   "sha256": "0e783373d3aa38091720c2d12eb18d6bb705834a0e261584ea969d2c7bf7c6ee"
+  },
+  {
+   "path": "data/fund/fondo-v2/state.json",
+   "sha256": "db737878028217719aa7bf411d684c06bf4f51e390a8f6b5e0203c711924fc2f"
+  },
+  {
+   "path": "data/fund/fondo-v3/reviews/2026-12-03.json",
+   "sha256": "d8b03f0f1f591840d1c85eff034422ff6dbae72cc80d913d7345bad512e6787d"
+  },
+  {
+   "path": "data/fund/fondo-v3/state.json",
+   "sha256": "cb5683d25365b254b7807b35376bc1890483ad1474a307a36cd1f347ea39268c"
+  }
+ ]
+}
