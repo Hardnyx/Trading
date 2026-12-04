@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "protocol": "monthly-complete-stock-signal-v1",
- "updated_at": "2026-12-03T22:22:11.003Z",
+ "updated_at": "2026-12-04T11:42:12.755Z",
  "current_cohort": "ed3bc0efebd31acc4d08b92dfd1f35638a1eb0cbe488a3c0b6ad2f4d31a34025",
  "sealed": 3,
  "cohorts": {
