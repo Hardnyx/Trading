@@ -2,7 +2,7 @@
  "schema": "simulated-fund-state-v2",
  "policy": "fondo-v3",
  "inception": "2026-11-13",
- "as_of": "2026-12-03",
+ "as_of": "2026-12-04",
  "cash": 4919.187364551399,
  "positions": [
   {
