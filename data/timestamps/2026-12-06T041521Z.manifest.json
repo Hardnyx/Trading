@@ -1,0 +1,58 @@
+{
+ "schema": "evidence-timestamp-manifest-v1",
+ "created_utc": "2026-12-06T04:15:21.056573+00:00",
+ "files": [
+  {
+   "path": "data/distributions/histories/AGG/69403147631f9026fa839f3f9b390ff3c23d7ec461933c9d1832ef15a35d9ee7.json",
+   "sha256": "98c39fba926285126674e619c032d5623bb96e230225bcfaa5c80be46fc684cd"
+  },
+  {
+   "path": "data/distributions/histories/EMB/d4efe4c2e26a6038c426318491077dae2cd61ee569b20be6c085645e04573824.json",
+   "sha256": "36ddc214e79df358bbee2d27da314c4fafd856b063d544d5da83d21dc2213163"
+  },
+  {
+   "path": "data/distributions/histories/HYG/b9e21ab5021420293a451b2d41e150bdd641ba1d47e93edd92fc822e90073001.json",
+   "sha256": "580588ed373e8dc49b529b57511d0cd8933203cd92380b8dc7824c94fa13a23d"
+  },
+  {
+   "path": "data/distributions/histories/IEF/5a63980ebd0e73851efcd01609e1a845894d3be76b8412981d9d95a4509c3697.json",
+   "sha256": "87531907b18c156b94b0d6a595d5d8aef9b7f14fa8855b7c6ecaa2878c259c31"
+  },
+  {
+   "path": "data/distributions/histories/IEI/396003e5e1a23e73481c61f0b6a066058f5a994afe7214871e0a9e881056bc82.json",
+   "sha256": "33718127c997eb93d832899a9519e823f7cda9b3996cfe35cb4066ce5f20a8f2"
+  },
+  {
+   "path": "data/distributions/histories/IGSB/4a3ad22a373e2445f5c25f524a28787828db74eda64430f9335209528d43eae7.json",
+   "sha256": "32c7913db9a4c6e2435764148fb0e8e60d9ea57e70d6cd96ca18ecd3c0d136c1"
+  },
+  {
+   "path": "data/distributions/histories/LQD/c066c53fdec0062b097ace734f43ccbda63171a90058b70b229a82e075552c91.json",
+   "sha256": "e6cce2bc3d6b971cd6607f284e1c8b82bd5934cd0fce275a2b5ede094e91eda7"
+  },
+  {
+   "path": "data/distributions/histories/SGOV/0614b073b07c2d2582c1f6e6cf50cf7f03afe560fa6eda7a466013dfa1e8def0.json",
+   "sha256": "fdb14fd8c9fc8890fe60157aa3daed6e270dbcc1b7f9916b6c726f4c4926c52d"
+  },
+  {
+   "path": "data/distributions/histories/SHV/98f4972c02855c34fe6e4d2e1662c99cdf3b790607c049c45a71064a34b49306.json",
+   "sha256": "11d25a07deb32d5de30704a5fad90f99ac5b24a7f3a5ce6c9e93410f10179e27"
+  },
+  {
+   "path": "data/distributions/histories/SHY/d0815b2ae4bf4ba347227f807abe7216209b330305c94a5a986d0411046d9d6c.json",
+   "sha256": "01b8b0f1791c12e3ac03efa2d460bd77ddcebe574f73666b68ea5a4a51f15db6"
+  },
+  {
+   "path": "data/distributions/histories/TIP/fa96b7e243cc40ae24de53221d4672ece60106b8cd82a085d3d67827ff7599e2.json",
+   "sha256": "08f5f075415fe13a7b711d1876e3ae446afc3f14fae70620dcdbce38619d4c06"
+  },
+  {
+   "path": "data/distributions/histories/TLT/9f0d0e971e971f6fefde288bdc3dd47626032430af3d331961a4e96be40915ca.json",
+   "sha256": "847ea58e7751d369468184f6d1df623ee5bcc80a478798722e0419018a6b49fd"
+  },
+  {
+   "path": "data/snapshots/2026-12/2026-12-06T041239973337Z.json",
+   "sha256": "289014abf207b38aedb1be1eed04c6d26fe047283e0504661a6cd236891640d7"
+  }
+ ]
+}
