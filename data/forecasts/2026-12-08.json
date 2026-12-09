@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "origin_type": "first-capture-forward-shadow-no-trading",
+  "research_only": true,
+  "issued_at": "2026-12-09T07:55:35.581Z",
+  "issue_ny_date": "2026-12-09",
+  "original_price_as_of": "2026-12-08",
+  "market_collected_at": "2026-12-09T07:52:34.911653+00:00",
+  "maturity_date": "2027-12-08",
+  "eligibility": {
+    "eligible": true,
+    "reason": "Original-close-to-next-session-window",
+    "next_session_start_estimate": "2026-12-09T09:30 America/New_York",
+    "warning": "Weekday calendar is conservative and does not certify exchange holidays."
+  },
+  "market_sha256": "a575c138f0d117a9c428b56ceb9d23240dedf933026e5a5d768b2fefe1d10a6c",
+  "volatility_sha256": "67319c34effab39d4713d3183b3d584d34f415599a140435241a4a0c5bdd9793",
+  "engine_version": "0.35.0",
+  "model_settings": {
+    "horizon": 1,
+    "seed": 20261024,
+    "volatility_mode": "hybrid",
+    "mandate": {
+      "objective": "growth",
+      "referenceCurrency": "USD",
+      "horizon": 1,
+      "maxDrawdown": 0.25,
+      "maxDrawdownProbability": 0.25,
+      "minimumCash": 0.05,
+      "monthlyWithdrawal": 0,
+      "withdrawals": [],
+      "terminalTarget": 0,
+      "capitalFloor": 0,
+      "maxLiquidityFailure": 0.02,
+      "fxSpot": 1,
+      "fxAnnualChange": 0,
+      "fxVolatility": 0,
+      "fxMarketCorrelation": 0,
+      "fxConfirmed": false,
+      "benchmark": "SPY",
+      "riskAversion": 5,
+      "dividendPolicy": "cash",
+      "dividendWithholding": 0,
+      "cashYield": 0,
+      "region": "us"
+    },
+    "capital": 100000,
+    "initial_cost": 42.7317321844897
+  },
+  "model_status": "proposed",
+  "positions": [
+    {
+      "symbol": "SHY",
+      "weight": 0.35
+    },
+    {
+      "symbol": "CASH",
+      "weight": 0.05
+    },
+    {
+      "symbol": "IGSB",
+      "weight": 0.35
+    },
+    {
+      "symbol": "SHV",
+      "weight": 0.25
+    }
+  ],
+  "forecast": {
+    "expected_return": 0.044513323114293804,
+    "median_return": 0.0451282082536022,
+    "p05": 0.010476506376893891,
+    "p95": 0.07779758072998327,
+    "probability_loss": 0.016,
+    "simulated_cvar95": 0
+  },
+  "note": "This is a sealed prior forecast, not proven predictive skill. It may never be silently altered by newer API data."
+}
