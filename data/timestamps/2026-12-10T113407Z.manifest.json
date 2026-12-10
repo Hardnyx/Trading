@@ -1,0 +1,90 @@
+{
+ "schema": "evidence-timestamp-manifest-v1",
+ "created_utc": "2026-12-10T11:34:07.768749+00:00",
+ "files": [
+  {
+   "path": "data/distributions/calendars/4af4758d8cd2cd933e4effd54e98ec7c788e195aa27180e410d47095e13f879e.json",
+   "sha256": "c0c68e909a23a1490ef0b8c49b4f72725ff73f2b4fe42bab861d59800dc3e571"
+  },
+  {
+   "path": "data/distributions/histories/AGG/c3f9c41aa142ac3f5f487e6b0e4bb5693a8498ca31acbdd0ddea62e058d69ae9.json",
+   "sha256": "ca17df7b9001d63001976239de0158da7c506e5f2c7eca2fc0f15c6fa5201e10"
+  },
+  {
+   "path": "data/distributions/histories/EMB/9d321e0c213aeea0d8390388dc81bcdcbf487b2e7d82426c900c170b78c12ee1.json",
+   "sha256": "3340afad4e4467de3c9db84e1466a572b9c6fbce25828d3f590f1b8f45b6ffae"
+  },
+  {
+   "path": "data/distributions/histories/HYG/b9656c573ecc628ecd6b9c579da29426fac6a1c94c2df30a9416ed4c08632a90.json",
+   "sha256": "9949ddc2cbe2a61bffa9e6877fd13aaa160f98b4446d3cb4a85e2e5cf2122358"
+  },
+  {
+   "path": "data/distributions/histories/IEF/868f86b67b9cd783772a6b4297cddd66ebc504f7877b52af24bd481b44e6ad39.json",
+   "sha256": "09330d9718ddf049e16bec06e073c73d72a831be1cfd2e5ce660caf23055c2ae"
+  },
+  {
+   "path": "data/distributions/histories/IEI/520037cc3fc0867305fec15ba0933016122deec2e64f113c741531c9c30fe42e.json",
+   "sha256": "a4db050e4cbe82aaa3a0b17e8ce6169e9d5a78776bf66a0db6398808114b99cf"
+  },
+  {
+   "path": "data/distributions/histories/IGSB/234d19fc17371a3d19050859fa5e36386743ca7f1989daeed5f741b82cb53b13.json",
+   "sha256": "2d73ce0afc2d153ed06e0a593e596a06614f583165fb2deb343ec5f2ad96115a"
+  },
+  {
+   "path": "data/distributions/histories/LQD/46f29658b0254b432d07a6077f486e835fcaf068be979dbc8fc5b245c235e170.json",
+   "sha256": "3116440789e354f4c9c4fba519ca524c39d9bf9a431aefdc6cdd27b72434f123"
+  },
+  {
+   "path": "data/distributions/histories/SGOV/f6cb13fb1a4f78cc8ca330aea04f3ceae420c49c041bec4bfcd1908be0b12e8a.json",
+   "sha256": "9c462577c82280036239e6ea68e539a9ab8c88075b3ad962c0c95180bf61980e"
+  },
+  {
+   "path": "data/distributions/histories/SHV/762e0c46c1cbf05c3d3f09f5476f1a2bda4f9fe31c0190594f8218df2be166f4.json",
+   "sha256": "35c1aff7a8d8ac0380d19faa17a6bfda84b295e94c4bd25b7bc8e6c601f56197"
+  },
+  {
+   "path": "data/distributions/histories/SHY/f03cd3d467067d56c595b69c8c664ebead250d9365acde9a56de7d1262ead9e0.json",
+   "sha256": "ab54e95cd6160b7a73b6386a0cd9b35c007c0896c0b81eadf239c5627f66879b"
+  },
+  {
+   "path": "data/distributions/histories/TIP/1979d583613ebe4a0b279cc14b7f6408731b7853c17a2ae0b79e3d9fbc327bd3.json",
+   "sha256": "db85f2c12ee0b881cb995c02f4cba21adc3faa6f7e22f9f3af3e139e471cb9a9"
+  },
+  {
+   "path": "data/distributions/histories/TLT/9edec329cdc63b3646aaf0cc5a70219a8ae3534a1b250543be9fdb30f12d36c4.json",
+   "sha256": "592008a60755e1483c04b6a0cba00e33d0a355f9c7d094a9665c4efcc92600c8"
+  },
+  {
+   "path": "data/forecasts/2026-12-09.json",
+   "sha256": "d1189e7708aa852e5ffef6ed53f188963d538ba701a45d14d29735c0a367a12b"
+  },
+  {
+   "path": "data/risk-forecasts/2026-12-09.json",
+   "sha256": "249ebf2c0ee625e49fcbb82119a6b2ec27f25aca94a48a08dad2d08d8c3ad562"
+  },
+  {
+   "path": "data/risk-forecasts/scores/2026-12-08.json",
+   "sha256": "9b58d9a88b063123b3e5ab069761a50e538f570b7fedda1b2cd8e2c61bf18a37"
+  },
+  {
+   "path": "data/simulator-validation/forecasts/2026-12-09.json.gz",
+   "sha256": "d030ea4aecab65c9a9bf83f6f8480d31fe6654c5f255efbf93b7eecb9a0b25a8"
+  },
+  {
+   "path": "data/simulator-validation/scores/2026-11-05.h21.json.gz",
+   "sha256": "bed4997e12375e7c0541dcdff7af52b55315f03acc213984d29a5e44cad768a1"
+  },
+  {
+   "path": "data/simulator-validation/scores/2026-11-30.h5.json.gz",
+   "sha256": "83160936b74faac96532addf75d676d8f92eb526ef54d97000dc6f0b1164fb92"
+  },
+  {
+   "path": "data/simulator-validation/scores/2026-12-04.h1.json.gz",
+   "sha256": "e1f5f134b02451c8aef4c010382b9de2a0dc6c40813fc191e6fff95416a0b537"
+  },
+  {
+   "path": "data/snapshots/2026-12/2026-12-10T112908940236Z.json",
+   "sha256": "d342d52ad20a8a52ac619df8a079965b96d242db2ca0bc76923d9d7462021e67"
+  }
+ ]
+}
