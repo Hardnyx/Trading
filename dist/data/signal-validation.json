@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "protocol": "monthly-complete-stock-signal-v1",
- "updated_at": "2026-12-10T11:32:56.784Z",
+ "updated_at": "2026-12-11T12:20:42.424Z",
  "current_cohort": "ed3bc0efebd31acc4d08b92dfd1f35638a1eb0cbe488a3c0b6ad2f4d31a34025",
  "sealed": 3,
  "cohorts": {
@@ -390,5 +390,5 @@
  "limitations": "No pooling across source-code cohorts. Correlated stocks and overlapping monthly returns are not independent temporal evidence. Missing and delisted outcomes remain visible. Adjusted provider prices are not certified original outcome vintages or broker cash flows. A point anchor is not the simulator distribution.",
  "issuance_status": "already-sealed",
  "current_month": "2026-12",
- "observed_price_as_of": "2026-12-09"
+ "observed_price_as_of": "2026-12-10"
 }
