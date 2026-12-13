@@ -1,0 +1,81 @@
+{
+ "schema": "issuer-dividend-declarations-v1",
+ "symbol": "C",
+ "publisher": "SEC EDGAR",
+ "source": "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits",
+ "observed_at": "2026-12-13T08:06:07.176257+00:00",
+ "cik": 831001,
+ "since": "2026-07-01",
+ "rules_version": "sec-dividend-declaration-v2",
+ "rules_sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+ "filings_examined": [
+  {
+   "accession": "0001104659-26-083383",
+   "form": "8-K",
+   "filed": "2026-07-14",
+   "accepted_at": "2026-07-14T13:39:47.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "c-20260714x8k.htm",
+     "type": "8-K",
+     "sha256": "a18a58d1baa3b38e79d82b39f2c51aa7b7eba8cbb2e122cf370f85d9e5216313"
+    },
+    {
+     "name": "c-20260714xex99d1.htm",
+     "type": "EX-99.1",
+     "sha256": "a955d1bac274c99d294ecba1ad4bfb768da931c9a09ed525f5c22c71b14375f9"
+    },
+    {
+     "name": "c-20260714xex99d2.htm",
+     "type": "EX-99.2",
+     "sha256": "9e86576499a82ccada29d25a783cde3e58bd08f13dbe9d045a059f0c33e0330b"
+    },
+    {
+     "name": "c-20260714xex99d3.htm",
+     "type": "EX-99.3",
+     "sha256": "72fdbf94b5ef65dff147f546d42d39621cd7e90cb76367555c35cc9537dd9aa9"
+    }
+   ]
+  },
+  {
+   "accession": "0001104659-26-115323",
+   "form": "8-K",
+   "filed": "2026-10-13",
+   "accepted_at": "2026-10-13T14:09:22.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "c-20261013x8k.htm",
+     "type": "8-K",
+     "sha256": "ca389383d3f8d15ff0340a6c95625dcca3a4450866acb38e4b0ced133c99b882"
+    },
+    {
+     "name": "c-ex99d1.htm",
+     "type": "EX-99.1",
+     "sha256": "daa46b681e14deb1aea45b8da12b1b8f6ca6bae1fd61c9e35ec7ac3beae6b70d"
+    },
+    {
+     "name": "c-ex99d2.htm",
+     "type": "EX-99.2",
+     "sha256": "4190b5548be32b6f67a8c39400e8ae82b8a8ec5a4885fe1236d4442aab42a853"
+    },
+    {
+     "name": "c-20261013xex99d3.htm",
+     "type": "EX-99.3",
+     "sha256": "9185094efae1610f16d10ce35d091c4d12fcdd8d34e0a2979afbae981c69b454"
+    }
+   ]
+  }
+ ],
+ "declarations": [],
+ "skipped": [],
+ "content_sha256": "508e69badc458d525cf82b94ca441e8b9eeb2c209dcfabd2d981f340973673fb",
+ "engine_input": false
+}

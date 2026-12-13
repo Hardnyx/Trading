@@ -1,0 +1,54 @@
+{
+ "schema": "issuer-dividend-declaration-receipt-v1",
+ "publisher": "SEC EDGAR",
+ "source": "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits",
+ "observed_at": "2026-12-13T08:06:07.176257+00:00",
+ "since": "2026-07-01",
+ "rules_version": "sec-dividend-declaration-v2",
+ "rules_sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+ "symbols": {
+  "C": {
+   "history": "data/distributions/declarations/C/508e69badc458d525cf82b94ca441e8b9eeb2c209dcfabd2d981f340973673fb.json",
+   "sha256": "904c8746735ed0743cad2116dbb1166fdb9d15e091b59618fe8a9f9284a95355",
+   "cik": 831001,
+   "filings_examined": 2,
+   "declarations": 0,
+   "last_filed": "2026-10-13"
+  },
+  "CI": {
+   "history": "data/distributions/declarations/CI/1f1f5a983ccc75f208dde88bdb6a31a42a4b974fba6c817cda3ba9a14f754a71.json",
+   "sha256": "d2443d375e89063637e541250bdb24931e7a471c548658511613d91b79163525",
+   "cik": 1739940,
+   "filings_examined": 4,
+   "declarations": 0,
+   "last_filed": "2026-12-11"
+  },
+  "EOG": {
+   "history": "data/distributions/declarations/EOG/4c7490810559950ce3447de03fee4654bac17d0f373c9f5dce6bab5e497a9f76.json",
+   "sha256": "8f99649c30c53dff39689d1cd9a664ce2fc8fe30ce7013d952db5c09554a6d99",
+   "cik": 821189,
+   "filings_examined": 4,
+   "declarations": 0,
+   "last_filed": "2026-11-05"
+  },
+  "HON": {
+   "history": "data/distributions/declarations/HON/ab2b545527d4944a380da4909d850e6eb65b1b826b20f6a1a4a9c107e773ca25.json",
+   "sha256": "ec0fa405e0d6b9aca9354d80b7905d50397c8f879260d229bb1060c07f3d096b",
+   "cik": 773840,
+   "filings_examined": 4,
+   "declarations": 0,
+   "last_filed": "2026-11-30"
+  },
+  "USB": {
+   "history": "data/distributions/declarations/USB/aa1bb9acd5323a4fc6ff5ef988cc570c4aa1b5f7b9138ab0b800e8887ec2fe8f.json",
+   "sha256": "1a67c01f62cf5033e7e6ec8cd821cdae4eb432831f1e6251a82881dbdb6185de",
+   "cik": 36104,
+   "filings_examined": 4,
+   "declarations": 0,
+   "last_filed": "2026-11-06"
+  }
+ },
+ "errors": {},
+ "requests": 63,
+ "engine_input": false
+}

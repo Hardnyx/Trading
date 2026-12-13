@@ -1,0 +1,95 @@
+{
+ "schema": "issuer-dividend-declarations-v1",
+ "symbol": "EOG",
+ "publisher": "SEC EDGAR",
+ "source": "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits",
+ "observed_at": "2026-12-13T08:06:07.176257+00:00",
+ "cik": 821189,
+ "since": "2026-07-01",
+ "rules_version": "sec-dividend-declaration-v2",
+ "rules_sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+ "filings_examined": [
+  {
+   "accession": "0000821189-26-000140",
+   "form": "8-K",
+   "filed": "2026-07-09",
+   "accepted_at": "2026-07-09T20:17:33.000Z",
+   "items": [
+    "2.02"
+   ],
+   "documents": [
+    {
+     "name": "eog-20260709.htm",
+     "type": "8-K",
+     "sha256": "3e4b53521e12bb6d36c20841f310acab9420dd3a9910a9ea7d2899412010b716"
+    }
+   ]
+  },
+  {
+   "accession": "0000821189-26-000147",
+   "form": "8-K",
+   "filed": "2026-08-04",
+   "accepted_at": "2026-08-04T20:19:54.000Z",
+   "items": [
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "eog-20260804.htm",
+     "type": "8-K",
+     "sha256": "12534594a602cdbf2ae2248a371ff2895855de1ecbe868587bb8ae37de6535d1"
+    },
+    {
+     "name": "exh99-1080426.htm",
+     "type": "EX-99.1",
+     "sha256": "2e732942cb776a1b6fe757dd4f43f8816c40b52765e237fb40779adc4919894e"
+    }
+   ]
+  },
+  {
+   "accession": "0000821189-26-000202",
+   "form": "8-K",
+   "filed": "2026-10-08",
+   "accepted_at": "2026-10-08T20:17:30.000Z",
+   "items": [
+    "2.02"
+   ],
+   "documents": [
+    {
+     "name": "eog-20261008.htm",
+     "type": "8-K",
+     "sha256": "43ebadaa33469d01e2d4799a6fa6902e0a64fdcf5d80ecd799b66b69d049e7f8"
+    }
+   ]
+  },
+  {
+   "accession": "0000821189-26-000226",
+   "form": "8-K",
+   "filed": "2026-11-05",
+   "accepted_at": "2026-11-05T21:18:27.000Z",
+   "items": [
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "eog-20261105.htm",
+     "type": "8-K",
+     "sha256": "6fbbb96a13b76e94908a5188ed36ffa9eef5f9fccdb079cdeb0fa9ddff4d4004"
+    },
+    {
+     "name": "exh99-1110526.htm",
+     "type": "EX-99.1",
+     "sha256": "edda0a48216bd2957b38c11916912f1510361f1d4d6056a0b358a34a44ab5463"
+    }
+   ]
+  }
+ ],
+ "declarations": [],
+ "skipped": [],
+ "content_sha256": "4c7490810559950ce3447de03fee4654bac17d0f373c9f5dce6bab5e497a9f76",
+ "engine_input": false
+}

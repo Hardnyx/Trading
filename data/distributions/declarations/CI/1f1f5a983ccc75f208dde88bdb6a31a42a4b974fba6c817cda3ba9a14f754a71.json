@@ -1,0 +1,99 @@
+{
+ "schema": "issuer-dividend-declarations-v1",
+ "symbol": "CI",
+ "publisher": "SEC EDGAR",
+ "source": "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits",
+ "observed_at": "2026-12-13T08:06:07.176257+00:00",
+ "cik": 1739940,
+ "since": "2026-07-01",
+ "rules_version": "sec-dividend-declaration-v2",
+ "rules_sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+ "filings_examined": [
+  {
+   "accession": "0001140361-26-030135",
+   "form": "8-K",
+   "filed": "2026-07-30",
+   "accepted_at": "2026-07-30T10:16:02.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "ef20078875_8k.htm",
+     "type": "8-K",
+     "sha256": "44be37ad4b167a1f6ab40298b19266403fc62f3ed5f23b09d404d8af464b60aa"
+    },
+    {
+     "name": "ef20078875_ex99-1.htm",
+     "type": "EX-99.1",
+     "sha256": "a8d4f2fe672bb1e639f170f4a413b6553356b3a915a45a9b650c84a5820ce441"
+    }
+   ]
+  },
+  {
+   "accession": "0001140361-26-038056",
+   "form": "8-K",
+   "filed": "2026-09-30",
+   "accepted_at": "2026-09-30T11:12:36.000Z",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "ef20082869_8k.htm",
+     "type": "8-K",
+     "sha256": "ba0b9fa19146e4f7960f87dca191e5e0437abb2b693eceb1b5065691e30acde8"
+    },
+    {
+     "name": "ef20082869_ex99-1.htm",
+     "type": "EX-99.1",
+     "sha256": "e49db0282cc62337ecc12f5a3a49d1ed812b572d1a85cfad6f9fd6b6948e9814"
+    }
+   ]
+  },
+  {
+   "accession": "0001140361-26-042030",
+   "form": "8-K",
+   "filed": "2026-11-05",
+   "accepted_at": "2026-11-05T11:15:38.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "ef20084818_8k.htm",
+     "type": "8-K",
+     "sha256": "0d74782d6bbafc86a307d8dbb6374be15100cca7a69a8eb438a6955eb58cea36"
+    },
+    {
+     "name": "ef20084818_ex99-1.htm",
+     "type": "EX-99.1",
+     "sha256": "8a7ab9eb188c59f65d7927f663f3db7a87bc22d938aaf8e9c21d6019bed37ace"
+    }
+   ]
+  },
+  {
+   "accession": "0001140361-26-047735",
+   "form": "8-K",
+   "filed": "2026-12-11",
+   "accepted_at": "2026-12-11T11:15:26.000Z",
+   "items": [
+    "7.01"
+   ],
+   "documents": [
+    {
+     "name": "ci-20261211.htm",
+     "type": "8-K",
+     "sha256": "9332b01bf632c9789fcf0a9b72e8c6b2c7438f3e0e61954c1222b7adec5aa070"
+    }
+   ]
+  }
+ ],
+ "declarations": [],
+ "skipped": [],
+ "content_sha256": "1f1f5a983ccc75f208dde88bdb6a31a42a4b974fba6c817cda3ba9a14f754a71",
+ "engine_input": false
+}

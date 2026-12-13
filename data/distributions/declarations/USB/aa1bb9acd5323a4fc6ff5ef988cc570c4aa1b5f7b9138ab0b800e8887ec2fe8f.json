@@ -1,0 +1,124 @@
+{
+ "schema": "issuer-dividend-declarations-v1",
+ "symbol": "USB",
+ "publisher": "SEC EDGAR",
+ "source": "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits",
+ "observed_at": "2026-12-13T08:06:07.176257+00:00",
+ "cik": 36104,
+ "since": "2026-07-01",
+ "rules_version": "sec-dividend-declaration-v2",
+ "rules_sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+ "filings_examined": [
+  {
+   "accession": "0000036104-26-000039",
+   "form": "8-K",
+   "filed": "2026-07-16",
+   "accepted_at": "2026-07-16T10:59:35.000Z",
+   "items": [
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "usb-20260716.htm",
+     "type": "8-K",
+     "sha256": "da577f74e11c8e9ee2e3edd1efc24bff42e1c1cdf91ef740a78d9128375e023f"
+    },
+    {
+     "name": "a2q26earningsrelease.htm",
+     "type": "EX-99.1",
+     "sha256": "0edf04fa37914eb42c9fef63395bc724df920c7cc1c340ddde01b76ad15f5d57"
+    },
+    {
+     "name": "a2q26earningssupplement.htm",
+     "type": "EX-99.2",
+     "sha256": "42a1db9cd3994337c9e057517fc271bd1da75f43f31afc2f9f9816dd48fe61b2"
+    },
+    {
+     "name": "earningscallpresentation.htm",
+     "type": "EX-99.3",
+     "sha256": "46dad04048923639366828eac0e66149dc61d40d0758107727bcde9f7372d67c"
+    }
+   ]
+  },
+  {
+   "accession": "0000036104-26-000054",
+   "form": "8-K",
+   "filed": "2026-10-15",
+   "accepted_at": "2026-10-15T10:59:47.000Z",
+   "items": [
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "usb-20261015.htm",
+     "type": "8-K",
+     "sha256": "6ecf1d72885f1e8886c9a71ef9c4c95ba59bc426d61eee37ded5037d128d78c2"
+    },
+    {
+     "name": "a3q26earningsrelease.htm",
+     "type": "EX-99.1",
+     "sha256": "bedb88da8bfdfbdf6e12e9b5aae66f973da5433a029e0dd51e725657367b6c3c"
+    },
+    {
+     "name": "a3q26earningssupplement.htm",
+     "type": "EX-99.2",
+     "sha256": "625357b7f2c5242c9f6dd7280c6810219fb72324a1b8aa50d2bf031e29b0fc02"
+    },
+    {
+     "name": "a3q26earningspresentatio.htm",
+     "type": "EX-99.3",
+     "sha256": "e636f1805a1a03a00b3de492d5a7aaf27ccf971da29e908959f1d2b426c50cec"
+    }
+   ]
+  },
+  {
+   "accession": "0001193125-26-441737",
+   "form": "8-K",
+   "filed": "2026-10-30",
+   "accepted_at": "2026-10-30T20:27:01.000Z",
+   "items": [
+    "3.03",
+    "5.03",
+    "8.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "d20659d8k.htm",
+     "type": "8-K",
+     "sha256": "a1b9e7f8403af484df756776aec9ddf634a681d3a08cff45148a3e059842c9a9"
+    }
+   ]
+  },
+  {
+   "accession": "0001193125-26-450781",
+   "form": "8-K",
+   "filed": "2026-11-06",
+   "accepted_at": "2026-11-06T13:00:19.000Z",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "d172862d8k.htm",
+     "type": "8-K",
+     "sha256": "ed452204f5a2e97f7a02abd6e018ed72b8bc58122ef50c291ea0680a8da7d78c"
+    },
+    {
+     "name": "d172862dex991.htm",
+     "type": "EX-99.1",
+     "sha256": "8da22eaea3c798f0b091667b083012fd6da6f9da3425344c8f057592f81a7c18"
+    }
+   ]
+  }
+ ],
+ "declarations": [],
+ "skipped": [],
+ "content_sha256": "aa1bb9acd5323a4fc6ff5ef988cc570c4aa1b5f7b9138ab0b800e8887ec2fe8f",
+ "engine_input": false
+}

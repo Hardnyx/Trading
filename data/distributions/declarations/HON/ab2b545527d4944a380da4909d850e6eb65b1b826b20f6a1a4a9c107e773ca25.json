@@ -1,0 +1,107 @@
+{
+ "schema": "issuer-dividend-declarations-v1",
+ "symbol": "HON",
+ "publisher": "SEC EDGAR",
+ "source": "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits",
+ "observed_at": "2026-12-13T08:06:07.176257+00:00",
+ "cik": 773840,
+ "since": "2026-07-01",
+ "rules_version": "sec-dividend-declaration-v2",
+ "rules_sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+ "filings_examined": [
+  {
+   "accession": "0000773840-26-000120",
+   "form": "8-K",
+   "filed": "2026-07-23",
+   "accepted_at": "2026-07-23T10:01:36.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "hon-20260723.htm",
+     "type": "8-K",
+     "sha256": "12756547795efb4c1ebd5115a98ff36ff0a8f4f9e5e6ff0a6359fe21e1960f40"
+    },
+    {
+     "name": "exhibit99-q22026earningsre.htm",
+     "type": "EX-99",
+     "sha256": "c8a1f7b6b215402943db10de863c27ba1c0462198bf8f5ff94bd9f393c2ddd7e"
+    }
+   ]
+  },
+  {
+   "accession": "0000773840-26-000130",
+   "form": "8-K",
+   "filed": "2026-08-19",
+   "accepted_at": "2026-08-19T12:16:48.000Z",
+   "items": [
+    "5.02",
+    "7.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "hon-20260819.htm",
+     "type": "8-K",
+     "sha256": "d7108274b38ed654ee47afe5efd82d7e0863b89ef63f47fcd614837af4594ba5"
+    },
+    {
+     "name": "exhibit991-pressrelease.htm",
+     "type": "EX-99.1",
+     "sha256": "aa01a23ed0a6d8493ac82f01a91e0a68a269ec8632436431a01138e1642ec823"
+    }
+   ]
+  },
+  {
+   "accession": "0000773840-26-000141",
+   "form": "8-K",
+   "filed": "2026-10-22",
+   "accepted_at": "2026-10-22T10:02:13.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "hon-20261022.htm",
+     "type": "8-K",
+     "sha256": "cf3654723b24e46f448f37ea09147d19eab1518971c87767206a522dd9d8c26e"
+    },
+    {
+     "name": "exhibit99-q32026earningsre.htm",
+     "type": "EX-99",
+     "sha256": "0334bfb00ac30994cb9046efcb84f0d838a3058ca669efda96f1c2d70166b0cb"
+    }
+   ]
+  },
+  {
+   "accession": "0000773840-26-000146",
+   "form": "8-K",
+   "filed": "2026-11-30",
+   "accepted_at": "2026-11-30T12:09:40.000Z",
+   "items": [
+    "5.02",
+    "7.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "hon-20261130.htm",
+     "type": "8-K",
+     "sha256": "f4c48c104f9914aa0777f71a119bfa49939dba30df34771ea30c9d1adb003256"
+    },
+    {
+     "name": "pressrelease-113026.htm",
+     "type": "EX-99.1",
+     "sha256": "4f6ade441e0958e9bb4584b00f565588e67ae3d6bfdf1ebef8d0c02539c59c3b"
+    }
+   ]
+  }
+ ],
+ "declarations": [],
+ "skipped": [],
+ "content_sha256": "ab2b545527d4944a380da4909d850e6eb65b1b826b20f6a1a4a9c107e773ca25",
+ "engine_input": false
+}
