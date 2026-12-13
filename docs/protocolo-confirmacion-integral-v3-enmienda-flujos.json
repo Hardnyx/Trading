@@ -72,6 +72,34 @@
     "conflicts": 0
    },
    "decision": "not registered; version 2 reads the wordings it skipped or misread, with each of them as a test"
+  },
+  {
+   "version": "sec-dividend-declaration-v2",
+   "registered": true,
+   "logged_day_utc": "2026-12-13",
+   "code": "scripts/sec_dividend_rules.py as pinned in rules_registry, with the collector at commit 8987140b",
+   "measurement": "GitHub Actions run 49084797261 (sec-dividend-probe), finished 2026-12-13T08:18:55Z",
+   "input": "the snapshot, filings and window of the version-1 measurement (snapshot sha256 d4e79efe67d015c4b0497fda925f48cd0e5371904bef3a0b0e02c5f6acdd5531)",
+   "result": {
+    "stocks_with_indexed_dividends": 133,
+    "indexed_dividends": 558,
+    "paired": 154,
+    "complete_payers": 29,
+    "complete_non_payers": 27,
+    "incomplete_payers": 104,
+    "incomplete_payers_without_any_dated_dividend_sentence": 71,
+    "incomplete_payers_with_only_skipped_sentences": 4,
+    "incomplete_payers_with_read_declarations": 29,
+    "skipped_sentences": {
+     "no_amount": 7,
+     "several_dates": 7,
+     "other_security": 12,
+     "several_amounts": 4
+    },
+    "unindexed": "JNJ: the previous annual rate ($5.20) read as the amount of the declaration payable on 2026-06-09; no indexed dividend agreed with it, so JNJ stayed incomplete",
+    "conflicts": 0
+   },
+   "note": "in-sample: the snapshot and window whose version-1 failures shaped version 2, so it is not an out-of-sample estimate of extraction accuracy"
   }
  ],
  "rule_changes": "a new extraction or pairing rule goes in a new file appended to rules_registry by a dated commit; an origin is decided with the last version registered before its cut, and a decided origin is never decided again",
@@ -82,5 +110,18 @@
   "an amount that is right but bound to the wrong record date can only pair if the index has a dividend of the same amount within 4 days of it",
   "Yahoo also restates earlier amounts for spin-offs; a restated amount does not pair and leaves the stock without verified cash flows for that window"
  ],
- "post_hoc_changes_permitted": false
+ "post_hoc_changes_permitted": false,
+ "corrections": [
+  {
+   "day_utc": "2026-12-13",
+   "fields": [
+    "known_limits[1]",
+    "trial_log[0].result.payers_without_any_dated_declaration_sentence",
+    "trial_log[0].result.payers_with_skipped_sentences"
+   ],
+   "as_registered": "89 of the 133 payers without any 8-K sentence with a record and a payment date; 22 payers with skipped sentences",
+   "correct": "89 and 22 split the 111 incomplete payers by whether a sentence was skipped. Of the 111, 70 had no dated dividend sentence in any 8-K, 17 had only skipped sentences and 24 had read declarations that did not cover every dividend, CI among them. 27 payers had skipped sentences, 5 of them complete",
+   "effect": "a descriptive count only: no rule, parameter, registry entry or admission decision used it"
+  }
+ ]
 }

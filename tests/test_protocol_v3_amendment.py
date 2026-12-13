@@ -54,6 +54,18 @@ class AmendmentTests(unittest.TestCase):
         self.assertEqual(registry[-1]["version"], rules.VERSION)
         self.assertEqual(registry[-1]["sha256"], sec.rules_sha256())
 
+    def test_trial_log_and_corrections_leave_the_rules_alone(self):
+        registered = {r["version"] for r in self.amendment["rules_registry"]}
+        for entry in self.amendment["trial_log"]:
+            self.assertEqual(entry["registered"], entry["version"] in registered, entry["version"])
+        frozen = ("amends", "registration_day_utc", "state_at_registration", "scope", "unchanged",
+                  "stock_cash_flows", "rules_registry", "rule_changes", "post_hoc_changes_permitted")
+        for correction in self.amendment.get("corrections", []):
+            self.assertGreaterEqual(correction["day_utc"], self.amendment["registration_day_utc"])
+            self.assertTrue(correction["fields"])
+            for field in correction["fields"]:
+                self.assertFalse(field.startswith(frozen), field)
+
     def test_code_applies_the_registered_parameters(self):
         self.assertEqual(rules.AMOUNT_TOLERANCE, 0.0005)
         self.assertEqual(rules.MAX_RECORD_AFTER_EX_DAYS, 4)
