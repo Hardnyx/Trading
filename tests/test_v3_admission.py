@@ -74,6 +74,37 @@ class V3AdmissionTests(unittest.TestCase):
         self.assertFalse(result["scores_read"])
         self.assertEqual(result["admitted"], sum(r["admitted"] for r in result["rows"]))
 
+    def test_missed_november_2026_stays_recorded_as_absent(self):
+        # The 30-nov-2026 refresh ran after the same-day window then enforced;
+        # no origin or attempt exists, and none may be added afterwards.
+        result = va.audit(now=datetime(2026, 12, 13, tzinfo=timezone.utc))
+        self.assertEqual(result["month_ends"], [{
+            "month": "2026-11", "conservative_cut": "2026-11-30",
+            "deadline_utc": "2026-12-01T13:30:00+00:00", "status": "absent"}])
+        self.assertEqual(result["absent_months"], ["2026-11"])
+
+    def test_month_ends_list_captures_attempts_and_absences_after_each_deadline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / va.CONTRACT).write_text(json.dumps(
+                {"sampling": {"first_possible_cut": "2026-11-09"}}), encoding="utf-8")
+            base = root / va.CAPTURES
+            (base / "origins").mkdir(parents=True)
+            (base / "attempts").mkdir()
+            (base / "origins/2026-12-31.json.gz").write_bytes(b"")
+            (base / "attempts/2027-01-29.json").write_text("{}", encoding="utf-8")
+            before = va.month_ends(root, datetime(2027, 2, 1, 13, 29, tzinfo=timezone.utc))
+            self.assertEqual([(m["month"], m["status"]) for m in before],
+                             [("2026-11", "absent"), ("2026-12", "captured")])
+            after = va.month_ends(root, datetime(2027, 3, 2, tzinfo=timezone.utc))
+            self.assertEqual([(m["month"], m["conservative_cut"], m["status"]) for m in after],
+                             [("2026-11", "2026-11-30", "absent"),
+                              ("2026-12", "2026-12-31", "captured"),
+                              ("2027-01", "2027-01-29", "blocked-attempt"),
+                              ("2027-02", "2027-02-26", "absent")])
+            self.assertEqual(after[-1]["deadline_utc"], "2027-03-01T13:30:00+00:00")
+
 
 if __name__ == "__main__":
     unittest.main()

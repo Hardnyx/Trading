@@ -7,6 +7,9 @@ Stage 2, at the 21-session horizon: every held instrument has an issuer
 distribution history observed and stamped after the horizon end, so the cash
 flows of the hypothetical account can be reconstructed. This audit reads no
 returns and scores nothing.
+
+It also lists every registered month whose capture deadline has passed as
+captured, blocked attempt or absent: absent months are retained, never filled.
 """
 import argparse
 import gzip
@@ -18,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURES = "data/confirmatory/full-engine-v2"
+CONTRACT = "docs/protocolo-confirmacion-integral-v2.json"
 REQUIRED_EVIDENCE = ("market_sha256", "inputs_sha256", "model_sha256", "policy_sha256",
                      "risk_calibration_sha256", "forecast_sha256")
 
@@ -134,7 +138,39 @@ def cashflows_ready(root, admission, stamps, today=None):
     return {"ready": not missing, "missing_distribution_sources": missing, "horizon_end": end.isoformat()}
 
 
-def audit(root=ROOT, today=None):
+def last_weekday(year, month):
+    """Conservative month-end cut of the capture code: last weekday, no exchange calendar."""
+    day = date(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day
+
+
+def month_ends(root=ROOT, now=None):
+    """Registered months whose stamp deadline has passed, with what was recorded."""
+    now = now or datetime.now(timezone.utc)
+    first = date.fromisoformat(json.loads((root / CONTRACT).read_text(encoding="utf-8"))
+                               ["sampling"]["first_possible_cut"])
+    rows, year, month = [], first.year, first.month
+    while True:
+        cut = last_weekday(year, month)
+        deadline = earliest_open_utc(cut.isoformat())
+        if deadline > now:
+            return rows
+        if cut >= first:
+            name = cut.isoformat()
+            if (root / CAPTURES / "origins" / f"{name}.json.gz").exists():
+                status = "captured"
+            elif (root / CAPTURES / "attempts" / f"{name}.json").exists():
+                status = "blocked-attempt"
+            else:
+                status = "absent"
+            rows.append({"month": name[:7], "conservative_cut": name,
+                         "deadline_utc": deadline.isoformat(), "status": status})
+        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+
+
+def audit(root=ROOT, today=None, now=None):
     stamps = token_times(root)
     base = root / CAPTURES / "origins"
     origins = sorted(base.glob("*.json.gz")) if base.exists() else []
@@ -144,8 +180,11 @@ def audit(root=ROOT, today=None):
         if row["admitted"]:
             row["cashflows"] = cashflows_ready(root, row, stamps, today)
         rows.append(row)
+    months = month_ends(root, now)
     return {"schema": "v3-origin-admission-v1", "origins": len(rows), "admitted": sum(r["admitted"] for r in rows),
-            "rows": rows, "scores_read": False}
+            "rows": rows, "month_ends": months,
+            "absent_months": [m["month"] for m in months if m["status"] == "absent"],
+            "scores_read": False}
 
 
 def main():
