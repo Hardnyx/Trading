@@ -183,6 +183,7 @@ class V3AdmissionTests(unittest.TestCase):
         self.assertFalse(result["scores_read"])
         self.assertEqual(result["admitted"], sum(r["admitted"] for r in result["rows"]))
         self.assertIsInstance(result["latest_distribution_receipts"], dict)
+        self.assertEqual(result["rules_registration_conflicts"], [])
 
     def test_latest_receipt_per_source_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:

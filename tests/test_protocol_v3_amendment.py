@@ -54,6 +54,25 @@ class AmendmentTests(unittest.TestCase):
         self.assertEqual(registry[-1]["version"], rules.VERSION)
         self.assertEqual(registry[-1]["sha256"], sec.rules_sha256())
 
+    def test_no_rules_version_is_registered_while_an_earlier_version_awaits_its_observation(self):
+        # collect() writes histories with the latest registered rules only, and stage 2
+        # needs, for each origin, a history made with the rules registered before its cut
+        # and observed after observe_after(cut). A version registered in between would
+        # leave that origin without one; collecting per pending version must come first.
+        origins = ROOT / va.CAPTURES / "origins"
+        cuts = [json.loads(gzip.decompress(p.read_bytes()))["cut"]
+                for p in (sorted(origins.glob("*.json.gz")) if origins.exists() else [])]
+        self.assertEqual(va.rules_registration_conflicts(self.amendment["rules_registry"], cuts), [])
+        registry = [{"version": "a", "registered_day_utc": "2026-12-13"},
+                    {"version": "b", "registered_day_utc": "2027-02-20"}]
+        # observe_after(2026-12-31) is 2027-02-12; with 14 days of grace, b may come from 2027-02-27.
+        self.assertEqual(va.rules_registration_conflicts(registry, ["2026-12-31"]), [("2026-12-31", "b")])
+        self.assertEqual(va.rules_registration_conflicts(
+            [registry[0], {"version": "b", "registered_day_utc": "2027-02-27"}], ["2026-12-31"]), [])
+        self.assertEqual(va.rules_registration_conflicts(registry, ["2026-12-12"]), [])
+        self.assertEqual(va.rules_registration_conflicts(
+            [{"version": "a", "registered_day_utc": "2026-12-31"}], ["2026-12-31"]), [])
+
     def test_trial_log_and_corrections_leave_the_rules_alone(self):
         registered = {r["version"] for r in self.amendment["rules_registry"]}
         for entry in self.amendment["trial_log"]:

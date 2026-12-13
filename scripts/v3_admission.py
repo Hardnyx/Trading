@@ -216,6 +216,25 @@ def rules_for_cut(root, cut):
     return entry, module
 
 
+# Days after observe_after(cut) during which refresh or stamping outages can still
+# delay the first usable SEC collection made with an origin's rules.
+PENDING_COLLECTION_GRACE_DAYS = 14
+
+
+def rules_registration_conflicts(registry, cuts, grace_days=PENDING_COLLECTION_GRACE_DAYS):
+    """Rules versions registered while an origin decided by an earlier version still
+    awaited its observation, as (cut, version). The SEC collector writes histories
+    with the latest version only, so such an origin would find no history made with
+    its own rules after observe_after(cut)."""
+    conflicts = []
+    for cut in sorted(cuts):
+        if not any(r["registered_day_utc"] < cut for r in registry):
+            continue
+        free = (observe_after(cut) + timedelta(days=grace_days)).isoformat()
+        conflicts += [(cut, r["version"]) for r in registry if cut <= r["registered_day_utc"] <= free]
+    return conflicts
+
+
 def stock_declarations(root, symbol, cik, after, receipts, stamps, rules_sha256):
     """Earliest stamped observation after `after` of a stock's SEC declarations
     made with the given rules, as (observed, evidence path, history), from a
@@ -403,10 +422,16 @@ def audit(root=ROOT, today=None, now=None):
             row["cashflows"] = cashflows_ready(root, row, stamps, today)
         rows.append(row)
     months = month_ends(root, now)
+    amendment = root / AMENDMENT if (root / AMENDMENT).exists() else ROOT / AMENDMENT
+    registry = json.loads(amendment.read_text(encoding="utf-8")).get("rules_registry", []) \
+        if amendment.exists() else []
+    conflicts = rules_registration_conflicts(registry, [r["cut"] for r in rows if r.get("cut")])
     return {"schema": "v3-origin-admission-v1", "origins": len(rows), "admitted": sum(r["admitted"] for r in rows),
             "rows": rows, "month_ends": months,
             "absent_months": [m["month"] for m in months if m["status"] == "absent"],
-            "latest_distribution_receipts": latest_receipts(root), "scores_read": False}
+            "latest_distribution_receipts": latest_receipts(root),
+            "rules_registration_conflicts": [{"cut": c, "version": v} for c, v in conflicts],
+            "scores_read": False}
 
 
 def main():

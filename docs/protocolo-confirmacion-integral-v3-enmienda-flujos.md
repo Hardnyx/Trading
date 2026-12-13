@@ -30,6 +30,8 @@ Los anuncios del emisor ante la SEC cumplen el mismo fin: fechas de pago automat
 
 `rules_registry` fija el hash de cada versión de las reglas de extracción y cruce. Una regla nueva va en un archivo nuevo, se añade al registro con un commit fechado y solo decide cortes posteriores a su día de registro. Cada origen se decide con la última versión registrada antes de su corte y nunca se vuelve a decidir. Así, ninguna regla escrita después de un corte, con su resultado ya visible, puede admitir o excluir ese origen. Las pruebas fallan si el archivo registrado cambia sin un registro nuevo. La versión 2 decide cortes desde el 14-dic-2026: el primero posible es el 31-dic-2026, y el 30-nov quedó ausente.
 
+**Cuándo se puede registrar otra versión (13-dic-2026).** El recolector escribe los historiales solo con la última versión registrada. Por eso, una versión registrada entre el corte de un origen y su observación dejaría a ese origen sin ningún historial hecho con sus propias reglas. Hasta que el recolector lleve un historial por cada versión pendiente, no se registra una versión nueva entre el corte de un origen decidido con otra anterior y 14 días después de su `observe_after`. Los 14 días cubren caídas del refresco o del sellado. `v3_admission.py` publica cualquier conflicto en `rules_registration_conflicts`, y una prueba lo rechaza. Para el corte del 31-dic-2026, el plazo vence el 26-feb-2027.
+
 ## Bitácora de ensayos
 
 `trial_log` guarda cada versión medida, también las no registradas.
