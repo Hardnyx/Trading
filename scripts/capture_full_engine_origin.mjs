@@ -27,18 +27,50 @@ function parseTime(value,label){
     'Missing timezone-aware '+label);
   return t;
 }
+function nextWeekday(cut) {
+  const next=new Date(cut+'T12:00:00Z');
+  do next.setUTCDate(next.getUTCDate()+1);
+  while([0,6].includes(next.getUTCDay()));
+  return next.toISOString().slice(0,10);
+}
 export function lastWeekdayCandidate(cut) {
   check(/^\d{4}-\d\d-\d\d$/.test(cut),'Invalid origin cut');
   const day=new Date(cut+'T12:00:00Z');
   check(!Number.isNaN(day.getTime())&&day.toISOString().slice(0,10)===cut,
     'Invalid calendar date');
   if([0,6].includes(day.getUTCDay()))return false;
-  let next=new Date(day);
-  do next.setUTCDate(next.getUTCDate()+1);
-  while([0,6].includes(next.getUTCDay()));
   // Conservative: a final trading session followed by an exchange holiday
   // may be missed. Never use a weekday approximation as an exchange certificate.
-  return next.toISOString().slice(0,7)!==cut.slice(0,7);
+  return nextWeekday(cut).slice(0,7)!==cut.slice(0,7);
+}
+/** Prospective window of a monthly issue or blocked attempt: at or after the
+ * cut's 16:00 New York close and before the conservative next-session open,
+ * the next weekday at 09:30 New York (v2 registration: published before the
+ * performance period; v3: sealed before the next open). It is the window of
+ * the daily seal. A holiday on the next weekday only makes it shorter than
+ * the real one; no exchange calendar is certified.
+ */
+export function withinPostCloseWindow(cut,instant) {
+  check(/^\d{4}-\d\d-\d\d$/.test(cut),'Invalid origin cut');
+  const t=parseTime(instant,'window instant'),ny=nyParts(instant),
+    date=ny.year+'-'+ny.month+'-'+ny.day,minutes=Number(ny.hour)*60+Number(ny.minute),
+    next=nextWeekday(cut);
+  return Number.isFinite(t)&&(
+    (date===cut&&minutes>=16*60)||(date>cut&&date<next)||
+    (date===next&&minutes<9*60+30));
+}
+/** Market capture of a monthly origin: after the 16:00 close on the cut's own
+ * New York date. The reference request takes its information date from the
+ * New York date of collection (policy.mjs informationDate), and the cohort
+ * requires it to equal the cut, so a snapshot collected the next morning is
+ * a different information set even before the open. It may only leave a
+ * blocked-attempt receipt.
+ */
+export function onCutEvening(cut,instant) {
+  check(/^\d{4}-\d\d-\d\d$/.test(cut),'Invalid origin cut');
+  parseTime(instant,'collection instant');
+  const ny=nyParts(instant);
+  return ny.year+'-'+ny.month+'-'+ny.day===cut&&Number(ny.hour)>=16;
 }
 export function sourceHashMap(root=ROOT) {
   const tracked=['scripts/seal_forecast.mjs','scripts/capture_full_engine_origin.mjs'];
@@ -65,12 +97,11 @@ export function buildFullEngineCapture({market,volatility,marketBytes,volatility
   proposal,request,issuedAt,sourceHashes,registration}) {
   const cut=market.price_as_of,month=cut?.slice(0,7);
   check(lastWeekdayCandidate(cut),'Not the conservative month-end closing session');
-  const t=parseTime(issuedAt,'issuance'),capture=parseTime(market.generated_at,'market capture'),
-    issueNY=nyParts(issuedAt),captureNY=nyParts(market.generated_at);
-  check(issueNY.year+'-'+issueNY.month+'-'+issueNY.day===cut&&
-    captureNY.year+'-'+captureNY.month+'-'+captureNY.day===cut&&
-    Number(issueNY.hour)>=16&&Number(captureNY.hour)>=16&&capture<=t,
-    'Monthly issue or market capture is outside the original post-close window');
+  const t=parseTime(issuedAt,'issuance'),capture=parseTime(market.generated_at,'market capture');
+  check(onCutEvening(cut,market.generated_at),
+    'Monthly market capture was not collected after the close on the cut evening');
+  check(withinPostCloseWindow(cut,issuedAt)&&capture<=t,
+    'Monthly issue is outside the original post-close window before the next session');
   requireNoFuture(market,t);
   check(registration.schema==='full-engine-prospective-registration-v2'&&
     registration.status==='registered-methodology-inactive-confirmatory-inference'&&
@@ -207,11 +238,9 @@ export function recordBlockedMonthlyCapture({root=ROOT,market,volatility,
     !/[\r\n]/.test(reason),'Failure reason must be bounded and single-line');
   const issued=parseTime(issuedAt,'attempt issuance'),
     observed=parseTime(market.generated_at,'original market capture');
-  const issueNY=nyParts(issuedAt),captureNY=nyParts(market.generated_at);
-  check(issueNY.year+'-'+issueNY.month+'-'+issueNY.day===cut&&
-    captureNY.year+'-'+captureNY.month+'-'+captureNY.day===cut&&
-    Number(issueNY.hour)>=16&&Number(captureNY.hour)>=16&&observed<=issued,
-    'Failed attempt is not an original same-session post-close capture');
+  check(withinPostCloseWindow(cut,market.generated_at)&&
+    withinPostCloseWindow(cut,issuedAt)&&observed<=issued,
+    'Failed attempt is not an original post-close capture before the next session');
   check(Buffer.isBuffer(marketBytes)&&Buffer.isBuffer(volatilityBytes)&&
     json(JSON.parse(marketBytes.toString('utf8')))===json(market)&&
     json(JSON.parse(volatilityBytes.toString('utf8')))===json(volatility),

@@ -11,8 +11,11 @@ import unittest
 from scripts.prospective_study_registry import (
     read_contract, check_contract, inspect, candidate_preflight, utc,
     validate_capture_archives, assert_published_before_next_open,
-    inspect_blocked_attempt_archives,
+    inspect_blocked_attempt_archives, within_post_close_window, on_cut_evening, iso_day,
 )
+
+WINDOW_CASES = json.loads((Path(__file__).resolve().parent /
+                           "post-close-window-cases.json").read_text(encoding="utf-8"))["cases"]
 
 
 def candidate():
@@ -62,10 +65,8 @@ class ProspectiveStudyRegistryTests(unittest.TestCase):
         def serialized(value):
             return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
+        def archived(root, stamp, issued):
             cut = "2026-11-30"
-            stamp = "2026-11-30T22:00:00Z"
             market = {"price_as_of": cut, "generated_at": stamp, "assets": [
                 {"symbol": "SPY", "price_date": cut, "history": [
                     {"date": cut, "adj_close": 100}]}]}
@@ -86,7 +87,7 @@ class ProspectiveStudyRegistryTests(unittest.TestCase):
                     "market_sha256":digest(original_market),
                     "volatility_sha256":digest(original_vol),
                     "market_collected_at":stamp,"original_capture_only":True}
-            origin = {"cut":cut,"issued_at":"2026-11-30T23:00:00Z",
+            origin = {"cut":cut,"issued_at":issued,
                 "market_collected_at":stamp,"engine_version":"0.35.0",
                 "status":"hold",
                 "input_market_archive":meta["market_archive"],
@@ -111,7 +112,29 @@ class ProspectiveStudyRegistryTests(unittest.TestCase):
             (base / (cut + ".market.json.gz")).write_bytes(gzip.compress(original_market))
             vol_path = base / (cut + ".volatility.json.gz")
             vol_path.write_bytes(gzip.compress(original_vol))
+            return origin, sources, proposal, vol_path, original_vol
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / "evening"
+            origin, sources, proposal, vol_path, original_vol = archived(
+                root, "2026-11-30T22:00:00Z", "2026-11-30T23:00:00Z")
             self.assertEqual(validate_capture_archives(root, origin), sources)
+            next_morning = copy.deepcopy(origin)
+            next_morning["issued_at"] = "2026-12-01T12:06:58.984Z"
+            self.assertEqual(validate_capture_archives(root, next_morning), sources)
+            next_morning["issued_at"] = "2026-12-01T14:30:00Z"
+            with self.assertRaisesRegex(ValueError, "outside the post-close window"):
+                validate_capture_archives(root, next_morning)
+            # November 2026 clocks: collected and issued next morning before the open.
+            late_root = Path(folder) / "next-morning"
+            late, *_ = archived(
+                late_root, "2026-12-01T12:04:04.106416+00:00", "2026-12-01T12:06:58.984Z")
+            with self.assertRaisesRegex(ValueError, "cut evening"):
+                validate_capture_archives(late_root, late)
+            evening_root = Path(folder) / "before-midnight"
+            evening, evening_sources, *_ = archived(
+                evening_root, "2026-12-01T04:50:00Z", "2026-12-01T05:20:00Z")
+            self.assertEqual(validate_capture_archives(evening_root, evening), evening_sources)
             vol_path.write_bytes(gzip.compress(b'{"as_of":"2026-12-01"}'))
             with self.assertRaisesRegex(ValueError,"Archived original input"):
                 validate_capture_archives(root, origin)
@@ -237,6 +260,50 @@ class ProspectiveStudyRegistryTests(unittest.TestCase):
             record["full_engine_confirmatory_eligible"] = True
             path.write_text(json.dumps(record))
             with self.assertRaisesRegex(ValueError,"not be classified"):
+                inspect_blocked_attempt_archives(Path(directory))
+
+    def test_registry_clocks_match_the_shared_capture_vectors(self):
+        for row in WINDOW_CASES:
+            with self.subTest(cut=row["cut"], instant=row["instant"]):
+                day, instant = iso_day(row["cut"], "cut"), utc(row["instant"], "instant")
+                self.assertEqual(within_post_close_window(day, instant),
+                                 row["inside"], row["note"])
+                self.assertEqual(on_cut_evening(day, instant),
+                                 row["cut_evening"], row["note"])
+
+    def test_blocked_attempt_before_next_open_is_kept_and_later_one_refused(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory) / "data/confirmatory/full-engine-v2/attempts"
+            (base / "inputs").mkdir(parents=True)
+            cut = "2026-11-30"
+            collected = "2026-12-01T12:04:04.106416+00:00"
+            market = {"price_as_of": cut, "generated_at": collected}
+            vol = {"as_of": cut, "source_market_generated_at": collected}
+            raw = {key: json.dumps(value).encode() for key, value in
+                   (("market", market), ("volatility", vol))}
+            for key, data in raw.items():
+                (base / "inputs" / f"{cut}.{key}.json.gz").write_bytes(gzip.compress(data))
+            record = {"schema": "full-engine-first-capture-blocked-attempt-v1",
+                      "cut": cut, "month": "2026-11",
+                      "issued_at": "2026-12-01T12:06:58.984Z",
+                      "market_collected_at": collected,
+                      "stage": "monthly-full-engine-capture",
+                      "reason": "Synthetic failure before the next open",
+                      "market_sha256": hashlib.sha256(raw["market"]).hexdigest(),
+                      "volatility_sha256": hashlib.sha256(raw["volatility"]).hexdigest(),
+                      "market_archive": f"attempts/inputs/{cut}.market.json.gz",
+                      "volatility_archive": f"attempts/inputs/{cut}.volatility.json.gz",
+                      "original_full_engine_forecast_created": False,
+                      "full_engine_confirmatory_eligible": False,
+                      "eligible_full_engine_cuts_added": 0,
+                      "future_outcomes": None,
+                      "predictive_validation": "not-established"}
+            path = base / f"{cut}.json"
+            path.write_text(json.dumps(record))
+            self.assertEqual(len(inspect_blocked_attempt_archives(Path(directory))), 1)
+            record["issued_at"] = "2026-12-01T14:30:00Z"
+            path.write_text(json.dumps(record))
+            with self.assertRaisesRegex(ValueError, "before the next session"):
                 inspect_blocked_attempt_archives(Path(directory))
 
 

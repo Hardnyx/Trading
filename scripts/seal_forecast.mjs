@@ -196,13 +196,23 @@ function main(){
   }
   // Failure evidence must be committed by the refresh workflow before its
   // final failed status is reported; no retrospective retry counts as a seal.
+  // The caller rethrows the original error; a receipt that cannot be written
+  // is reported next to it instead of replacing it in the job log.
   const blocked=(stage,error,at)=>{
     const reason=String(error?.message??error).replace(/\s+/g,' ').trim().slice(0,500);
-    const result=recordBlockedMonthlyCapture({market,volatility,
-      marketBytes:marketFile,volatilityBytes:volatilityFile,
-      issuedAt:at,stage,reason});
-    if(result.status==='blocked-attempt-recorded')
-      console.error('Full-engine blocked attempt archived:',result.path);
+    console.error('::error::Prospective '+stage+' failed: '+reason);
+    try{
+      const result=recordBlockedMonthlyCapture({market,volatility,
+        marketBytes:marketFile,volatilityBytes:volatilityFile,
+        issuedAt:at,stage,reason});
+      if(result.status==='blocked-attempt-recorded')
+        console.error('Full-engine blocked attempt archived:',result.path);
+      else if(result.status==='already-recorded')
+        console.error('First blocked attempt already archived:',result.path);
+    }catch(receiptError){
+      console.error('::error::Blocked attempt receipt not written: '+
+        String(receiptError?.message??receiptError).replace(/\s+/g,' ').slice(0,500));
+    }
   };
   let model=null,request=null,origin;
   try{

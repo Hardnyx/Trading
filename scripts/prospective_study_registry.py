@@ -46,6 +46,34 @@ def iso_day(value, label):
     return d
 
 
+NEW_YORK = ZoneInfo("America/New_York")
+
+
+def next_weekday(day):
+    """Conservative next session: the next weekday, never an exchange calendar."""
+    return next(d for i in range(1, 5) if (d := day + timedelta(days=i)).weekday() < 5)
+
+
+def within_post_close_window(day, instant):
+    """Window of a monthly issue or blocked attempt, shared with the daily
+    seal: at or after the cut's 16:00 New York close and before the next
+    weekday's 09:30 New York open. A holiday on that weekday only shortens
+    the window."""
+    following = next_weekday(day)
+    close = datetime(day.year, day.month, day.day, 16, 0, tzinfo=NEW_YORK)
+    opening = datetime(following.year, following.month, following.day, 9, 30,
+                       tzinfo=NEW_YORK)
+    return close <= instant < opening
+
+
+def on_cut_evening(day, instant):
+    """Market capture of an origin: after the close on the cut's own New York
+    date. The reference request dates its information by the New York day of
+    collection, and the cohort requires that day to be the cut."""
+    local = instant.astimezone(NEW_YORK)
+    return local.date() == day and local.hour >= 16
+
+
 def read_contract(root=ROOT):
     root = Path(root)
     reg = json.loads((root / CONTRACT).read_bytes())
@@ -265,11 +293,10 @@ def validate_capture_archives(root, origin):
             "Candidate was falsely promoted to certified")
     require(origin.get("predictive_validation") == "not-established",
             "Predictive skill asserted in first-capture evidence")
-    for label, stamp in (("issuance", origin["issued_at"]),
-                         ("market capture", origin["market_collected_at"])):
-        ny = utc(stamp, label).astimezone(ZoneInfo("America/New_York"))
-        require(ny.date() == day and ny.hour >= 16,
-                "Original " + label + " was not on the post-close New York day")
+    require(on_cut_evening(day, utc(origin["market_collected_at"], "market capture")),
+            "Original market capture was not collected after the close on the cut evening")
+    require(within_post_close_window(day, utc(origin["issued_at"], "issuance")),
+            "Original issuance was outside the post-close window before the next session")
     return sources
 
 
@@ -288,13 +315,9 @@ def verify_published_sources(root, commit, hashes):
 
 def assert_published_before_next_open(cut, issued_at, published_at):
     """Conservative weekday gate; no claim of a certified exchange calendar."""
-    session = iso_day(cut, "decision cut")
-    first_weekday = next(
-        session + timedelta(days=n) for n in range(1, 5)
-        if (session + timedelta(days=n)).weekday() < 5)
-    new_york = ZoneInfo("America/New_York")
+    first_weekday = next_weekday(iso_day(cut, "decision cut"))
     next_open = datetime(first_weekday.year, first_weekday.month,
-                         first_weekday.day, 9, 30, tzinfo=new_york)
+                         first_weekday.day, 9, 30, tzinfo=NEW_YORK)
     published = utc(published_at, "first publication")
     issued = utc(issued_at, "issuance")
     require(published >= issued, "First publication predates the forecast issuance")
@@ -363,9 +386,9 @@ def inspect_blocked_attempt_archives(root=ROOT):
         issued, captured = (utc(record[key], key) for key in
                             ("issued_at", "market_collected_at"))
         for instant in (issued, captured):
-            ny = instant.astimezone(ZoneInfo("America/New_York"))
-            require(ny.date() == day and ny.hour >= 16,
-                    "Blocked attempt is not an original NY post-close observation")
+            require(within_post_close_window(day, instant),
+                    "Blocked attempt is not an original NY post-close observation "
+                    "before the next session")
         require(captured <= issued, "Blocked attempt precedes market capture")
         raw = {}
         for kind, expected_path in (

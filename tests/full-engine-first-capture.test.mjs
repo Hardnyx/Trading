@@ -6,8 +6,10 @@ import {join,resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {
   lastWeekdayCandidate,buildFullEngineCapture,preserveFullEngineCapture,
-  recordBlockedMonthlyCapture,
+  recordBlockedMonthlyCapture,withinPostCloseWindow,onCutEvening,
 } from '../scripts/capture_full_engine_origin.mjs';
+import {prospectiveEligibility} from '../scripts/seal_forecast.mjs';
+import {referenceRequest} from '../dist/assets/js/reference-preset.mjs?v=0.35.0';
 
 const reg=JSON.parse(readFileSync(new URL('../docs/protocolo-confirmacion-integral-v2.json',import.meta.url)));
 const cut='2026-11-30',generated='2026-11-30T22:00:00Z',issued='2026-11-30T23:00:00Z';
@@ -120,10 +122,102 @@ test('blocked attempts reject future or unregistered capture inputs',()=>{
       volatilityBytes:Buffer.from(JSON.stringify(volatility)),issuedAt:issued,
       stage:'monthly-full-engine-capture',reason:'Missing eligible order'};
     assert.equal(recordBlockedMonthlyCapture({...args,market:{...market,price_as_of:'2026-11-27'}}).status,'not-month-end');
-    assert.throws(()=>recordBlockedMonthlyCapture({...args,issuedAt:'2026-12-01T23:00:00Z'}),/same-session/);
-    assert.throws(()=>recordBlockedMonthlyCapture({...args,issuedAt:'2026-11-30T19:00:00Z'}),/same-session/);
+    assert.throws(()=>recordBlockedMonthlyCapture({...args,issuedAt:'2026-12-01T23:00:00Z'}),/post-close/);
+    assert.throws(()=>recordBlockedMonthlyCapture({...args,issuedAt:'2026-11-30T19:00:00Z'}),/post-close/);
+    assert.throws(()=>recordBlockedMonthlyCapture({...args,issuedAt:'2026-12-01T14:30:00Z'}),/post-close/);
     assert.throws(()=>recordBlockedMonthlyCapture({...args,marketBytes:Buffer.from('{}')}),/do not match/);
     assert.throws(()=>recordBlockedMonthlyCapture({...args,stage:'fake-success'}),/Unknown/);
     assert.deepEqual(existsSync(resolve(root,'data/confirmatory/full-engine-v2/attempts')),false);
   }finally{rmSync(root,{recursive:true,force:true});}
+});
+
+const windowCases=JSON.parse(readFileSync(new URL('./post-close-window-cases.json',import.meta.url))).cases;
+test('monthly clocks: issue window to the next open, market on the cut evening',()=>{
+  for(const row of windowCases){
+    const label=row.cut+' '+row.instant+' '+row.note;
+    assert.equal(withinPostCloseWindow(row.cut,row.instant),row.inside,label);
+    assert.equal(onCutEvening(row.cut,row.instant),row.cut_evening,label);
+  }
+  assert.throws(()=>withinPostCloseWindow('2026-11-30','2026-12-01T12:00:00'),/timezone-aware/);
+  assert.throws(()=>onCutEvening('2026-11-30','2026-11-30T22:00:00'),/timezone-aware/);
+});
+test('the monthly issue window equals the daily seal window minute by minute',()=>{
+  for(const cut of ['2026-11-30','2026-12-31','2027-01-29','2026-10-30']){
+    const start=Date.parse(cut+'T12:00:00Z');
+    for(let minute=0;minute<5*24*60;minute+=7){
+      const instant=new Date(start+minute*60000).toISOString();
+      assert.equal(withinPostCloseWindow(cut,instant),
+        prospectiveEligibility({price_as_of:cut,generated_at:instant},instant).eligible,
+        cut+' '+instant);
+    }
+  }
+});
+test('inside the window, only a cut-evening snapshot keeps the information date at the cut',()=>{
+  // The refresh dates requested_as_of by the New York day of collection and
+  // the reference request inherits it; the cohort requires the cut.
+  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'});
+  for(const cut of ['2026-11-30','2026-12-31','2027-01-29','2027-07-30']){
+    const start=Date.parse(cut+'T12:00:00Z');
+    for(let minute=0;minute<5*24*60;minute+=11){
+      const instant=new Date(start+minute*60000).toISOString();
+      if(!withinPostCloseWindow(cut,instant))continue;
+      const snapshot={price_as_of:cut,generated_at:instant,
+        requested_as_of:day.format(new Date(instant)),assets:[],macro:[]};
+      assert.equal(referenceRequest(snapshot).settings.informationAsOf===cut,
+        onCutEvening(cut,instant),cut+' '+instant);
+    }
+  }
+});
+test('a next-morning refresh leaves only a receipt; a cut-evening one may issue until the open',()=>{
+  // November 2026: the refresh for the 30-nov close collected at 07:04 and
+  // issued at 07:06 New York on 1-dec. Same clocks, synthetic values.
+  const late='2026-12-01T12:04:04.106416+00:00',issue='2026-12-01T12:06:58.984Z';
+  const lateMarket={...market,generated_at:late,requested_as_of:'2026-12-01'},
+    lateVolatility={...volatility,source_market_generated_at:late};
+  const lateArgs={market:lateMarket,volatility:lateVolatility,
+    marketBytes:Buffer.from(JSON.stringify(lateMarket)),
+    volatilityBytes:Buffer.from(JSON.stringify(lateVolatility)),
+    proposal,request,sourceHashes,registration:reg};
+  assert.equal(referenceRequest(lateMarket).settings.informationAsOf,'2026-12-01');
+  assert.throws(()=>buildFullEngineCapture({...lateArgs,issuedAt:issue}),/cut evening/);
+  // Collected at 23:50 New York on the cut day, issued after midnight.
+  const evening='2026-12-01T04:50:00Z',afterMidnight='2026-12-01T05:20:00Z';
+  const eveningMarket={...market,generated_at:evening},
+    eveningVolatility={...volatility,source_market_generated_at:evening};
+  const args={market:eveningMarket,volatility:eveningVolatility,
+    marketBytes:Buffer.from(JSON.stringify(eveningMarket)),
+    volatilityBytes:Buffer.from(JSON.stringify(eveningVolatility)),
+    proposal,request,sourceHashes,registration:reg};
+  const capture=buildFullEngineCapture({...args,issuedAt:afterMidnight}).candidate;
+  assert.equal(capture.issued_at,afterMidnight);
+  assert.equal(capture.market_collected_at,evening);
+  assert.equal(capture.full_engine_confirmatory_eligible,false);
+  assert.throws(()=>buildFullEngineCapture({...args,issuedAt:'2026-12-01T14:30:00Z'}),/post-close/);
+  assert.throws(()=>buildFullEngineCapture({...args,issuedAt:'2026-12-01T04:40:00Z'}),/post-close/);
+  const preClose={...market,generated_at:'2026-11-30T20:30:00Z'},
+    preCloseVolatility={...volatility,source_market_generated_at:'2026-11-30T20:30:00Z'};
+  assert.throws(()=>buildFullEngineCapture({...args,market:preClose,volatility:preCloseVolatility,
+    marketBytes:Buffer.from(JSON.stringify(preClose)),
+    volatilityBytes:Buffer.from(JSON.stringify(preCloseVolatility)),issuedAt:issued}),/cut evening/);
+  const root=mkdtempSync(join(tmpdir(),'trading-late-attempt-')),
+    openRoot=mkdtempSync(join(tmpdir(),'trading-open-attempt-'));
+  try{
+    const result=recordBlockedMonthlyCapture({root,market:lateMarket,volatility:lateVolatility,
+      marketBytes:lateArgs.marketBytes,volatilityBytes:lateArgs.volatilityBytes,issuedAt:issue,
+      stage:'monthly-full-engine-capture',reason:'Monthly market capture was not collected after the close on the cut evening'});
+    assert.equal(result.status,'blocked-attempt-recorded');
+    const record=JSON.parse(readFileSync(resolve(root,result.path),'utf8'));
+    assert.equal(record.issued_at,issue);
+    assert.equal(record.market_collected_at,late);
+    assert.equal(record.original_full_engine_forecast_created,false);
+    assert.equal(record.eligible_full_engine_cuts_added,0);
+    assert.throws(()=>recordBlockedMonthlyCapture({root:openRoot,
+      market:lateMarket,volatility:lateVolatility,marketBytes:lateArgs.marketBytes,
+      volatilityBytes:lateArgs.volatilityBytes,issuedAt:'2026-12-01T14:30:00Z',
+      stage:'monthly-full-engine-capture',reason:'after the open'}),/post-close/);
+    assert.equal(existsSync(resolve(openRoot,'data/confirmatory/full-engine-v2/attempts')),false);
+  }finally{
+    rmSync(root,{recursive:true,force:true});
+    rmSync(openRoot,{recursive:true,force:true});
+  }
 });
