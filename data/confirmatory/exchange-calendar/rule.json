@@ -1,0 +1,18 @@
+{
+ "schema": "exchange-holiday-rule-source-v1",
+ "exchange": "NYSE",
+ "rule": "NYSE Rule 7.2",
+ "source_url": "https://www.govinfo.gov/content/pkg/FR-2021-10-05/html/2021-21742.htm",
+ "citation": "86 FR 55068 (5-oct-2021), SEC Release No. 34-93183, SR-NYSE-2021-56",
+ "source_sha256": "933134c83583cc8206a3d71b29109350b5ccdef932a1dd2587d5be09bb263c5f",
+ "source_file": "data/confirmatory/exchange-calendar/933134c83583cc8206a3d71b29109350b5ccdef932a1dd2587d5be09bb263c5f.htm",
+ "observed_at": "2026-12-13T07:40:09.567927+00:00",
+ "statements": [
+  "The Exchange will not be open for business on New Year's Day, Martin Luther King Jr. Day, Presidents' Day, Good Friday, Memorial Day, Juneteenth National Independence Day, Independence Day, Labor Day, Thanksgiving Day and Christmas Day.",
+  "when the holiday falls on a Saturday, the Exchange will not be open for business on the preceding Friday, and when it falls on a Sunday, the Exchange will not be open for business on the succeeding Monday.",
+  "There is an exception to the practice if unusual business conditions exist, such as the ending of a monthly or yearly accounting period."
+ ],
+ "unscheduled_closures": {
+  "2025-01-09": "National Day of Mourning for former President Jimmy Carter; NYSE announcement of 29-dec-2024"
+ }
+}
