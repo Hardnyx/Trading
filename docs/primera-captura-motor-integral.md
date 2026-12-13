@@ -6,7 +6,9 @@ The existing daily `scripts/seal_forecast.mjs` invokes `referenceRequest` and `c
 
 The receipt saves the original market and volatility byte streams to immutable gzip archives, plus the unchanged JSON of the canonical reference request and full proposal. SHA256 hashes bind those inputs to the original code-file manifest, decision cut and calibration cutoff. The first `*.json.gz` receipt is never replaced; an already-sealed month is not silently overwritten. The nightly data workflow adds these files directly to `main` alongside the source snapshot. No brokerage API or trading action is called.
 
-**Exchange-calendar limitation:** A last weekday is a conservative candidate, not an independently certified last NYSE trading session. A month whose last weekday is an exchange holiday may be missed; missing months are not filled after the fact. The original market must contain SPY's exact cut, data collected after 16:00 New York time, and reference and calibration dates no later than the cut. Future-observed source metadata causes a refusal.
+**Exchange-calendar limitation:** A last weekday is a conservative candidate, not an independently certified last NYSE trading session. A month whose last weekday is an exchange holiday may be missed; missing months are not filled after the fact. The original market must contain SPY's exact cut and reference and calibration dates no later than the cut. Future-observed source metadata causes a refusal.
+
+**Clocks (since 13-dec-2026).** The market must be collected after 16:00 New York time **on the cut's own New York date**. The reason is that `referenceRequest` takes `informationAsOf` from the New York day of collection (`informationDate` in `policy.mjs`), and the cohort requires it to equal the cut. A snapshot collected the next morning, even before the open, is therefore a different information set. The issue may complete until the conservative next-session open, the next weekday at 09:30 New York; this is the window of the daily seal (`withinPostCloseWindow`), so a run that starts before midnight and ends after it is still captured. A blocked-attempt receipt is accepted for any market and attempt time in that close-to-open window. Before this date the capture and its receipt both required the cut's New York date. `tests/post-close-window-cases.json` holds the shared vectors that the capture and `prospective_study_registry.py` must both reproduce.
 
 An infeasible optimizer or a rejected candidate now creates an immutable research attempt under `data/confirmatory/full-engine-v2/attempts/` with its reason and input hashes. Genuine candidate receipts live under `data/confirmatory/full-engine-v2/origins/` and inputs under `data/confirmatory/full-engine-v2/inputs/`. The audit checks the true first Git commit, original bytes, policy, proposal and source graph rather than trusting a claimed timestamp. Any code/source changes that prevent a compatible cohort from being formed remain visible.
 
@@ -34,3 +36,51 @@ that no successful forecast is claimed, and that the first Git publication
 precedes the next estimated exchange opening. It cannot authenticate an
 external data vendor's original timestamp and never increases the number of
 eligible full-engine origins.
+
+## November 2026: month lost, not filled
+
+The scheduled refresh for the 30-nov-2026 close (cron 23:30 UTC) started at
+2026-12-01T11:58Z, 12.5 h late (run 46641584650). It collected the market at
+12:04:04Z and issued the daily seal `data/forecasts/2026-11-30.json` at
+12:06:58Z (07:06 New York), which is valid as a daily seal. The monthly capture
+refused the same-day clock, and the receipt writer applied the same clock and
+also threw. Its error replaced the original one in the log, and nothing was
+archived: there is no origin and no receipt for November 2026.
+
+A local what-if on the archived November inputs (13-dec-2026, not evidence)
+showed that widening the clock alone would not have saved the month. The
+snapshot was dated `requested_as_of = 2026-12-01`, so the reference request's
+`informationAsOf` was 2026-12-01, and the capture refuses an information date
+different from the cut. The month is not reconstructed, and no input or code
+was changed for it.
+
+Changes made in response:
+
+- `seal_forecast.mjs` logs the original failure first. A receipt that cannot
+  be written is logged as a separate error and no longer replaces the original.
+- Clocks as described above: the issue may run until the next open, the
+  market still comes from the cut evening, and a late attempt leaves a
+  receipt.
+- `.github/workflows/month-end-watchdog.yml` runs every 3 hours on days 26 to
+  31 and dispatches the existing refresh once per month-end close when nothing
+  has been collected after it. It dispatches until 23:00 New York, when a
+  cut-evening market is still possible, and until shortly before the open for
+  the daily seal and a receipt (`scripts/month_end_watchdog.py`). If the
+  capture or receipt exists but a file is not yet in a two-authority
+  timestamp manifest, it dispatches the timestamp workflow until 25 minutes
+  before the v3 deadline.
+- `v3_admission.py` lists each month-end whose stamp deadline has passed as
+  `captured`, `blocked-attempt` or `absent`. November 2026 appears as
+  `absent`.
+
+A second local what-if used the same inputs with the clocks moved to 23:50
+New York on the cut day. The engine, the capture and the archive passed every
+check, `prospective_study_registry.py` reconciled the archives, and
+`v3_admission.py` reproduced every hash, admitting the bundle with a simulated
+stamp at 12:30Z and refusing one at 13:31Z. Real stamping and Git publication
+were not exercised.
+
+None of this has been observed in CI yet. The first test is the 31-dec-2026
+close, with v3 stamp deadline 2027-01-01T13:30Z. A month can still be lost if
+GitHub does not start any run between 16:30 and 23:00 New York on the cut day,
+or if the refresh itself fails.

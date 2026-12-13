@@ -18,7 +18,15 @@
 
 ## Estado de los bloqueos operativos (15-nov-2026)
 
-- **Primera captura verificable de forma independiente:** mecanismo listo. Cada evidencia se sella con RFC 3161 ([sellado](sellado-tiempo-evidencia.md)), y [`v3_admission.py`](../scripts/v3_admission.py) admite una captura mensual solo si sus hashes se reproducen desde los archivos guardados y un sello firmado por al menos dos autoridades es anterior a la siguiente apertura posible. Se cumplirá con la primera captura mensual sellada (cierre de noviembre de 2026).
+- **Primera captura verificable de forma independiente:** mecanismo listo. Cada evidencia se sella con RFC 3161 ([sellado](sellado-tiempo-evidencia.md)), y [`v3_admission.py`](../scripts/v3_admission.py) admite una captura mensual solo si sus hashes se reproducen desde los archivos guardados y un sello firmado por al menos dos autoridades es anterior a la siguiente apertura posible. Se cumplirá con la primera captura mensual sellada (cierre de noviembre de 2026; no ocurrió, ver 13-dic-2026).
 - **Vintages, ajustes, holdings y flujos:** para orígenes prospectivos, las entradas son las capturadas por el propio motor tras el cierre y selladas antes de la apertura, lo que acredita qué datos existían al decidir; no certifica que sean idénticos a la primera publicación de cada proveedor. Los flujos de la cuenta se reconstruyen con historias de distribuciones de los emisores observadas y selladas después del horizonte; el auditor lo comprueba al vencer las 21 sesiones.
 
 El resultado de la auditoría se publica tras cada sellado en `data/timestamps/v3-admission.json`. La activación formal de la cohorte requiere un commit fechado que registre la primera captura admitida.
+
+## Estado de los bloqueos operativos (13-dic-2026)
+
+- **Noviembre de 2026 no tiene captura.** La actualización del cierre del 30-nov empezó 12,5 h tarde, a las 07:04 de Nueva York del 1-dic. El sello diario es válido, pero la captura mensual se rechazó y no quedó origen ni recibo. No se rellena ni se reconstruye. [Detalle](primera-captura-motor-integral.md#november-2026-month-lost-not-filled).
+- **Reglas de reloj aclaradas, sin cambiar el contrato ni el motor.** El mercado debe recogerse tras el cierre en la fecha de Nueva York del corte, porque la fecha de información de la petición de referencia es el día de recogida. La emisión puede terminar hasta la siguiente apertura, como en el sello diario. Un intento fallido deja recibo en toda la ventana entre el cierre y la apertura.
+- **Vigilante de fin de mes.** `.github/workflows/month-end-watchdog.yml` lanza la actualización existente si nadie ha recogido el mercado tras el cierre del último día hábil. Si la captura existe pero falta su sello de dos autoridades antes del límite, lanza el sellado. La CI no lo ha probado aún. En local, con las entradas reales del 30-nov y los relojes movidos a la tarde del corte, la captura pasa todas las comprobaciones y `v3_admission.py` reproduce sus hashes; no es evidencia.
+- **Auditoría.** `v3-admission.json` lista cada fin de mes vencido como `captured`, `blocked-attempt` o `absent`. Noviembre de 2026 figura como `absent`.
+- **Próxima oportunidad:** cierre del 31-dic-2026, con sello antes del 2027-01-01T13:30Z. Hasta que una captura sea admitida, el bloqueo sigue abierto.
