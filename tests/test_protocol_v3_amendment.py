@@ -69,6 +69,11 @@ class AmendmentTests(unittest.TestCase):
         self.assertEqual(va.rules_registration_conflicts(registry, ["2026-12-31"]), [("2026-12-31", "b")])
         self.assertEqual(va.rules_registration_conflicts(
             [registry[0], {"version": "b", "registered_day_utc": "2027-02-27"}], ["2026-12-31"]), [])
+        # Monthly cuts chain their intervals: the January cut is pending until 2027-03-29,
+        # so no day is free while monthly collection goes on.
+        self.assertEqual(va.rules_registration_conflicts(
+            [registry[0], {"version": "b", "registered_day_utc": "2027-02-27"}], ["2026-12-31", "2027-01-29"]),
+            [("2027-01-29", "b")])
         self.assertEqual(va.rules_registration_conflicts(registry, ["2026-12-12"]), [])
         self.assertEqual(va.rules_registration_conflicts(
             [{"version": "a", "registered_day_utc": "2026-12-31"}], ["2026-12-31"]), [])

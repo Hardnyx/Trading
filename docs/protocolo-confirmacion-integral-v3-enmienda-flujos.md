@@ -32,6 +32,8 @@ Los anuncios del emisor ante la SEC cumplen el mismo fin: fechas de pago automat
 
 **Cuándo se puede registrar otra versión (13-dic-2026).** El recolector escribe los historiales solo con la última versión registrada. Por eso, una versión registrada entre el corte de un origen y su observación dejaría a ese origen sin ningún historial hecho con sus propias reglas. Hasta que el recolector lleve un historial por cada versión pendiente, no se registra una versión nueva entre el corte de un origen decidido con otra anterior y 14 días después de su `observe_after`. Los 14 días cubren caídas del refresco o del sellado. `v3_admission.py` publica cualquier conflicto en `rules_registration_conflicts`, y una prueba lo rechaza. Para el corte del 31-dic-2026, el plazo vence el 26-feb-2027.
 
+**Precisión del mismo día.** Ese plazo vale solo si no hay más cortes. Con capturas mensuales, cada corte abre su plazo antes de que venza el anterior. El corte del 29-ene-2027 bloquea hasta el 29-mar-2027, y el del 26-feb-2027, hasta el 26-abr-2027. Mientras siga la recolección mensual no queda ningún día libre. Por eso, cualquier versión registrada después del 31-dic-2026 exige antes que el recolector escriba un historial por cada versión con orígenes pendientes. La prueba lo comprueba con los dos primeros cortes.
+
 ## Bitácora de ensayos
 
 `trial_log` guarda cada versión medida, también las no registradas.
@@ -44,6 +46,13 @@ Los anuncios del emisor ante la SEC cumplen el mismo fin: fechas de pago automat
   - Leyó mal un anuncio: en JNJ tomó como importe la tasa anual anterior ("compared to the previous rate of $5.20 per share"). Ningún dividendo indexado coincidía con él, así que el cruce dejó a JNJ incompleta, que es el lado seguro del error.
   - Es una medición dentro de la muestra: los fallos de la versión 1 en esta misma ventana guiaron la versión 2. No estima la exactitud de la extracción en ventanas nuevas.
 - **Corrección del 13-dic-2026.** Al registrarse, esta bitácora y los límites conocidos decían que 89 pagadoras no tenían en ningún 8-K una frase con fecha de registro y de pago. En realidad, 89 eran las incompletas sin frases descartadas, e incluían 19 con anuncios leídos (CI entre ellas); la cifra correcta era 70. La corrección se añadió a `corrections` sin reescribir el texto registrado. Era un recuento descriptivo: ninguna regla, parámetro ni decisión de admisión lo usó.
+- **Rutas de informes periódicos, medidas y no registradas.** Se midieron en la ejecución 49105110694 del 13-dic-2026, con el commit 3f2c99d2, en tres tramos sucesivos y 5473 peticiones. Son una fuente distinta de la registrada. Necesitarían una enmienda nueva con su propia regla de observación, porque estos informes se presentan semanas o meses después de los dividendos que describen. La sonda aplicó las reglas de la versión 2, sin cambios, al documento principal de 669 informes presentados desde el 1-sep-2025: 519 10-Q, 149 10-K y un 10-Q/A. Usó las mismas 133 pagadoras, el mismo snapshot y la misma ventana:
+  - Con solo 8-K emparejó 154 dividendos y completó 29 pagadoras, lo mismo que la medición de la versión 2.
+  - Con solo el texto de los informes emparejó 179 y completó 34. Con 8-K y texto juntos emparejó 242 y completó 45. Las 16 nuevas son ABBV, AMT, BAC, BKNG, CI, DE, DHR, EOG, FAST, GS, HUM, ICE, MPC, PFE, TMUS y WEC. Ninguna pagadora completa con 8-K dejó de estarlo.
+  - En ACN, el texto destapó un dividendo que falta en el índice de Yahoo: $1,63 con registro el 13-ene-2026. Otros anuncios del texto no tuvieron dividendo indexado por diferencias de representación. Yahoo junta en un dividendo de $7,45 los de $1,30 y $6,15 que CME pagó con registro el 10-mar-2026. En FDX, Yahoo reexpresó tras la escisión de 2026 dos dividendos de $1,45. Además, el 10-K de PSX da dos fechas de registro (23 y 25-feb-2026) para un mismo dividendo.
+  - La vía iXBRL no emparejó ninguno. Solo 38 informes de 9 pagadoras etiquetan fechas de dividendo, y nunca en el contexto de un importe por acción.
+  - Entre las acciones de las 33 propuestas diarias selladas del 23-oct al 11-dic-2026, solo CI y EOG pasan a estar completas. C, CMCSA, HON, NKE, TFC y USB no tienen ningún anuncio fechado en ninguna ruta, y C figura en 5 de las 8 propuestas con acciones. Las pseudoventanas mensuales que superarían la segunda fase pasarían de 260 a 262 de 330.
+  - **Decisión: no se registra para el corte del 31-dic-2026.** Las propuestas selladas apenas cambian. A cambio, todo origen con acciones esperaría un informe periódico que puede llegar más de cinco meses después de su ventana. El trimestre que contiene la ventana puede cerrar hasta tres meses después, y el 10-K se presenta hasta 60 días más tarde, o 75 con prórroga. Un registro posterior exige primero llevar un historial por cada versión pendiente (véase arriba). La medición es dentro de la muestra: misma ventana y mismo snapshot.
 
 Estas mediciones prueban la extracción sobre dividendos pasados. No leen ningún resultado confirmatorio ni dicen nada sobre la capacidad predictiva del motor.
 
@@ -53,7 +62,12 @@ La prueba `ranking_ic:21`, sus umbrales y la muestra de 120 meses; la vigilancia
 
 ## Límites conocidos
 
-- No se detecta un dividendo que falte a la vez en los anuncios y en el índice.
+- No se detecta un dividendo que falte a la vez en los anuncios y en el índice. Ya ha ocurrido. En las 113 instantáneas archivadas del 24-oct al 13-dic-2026, el índice de Yahoo carece de dos dividendos trimestrales de cada una de estas acciones:
+  - ACN: 10-oct-2025 y 13-ene-2026.
+  - AON: noviembre de 2025 y febrero de 2026.
+  - CB: septiembre y diciembre de 2025.
+
+  En ACN lo confirman sus propios 10-K y 10-Q. En AON y CB se deduce de un intervalo de 273 días en pagadoras trimestrales. `distribution_index` las marca igualmente con `complete_ex_date_index`, que el refresco pone siempre. Ninguna de las tres tiene anuncios fechados en un 8-K, así que una ventana con uno de esos dividendos habría pasado con cero eventos. Los dividendos posteriores sí entraron en el índice: el de AON del 2-nov-2026 aparece en el snapshot del 3-nov. Se buscaron huecos en las 230 series con al menos cuatro dividendos desde 2022, marcando los intervalos de más de 1,6 veces la mediana. No salió ningún otro hueco de un trimestre o más en acciones.
 - Las empresas que anuncian dividendos sin 8-K dejan sus acciones sin flujos verificados. En la medición de la versión 2, 71 de las 133 acciones con dividendos indexados no tenían ninguna frase fechada en un 8-K y otras 29 solo para parte de sus dividendos. Ninguna regla de extracción las cubre: hace falta otra fuente del emisor, que exigiría un registro nuevo. Véase [fuentes de distribuciones](fuentes-distribuciones-emisor.md).
 - Yahoo también reexpresa importes anteriores por escisiones (spin-offs). Un importe reexpresado no se empareja y deja la acción sin flujos verificados en esa ventana.
 - La tolerancia de 4 días y el margen de la ventana no certifican un calendario bursátil.

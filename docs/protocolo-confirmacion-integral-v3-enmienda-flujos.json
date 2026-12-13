@@ -100,6 +100,59 @@
     "conflicts": 0
    },
    "note": "in-sample: the snapshot and window whose version-1 failures shaped version 2, so it is not an out-of-sample estimate of extraction accuracy"
+  },
+  {
+   "version": "periodic-report-routes-probe-1",
+   "registered": false,
+   "logged_day_utc": "2026-12-13",
+   "variant": "a second issuer source outside this amendment: the version-2 rules applied to the primary document of 10-Q and 10-K reports and their amendments (text route), and inline XBRL dividend date facts with an amount per share in the same context (XBRL route), each alone and joined with the 8-K route",
+   "code": "scripts/sec_periodic_probe.py at commit 3f2c99d2, with scripts/sec_dividend_rules.py as pinned in rules_registry",
+   "measurement": "GitHub Actions run 49105110694 (sec-periodic-probe), three sequential shards, finished 2026-12-13T12:21:13Z; 5473 EDGAR requests",
+   "input": "the snapshot and window of the version-1 and version-2 measurements; the 133 stocks with an indexed dividend in the window; 8-K, 10-Q and 10-K reports filed since 2025-09-01, of which 669 periodic reports were read (519 10-Q, 149 10-K, one 10-Q/A)",
+   "result": {
+    "indexed_dividends": 558,
+    "eight_k": {
+     "paired": 154,
+     "complete_payers": 29
+    },
+    "text": {
+     "paired": 179,
+     "complete_payers": 34
+    },
+    "xbrl": {
+     "paired": 0,
+     "complete_payers": 0
+    },
+    "eight_k_and_text": {
+     "paired": 242,
+     "complete_payers": 45
+    },
+    "complete_only_when_text_is_joined": [
+     "ABBV",
+     "AMT",
+     "BAC",
+     "BKNG",
+     "CI",
+     "DE",
+     "DHR",
+     "EOG",
+     "FAST",
+     "GS",
+     "HUM",
+     "ICE",
+     "MPC",
+     "PFE",
+     "TMUS",
+     "WEC"
+    ],
+    "complete_with_8_k_but_not_when_joined": [],
+    "text_unindexed": "ACN: the $1.63 declaration with record date 2026-01-13 is missing from the Yahoo index; CME: $1.30 and $6.15 with record date 2026-03-10, indexed as one $7.45 dividend; FDX: two $1.45 declarations whose indexed amounts Yahoo restated after the 2026 spin-off",
+    "text_conflicts": "PSX: its 10-K states two record dates (2026-02-23 and 2026-02-25) for the dividend payable 2026-03-04",
+    "xbrl_facts": "dividend date facts in 38 reports of 9 payers, none in the context of an amount per share",
+    "sealed_proposals": "among the stocks of the 33 daily proposals sealed from 2026-10-23 to 2026-12-11 only CI and EOG become complete; C, CMCSA, HON, NKE, TFC and USB have no dated declaration on any route, and C is in 5 of the 8 proposals with stocks. Monthly pseudo-windows passing stage 2 would rise from 260 to 262 of 330"
+   },
+   "decision": "not registered for the cut of 2026-12-31: the sealed proposals barely change, while every origin holding a stock would wait for a periodic report that can be filed more than five months after its window (a quarter ending up to three months later, then up to 60 days for a 10-K, 75 with an extension). A later registration first needs histories collected for every pending rules version",
+   "note": "in-sample window and snapshot; the extraction rules were not changed for this measurement"
   }
  ],
  "rule_changes": "a new extraction or pairing rule goes in a new file appended to rules_registry by a dated commit; an origin is decided with the last version registered before its cut, and a decided origin is never decided again",
