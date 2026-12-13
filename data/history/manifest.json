@@ -5,7 +5,7 @@
    "terms": "Public; quarterly survey medians as published, by survey quarter",
    "layout": "consensus/spf-median-level/<VARIABLE>.csv.gz",
    "raw_sha256": "400b5f34fc6c749031f929c6809115e773ece6cc4afa9d479b097585892f593e",
-   "observed_at": "2026-12-13T01:44:26.250384+00:00",
+   "observed_at": "2026-12-13T05:15:40.569738+00:00",
    "entries": {
     "NGDP": {
      "rows": 233,
@@ -362,7 +362,7 @@
    "source": "Kenneth R. French Data Library (CRSP-based)",
    "terms": "Free for research; cite Fama and French",
    "layout": "factors/<NAME>/<YEAR>.csv.gz, percent",
-   "observed_at": "2026-12-13T01:44:26.250384+00:00",
+   "observed_at": "2026-12-13T05:15:40.569738+00:00",
    "entries": {
     "ff5-daily": {
      "rows": 15940,
@@ -432,7 +432,7 @@
    "source": "FRED, Federal Reserve Bank of St. Louis",
    "terms": "Public series; cite FRED and the original source",
    "layout": "macro/<SERIES>/<YEAR>.csv.gz",
-   "observed_at": "2026-12-13T01:44:26.250384+00:00",
+   "observed_at": "2026-12-13T05:15:40.569738+00:00",
    "entries": {
     "DGS3MO": {
      "rows": 11318,
@@ -731,7 +731,7 @@
    "source": "Yahoo Finance chart API (unofficial)",
    "terms": "Unofficial endpoint; personal research use; restated after splits",
    "layout": "prices/<SYMBOL>/<YEAR>.csv.gz (split-adjusted OHLC, volume) and events.csv.gz (dividends, splits)",
-   "observed_at": "2026-12-13T01:44:26.250384+00:00",
+   "observed_at": "2026-12-13T05:15:40.569738+00:00",
    "entries": {
     "AAPL": {
      "rows": 11593,
@@ -742,7 +742,7 @@
      "currency": "USD",
      "dividends": 93,
      "splits": 5,
-     "raw_sha256": "15fbcbfa7c0674e1ed300bdc24f275a4da6a566c48d8d2bb398cc7f5c38211d8"
+     "raw_sha256": "0955975b06bc6c5851dc667553a439b36f0da2e97a7f4bb9bf3d1ecf5769f2a0"
     },
     "ABBV": {
      "rows": 3508,
@@ -753,7 +753,7 @@
      "currency": "USD",
      "dividends": 56,
      "splits": 0,
-     "raw_sha256": "0ae9e350d315ce4f7cf3c221e7a3b052abcad724361c2e86662f41d6996dbaa1"
+     "raw_sha256": "b1548dcfdcdb9fa859a13ce4b01652db4c47a47a4cb6a1a54fcd0c0c6fddbc34"
     },
     "ABT": {
      "rows": 11781,
@@ -764,7 +764,7 @@
      "currency": "USD",
      "dividends": 177,
      "splits": 7,
-     "raw_sha256": "80439f2805c30da519e64231e6858cfc11e13f4d646cc5a6121a8feea24e1deb"
+     "raw_sha256": "688bf9ba2706b6730827a832fb5b213f3351f516c5f4c7650c0068601810f73a"
     },
     "ACN": {
      "rows": 6388,
@@ -775,7 +775,7 @@
      "currency": "USD",
      "dividends": 51,
      "splits": 0,
-     "raw_sha256": "700381ba11035673097e7ba5480a849a2102e0d273ca462ac8c3d4534ec30a6e"
+     "raw_sha256": "d758c24c3229e750e7abb0b19514361defd54b4fe1a51e661bad0770bf40b6c6"
     },
     "ACWI": {
      "rows": 4708,
@@ -786,7 +786,7 @@
      "currency": "USD",
      "dividends": 38,
      "splits": 0,
-     "raw_sha256": "de11c9a217b6f3efc64f0f6cf52fbbd6d7e4ab67d9579e647f9db364e52359e5"
+     "raw_sha256": "b913f950891d9e70f75c542cb55c7e3e6d123eadb9387952646e3f4e684d29f1"
     },
     "ACWX": {
      "rows": 4706,
@@ -797,7 +797,7 @@
      "currency": "USD",
      "dividends": 37,
      "splits": 0,
-     "raw_sha256": "44adc19428b2a0aeae8097c2daddead92fdeef9cf9112aeb43f5caf788bf3e84"
+     "raw_sha256": "c4ce0cf1ea6e853f1d8dcfc4573caa47a687fa22f65bd745be4af2e71b126ece"
     },
     "ADBE": {
      "rows": 10161,
@@ -808,7 +808,7 @@
      "currency": "USD",
      "dividends": 63,
      "splits": 6,
-     "raw_sha256": "38c26b1d0a21ca99868449aee2b4ee84c903449e5dc1436901378a7a2974fbf8"
+     "raw_sha256": "1a64cdce4dfb3353c3813babe5a747b5240dea97bde8ed0cdb53b2399832f3d5"
     },
     "ADP": {
      "rows": 11781,
@@ -819,7 +819,7 @@
      "currency": "USD",
      "dividends": 176,
      "splits": 7,
-     "raw_sha256": "ec5f024afadbbc5b5609829c55cb159b2a93c5e33ca2d7a35385810d61799fd3"
+     "raw_sha256": "5f10e5717512bee4ba294574aefa6fa2d13bf81ef500a574633298bcaf9592d6"
     },
     "ADSK": {
      "rows": 10444,
@@ -830,7 +830,7 @@
      "currency": "USD",
      "dividends": 63,
      "splits": 4,
-     "raw_sha256": "8b4dd269d04e0764fb62b568d470fa1614caf553b77fc09d290d71060133bf86"
+     "raw_sha256": "45937d3ea09852839debbb5b87b3c8f6267403ddc23507f33388e5691ab58ba8"
     },
     "AEP": {
      "rows": 14359,
@@ -841,7 +841,7 @@
      "currency": "USD",
      "dividends": 225,
      "splits": 0,
-     "raw_sha256": "a3ab5b9ac7adfa68b49dbb6db9b32f0ce24de1a9ecbd20ec4ef257bde08a8e05"
+     "raw_sha256": "09b8924f1fbea036db04b9c0e7480e9a0960f84a1947386135c6b387f3ebf2f5"
     },
     "AGG": {
      "rows": 5839,
@@ -852,7 +852,7 @@
      "currency": "USD",
      "dividends": 278,
      "splits": 0,
-     "raw_sha256": "849248aeecac73e2ed4d002801e68e2cf1e57f0bd676216c9a520d4a500253db"
+     "raw_sha256": "156c1aafcf6be40cbbda7d11e79e96ed789b73bea99dfa8f61dd43fb2ec4d97c"
     },
     "AJG": {
      "rows": 10703,
@@ -863,7 +863,7 @@
      "currency": "USD",
      "dividends": 153,
      "splits": 3,
-     "raw_sha256": "6bb7625f53d17a81e3ceaec6cd91d597347c774da5df8426968e963cf449e11f"
+     "raw_sha256": "3f35aa006b61f5faf83eaec1191a50e7975d9d0fa956f00321a91d1d860aaaba"
     },
     "AMAT": {
      "rows": 11781,
@@ -874,7 +874,7 @@
      "currency": "USD",
      "dividends": 87,
      "splits": 9,
-     "raw_sha256": "5a5a17f4c4a79ee02e850b91a1b914b0dfb3be8b32d77d4824d5ee37b5b74be8"
+     "raw_sha256": "a5c01b30c356870844973ab3227d3ab047e94361dc2aabc65718b749161af9c4"
     },
     "AMD": {
      "rows": 11781,
@@ -885,7 +885,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 4,
-     "raw_sha256": "83627d7cdcc0c918df6f49cdf7b3fa6f509e3b5392200a3ed062b856862d77a8"
+     "raw_sha256": "b68e871050c28f1593d2b5e0fbaf8b8e8250ec87df27370031c92541ad9c4c7e"
     },
     "AMGN": {
      "rows": 10958,
@@ -896,7 +896,7 @@
      "currency": "USD",
      "dividends": 62,
      "splits": 5,
-     "raw_sha256": "254c61a3976cdb477d30c18c61332cafef6b628358a235ffad3b95322fda0ee0"
+     "raw_sha256": "2522d20f3992fe3160f733b66d8285f76d979512b9c1bda6295fd81fcd72082d"
     },
     "AMT": {
      "rows": 7243,
@@ -907,7 +907,7 @@
      "currency": "USD",
      "dividends": 60,
      "splits": 0,
-     "raw_sha256": "db409fd3537b29bce7b68391143c48e4669201aca0a88192902d12e28ff57eae"
+     "raw_sha256": "399db39ea7c7f6b86b97a0fa74bbe06bb243df4fb0aaafe392e17407aee0857a"
     },
     "AMZN": {
      "rows": 7441,
@@ -918,7 +918,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 4,
-     "raw_sha256": "80ec7c3624895a0368cbcba33e9e678744a743ca4fbdf6cf57d707af5b26cccb"
+     "raw_sha256": "e46fb92e0abf7cdcd30e120ab976161b19cc97985d10d5b315fd151ca99601e2"
     },
     "ANET": {
      "rows": 3149,
@@ -929,7 +929,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "1009abde803e683497b9743447267c95e9daa70e710f8a5db3dbd8d85384551d"
+     "raw_sha256": "622514cd58dbd45ae1f447ab5da07b2b9f4450f7c3d8759fa684328de2bb4b14"
     },
     "AON": {
      "rows": 11728,
@@ -940,7 +940,7 @@
      "currency": "USD",
      "dividends": 162,
      "splits": 4,
-     "raw_sha256": "0899b4abef58277ec4f72890b4caf3002ccb57e4e48cfc7f6465173460f7a29a"
+     "raw_sha256": "6e1ec9ab660bf10bfdfefb52c5e3033f5dcca2c625a34c4f4ff5b7b70d305433"
     },
     "APD": {
      "rows": 11781,
@@ -951,7 +951,7 @@
      "currency": "USD",
      "dividends": 173,
      "splits": 4,
-     "raw_sha256": "5efc8e0b3cd9b2947df1082f5a9dbdd41f55d97ea99aca15a87eb8dc11db36b8"
+     "raw_sha256": "8821851e34436efa4f45f60809cc3e22070bd2031f858faf4c647837260b66f8"
     },
     "AVGO": {
      "rows": 4365,
@@ -962,7 +962,7 @@
      "currency": "USD",
      "dividends": 64,
      "splits": 1,
-     "raw_sha256": "537b6bdd9f6e2addb6136e6f756509b3c649baed37d53d8a1fde0181a99063fd"
+     "raw_sha256": "2884f48f24a1354ce6647dbd31a8729ba583bd60777343f7908cbfe2cb8a5f41"
     },
     "AXP": {
      "rows": 13747,
@@ -973,7 +973,7 @@
      "currency": "USD",
      "dividends": 200,
      "splits": 6,
-     "raw_sha256": "3282c73500c332b5143909bbde4e43fbe1eed61475caa20b32a971c4feaed093"
+     "raw_sha256": "a92e215de42044c075322da3f3cec1e61d9cd519e3a754b5285a3158c30f1e8b"
     },
     "AZO": {
      "rows": 8990,
@@ -984,7 +984,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "af3a0c3626cf22a9b6dba2d8f90c560992ea056d330516d831f7a905a976db36"
+     "raw_sha256": "0b281c44c43cc8736ea5a695aefbb50b0933f438aa7bfa55e5f5d18ad44ade2e"
     },
     "BAC": {
      "rows": 13567,
@@ -995,7 +995,7 @@
      "currency": "USD",
      "dividends": 163,
      "splits": 3,
-     "raw_sha256": "c0f7b00867e0f05bf4b81849f69f2376c41a895b58fc7c0693b184694f9aa44a"
+     "raw_sha256": "5d6b05e62a68a482b0db516bd06688b361ef30bb48cb66ddd50efb969a179cf5"
     },
     "BDX": {
      "rows": 13567,
@@ -1006,7 +1006,7 @@
      "currency": "USD",
      "dividends": 177,
      "splits": 6,
-     "raw_sha256": "43118ca1aab64e6e6de115ac603c76ca15c163d733b54739c299c0b003aafe07"
+     "raw_sha256": "7b43f768a9fbe45db0c3d513167a01dd5250c5f7f82a968203eaf227b45b59f4"
     },
     "BIL": {
      "rows": 4917,
@@ -1017,7 +1017,7 @@
      "currency": "USD",
      "dividends": 130,
      "splits": 1,
-     "raw_sha256": "5cd6723d2fadb1fdc7fc618c585c3e6090e7ebd5ee1fb401a7ed3596f38f7c0e"
+     "raw_sha256": "0f255b310d72094fa3ae76e987ca77a44db78a2dad625ae3663c772fd007939a"
     },
     "BKLN": {
      "rows": 3969,
@@ -1028,7 +1028,7 @@
      "currency": "USD",
      "dividends": 188,
      "splits": 0,
-     "raw_sha256": "109850a532626511cbdd78486bf7230a5373838fe86b9457cb49dc55cf0fe738"
+     "raw_sha256": "af4d763a8c8dc853c87758ae93ef9f2d0999857f6255dbdc9bb041d2913751d0"
     },
     "BKNG": {
      "rows": 6969,
@@ -1039,7 +1039,7 @@
      "currency": "USD",
      "dividends": 12,
      "splits": 2,
-     "raw_sha256": "df925239b9fc18a3a3f052daf2c4315873aa180101ccd48afe4136fa92f47bb1"
+     "raw_sha256": "9860c10091dee0ceb699782d655bc3bd2186ec3e898c1eaec3747220081998f3"
     },
     "BLK": {
      "rows": 6841,
@@ -1050,7 +1050,7 @@
      "currency": "USD",
      "dividends": 94,
      "splits": 0,
-     "raw_sha256": "25a81ee73c0ce6aa9df01290b2b5218f27937b50f48eec9deb25996c5720ce9f"
+     "raw_sha256": "17c8e5c6bdeff1af2bcb961429f43d3b4bc8690dd5ac47bfc0b074d866328d97"
     },
     "BND": {
      "rows": 4952,
@@ -1061,7 +1061,7 @@
      "currency": "USD",
      "dividends": 234,
      "splits": 0,
-     "raw_sha256": "40381f26ed607ca8e471842e1915e2a06dce112c35d07af47634263933994095"
+     "raw_sha256": "a22d0129120fa1d7bbd6a722a65ba27ca98d0e53c10e512fe5e3322e7c01ee11"
     },
     "BNDX": {
      "rows": 3403,
@@ -1072,7 +1072,7 @@
      "currency": "USD",
      "dividends": 162,
      "splits": 0,
-     "raw_sha256": "32cdaaec9d26c6f7473efdb82c50f113ec977af04f86c6ade724c64b1a40ce54"
+     "raw_sha256": "342d80e3d04a29ecd845d26900c5bc0a73a5da657a0c727745e960f5510f9e29"
     },
     "BSX": {
      "rows": 8703,
@@ -1083,7 +1083,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "bd1ec845c9ec9ec2e677b398c1e5608f31f004996e1d9beaff81f7e0c9c9b8f6"
+     "raw_sha256": "642e06674e381ae751e93878e6af5ef4e45ad45a0b5e08f7cecbca7518d798a7"
     },
     "C": {
      "rows": 12590,
@@ -1094,7 +1094,7 @@
      "currency": "USD",
      "dividends": 152,
      "splits": 10,
-     "raw_sha256": "b10861e12f32665a91e6ddd06f4a2ec70b8a20e83e2e9d5d5b52fbc8670074a5"
+     "raw_sha256": "216291c3ce85386cf4a876104edee4fbcb662d5495a1f4d24c43e27b011c8046"
     },
     "CAT": {
      "rows": 14359,
@@ -1105,7 +1105,7 @@
      "currency": "USD",
      "dividends": 180,
      "splits": 4,
-     "raw_sha256": "d6e9d29f6cb76c1413a2b4c09e9f46395832c0d2233f3ddad0679c67f788d4af"
+     "raw_sha256": "9d67b647dfbdde81900a5742193e65434266d4214e4d9e6fbeecf2661553cd49"
     },
     "CB": {
      "rows": 8488,
@@ -1116,7 +1116,7 @@
      "currency": "USD",
      "dividends": 134,
      "splits": 1,
-     "raw_sha256": "6301f6fde7ad125e2dc10196c6ae2a7939a140672b1c3837f55b69b8a001d1b2"
+     "raw_sha256": "2b5c4c4629d990d88bc993fd086f84c41086f959b249f5024540e20034caccaa"
     },
     "CDNS": {
      "rows": 9953,
@@ -1127,7 +1127,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 3,
-     "raw_sha256": "4f112d9916f9d3e5b95858042d3b5fa3a11adc4c86dfcf6480693fa18a002535"
+     "raw_sha256": "a5efc2b6daf7f814a4c0d7ac5c9b458fea9a6170c60a8959aa6d2e2555ae447c"
     },
     "CI": {
      "rows": 11266,
@@ -1138,7 +1138,7 @@
      "currency": "USD",
      "dividends": 140,
      "splits": 2,
-     "raw_sha256": "7a8a7f83764919878bdc7365b7038aa78b7cbedc20293ae4feda8c22057f99c4"
+     "raw_sha256": "9aec033743973ed822891b81e01a6a450862832c12460031b567329ad0b0a815"
     },
     "CL": {
      "rows": 13518,
@@ -1149,7 +1149,7 @@
      "currency": "USD",
      "dividends": 214,
      "splits": 5,
-     "raw_sha256": "1ab1d0b1f63824e6a02c54ff8f5735b1784c6ab712ef6d0884daa3341bd8d70b"
+     "raw_sha256": "63f7be7ca589ef42dd111b74fb169e24fa6304225015c7043239725eb3f605b8"
     },
     "CMCSA": {
      "rows": 11781,
@@ -1160,7 +1160,7 @@
      "currency": "USD",
      "dividends": 122,
      "splits": 13,
-     "raw_sha256": "dd303a7e73cce170c981a0b7f04c7c91b4f4ef84156128f5131c416e1063af41"
+     "raw_sha256": "a5b1b44e2f87a208f6db4e18d751bf72625c212030eb94b37521d86659c27c7d"
     },
     "CME": {
      "rows": 6042,
@@ -1171,7 +1171,7 @@
      "currency": "USD",
      "dividends": 110,
      "splits": 1,
-     "raw_sha256": "6434cb5d89484867a11e532fc3ac63ad91457c3f47b8578d040983626aa45524"
+     "raw_sha256": "4e5536d24a224f283672364d3303498f77595f697db4ad96e4bdc74836ede0e0"
     },
     "CMG": {
      "rows": 5253,
@@ -1182,7 +1182,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 1,
-     "raw_sha256": "e553e79d7dea028df3d5fc4bcfe81f77b9b487c7052f0c06b1ac451afaac25f0"
+     "raw_sha256": "0f98008f7b161609af9211f8b49e7ffedf58fa7579abd1a2b72ab7b8c99123aa"
     },
     "CMI": {
      "rows": 13567,
@@ -1193,7 +1193,7 @@
      "currency": "USD",
      "dividends": 169,
      "splits": 3,
-     "raw_sha256": "3e2d729607a12f17b0cabc4b03475676e52f2f7dd12703a434b9c5702c650abd"
+     "raw_sha256": "b1e04b5611ff66f8038f849e336baa659f6758198bf62fdefb381251d530d12a"
     },
     "COP": {
      "rows": 11328,
@@ -1204,7 +1204,7 @@
      "currency": "USD",
      "dividends": 188,
      "splits": 3,
-     "raw_sha256": "c1c7c1b19775b11598ab409c26802eb47de6bb952694cb484faf882e16cfb3fe"
+     "raw_sha256": "09bb52930d3f57f100ca9beb4c89b61a661087b277b7a3b04c08ca4a8a00c5ab"
     },
     "COST": {
      "rows": 10186,
@@ -1215,7 +1215,7 @@
      "currency": "USD",
      "dividends": 97,
      "splits": 2,
-     "raw_sha256": "c4a1bc850577ffad623d15cb34cf7fc0768bf8dd771e8a7b92778c95401b9225"
+     "raw_sha256": "d9a94fec74ac82227a3ac6b7aaa8c86d8b0df27a14cc008a2eda389a1d7b1b98"
     },
     "CRM": {
      "rows": 5655,
@@ -1226,7 +1226,7 @@
      "currency": "USD",
      "dividends": 11,
      "splits": 1,
-     "raw_sha256": "413bbc3c53b28901da79a6c4c729f6d04d85cc41f21d4bf3c40e0ab06ed8f62c"
+     "raw_sha256": "5dfc97861b5c23c43e3c18775d5c223aa101672c5e06b031493b6ca5d2ec2c19"
     },
     "CRWD": {
      "rows": 1887,
@@ -1237,7 +1237,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 1,
-     "raw_sha256": "f62a5295a653b250a4dde6884e5c3ad04bc6b8d2b8095efe1e2fb27290335bed"
+     "raw_sha256": "52865819c149ed7592e2ac905383cda0bf7095ece4322a52b96be53a6fd8c858"
     },
     "CSCO": {
      "rows": 9272,
@@ -1248,7 +1248,7 @@
      "currency": "USD",
      "dividends": 63,
      "splits": 9,
-     "raw_sha256": "13528d4a8aa5fc194ae2ca59085d79093f68ed2ecc9e2523abb04f77abc86aea"
+     "raw_sha256": "082f1df7194d3436a989646103cd8f8bf072565f295cbaa2e51897524a481e36"
     },
     "CTAS": {
      "rows": 10914,
@@ -1259,7 +1259,7 @@
      "currency": "USD",
      "dividends": 59,
      "splits": 6,
-     "raw_sha256": "57578983538bad86ac5b32ed2cc5f82be49232ff374427b26d65960cbcb12fea"
+     "raw_sha256": "3f7b027a6bedd9d6f51fad387c018741687fc30e9329dfff9158d21a823fc0fd"
     },
     "CVX": {
      "rows": 14359,
@@ -1270,7 +1270,7 @@
      "currency": "USD",
      "dividends": 199,
      "splits": 4,
-     "raw_sha256": "4541263c3d45d2e7d853584853ba8c2ffcca3163b903f663fd2930039790335f"
+     "raw_sha256": "807e5a863cb16632a15a9dda1b818d1c029028e2fd625ea9409e7b1df3126eec"
     },
     "DDOG": {
      "rows": 1818,
@@ -1281,7 +1281,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "7585652eb18cafb7d4e46a6f5299e11776b2dc0206437bcfc73c63cc5b1fffaa"
+     "raw_sha256": "4728ad40bb7e4229df953aa53ed6d253a269405bfa0e150115db958966726726"
     },
     "DE": {
      "rows": 13747,
@@ -1292,7 +1292,7 @@
      "currency": "USD",
      "dividends": 217,
      "splits": 4,
-     "raw_sha256": "20edb667e7599042156987ccc85dfbd5696483917718652c8a9ef93e04acf66e"
+     "raw_sha256": "0e92b04bee23088012d509b53f23d84b6e8f692327ad2f9667181eaacf8a79ae"
     },
     "DELL": {
      "rows": 2595,
@@ -1303,7 +1303,7 @@
      "currency": "USD",
      "dividends": 19,
      "splits": 2,
-     "raw_sha256": "0b62c0cc8288131a09738b5cb8f51f25409091bf1953fa2d0758f66cf4208f8e"
+     "raw_sha256": "ff3f6a7ba29e5f346a11cd4ade36b1ac408a62880c04a28c4e11a151fe614d95"
     },
     "DG": {
      "rows": 4295,
@@ -1314,7 +1314,7 @@
      "currency": "USD",
      "dividends": 47,
      "splits": 0,
-     "raw_sha256": "ad7191f2fd769162d15546ff4f9e9e59162bae046c1c1cafda0a4ed123652893"
+     "raw_sha256": "157d9b31cb9b9f181e96626ae59a70d175c1dc9881e42bb1c7486c8946531e34"
     },
     "DGRO": {
      "rows": 3145,
@@ -1325,7 +1325,7 @@
      "currency": "USD",
      "dividends": 49,
      "splits": 0,
-     "raw_sha256": "9d4a3bfe588fa54ef32525a6ea947e09204a39edb4b01102ee747e05d78ad59e"
+     "raw_sha256": "60a3965d02812a39e0c9a286bdf7e79c81dbe957f954e61c0158ac28d2919f47"
     },
     "DHR": {
      "rows": 12087,
@@ -1336,7 +1336,7 @@
      "currency": "USD",
      "dividends": 136,
      "splits": 7,
-     "raw_sha256": "3cce13c5de5d2ca1df2c19255348b5127f80423b46657152e736b058774569df"
+     "raw_sha256": "5c9594732d4e1b4a26c5bb53a4f3bf3220d241525c106c099759af9021e01dd2"
     },
     "DIA": {
      "rows": 7270,
@@ -1347,7 +1347,7 @@
      "currency": "USD",
      "dividends": 342,
      "splits": 0,
-     "raw_sha256": "8e87af1745a070c7ef81e879dc38250a3f55e76a49b31da707cdd9b607b21bc3"
+     "raw_sha256": "ce783b4fbffc41705a5b59209dfb20151c5b9c9303d504b5af7cc066ec30aa41"
     },
     "DIS": {
      "rows": 14359,
@@ -1358,7 +1358,7 @@
      "currency": "USD",
      "dividends": 100,
      "splits": 6,
-     "raw_sha256": "366d987b422c0654b8cc90f70a4e279e0906651b9020316cf946dc2060f0b264"
+     "raw_sha256": "c41aeaef29236607873df52ac36edca0ad19edc0cb4d9c68d07de90fff40c2b0"
     },
     "DLTR": {
      "rows": 7996,
@@ -1369,7 +1369,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 6,
-     "raw_sha256": "45009d13d7fdce999198bbf8227221bf34ef15107b753f5cfe6169462834aa7e"
+     "raw_sha256": "3a124de3da420cdc424045b47cbfc69ad6e3eb194eae03733cc41174c082a00f"
     },
     "DTE": {
      "rows": 14359,
@@ -1380,7 +1380,7 @@
      "currency": "USD",
      "dividends": 228,
      "splits": 1,
-     "raw_sha256": "009f077beaacbafefaf2ff8cb91fccca21ca2ad4502c859944560eddb24172b0"
+     "raw_sha256": "567864a096a4fbadd5c6e4aa3051705712d61f4481eacacf074c809cb24f6b70"
     },
     "DUK": {
      "rows": 11781,
@@ -1391,7 +1391,7 @@
      "currency": "USD",
      "dividends": 175,
      "splits": 4,
-     "raw_sha256": "86eb164c8af54a5da2fca03d813665e4fbbed17829c7bf6c46358e8d220e6a73"
+     "raw_sha256": "50ce688c2f26ae1f2510c74c6b159f77a15696d13d1dc06b12421feed1e420d8"
     },
     "ECH": {
      "rows": 4795,
@@ -1402,7 +1402,7 @@
      "currency": "USD",
      "dividends": 43,
      "splits": 0,
-     "raw_sha256": "994d5641f03aff7cd751f3931c7343b70d4de5cf41c9008751c4af92b1fc30a7"
+     "raw_sha256": "7769bc5bbd67bd7c7f64c57b414984f0a7f2e7a6249f2681b4710c8b8f944de2"
     },
     "ED": {
      "rows": 14359,
@@ -1413,7 +1413,7 @@
      "currency": "USD",
      "dividends": 226,
      "splits": 2,
-     "raw_sha256": "565cb785904fdea41c9c23626d2c05fe2ee7baffa1be308dbe7b347abffbffae"
+     "raw_sha256": "78f1c218c5bcf48d92fbb9716bcca4bf482987d1f1c506265f32f83ee44bd099"
     },
     "EEM": {
      "rows": 5955,
@@ -1424,7 +1424,7 @@
      "currency": "USD",
      "dividends": 47,
      "splits": 2,
-     "raw_sha256": "aca924862af8d9736d1c6f0414335ca644ee9cdee88ed3d1450db028e3f64023"
+     "raw_sha256": "1b840d758188a98c5e6804cfe4810e33d6375b81024aa54e9dd3b6d8a2837381"
     },
     "EFA": {
      "rows": 6361,
@@ -1435,7 +1435,7 @@
      "currency": "USD",
      "dividends": 47,
      "splits": 1,
-     "raw_sha256": "2be03a68fce9365631479bbd465da59dcd260fe0112c8f067ab34d26ba6d5c8b"
+     "raw_sha256": "e759b360120bad642b24300943e50b43dc5169507c030b55b7a529010b4b814e"
     },
     "EMB": {
      "rows": 4775,
@@ -1446,7 +1446,7 @@
      "currency": "USD",
      "dividends": 228,
      "splits": 0,
-     "raw_sha256": "b917bc2119a35d5da69b96d9d7a500b3413aa17e00735b88ce571be7f418d4ad"
+     "raw_sha256": "7b4d5aabb6c61b16763820593de6047a408686436e9399037e83f02e93ba64e3"
     },
     "EMR": {
      "rows": 13747,
@@ -1457,7 +1457,7 @@
      "currency": "USD",
      "dividends": 218,
      "splits": 4,
-     "raw_sha256": "d049eadf20d993ee48667a1011ef1a8d638887dcf990d01614227d807650c0f0"
+     "raw_sha256": "c4e1ea767c3f0341e550da8663c61a622f4ffc2f242c3bff1118652ce55f429e"
     },
     "EOG": {
      "rows": 9366,
@@ -1468,7 +1468,7 @@
      "currency": "USD",
      "dividends": 155,
      "splits": 3,
-     "raw_sha256": "ec17c7904f2a82e80dcdd9156e5cb743c4ba0e965309f360090ccf49f1cb31df"
+     "raw_sha256": "cf56f09a353a65514bd6b0231d1470eb63210c06716c9f1647f231d7ba8e5b0f"
     },
     "EPU": {
      "rows": 4397,
@@ -1479,7 +1479,7 @@
      "currency": "USD",
      "dividends": 64,
      "splits": 0,
-     "raw_sha256": "c3663221b4c7de9e97410dc2d08407cec29dd05168014f84bb2bc4ed9ac66530"
+     "raw_sha256": "6981188cd7ec35e82891f25a62f40aa32a223d901ae8ffb77494424130dffa65"
     },
     "ETN": {
      "rows": 13747,
@@ -1490,7 +1490,7 @@
      "currency": "USD",
      "dividends": 217,
      "splits": 6,
-     "raw_sha256": "db9ec3fa0196ec3b6db898a5fca65ecdc2c2e9228076efa81fcb13abb9d00956"
+     "raw_sha256": "56388d144544f036ffc74e5a3f0eba0b5136e1331217faab6303ab619dc896ea"
     },
     "EWA": {
      "rows": 7735,
@@ -1501,7 +1501,7 @@
      "currency": "USD",
      "dividends": 57,
      "splits": 0,
-     "raw_sha256": "00f9f46c4f9eb9e8cd610c8e80fd70a6855606cc11aa4cf896ef5780a88674ff"
+     "raw_sha256": "73280ace5ceaa66edcd1585104fa0088b6817dae171e80f3aeac89dd35c466ce"
     },
     "EWC": {
      "rows": 7735,
@@ -1512,7 +1512,7 @@
      "currency": "USD",
      "dividends": 56,
      "splits": 0,
-     "raw_sha256": "3d1b091b151783d3d7921c972e22ac536473d10f06b35df5983908b65b182660"
+     "raw_sha256": "a7fa1842c916a4c7dd413b226cadc5b14cfbd30bf3dabf570c3d3b91a1a2ce89"
     },
     "EWG": {
      "rows": 7735,
@@ -1523,7 +1523,7 @@
      "currency": "USD",
      "dividends": 42,
      "splits": 0,
-     "raw_sha256": "2a55b024a5c91b36e333bd027a7820ef85194ab81a534448ec852d404353e89e"
+     "raw_sha256": "dd9d9edea01b066f73024e6584e7f1dcbf07657c5540026a6fae2fc3b130e1db"
     },
     "EWJ": {
      "rows": 7735,
@@ -1534,7 +1534,7 @@
      "currency": "USD",
      "dividends": 50,
      "splits": 1,
-     "raw_sha256": "66f1a7b9f21b3f79473aa1a6c09f7310a360ac4907b9edda9e86065e29979f82"
+     "raw_sha256": "8e2dc487e86125634d9881c5f63fa67844a3f0a3c2ae5f7d6efe8684ef17f48c"
     },
     "EWT": {
      "rows": 6657,
@@ -1545,7 +1545,7 @@
      "currency": "USD",
      "dividends": 24,
      "splits": 1,
-     "raw_sha256": "5e1b2c05e62a5a8e37be9b773feb9915bcea0fbe05c7f0c282dfe50697879e32"
+     "raw_sha256": "9e519899fb9ae8c870c085fefc56264ae73edfd3ca18de8c5c50b371989a9681"
     },
     "EWU": {
      "rows": 7735,
@@ -1556,7 +1556,7 @@
      "currency": "USD",
      "dividends": 56,
      "splits": 1,
-     "raw_sha256": "16711f213401443c7fab635b6ff2e947a066fbe079bc700a78be112a39ac1f1a"
+     "raw_sha256": "34c034f4a3f4801d986a251714658c04ee5aa67be806569d60ed78665e19e8ef"
     },
     "EWW": {
      "rows": 7735,
@@ -1567,7 +1567,7 @@
      "currency": "USD",
      "dividends": 58,
      "splits": 0,
-     "raw_sha256": "dd9561dbf2b7e1da44f92c2bae8bd5dbd845a3e321fd05ca639cb0cf91ecdd90"
+     "raw_sha256": "9b508c835b52a06918022d83fa342e9454a4808f37246ab66d4a4fdc9c618923"
     },
     "EWZ": {
      "rows": 6643,
@@ -1578,7 +1578,7 @@
      "currency": "USD",
      "dividends": 57,
      "splits": 0,
-     "raw_sha256": "3f2a2ccb023031cef329163b23b95d5cf1e2fdecc38fe980fbe2be00858cc813"
+     "raw_sha256": "50ab8d16bd3a59072d0a4cdeece70ac01d8213e5523a3efe9a0de793da421c2f"
     },
     "FAST": {
      "rows": 9903,
@@ -1589,7 +1589,7 @@
      "currency": "USD",
      "dividends": 97,
      "splits": 9,
-     "raw_sha256": "576bd01aabfccb89a4ae1bfebaee56d8c3071b2af3a601d65c6fb1e36b2add24"
+     "raw_sha256": "ef9f940f8a96d484ba7040697e69176f26529bd7444a7c97926bf4aa7dcd9c44"
     },
     "FCX": {
      "rows": 7910,
@@ -1600,7 +1600,7 @@
      "currency": "USD",
      "dividends": 102,
      "splits": 1,
-     "raw_sha256": "4661b620e0193b566f4ae042caed21750d6ee4bd9128c4b3e8ce31598a4ec164"
+     "raw_sha256": "f0f236f5d66470757e87df5ef6322e479ddffe08eb2e4616220d46e488696ba8"
     },
     "FDX": {
      "rows": 12269,
@@ -1611,7 +1611,7 @@
      "currency": "USD",
      "dividends": 98,
      "splits": 6,
-     "raw_sha256": "ab51fb5b8091d9a8c326d939892630115e2e919ece8d88a60f68671537181a82"
+     "raw_sha256": "c5b1f8dbd758a981b80719e15615bcf61f471b722331e8bc4c528795f8a7a73c"
     },
     "FTNT": {
      "rows": 4292,
@@ -1622,7 +1622,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "b71825cc6b479cf0b7c870aa9e4f0f20835516eb10a2f846657011fa0bbc84ac"
+     "raw_sha256": "5b6da870c1c9b9b611382c716a88ac731213b79826c493faa0f04dda3c74398c"
     },
     "FXI": {
      "rows": 5580,
@@ -1633,7 +1633,7 @@
      "currency": "USD",
      "dividends": 40,
      "splits": 1,
-     "raw_sha256": "8b78bfd55d883e57668a84466de06b05878262e07e32839f310fc8892d3704dc"
+     "raw_sha256": "5544b761afcec347b75dfd3202ea1f7f0640fa840cc2fe33a9ff6373c40eb743"
     },
     "GE": {
      "rows": 14359,
@@ -1644,7 +1644,7 @@
      "currency": "USD",
      "dividends": 228,
      "splits": 10,
-     "raw_sha256": "fb7ffedf35f506649c69a4791e12cd0879e6de540045c6cc44b7fe92a66af82c"
+     "raw_sha256": "b76a7efd7c86a88414eaef81dec833c81047b6abcfc7ce7f59be212da5f76750"
     },
     "GILD": {
      "rows": 8785,
@@ -1655,7 +1655,7 @@
      "currency": "USD",
      "dividends": 46,
      "splits": 5,
-     "raw_sha256": "ced659b7420fbb6774a0f42b894485f21f30f19eae38fb1156f93227969eb7dc"
+     "raw_sha256": "da4e114c2d29357db5d9508c23be530873f5fddff90ad5831a5c0b1eabe0dd16"
     },
     "GLD": {
      "rows": 5551,
@@ -1666,7 +1666,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "4a8b7f5ae677f8e6efc2d70a12116e94fbf254a30b80fa5e909356a7e2b42df6"
+     "raw_sha256": "f0db3cd0037ce607ff8ca8bcbaa013907274ba35a7c5899f06a58181d7b16deb"
     },
     "GOOGL": {
      "rows": 5615,
@@ -1677,7 +1677,7 @@
      "currency": "USD",
      "dividends": 11,
      "splits": 2,
-     "raw_sha256": "208ffca56d7039cd337fd1d12420a5b679ebf249a1f22f96898e8a5098da1d53"
+     "raw_sha256": "b4b097204ac7e2ab06c0db548531adf775b34ee1f64ecbcea6a03e52ff5f6ddf"
     },
     "GS": {
      "rows": 6946,
@@ -1688,7 +1688,7 @@
      "currency": "USD",
      "dividends": 111,
      "splits": 0,
-     "raw_sha256": "328f8f0fd20454a50ef5cc2bd7a62107538002fc93b9d9f3e58f6efd6350522b"
+     "raw_sha256": "40771c51db063f812f766ba16202693952938e98554e2ab0e31b253f7d4d1a8f"
     },
     "HCA": {
      "rows": 3964,
@@ -1699,7 +1699,7 @@
      "currency": "USD",
      "dividends": 37,
      "splits": 0,
-     "raw_sha256": "0e4bec306afde6551d33ae1bf48de0fc230ff19d4e9ddc0e198a0176625d80fa"
+     "raw_sha256": "93701ea2bae8032e543285e2a07a82804b9419523f9b92a5977bcbf9b6ea2061"
     },
     "HD": {
      "rows": 11398,
@@ -1710,7 +1710,7 @@
      "currency": "USD",
      "dividends": 158,
      "splits": 13,
-     "raw_sha256": "7d82e68a56cff5c9ffdb3d1bd0e839073356acd5ecdbb6dac20b79cd2c495fba"
+     "raw_sha256": "dfd00b73b7e1b20b8e7daafc183334e9e577b4152a42c30633656d485395c837"
     },
     "HON": {
      "rows": 14359,
@@ -1721,7 +1721,7 @@
      "currency": "USD",
      "dividends": 227,
      "splits": 8,
-     "raw_sha256": "1569047a08045e7592db5f81b66c8108a1fda72b0aeebfbac4ba08b59ad49224"
+     "raw_sha256": "6d6713bbe686a0004f3e5242299713687411d40b095972ccb8ff07808bb85f13"
     },
     "HPE": {
      "rows": 2804,
@@ -1732,7 +1732,7 @@
      "currency": "USD",
      "dividends": 45,
      "splits": 2,
-     "raw_sha256": "7e095db4f54b38867b3cc08a1f039a90a2b0f56e093210d564ef76a190e8bc74"
+     "raw_sha256": "e10264e060c9838a9f8e1c7f6fa0847b0a7cb55fe5b1fb15bc950e0b5b30cba7"
     },
     "HPQ": {
      "rows": 14359,
@@ -1743,7 +1743,7 @@
      "currency": "USD",
      "dividends": 214,
      "splits": 8,
-     "raw_sha256": "de9bfcb911dcc40735ffd0e4a323766ad91f7647b4a6d86a1b60b95000b99533"
+     "raw_sha256": "dc76301e9eabf664659d8102c8ccd408e13e02150fae85a4815c035ef96c8242"
     },
     "HUM": {
      "rows": 11328,
@@ -1754,7 +1754,7 @@
      "currency": "USD",
      "dividends": 107,
      "splits": 4,
-     "raw_sha256": "3658f2b53852c4f406850a8cd89b9e249ebc0d89685120d8f4202218326267f8"
+     "raw_sha256": "3447ec35fe599d751001d88a78f773dbe2dd996bd03ea999e9d7cb68e25bd459"
     },
     "HYG": {
      "rows": 4951,
@@ -1765,7 +1765,7 @@
      "currency": "USD",
      "dividends": 235,
      "splits": 0,
-     "raw_sha256": "f3126c8313049692e583460e743b3f45bbd4e566ace53b84943d1a2511a4ba22"
+     "raw_sha256": "c274984284279ac112c8a23d8f80c5ea67663b3767493e2fa357fa57a1251700"
     },
     "IAU": {
      "rows": 5503,
@@ -1776,7 +1776,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "3ce192b769bb13e61b692e5969c56371a1d2e550c2ed8190ad4861d047a8cb67"
+     "raw_sha256": "7c39edc636a74fca499f43132fb4c3ee453d5310e84489736309b3960622021f"
     },
     "IBB": {
      "rows": 6497,
@@ -1787,7 +1787,7 @@
      "currency": "USD",
      "dividends": 56,
      "splits": 1,
-     "raw_sha256": "01f7755a9a136ef4d4afafd79f0db4dff11bcfb980d79eba8ca4b1c3816f1e5a"
+     "raw_sha256": "7b5e97069adfee3906cf4b4648cd758c0fbaa7273ecf20a21711fd812073d49a"
     },
     "IBM": {
      "rows": 14359,
@@ -1798,7 +1798,7 @@
      "currency": "USD",
      "dividends": 227,
      "splits": 5,
-     "raw_sha256": "f23e7d3c3e763db799da6a389b820a8449f44c79339e9fcb157fcf624dfd1d1a"
+     "raw_sha256": "2d4b5d58de1beeedb9d2a02f732dc294d333cea9cc0226f1a69b14133aa04117"
     },
     "ICE": {
      "rows": 5300,
@@ -1809,7 +1809,7 @@
      "currency": "USD",
      "dividends": 52,
      "splits": 1,
-     "raw_sha256": "16029d6a4af7864849cfec6300fd8cf3fa740be989d219571b5a1ef801db105e"
+     "raw_sha256": "b03f8c0e7e7d2c06d35b13c4ec65e93c394ccc527398c4ac5a38fbc7ece2d5f2"
     },
     "IEF": {
      "rows": 6133,
@@ -1820,7 +1820,7 @@
      "currency": "USD",
      "dividends": 293,
      "splits": 0,
-     "raw_sha256": "7c85222f1dec000dc2eff2e39b45824beebb0481be46bd572340c2f21aff7556"
+     "raw_sha256": "ccd07bcc8d4d97fc419e59436dbaed0dd75bfdf1c6af4aa8e189928517875342"
     },
     "IEI": {
      "rows": 5012,
@@ -1831,7 +1831,7 @@
      "currency": "USD",
      "dividends": 238,
      "splits": 0,
-     "raw_sha256": "310afc1801583676ffdff457b7799f0722fbfa3324c515c3320bdda890843ae7"
+     "raw_sha256": "9701c831919527b662efed332169dee23eb6188e49d53a948597ce6b6c3cc34d"
     },
     "IGSB": {
      "rows": 5012,
@@ -1842,7 +1842,7 @@
      "currency": "USD",
      "dividends": 238,
      "splits": 1,
-     "raw_sha256": "f17187d0688ef83180d12d5958e4db4f1a063d37f370d2d5f46e8627796e9f60"
+     "raw_sha256": "a79abc723760a29c3df43ccc69b5d0cc754d43d5929b5ff82f2888b38b40c47f"
     },
     "IJH": {
      "rows": 6676,
@@ -1853,7 +1853,7 @@
      "currency": "USD",
      "dividends": 108,
      "splits": 2,
-     "raw_sha256": "d46ccab3007790a3c119b1db6a19b916dae6e3de93a880cedc1c75fde2e0cc06"
+     "raw_sha256": "70a04d92aab9d9dd1b71d86ed52187d5b033314740aeebd51f800fcf6a5e7c11"
     },
     "IJR": {
      "rows": 6676,
@@ -1864,7 +1864,7 @@
      "currency": "USD",
      "dividends": 106,
      "splits": 2,
-     "raw_sha256": "7d5e47b1edbe48cf5c30e8093ca50d93740b257236902f0dd2ce4cd086aaeb67"
+     "raw_sha256": "ebae18db0142ec191a924de5a448c674529f6c57beaf9954743fd5c6a43383c4"
     },
     "INDA": {
      "rows": 3736,
@@ -1875,7 +1875,7 @@
      "currency": "USD",
      "dividends": 22,
      "splits": 0,
-     "raw_sha256": "af9e4d72ba445a0dd988ef8738fffbda4dd27531a1c01c3a900e21807cfd3bfa"
+     "raw_sha256": "318bb779a9bdb92274236b382db6a447e5d6ed708d07c409356428b7cddd96cc"
     },
     "INTC": {
      "rows": 11781,
@@ -1886,7 +1886,7 @@
      "currency": "USD",
      "dividends": 128,
      "splits": 8,
-     "raw_sha256": "212c8dbb9c7da242a3cf7cc5ad5fbdc6baf14939d8ea02f7ab9b9eaf4fee2049"
+     "raw_sha256": "9801ecaeda157cf2cb8f9fb4a830c43185f8e13e7cd19583e125210ef20019fb"
     },
     "INTU": {
      "rows": 8497,
@@ -1897,7 +1897,7 @@
      "currency": "USD",
      "dividends": 61,
      "splits": 3,
-     "raw_sha256": "dc689bf2aec84a759664e97a1c5cfefc36055b3bf38e7478109157acb924688c"
+     "raw_sha256": "eb913a1336a7017b15885998797db8228b9cd38ae6c7d308e0b0e4e07b84e1d9"
     },
     "ISRG": {
      "rows": 6662,
@@ -1908,7 +1908,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 3,
-     "raw_sha256": "ff29c543cb2427c50264c7a6393df1e5d66a4c743c4a9324446035f27f0233b7"
+     "raw_sha256": "1c22960a6df1cd12b992ee449d028076ffd701d0ed6864f60b8e650c60819425"
     },
     "ITOT": {
      "rows": 5759,
@@ -1919,7 +1919,7 @@
      "currency": "USD",
      "dividends": 93,
      "splits": 2,
-     "raw_sha256": "7046feeae457ccb034ac4942b02a273c694c379d20d6e3884778b834d82789dc"
+     "raw_sha256": "72f9e06605616243e54a159623b82b9f8460ff9f16262bc774da4f0a8be64c11"
     },
     "ITW": {
      "rows": 13553,
@@ -1930,7 +1930,7 @@
      "currency": "USD",
      "dividends": 160,
      "splits": 5,
-     "raw_sha256": "e0678b6e060969ef7d028b1ab48a553dd3fa5f7f336637e571d898d872b429e9"
+     "raw_sha256": "847da6b66afe5a166e8dad238d68c0dff169abef2a4eb75d2a3f25d5fe7a7277"
     },
     "IWB": {
      "rows": 6681,
@@ -1941,7 +1941,7 @@
      "currency": "USD",
      "dividends": 108,
      "splits": 0,
-     "raw_sha256": "226a2a805a85fc4d4af01d64932af49985f29cb29f11f99cbc071a7e11ce8cf3"
+     "raw_sha256": "9147ae2f8d8c2f4fa2aa6a2d1839c8e651d3aff71d4166e5a66ec22175cbf844"
     },
     "IWD": {
      "rows": 6676,
@@ -1952,7 +1952,7 @@
      "currency": "USD",
      "dividends": 107,
      "splits": 0,
-     "raw_sha256": "93f5914dfb4b07cb53d8919301219f197b3801a0368e8fb8279cb44101cfc85a"
+     "raw_sha256": "f619d0f810850a49406376e33a73fe4d9a356260329936c2c37e2c05019761db"
     },
     "IWF": {
      "rows": 6676,
@@ -1963,7 +1963,7 @@
      "currency": "USD",
      "dividends": 108,
      "splits": 1,
-     "raw_sha256": "7a1344e93beacdb90b3fd0db46c69af403b50ea7ffebf4bb5298be5679761bd6"
+     "raw_sha256": "fe7258fe26561daa578b6adfe79d2bde3a33c14e40b29a348ea35f608ba5a969"
     },
     "IWM": {
      "rows": 6676,
@@ -1974,7 +1974,7 @@
      "currency": "USD",
      "dividends": 107,
      "splits": 1,
-     "raw_sha256": "779ce6a1b79c48cd54f3c59f1099bfc87c8fa47d9f5ec275d6c4b346e9c9f10c"
+     "raw_sha256": "5116197663a5ea3d10f69ff0c3cb79f31ef1b98e76c5f43cdcc9ee91bf72a03f"
     },
     "JNJ": {
      "rows": 14359,
@@ -1985,7 +1985,7 @@
      "currency": "USD",
      "dividends": 228,
      "splits": 6,
-     "raw_sha256": "862ae0a27d04a28e35ba94a4b890ee7a68c4c89751c1bec1c7b272fb003ec43b"
+     "raw_sha256": "7a85bcae8140c0568512b271362e993b4dcce3b8c16b8d180b24bf745ae8d7f3"
     },
     "JNK": {
      "rows": 4786,
@@ -1996,7 +1996,7 @@
      "currency": "USD",
      "dividends": 228,
      "splits": 1,
-     "raw_sha256": "e70bc8006a9dcfb440bc099fed371e6d413c30cdece498dc28f9a1fe5781281b"
+     "raw_sha256": "9b32feac1adc93bdf861570bac805c1fc1bf5747fb00b1114a0279bf3e3f93ce"
     },
     "JPM": {
      "rows": 11781,
@@ -2007,7 +2007,7 @@
      "currency": "USD",
      "dividends": 172,
      "splits": 4,
-     "raw_sha256": "c996bb200de287a32ad351a9fa586666e1d8bf03f8f79936fb6f89b0e41d2a20"
+     "raw_sha256": "bd9ddf56ce717b9bbbcf154e1d58a8edb4552e1036fcd98693e2c3ac4ae2e277"
     },
     "KLAC": {
      "rows": 11638,
@@ -2018,7 +2018,7 @@
      "currency": "USD",
      "dividends": 88,
      "splits": 6,
-     "raw_sha256": "a0feee3767b69a76c70f0ad5f22fbe66bb64d0a65059ebda3dbd6700ea36a1e7"
+     "raw_sha256": "b18521d48496793fcc7cc4293f840a0e46dd029bf7182ba03902061bc54003e4"
     },
     "KMB": {
      "rows": 11781,
@@ -2029,7 +2029,7 @@
      "currency": "USD",
      "dividends": 169,
      "splits": 5,
-     "raw_sha256": "fe2c276a0dcf1fcb0b8525e2eeefdac5ca2d7582f2aea8c4d9399afce8d5813f"
+     "raw_sha256": "439f43c3917acd71f8518f4553485a925d739f51094007ba01aeb1fd0c142742"
     },
     "KO": {
      "rows": 14359,
@@ -2040,7 +2040,7 @@
      "currency": "USD",
      "dividends": 228,
      "splits": 6,
-     "raw_sha256": "92b559ba20e05fb7a5f949f513fa6df0d04f817be8e1bfa8cc83683610efc388"
+     "raw_sha256": "aefa897b5e16c659ecd03a34c6f5d258e3f7ae893ea7f8f5d695f48b1380ff72"
     },
     "KRE": {
      "rows": 5151,
@@ -2051,7 +2051,7 @@
      "currency": "USD",
      "dividends": 80,
      "splits": 0,
-     "raw_sha256": "53afed5318e395bd65f5012f3bfd81e3c0e7c44ab4a0fd41752c2269d48e40bc"
+     "raw_sha256": "e875c99530e657ec6d95e5487861bf79292fea88ac4082f13ba32e03b398f2d7"
     },
     "KWEB": {
      "rows": 3362,
@@ -2062,7 +2062,7 @@
      "currency": "USD",
      "dividends": 14,
      "splits": 0,
-     "raw_sha256": "cc6d1eef346de3c8214be376eac5a0b99e7f284d521471e91c9656a5da354e62"
+     "raw_sha256": "bcfbcb500129ae43a6ae60b038b8fdf3a0c12d453d3e9f3d0cb231c0f6d0a1c3"
     },
     "LIN": {
      "rows": 8683,
@@ -2073,7 +2073,7 @@
      "currency": "USD",
      "dividends": 138,
      "splits": 1,
-     "raw_sha256": "460c8c6cb1742c98b13736c40b885a580962d75406b60f67088c54bf4c69c736"
+     "raw_sha256": "a59188a1e5e1a7b41e244424963f6aba2d95b2ce244dcd9d753e6d2dc87b3e66"
     },
     "LLY": {
      "rows": 13747,
@@ -2084,7 +2084,7 @@
      "currency": "USD",
      "dividends": 218,
      "splits": 4,
-     "raw_sha256": "6eedb2ad3199667df8e32c8f7963dc7bd8a3ad3c35e8e38cf291bc48a44faa8a"
+     "raw_sha256": "37968783b052214511bd9e699c683e6a4e51fef99e4fbdacee8b5514d019b2d7"
     },
     "LMT": {
      "rows": 14358,
@@ -2095,7 +2095,7 @@
      "currency": "USD",
      "dividends": 171,
      "splits": 3,
-     "raw_sha256": "147a688f2fed49dcde6ae13187199423f899a620f3e775beec0c56861c384e91"
+     "raw_sha256": "c8ed1f757034eb46f3ed04e87a6c9081ecc27f3cf06c2f3940f22d692105bc25"
     },
     "LOW": {
      "rows": 11781,
@@ -2106,7 +2106,7 @@
      "currency": "USD",
      "dividends": 166,
      "splits": 5,
-     "raw_sha256": "63c4f45b0983a370d888fd55c3d20c74ca0b82b55e8b9efa847c32088a9be71a"
+     "raw_sha256": "27f09f9dbb35f413bb058af19d8324d8a922f93f691d97ad715941427c28cf5e"
     },
     "LQD": {
      "rows": 6133,
@@ -2117,7 +2117,7 @@
      "currency": "USD",
      "dividends": 292,
      "splits": 0,
-     "raw_sha256": "55535f138656bcb7b0c8546ca5704866fb6e15790eb2531500c4bc88749685e6"
+     "raw_sha256": "4f0dffaf72df2d0c1c987d70ec151334d47edd41c78f33e94d74c0f0d2de10c0"
     },
     "LRCX": {
      "rows": 10735,
@@ -2128,7 +2128,7 @@
      "currency": "USD",
      "dividends": 51,
      "splits": 3,
-     "raw_sha256": "8912ee5af0004a1fe8e08f0e46396a871c5f9ccd89ec7afe7fabbd1ef3894507"
+     "raw_sha256": "c98f86279f2d3594cbf6233cd87e0805bca4863f8004f0584327e6ceea90da10"
     },
     "MA": {
      "rows": 5170,
@@ -2139,7 +2139,7 @@
      "currency": "USD",
      "dividends": 81,
      "splits": 1,
-     "raw_sha256": "5230a5231d223fa5d0582cf17e5ddc152c1eee18915e78aed9bcdead346552fa"
+     "raw_sha256": "7183adf0a73995a5f8bd3edc654b8405bb4f4cd28a30272aacbea94864805772"
     },
     "MCD": {
      "rows": 14359,
@@ -2150,7 +2150,7 @@
      "currency": "USD",
      "dividends": 179,
      "splits": 9,
-     "raw_sha256": "0c18b8da24ec5972973216dbf958f5e1100a1ff67fc068b30d1f12465988415f"
+     "raw_sha256": "2b7e51c110ecba622e78817632ccb1f2fa572e64434b072af2394bb1279b3270"
     },
     "MCHI": {
      "rows": 3949,
@@ -2161,7 +2161,7 @@
      "currency": "USD",
      "dividends": 31,
      "splits": 0,
-     "raw_sha256": "a12bd4a856d99b44272a0bc556acbfc69e8bf1232fb62be1b3478fb6d3858e88"
+     "raw_sha256": "1220d9c9da67db939f36fcc506d492c7265d4451a59be579a34e8f8381b06a0f"
     },
     "MCHP": {
      "rows": 8492,
@@ -2172,7 +2172,7 @@
      "currency": "USD",
      "dividends": 97,
      "splits": 8,
-     "raw_sha256": "adb5b89342d67cd4926f09973090d94dbfbccc7cc3d8e0c017ff7cefa1e2013d"
+     "raw_sha256": "d9fbd638d9943ce38466cbab0a87ea81c4b787cf71b5c299eb203b717a02147b"
     },
     "MCO": {
      "rows": 8083,
@@ -2183,7 +2183,7 @@
      "currency": "USD",
      "dividends": 105,
      "splits": 1,
-     "raw_sha256": "8b85b895f9ed358e0c76637227ae0b9dd1cd4302b89542a3e8220ca622462b36"
+     "raw_sha256": "2c9a747f815f65e02b4f76cc0f6cf1d79822fa391d8cb43637a4a88b80334672"
     },
     "MDLZ": {
      "rows": 6413,
@@ -2194,7 +2194,7 @@
      "currency": "USD",
      "dividends": 101,
      "splits": 0,
-     "raw_sha256": "9f43621936efa2078c1ab706357c76b29235d3be65dafa89131f56628802f17b"
+     "raw_sha256": "e3b3e6bf894eb579827dde4c40c663ef7f5da833c9ed7aa9cb932886fd78e7dc"
     },
     "MDT": {
      "rows": 13518,
@@ -2205,7 +2205,7 @@
      "currency": "USD",
      "dividends": 180,
      "splits": 7,
-     "raw_sha256": "0ccfaa0374e2be8684210a381a54df975903bf990f2937cbd3413398efd11931"
+     "raw_sha256": "449c3a6ce7a1759fb7a76918bb478f40659abf51206c04bedad0fedf2d8c5f6c"
     },
     "META": {
      "rows": 3663,
@@ -2216,7 +2216,7 @@
      "currency": "USD",
      "dividends": 11,
      "splits": 0,
-     "raw_sha256": "9e835a06abb244861b622244abb8ff8a68e24c6aa132847303ec31544b2f66de"
+     "raw_sha256": "11eec1d7da2d8e5ee0895e16a51e66ff0f3784885dd16912c4ef54caefd691ee"
     },
     "MPC": {
      "rows": 3890,
@@ -2227,7 +2227,7 @@
      "currency": "USD",
      "dividends": 62,
      "splits": 1,
-     "raw_sha256": "12ae2f4afc684ec4ac0ae8eaeecec5b4ec993bf4466b3787d80700ec7b54c974"
+     "raw_sha256": "c01dd5d763583c28a355ccea15d7deabfe81a91ebaf2f3965528437ea63f2f1f"
     },
     "MPWR": {
      "rows": 5550,
@@ -2238,7 +2238,7 @@
      "currency": "USD",
      "dividends": 51,
      "splits": 0,
-     "raw_sha256": "ac87e90c48c217c025fc5a5b4582522646a2d27cc75d484965da2b82e5b54f6b"
+     "raw_sha256": "768282bbab7dc5448aa46ce05e8aac0e7a730bf3466a4cd898bf153e4e6b7ae6"
     },
     "MRK": {
      "rows": 14359,
@@ -2249,7 +2249,7 @@
      "currency": "USD",
      "dividends": 225,
      "splits": 6,
-     "raw_sha256": "86fcaa89470786130e0d2dc0f1ffe0d3f4fe2fc0d6163a594c5fd94fa24141ee"
+     "raw_sha256": "e23d90bb47dbfdaf06183b926743b401c2b5f2f8ca28221baa433ecc5ddebe04"
     },
     "MRSH": {
      "rows": 13567,
@@ -2260,7 +2260,7 @@
      "currency": "USD",
      "dividends": 176,
      "splits": 4,
-     "raw_sha256": "a44cf8250310019175c3180d0ec7bdbea8701a7edfdc04a0a0c1b0b0ff1a3011"
+     "raw_sha256": "bb9b8c968bbe324ade31291567bb65ddf7f45ddeecdb92f48b41a7406844b221"
     },
     "MS": {
      "rows": 8510,
@@ -2271,7 +2271,7 @@
      "currency": "USD",
      "dividends": 136,
      "splits": 2,
-     "raw_sha256": "919da8281b451726e7340d6d29d2c875af9ec5b6bf55c506c83ef3deba6ea419"
+     "raw_sha256": "ffec2ef7d94c05af0b209b7c188210480e2cac796fe4900db4b1593707c5e54f"
     },
     "MSFT": {
      "rows": 10267,
@@ -2282,7 +2282,7 @@
      "currency": "USD",
      "dividends": 92,
      "splits": 9,
-     "raw_sha256": "fde0f5e39aef3a51a499b98abad32be72ee84f1c232bfa490e3be7b22ab20586"
+     "raw_sha256": "cbc8379a1665b7c3e5a1a7123a68cb5b1e42ca78ab073700b715a104e7b3739d"
     },
     "MTUM": {
      "rows": 3435,
@@ -2293,7 +2293,7 @@
      "currency": "USD",
      "dividends": 54,
      "splits": 1,
-     "raw_sha256": "8ae4783bdcb6bfb036d5d168772dc22c11a895dc556a278ff66d1ede15331ab5"
+     "raw_sha256": "8d9e07df044453749bf4da3e1e43696cc41792b4a61ee4ddbfe5a2a2a5f78f98"
     },
     "MU": {
      "rows": 10716,
@@ -2304,7 +2304,7 @@
      "currency": "USD",
      "dividends": 34,
      "splits": 3,
-     "raw_sha256": "bc17ca1719cc5735ea56993e4f1cd614170162201562a7c77c85ad5fa5af8250"
+     "raw_sha256": "8518b1ea695a5edbe017c96a62a7bdb86dc26a484b2b776ac87f45ca6b76758c"
     },
     "MUB": {
      "rows": 4846,
@@ -2315,7 +2315,7 @@
      "currency": "USD",
      "dividends": 229,
      "splits": 0,
-     "raw_sha256": "aad2bb4f1e9b96eb4bbfb54c739de1b3952b162cbf34bd4867501f2118e5f21b"
+     "raw_sha256": "ae5d3a2c9edf9e114fcc3f10646b8276343bf9de2187a6cd804280c43c3e39aa"
     },
     "NEE": {
      "rows": 13567,
@@ -2326,7 +2326,7 @@
      "currency": "USD",
      "dividends": 175,
      "splits": 3,
-     "raw_sha256": "93660e1fee9c92f8d47be58bbfa4a08e74260cc95f4f947032287915c6a15537"
+     "raw_sha256": "be15dd76a067f6f809e29a311d1430007d0427437efcda26b61f8527604110e5"
     },
     "NEM": {
      "rows": 11781,
@@ -2337,7 +2337,7 @@
      "currency": "USD",
      "dividends": 163,
      "splits": 3,
-     "raw_sha256": "fa93bd5c6df9e1c789ecd6e867dbe96c95b2f25809cba65cdecee54fd5795b97"
+     "raw_sha256": "6b447f34b42e519fc37adc864844006a8d3001a8f8de436cb943d0ce4ede9b60"
     },
     "NET": {
      "rows": 1822,
@@ -2348,7 +2348,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "457d37993a8b2891a59fa946279a5096c39c9ecb29ea4294b22c6f7c93f1e68a"
+     "raw_sha256": "af06bc1613def94bb84d87a3283cdb9157c4d84d9a1107c83ca508480c266750"
     },
     "NFLX": {
      "rows": 6179,
@@ -2359,7 +2359,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 3,
-     "raw_sha256": "f8c6bda275727c34ae55aab91e427a94c17053a4cbbdc9f0e124f45c3028dcd0"
+     "raw_sha256": "ac50b13f61d1efe329c0a2a3b5dac36863d3e6896119597ba2b38a2e5aba1627"
     },
     "NKE": {
      "rows": 11601,
@@ -2370,7 +2370,7 @@
      "currency": "USD",
      "dividends": 158,
      "splits": 6,
-     "raw_sha256": "233933ccdd5841c72227fb383941a0478a4b7e429754d1ac80d543d346661906"
+     "raw_sha256": "780a2464a5c336a9f0bbe92758b5a69aa4fb74892bc04dae5bfd14d6e452fc59"
     },
     "NOW": {
      "rows": 3634,
@@ -2381,7 +2381,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 1,
-     "raw_sha256": "f482f975c9132e58c8fc5e189054fd4f818bb8e7c17615a811b5e740a10ccdfe"
+     "raw_sha256": "37b7f0e9851a492fb646ee51ecca6d1561245558653e9511e35b52792b74dd23"
     },
     "NUE": {
      "rows": 11781,
@@ -2392,7 +2392,7 @@
      "currency": "USD",
      "dividends": 173,
      "splits": 6,
-     "raw_sha256": "848923f40910cdcdc6c3662a46c9210c56dfed662529a2423d173d292083242d"
+     "raw_sha256": "36fd0dc4c71e036d473bda8cad6f6308be1fc849a80f5b91909602814ad2988e"
     },
     "NVDA": {
      "rows": 7016,
@@ -2403,7 +2403,7 @@
      "currency": "USD",
      "dividends": 57,
      "splits": 6,
-     "raw_sha256": "23334933c2e07ee6280cf42584150f05940acd408535e8693291ab0f868c2822"
+     "raw_sha256": "fd9b51940800f506c803bbad075dedc1a04ff1bada8a1eb3b0fed00c7f998698"
     },
     "O": {
      "rows": 8092,
@@ -2414,7 +2414,7 @@
      "currency": "USD",
      "dividends": 385,
      "splits": 2,
-     "raw_sha256": "ca7b8ff4697ed3055bc0b7bdf9ca3c476d78b775f61e01e3b6f51ea0c22998bb"
+     "raw_sha256": "de420ccf8541ffb02b0541d0381394d78967bc33ba21e786dcab9f1e1f33cd15"
     },
     "ON": {
      "rows": 6694,
@@ -2425,7 +2425,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "02e7c35ef2a6b29c4d8bda436bba04dba39be5a4e972c2f8a926eb28db4bca7f"
+     "raw_sha256": "19fb15d18978d2010e9c596722efcf7d857796c85c458e8c5d18e0e064685d3f"
     },
     "ORCL": {
      "rows": 10268,
@@ -2436,7 +2436,7 @@
      "currency": "USD",
      "dividends": 70,
      "splits": 10,
-     "raw_sha256": "a59d63c27a4607ab1d6c4fea95f79fc87f075ac29f1ba131c6aaf41f149ced53"
+     "raw_sha256": "8a7bbef33f79e1b3912737e8e4eafff8198b99f621158f4d4be95358fd588b2f"
     },
     "ORLY": {
      "rows": 8468,
@@ -2447,7 +2447,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 4,
-     "raw_sha256": "0873c7cd6f910ee60571893ad8a930da9859841cdb3555b6438a4da321ea5eb8"
+     "raw_sha256": "03aa07251ebe7a19b8ae56f4134fe28e742e8c582e5f6e45869eab99dfc907ac"
     },
     "OXY": {
      "rows": 11328,
@@ -2458,7 +2458,7 @@
      "currency": "USD",
      "dividends": 179,
      "splits": 3,
-     "raw_sha256": "66e7f0265033cceccd625c465578e091671a21109b4b539a0cbcaa08bc32e3b2"
+     "raw_sha256": "0110cc8fd583432cf47af98a9d813937648bb6596d277f9ce85d4d1794ea90eb"
     },
     "PANW": {
      "rows": 3620,
@@ -2469,7 +2469,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "b4619d065aa0fb58c99fb30a9ea98ab67dd31143e5d59ad88e01494e42fc3fbd"
+     "raw_sha256": "3ef530096bdfc0bf9b0ac23df48f95d8da6bfda021c99dede71e739dae4b2c40"
     },
     "PCAR": {
      "rows": 11781,
@@ -2480,7 +2480,7 @@
      "currency": "USD",
      "dividends": 191,
      "splits": 9,
-     "raw_sha256": "e4fcdbd8f3e573dbbc067abc4b55c0aebf13b368a2c9eb8fc871780ba3839ec5"
+     "raw_sha256": "0d3c57b2cfe9bcf9937d212c5f295ad37c354ce44fd2d9f838907930837ae39c"
     },
     "PEP": {
      "rows": 13747,
@@ -2491,7 +2491,7 @@
      "currency": "USD",
      "dividends": 220,
      "splits": 4,
-     "raw_sha256": "397ce6e568f93e8985d7a0081748bedea8779cd56107e1f3cfab3211b2490538"
+     "raw_sha256": "c7fd12bdff9ebb12162029d60f1f3ccfbfc03faba470bd73e4ef8d13c3621806"
     },
     "PFE": {
      "rows": 13747,
@@ -2502,7 +2502,7 @@
      "currency": "USD",
      "dividends": 218,
      "splits": 6,
-     "raw_sha256": "8b00c3537fe20b46b05c865503f8e008d9c20376f5a62267a4f0fb04f5be5044"
+     "raw_sha256": "574dc607c30197e621ac32895857c6f74efc004651a5a20a9030fca7fd91ec2b"
     },
     "PG": {
      "rows": 14359,
@@ -2513,7 +2513,7 @@
      "currency": "USD",
      "dividends": 229,
      "splits": 6,
-     "raw_sha256": "ff6a90eb905aba78ea978c91efc357098774c7ea939cb7b7905cb09d8455d2af"
+     "raw_sha256": "89dcb9c5fb3f64ef719d34d95f8a008c7b14c586d7ef789f26e9d3fff0db8a06"
     },
     "PGR": {
      "rows": 11781,
@@ -2524,7 +2524,7 @@
      "currency": "USD",
      "dividends": 126,
      "splits": 8,
-     "raw_sha256": "9caddaa0058b3fc7fd84ce511cb62935f0ca2a32659967a3fe9476c8e86f6c9a"
+     "raw_sha256": "b4529eae0a4bfa31d199e1c7feee44899ec4c5ea46d2eca74686faaed756599e"
     },
     "PH": {
      "rows": 11781,
@@ -2535,7 +2535,7 @@
      "currency": "USD",
      "dividends": 165,
      "splits": 4,
-     "raw_sha256": "7c1a070b714844f6e6e784d9b1f7c541630c558f64d67eb8c5aa2a03d5c73572"
+     "raw_sha256": "5a0cf44aed0dec541e766c2276322c44d1639970982e1ee1d6dc0f2545f0e1ba"
     },
     "PLD": {
      "rows": 7308,
@@ -2546,7 +2546,7 @@
      "currency": "USD",
      "dividends": 115,
      "splits": 0,
-     "raw_sha256": "ed50a8e55cf27de1f7c22af21b139102fc77205e33e1427957de052870fc463b"
+     "raw_sha256": "e18501794fb8c15e5d4f38f50edbbdc4d73af5ed2f2f9b8af7f2e382028fe4e7"
     },
     "PNC": {
      "rows": 12874,
@@ -2557,7 +2557,7 @@
      "currency": "USD",
      "dividends": 160,
      "splits": 3,
-     "raw_sha256": "47d8f72c2a7a527a1e386809d99e6f741006d82ff7143423964abe5ecd8ce224"
+     "raw_sha256": "1c2d595d7c445ec531e59b9b4f769665903846368661495f9e3388665251f92f"
     },
     "PSX": {
      "rows": 3689,
@@ -2568,7 +2568,7 @@
      "currency": "USD",
      "dividends": 58,
      "splits": 0,
-     "raw_sha256": "af529c246e473a76bbb41183620ee038f9f40eb40bde786c6c223452c886ed10"
+     "raw_sha256": "3b051ae9e631a67448234c222f447e40cb912680df9851a71a30f4710437d808"
     },
     "QCOM": {
      "rows": 8811,
@@ -2579,7 +2579,7 @@
      "currency": "USD",
      "dividends": 97,
      "splits": 4,
-     "raw_sha256": "6d78fb53f21c9ae17178469d3c2938157974e7f62a2f6b1485e99428336d2da5"
+     "raw_sha256": "162d989c1f83eb42798c5f9843ced1fa2807a114b6404e599320ba359accc159"
     },
     "QQQ": {
      "rows": 6984,
@@ -2590,7 +2590,7 @@
      "currency": "USD",
      "dividends": 90,
      "splits": 1,
-     "raw_sha256": "380ba30921e2b93ca9f1917bb743f64dc286fe638cbe6eb7f14232d21f12d79a"
+     "raw_sha256": "065e8d0ce19c1182ba0b41a1ec53dba82532e7818f4fd3a7afadf8f35c87092a"
     },
     "QUAL": {
      "rows": 3372,
@@ -2601,7 +2601,7 @@
      "currency": "USD",
      "dividends": 52,
      "splits": 1,
-     "raw_sha256": "7e4fbf56bd9c64d9ec27e9bd3579c84a48681884c8a6d930a41ab2d904edb4a9"
+     "raw_sha256": "e6db4f4db9b8cd28e9be9c989854a22907be64f76d6eac52618bb9f1d6d0aa75"
     },
     "REGN": {
      "rows": 8990,
@@ -2612,7 +2612,7 @@
      "currency": "USD",
      "dividends": 8,
      "splits": 0,
-     "raw_sha256": "49dad12be84dcb8fde64494e7d145e07420767f3839934c2600c1b139ba0b04c"
+     "raw_sha256": "e9f50616069727352ed511f2c35a66465606832dd14b3ab84f0a6c173741387e"
     },
     "ROK": {
      "rows": 11328,
@@ -2623,7 +2623,7 @@
      "currency": "USD",
      "dividends": 181,
      "splits": 2,
-     "raw_sha256": "c64500c762392294aa9873351f51208d9bfaf13ecf54625fdfe00c1361b94072"
+     "raw_sha256": "05fb153a1a93d4988a6a80532f92ebfffc5ed023f7888012849565efeabe5fea"
     },
     "ROST": {
      "rows": 10416,
@@ -2634,7 +2634,7 @@
      "currency": "USD",
      "dividends": 129,
      "splits": 5,
-     "raw_sha256": "1364aec8dd16031f6fa9c1b63a1f0d1464784446b05f6ab86345d1ba8c1a2be1"
+     "raw_sha256": "f8df9eacf08e248f7a66dfc68a1c62e2b503a190d476296c222f50fc516174af"
     },
     "RSP": {
      "rows": 5943,
@@ -2645,7 +2645,7 @@
      "currency": "USD",
      "dividends": 93,
      "splits": 1,
-     "raw_sha256": "0e77d3729b9d15e67e081cb026b9f8e7b6094ddf69e2a02976b954017acad757"
+     "raw_sha256": "69298038576c41f86e892ad4de822f5cdf7638f94b3c7bb880e52e8f0bd81374"
     },
     "RTX": {
      "rows": 14359,
@@ -2656,7 +2656,7 @@
      "currency": "USD",
      "dividends": 227,
      "splits": 6,
-     "raw_sha256": "440c62adec0dbe77e5befe6535bfd970967d8ee80b0e174e366a58fc0f08b50e"
+     "raw_sha256": "d3120bcc2292ec546dec0789617b7a7527ca6a97a51251b07378ce2d153689f0"
     },
     "SBUX": {
      "rows": 8676,
@@ -2667,7 +2667,7 @@
      "currency": "USD",
      "dividends": 67,
      "splits": 6,
-     "raw_sha256": "e0eda9ca816866f8f5814eaa3d5806be632e89e1e8b16585a9977f8fb70d6eb7"
+     "raw_sha256": "d4f819a6310314dfddd155fbfc339bc6857555bd49a5b1d8ba007714188cbbd5"
     },
     "SCHB": {
      "rows": 4303,
@@ -2678,7 +2678,7 @@
      "currency": "USD",
      "dividends": 70,
      "splits": 2,
-     "raw_sha256": "f1ae94e3d01e97afb023ea3de7e27ac40b3d81c74e9c7c4afae953761b97ebb8"
+     "raw_sha256": "35d4260f1b765dc2076c6d09b9826d2baecaac19cfc0dc342496639afc9900a7"
     },
     "SCHD": {
      "rows": 3808,
@@ -2689,7 +2689,7 @@
      "currency": "USD",
      "dividends": 61,
      "splits": 1,
-     "raw_sha256": "79f9915670939edfd3d575d78c314d79b6cc73b852dfba46dddad4ac7f52b359"
+     "raw_sha256": "ea4b69cb76a3eb3fb8154bfdb5c06def1e01bbfb4d5d0fe9b2a2371a071b229c"
     },
     "SCHW": {
      "rows": 9881,
@@ -2700,7 +2700,7 @@
      "currency": "USD",
      "dividends": 151,
      "splits": 8,
-     "raw_sha256": "e445ca7ac1754900820e815dd07d9604204600bdbb5a035df5601a11f4652393"
+     "raw_sha256": "51eb5365e0990e2b1e5c3abc477404cd133da683405819a039d157858f667fbe"
     },
     "SCHX": {
      "rows": 4303,
@@ -2711,7 +2711,7 @@
      "currency": "USD",
      "dividends": 70,
      "splits": 2,
-     "raw_sha256": "99469f8636ffd1e5d86e81304ed67bf8289799504ae47a35a6a0bbe0aef9b7d6"
+     "raw_sha256": "bd467b01877c0ecdecd681dbe8aaf1bfe00bef06b0e165dcd7816dba243c6ba8"
     },
     "SGOV": {
      "rows": 1643,
@@ -2722,7 +2722,7 @@
      "currency": "USD",
      "dividends": 77,
      "splits": 0,
-     "raw_sha256": "5bc2feccafa80700f8c46ba5ea380eb339833f68156f687e466423bd50d05fd4"
+     "raw_sha256": "7f1fef18237a95604865674d893f08e9f89092ba1b226fdac73494dc77f20f36"
     },
     "SHV": {
      "rows": 5012,
@@ -2733,7 +2733,7 @@
      "currency": "USD",
      "dividends": 186,
      "splits": 0,
-     "raw_sha256": "f23be3da54ee5c2db8d671ba6c8ab21a60352f273a3de10623eca380c5968efd"
+     "raw_sha256": "9ef23aea348823f607b120b7478251a2fcd85258997c612936b91b8c5af44941"
     },
     "SHW": {
      "rows": 11781,
@@ -2744,7 +2744,7 @@
      "currency": "USD",
      "dividends": 166,
      "splits": 6,
-     "raw_sha256": "44c114efefd926c42241e49be799d307242ad8ae7a365f5cc765970892a8bfe4"
+     "raw_sha256": "0652bf434698ff99f6aca05010b3b883d6d494da0f28dcbe077b1e9ce505b857"
     },
     "SHY": {
      "rows": 6133,
@@ -2755,7 +2755,7 @@
      "currency": "USD",
      "dividends": 292,
      "splits": 0,
-     "raw_sha256": "95afdb6570adf5747d1b5b12e3f4e4fb5f56522640ef184d04455bd1627380ed"
+     "raw_sha256": "dfdb31a6ebf6e44c6a9fdac9e3b0c63a15e54dde569a2ef2cbf220e7f22eefa5"
     },
     "SLB": {
      "rows": 11328,
@@ -2766,7 +2766,7 @@
      "currency": "USD",
      "dividends": 181,
      "splits": 2,
-     "raw_sha256": "98d43f3b54eec847d656964e5c27acd18af0324adec3795be9df9084be0cfbd5"
+     "raw_sha256": "cef1f64d3cf4f45fa2e9630dcc7739834d3c890bf2e8045d2bfa93c84a59e32b"
     },
     "SLV": {
      "rows": 5189,
@@ -2777,7 +2777,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 1,
-     "raw_sha256": "e09e145a3058e00598667f4c7329824e54084477e35a950fc74a3155bf7b77fd"
+     "raw_sha256": "ccd663a83678537ca9cd9df20345dc74c97fdd2bea540fb3ad332e7e7c32ae8b"
     },
     "SMH": {
      "rows": 6671,
@@ -2788,7 +2788,7 @@
      "currency": "USD",
      "dividends": 14,
      "splits": 1,
-     "raw_sha256": "5fcbbe7b4116b6fdaa948e13b7dc135ad7926ffe743cc9847deec81de68f8d80"
+     "raw_sha256": "361946d151356350f7c20a09e66f2a83de51928cc158351ee0af1989d39a8d46"
     },
     "SNPS": {
      "rows": 8761,
@@ -2799,7 +2799,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "3e80cf83fb0d6b3a3dba08608063e437847541e4bb57ef6e8d310dc2c182d65b"
+     "raw_sha256": "6532e1010c98c346b4da506744f3c3e67b9523b5937007a6e7226c06fa117b1f"
     },
     "SO": {
      "rows": 11328,
@@ -2810,7 +2810,7 @@
      "currency": "USD",
      "dividends": 180,
      "splits": 2,
-     "raw_sha256": "1e896eec73bf06b7bd2a5f7353bce8e19a6b9666be291d7917fe8e66f74cf44c"
+     "raw_sha256": "95b90dfe3eaa99267020e9e8abcc89d98e3940840661c433f4205c36b88dc648"
     },
     "SOXX": {
      "rows": 6392,
@@ -2821,7 +2821,7 @@
      "currency": "USD",
      "dividends": 78,
      "splits": 2,
-     "raw_sha256": "ef1b0c82d7d77006c706e9b013b450dd829e798ec8b7182c06703097ee8ed0b6"
+     "raw_sha256": "a3b92db2038f2f3682708b754092f26095b8ab564d9ab208729469f825966650"
     },
     "SPDW": {
      "rows": 4940,
@@ -2832,7 +2832,7 @@
      "currency": "USD",
      "dividends": 36,
      "splits": 0,
-     "raw_sha256": "677a27c82409697dd3c647478af22f27b3a501ead602c51344a440ff945e7908"
+     "raw_sha256": "fcda5381ddda2f60c7f3862abc83667159f809538a1c185d7c4e83c11ad1fa1b"
     },
     "SPEM": {
      "rows": 4963,
@@ -2843,7 +2843,7 @@
      "currency": "USD",
      "dividends": 37,
      "splits": 1,
-     "raw_sha256": "0401cd95c38cde29950f7320ca6536aabaabe9eef8dd2fe037c903df597ccf87"
+     "raw_sha256": "1a4ebc8881f455cdbab854ade75795b977693fd4375fba68239ab24d191e42c0"
     },
     "SPGI": {
      "rows": 13567,
@@ -2854,7 +2854,7 @@
      "currency": "USD",
      "dividends": 169,
      "splits": 5,
-     "raw_sha256": "00aafb0b8466332d95dc5c891fd2df8cc0a48b820f1000eb883f81882ce9a600"
+     "raw_sha256": "56fe0dd6cb68244669017d025187b3b33ef0fa3edace625ddf3de9a06f48f58d"
     },
     "SPLV": {
      "rows": 3925,
@@ -2865,7 +2865,7 @@
      "currency": "USD",
      "dividends": 185,
      "splits": 0,
-     "raw_sha256": "e107b22a347a3c69e5897dcf456b5733bd977e24803873e8f5b1ae9fdf7088a3"
+     "raw_sha256": "abd4f64cd58731a7499a120e4e5391c39ca3701c450630fd4b10feeabdbf12e0"
     },
     "SPSM": {
      "rows": 3379,
@@ -2876,7 +2876,7 @@
      "currency": "USD",
      "dividends": 55,
      "splits": 1,
-     "raw_sha256": "787fb11d9a6fffba635d88e5f81f25195c02600149e81d0c74ad10f5f0d1e716"
+     "raw_sha256": "32648a566171ce24f2757200a848dff20eac6eb66b79155569d20b2e4830b9b3"
     },
     "SPTM": {
      "rows": 6582,
@@ -2887,7 +2887,7 @@
      "currency": "USD",
      "dividends": 104,
      "splits": 1,
-     "raw_sha256": "829c7a5bbad8878f02a9c4fdbd944a85ea8b0d14be8bde89096dfc392e934d3f"
+     "raw_sha256": "2e98ef26eb5cbd80e233762da4024e30217acfac4df6c3aa0aeccba6a3425765"
     },
     "SPY": {
      "rows": 8526,
@@ -2898,7 +2898,7 @@
      "currency": "USD",
      "dividends": 136,
      "splits": 0,
-     "raw_sha256": "75c129228a0ce2c5552f3993808b31b210c5d431c8a1992116611375f5445cc7"
+     "raw_sha256": "fac8d8de8ac5ee84cc5228cde991a6c04a3763f59a0faf209c83bc9b90337f69"
     },
     "SYK": {
      "rows": 11781,
@@ -2909,7 +2909,7 @@
      "currency": "USD",
      "dividends": 87,
      "splits": 9,
-     "raw_sha256": "01d23cf191fd46160f025cbff1c7abf652dff38de2aed0e9584af8960dbba8b3"
+     "raw_sha256": "1c8610741e88ad1360e445c20f44468915cf47c379da5149cfcaa162737f824e"
     },
     "TEAM": {
      "rows": 2768,
@@ -2920,7 +2920,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "8d43d4c81d3904c1524e18f77c8596d6c7741f548a4746903bff0fdfee343281"
+     "raw_sha256": "db5fe136c9146ca6771580aacb456bb66f4a30c255f10aac7b609f64afee4c74"
     },
     "TFC": {
      "rows": 11780,
@@ -2931,7 +2931,7 @@
      "currency": "USD",
      "dividends": 157,
      "splits": 5,
-     "raw_sha256": "e35dad32162f43f7f0990221c87511fad7c16b7932292fc416281957080d6003"
+     "raw_sha256": "3367e36c72b4e92281423ff7de8fdd600499c4d987482867629b2e52b57863bf"
     },
     "TGT": {
      "rows": 13567,
@@ -2942,7 +2942,7 @@
      "currency": "USD",
      "dividends": 175,
      "splits": 5,
-     "raw_sha256": "c807655b6cab5bff687435980caa7eb7fd6a9764b57de92648dae4f5d9b4f02f"
+     "raw_sha256": "6774bf4ccfa2369ec5eb9bf7b4d3d9697678315ddad4d4ce41e7bc75f3796299"
     },
     "TIP": {
      "rows": 5791,
@@ -2953,7 +2953,7 @@
      "currency": "USD",
      "dividends": 204,
      "splits": 0,
-     "raw_sha256": "1e0c8d48e163b8130a16da45fc90b0d83a7e00c4ff8557645fa27abf1b0cd2df"
+     "raw_sha256": "da4e313b280183901bfd1c57be80c64d54d7f6c3323103d520fe7287194c253e"
     },
     "TJX": {
      "rows": 9941,
@@ -2964,7 +2964,7 @@
      "currency": "USD",
      "dividends": 158,
      "splits": 5,
-     "raw_sha256": "c20a38ed0dd5d01bea63bbe72579c0dee0607ab4984217996d01069adab1cdb6"
+     "raw_sha256": "b34aeff009a6cde4005a20b71ecf61d480dbdbe2146f7c37e7e68ecbe72b48fb"
     },
     "TLT": {
      "rows": 6133,
@@ -2975,7 +2975,7 @@
      "currency": "USD",
      "dividends": 291,
      "splits": 0,
-     "raw_sha256": "a96376279ac7f98d3f23f5a60fe7fb3f106014225ed3a5888346a7e205ed0f0b"
+     "raw_sha256": "f160db33c867569a2fecc0b1c793d0b130a79642583cd7ed974020f81122941f"
     },
     "TMO": {
      "rows": 11781,
@@ -2986,7 +2986,7 @@
      "currency": "USD",
      "dividends": 63,
      "splits": 6,
-     "raw_sha256": "3539b9703b41292cf97310f15392a7a8556fbeae01edad0ab23ebe2d5a26d3e7"
+     "raw_sha256": "74dde92efe13832492a82d723e63613ed0d9dc041beeb607cfe1d63d0dea77d3"
     },
     "TMUS": {
      "rows": 4945,
@@ -2997,7 +2997,7 @@
      "currency": "USD",
      "dividends": 14,
      "splits": 1,
-     "raw_sha256": "5e130cb7b5fe500f269d957ce92b6cee6e7bfccc2641e563f12f7760d7337e04"
+     "raw_sha256": "7b32d4227a4ef6aa8302ef5f5b6ba5a35dff59b8ee1dba52904a1632ca4f4d0d"
     },
     "TRV": {
      "rows": 12874,
@@ -3008,7 +3008,7 @@
      "currency": "USD",
      "dividends": 159,
      "splits": 2,
-     "raw_sha256": "c095f5a87cee8c60c0140841bdd6e98defc1ca9259e9994f69ad53baf0d492b0"
+     "raw_sha256": "5b8f414fdd67ec3278106ae0c4502b560362902a21bd39b7ab9beae8d2e0047b"
     },
     "TSLA": {
      "rows": 4140,
@@ -3019,7 +3019,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "d0cabb4a6dbf07aa86b925c78f01b7dd4c7052a41c7e18f4a96965590e795315"
+     "raw_sha256": "a54be69ed176b2916ea516cf0f054efce91bc8142b8acdbc1028ea7fdded9503"
     },
     "TXN": {
      "rows": 13747,
@@ -3030,7 +3030,7 @@
      "currency": "USD",
      "dividends": 218,
      "splits": 6,
-     "raw_sha256": "820817d95163a12e4a55278ffe7137b7d5be8bdc9f5d2c93a7a92f6ef3215281"
+     "raw_sha256": "4ca278eb0da30093ef1f7b42b853fdb475e4e952ae0ca8a583d7bab85614e0a1"
     },
     "UBER": {
      "rows": 1909,
@@ -3041,7 +3041,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "6bd4c5175cfe7aa71aee0638c1a5c803d89931061d09a62e2817a3ef1d8d9555"
+     "raw_sha256": "742fe4bb489b14d58915693aa3f693f920a0d06c80393cd3569209fae13c1ca8"
     },
     "UNH": {
      "rows": 10620,
@@ -3052,7 +3052,7 @@
      "currency": "USD",
      "dividends": 88,
      "splits": 5,
-     "raw_sha256": "5154f21087c79422e36e0f87111f981a49b4350447b57d0338b45dfc8f723da4"
+     "raw_sha256": "551d67ea616d7a9901788329748ab7df5386a3e39fb287c00e94a84d38e08f1f"
     },
     "UNP": {
      "rows": 11833,
@@ -3063,7 +3063,7 @@
      "currency": "USD",
      "dividends": 188,
      "splits": 5,
-     "raw_sha256": "57d4455b07c3abc9563c3ba571c21101515f56b69d13cf8bc073fd5b42908864"
+     "raw_sha256": "57d8cb4a2eb50873fbdc1a89761e06c4a1995eaaa19ed1a5056a2a768fe5b9fd"
     },
     "UPS": {
      "rows": 6813,
@@ -3074,7 +3074,7 @@
      "currency": "USD",
      "dividends": 109,
      "splits": 0,
-     "raw_sha256": "8fe40d6253233a4eca6ee615e21d1741d7f12033f544c195c71e48f65e7ff9f9"
+     "raw_sha256": "e2f0d27b595c24b86f4461b92688f7e175692b7e5e645f6b8ae6c5bca19bc74a"
     },
     "URTH": {
      "rows": 3751,
@@ -3085,7 +3085,7 @@
      "currency": "USD",
      "dividends": 31,
      "splits": 0,
-     "raw_sha256": "1878645d4e7c4d757c2e9ba178fd7e60505e7d0a021219528cc73c141954a7cc"
+     "raw_sha256": "1a00e02d570602cb1ce93a26dc8ab7df3afe07a6587cf2eed419b3c9ff14563b"
     },
     "USB": {
      "rows": 13517,
@@ -3096,7 +3096,7 @@
      "currency": "USD",
      "dividends": 151,
      "splits": 5,
-     "raw_sha256": "d01752b87727003479523f1f2b175e5157f9449fa816e7dbb45a5a47139e492d"
+     "raw_sha256": "87aa07ff57385f67d50664ab22af760ee6eef320c5c98b639d779c4cf102831a"
     },
     "USMV": {
      "rows": 3808,
@@ -3107,7 +3107,7 @@
      "currency": "USD",
      "dividends": 62,
      "splits": 0,
-     "raw_sha256": "fc6dc76af570ac1a83785ae5526771f2d15fd2bb8aa6de702c5cea40dffc23fa"
+     "raw_sha256": "1354b6a02c9ab8c52512dbb4e23469ea01bcb97e556f7f85bcdf9408b9f66a2b"
     },
     "V": {
      "rows": 4714,
@@ -3118,7 +3118,7 @@
      "currency": "USD",
      "dividends": 74,
      "splits": 1,
-     "raw_sha256": "86fc8b44530be24b865b9de25cb3143efd8382e855e050d84082dd3bb7287358"
+     "raw_sha256": "8079aed33724a3bebe4a2e7940bbb5a8bd47a0e2782cd2d01614e99b7b5f407e"
     },
     "VB": {
      "rows": 5754,
@@ -3129,7 +3129,7 @@
      "currency": "USD",
      "dividends": 68,
      "splits": 0,
-     "raw_sha256": "0467ed8895d83eb64139a831ce986835ae4b4b5ed03a127e327b1a5b7f6fa8b6"
+     "raw_sha256": "5960f8a3c0b884e3766319e7592b51923761a4b6552514b34ea15695cd3e031e"
     },
     "VBK": {
      "rows": 5754,
@@ -3140,7 +3140,7 @@
      "currency": "USD",
      "dividends": 64,
      "splits": 0,
-     "raw_sha256": "348856cc54ded689e0c3931a7dcfc5310f2e40a452d0866bb0c1893c15a28bcd"
+     "raw_sha256": "a29189706e77889c538cfa71c1372b8352f788c49dba1f372113e5f07ec21a83"
     },
     "VBR": {
      "rows": 5754,
@@ -3151,7 +3151,7 @@
      "currency": "USD",
      "dividends": 67,
      "splits": 0,
-     "raw_sha256": "0861c2e94f6cee0259ec07000d3a60deba20e7796bdb7ac632ca704fd9ffe349"
+     "raw_sha256": "696f39acc2704a7d446e9ac56ffca1d1036df0562cfeb689c5a75749cc3c47de"
     },
     "VCIT": {
      "rows": 4289,
@@ -3162,7 +3162,7 @@
      "currency": "USD",
      "dividends": 203,
      "splits": 0,
-     "raw_sha256": "6bf9e5b165aaccec8db6a06927953bc3b00d74ebe8e0ddf9e7e94f38c4b388cc"
+     "raw_sha256": "1d8d0f6580c70be387572484f1c6b7dfbb66502e47ccd314be3d9128a64b49e5"
     },
     "VCSH": {
      "rows": 4289,
@@ -3173,7 +3173,7 @@
      "currency": "USD",
      "dividends": 203,
      "splits": 0,
-     "raw_sha256": "a1739c892fcf18fb9f115d96e3d8a7482d38f743017c51f0eceec3d5cef5b7d7"
+     "raw_sha256": "0f08f87671b0fabaebf9797676e72e2bdc7bebdd840237e893dec64fbcccbe39"
     },
     "VEA": {
      "rows": 4877,
@@ -3184,7 +3184,7 @@
      "currency": "USD",
      "dividends": 67,
      "splits": 0,
-     "raw_sha256": "7119194af08cffb2498ada491895ca9dc3460e8b5bafd69e5913d1e7d843e977"
+     "raw_sha256": "f9c875d8be4dc61e8966f205bfc1119d7444cf5d3e9a177e73db1e56ae8ca98f"
     },
     "VGIT": {
      "rows": 4289,
@@ -3195,7 +3195,7 @@
      "currency": "USD",
      "dividends": 203,
      "splits": 0,
-     "raw_sha256": "b444174a4f12ef8b9043d9deccb4b7b324408fdccd171d593a955843a00199d7"
+     "raw_sha256": "733e61114eb34404bda3d031543d445ca11fd11ad0af438e8c23b659c3f8a414"
     },
     "VGLT": {
      "rows": 4262,
@@ -3206,7 +3206,7 @@
      "currency": "USD",
      "dividends": 203,
      "splits": 0,
-     "raw_sha256": "12638fc68372f52e5a74158dcc561daa2f7cb479e3cf6f5cd8be305b233cd20b"
+     "raw_sha256": "dafe6e67b94d693f14fbeb13262d280db5746fb2e177b05be367be361bd8af2c"
     },
     "VGSH": {
      "rows": 4289,
@@ -3217,7 +3217,7 @@
      "currency": "USD",
      "dividends": 203,
      "splits": 0,
-     "raw_sha256": "0227dbfe79685cddd3aa8fa1b15187f9fd168250f0264b8c5db4095974e6d37a"
+     "raw_sha256": "2e5712fa349603dbbef9844c3313e6b255eb3e939865a66c009d41f9eef0dc83"
     },
     "VIG": {
      "rows": 5187,
@@ -3228,7 +3228,7 @@
      "currency": "USD",
      "dividends": 82,
      "splits": 0,
-     "raw_sha256": "9f8b02a254287867485e19972813da08bb97159d1b80759285e2e97499f848cf"
+     "raw_sha256": "642801464bb55bdaad8903fed7549832253db1398264237282e7aae56484e304"
     },
     "VLO": {
      "rows": 11327,
@@ -3239,7 +3239,7 @@
      "currency": "USD",
      "dividends": 163,
      "splits": 3,
-     "raw_sha256": "66de628a149990f97049151511eaadf57f2220397ff95093ba68031dd41d7c95"
+     "raw_sha256": "8f59450f380059ba0bb4f7030197450812fb817d36078f167298321f6096fa65"
     },
     "VNQ": {
      "rows": 5587,
@@ -3250,7 +3250,7 @@
      "currency": "USD",
      "dividends": 88,
      "splits": 0,
-     "raw_sha256": "4c01416abee4fc805af02a30c3117fde8c6df5ae812ccc9772613be879d56830"
+     "raw_sha256": "5bba18c7192dbc19dbeda6077254f119574c2d5c91966b8997a0e5b464dcdb5f"
     },
     "VO": {
      "rows": 5754,
@@ -3261,7 +3261,7 @@
      "currency": "USD",
      "dividends": 65,
      "splits": 1,
-     "raw_sha256": "50a341c39677bbd054a878727c988540e3f5359b9b6899b31a9bf829e105cb9f"
+     "raw_sha256": "11f70c99d8dbcc0a8ec857201a0ff71c289a452139b2165a4afd15c6e68f4cfe"
     },
     "VOE": {
      "rows": 5106,
@@ -3272,7 +3272,7 @@
      "currency": "USD",
      "dividends": 63,
      "splits": 0,
-     "raw_sha256": "69c8b60f21b1d2a0f018509751657b1093199d53eaea1ee8bf87b6e2ff397870"
+     "raw_sha256": "5f1d01bc2f32f503017728aa4f0a91e43b669b0aee7c94214c0c0b745e358492"
     },
     "VOT": {
      "rows": 5106,
@@ -3283,7 +3283,7 @@
      "currency": "USD",
      "dividends": 62,
      "splits": 0,
-     "raw_sha256": "00c84548255499d57b58a4f3f3053f7975619df24b1e4daedea235f0ca82a06b"
+     "raw_sha256": "3a3891cf2d2803696ea521a038c5ce102f42cd5f345a6e9651072245f773a3d7"
     },
     "VRTX": {
      "rows": 8911,
@@ -3294,7 +3294,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 1,
-     "raw_sha256": "a86b82803d3e61fa35a372861bcff04989b2ed1e33cdd9a0bc5cfebee7857ef5"
+     "raw_sha256": "d0f59a65d598aa36c1987db56dc0d06744c2385f24cd4f4e89f6cb0dec180c90"
     },
     "VT": {
      "rows": 4645,
@@ -3305,7 +3305,7 @@
      "currency": "USD",
      "dividends": 61,
      "splits": 0,
-     "raw_sha256": "0c5077956a9b1e4c420093b7668faeefafa5c0c4e64abbcf760cd7e20283c8c5"
+     "raw_sha256": "b5672461ea811172c6ba20f6e38f149285d66f326ef83f5a9d7e2b999a09265e"
     },
     "VTI": {
      "rows": 6411,
@@ -3316,7 +3316,7 @@
      "currency": "USD",
      "dividends": 102,
      "splits": 1,
-     "raw_sha256": "864dca620bab1caec16960fb1a680eecbb4cf6661658f52d7802b74287b9d4d7"
+     "raw_sha256": "96e61bba71af5f2ba7083c3e1f5591f1829bb66c2c3bd7d7d4d2c2b0e0c95db6"
     },
     "VTV": {
      "rows": 5754,
@@ -3327,7 +3327,7 @@
      "currency": "USD",
      "dividends": 91,
      "splits": 0,
-     "raw_sha256": "6300e6ea7b70c944955cf019753a5c74e4eafd1fccd517af8e1f4dc7a41a164b"
+     "raw_sha256": "bba06dd9aa1afc434542e348143aa2a77675904bcb8d81c264554cbc612ef591"
     },
     "VUG": {
      "rows": 5754,
@@ -3338,7 +3338,7 @@
      "currency": "USD",
      "dividends": 91,
      "splits": 1,
-     "raw_sha256": "4a85f6395fd22cb702770128c18f27b86357a39f2e62d6d239127f04537c7f08"
+     "raw_sha256": "79cf49ede062fa1a1c23dbb3ab73646ab56a08f1310d3452c0cc76fab76785ae"
     },
     "VV": {
      "rows": 5754,
@@ -3349,7 +3349,7 @@
      "currency": "USD",
      "dividends": 91,
      "splits": 0,
-     "raw_sha256": "f9bd4c47a2ce90c9b4cfe36490c39ab0679f40ab688c7aad6cb6bde3d47d0b90"
+     "raw_sha256": "45491831e8b9f576fc99c55075ccbcf1a1886f969f09a57290f770e203d6bf70"
     },
     "VWO": {
      "rows": 5475,
@@ -3360,7 +3360,7 @@
      "currency": "USD",
      "dividends": 63,
      "splits": 1,
-     "raw_sha256": "f62d5c515be97401ed7d750da57363c6a38116f1423c224ee835deb2e7651227"
+     "raw_sha256": "576cfd0b3a227a5819f1e92c5602679582536bfba6f233cdf601a1580ca23c2c"
     },
     "VXUS": {
      "rows": 3992,
@@ -3371,7 +3371,7 @@
      "currency": "USD",
      "dividends": 58,
      "splits": 0,
-     "raw_sha256": "13a4337d1a440268915e3b309c017a69aea0bbbd507f7c23f84208ab53484189"
+     "raw_sha256": "42d5c462535e3a9a25dc23005debbd48f61619d72954c18c2ccc193b1d08a89a"
     },
     "VZ": {
      "rows": 10849,
@@ -3382,7 +3382,7 @@
      "currency": "USD",
      "dividends": 170,
      "splits": 6,
-     "raw_sha256": "6c7b590f1263958ff6be469d7ae38cfc60db67f1dc6d77695b38bc276409a656"
+     "raw_sha256": "6216596ed201c45192981b282d9b4f1fbf9cd80ef7ee6001ecf366d6ff40a582"
     },
     "WDAY": {
      "rows": 3561,
@@ -3393,7 +3393,7 @@
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "eba4097ee07b5165b8d57ad71db08451e7a7ca4a5a5e61d3385277e51276a076"
+     "raw_sha256": "e3837a733016e32c4034e9978eb4edfe85b3f1f6c2e36722b575daf21dc4dd02"
     },
     "WEC": {
      "rows": 11781,
@@ -3404,7 +3404,7 @@
      "currency": "USD",
      "dividends": 162,
      "splits": 4,
-     "raw_sha256": "e826e12618629891d3d6282bdb77b49f8c957ced2871d4a7440c9e47f67aa783"
+     "raw_sha256": "992417f787cfafe593ba9988e8f0f4dad3b102acb6e90642389a94f3dfe380b7"
     },
     "WFC": {
      "rows": 13747,
@@ -3415,7 +3415,7 @@
      "currency": "USD",
      "dividends": 220,
      "splits": 6,
-     "raw_sha256": "99ceeb33bd53aba042d3ef5e9b6fa1388147ebb7e9b44b081b4bd35c2f448a63"
+     "raw_sha256": "cf866cc5babd17084e7b05de614ff626d630ad11048e35e1ef79c4f4aee6caa8"
     },
     "WM": {
      "rows": 9691,
@@ -3426,7 +3426,7 @@
      "currency": "USD",
      "dividends": 99,
      "splits": 0,
-     "raw_sha256": "be7607a576d6562bc3cbf7b5fbeb80ccdd65cae75b75b633a66b758b41bd274d"
+     "raw_sha256": "89e427a909302645b76dccf9bb166280fa6e551b94af163382189ad5f12e7e78"
     },
     "WMT": {
      "rows": 13687,
@@ -3437,7 +3437,7 @@
      "currency": "USD",
      "dividends": 210,
      "splits": 10,
-     "raw_sha256": "62e1854b14a7707953aa46a26b9b4b0521cbf20b77db4eca8ec72184682d92cf"
+     "raw_sha256": "f626746a1bab2cd1c3072f753c5dcfb5c87431626f596c90fbc8c4ae992067dd"
     },
     "XBI": {
      "rows": 5246,
@@ -3448,7 +3448,7 @@
      "currency": "USD",
      "dividends": 47,
      "splits": 1,
-     "raw_sha256": "24dcc677099eeb470194f219708f5f7bdad36b335de3bf1877c5cdec05c4ef09"
+     "raw_sha256": "eb060ef177b797b40f045060f1c2ec169173b26291db2fce902365eb86982316"
     },
     "XLB": {
      "rows": 7036,
@@ -3459,7 +3459,7 @@
      "currency": "USD",
      "dividends": 111,
      "splits": 1,
-     "raw_sha256": "de16cf0bb764607098ae11f80047336795a474b6adf2f8d340b29463150c44e4"
+     "raw_sha256": "63e1427b8b42b776276a2f592023cd238e9657329885fe195acd5d3655922102"
     },
     "XLC": {
      "rows": 2133,
@@ -3470,7 +3470,7 @@
      "currency": "USD",
      "dividends": 33,
      "splits": 0,
-     "raw_sha256": "2bf66a4783a2cef47bbfd79a998f56a6568e6cdfa373dd5aff5f07493cc16224"
+     "raw_sha256": "2a332e9e801e105a6b9fef52bc66ec1c6cea9a6be23cf76d08e71a4c88092a89"
     },
     "XLE": {
      "rows": 7036,
@@ -3481,7 +3481,7 @@
      "currency": "USD",
      "dividends": 112,
      "splits": 1,
-     "raw_sha256": "ba7a7acc932718f463e32456a5d5bf9fe384b8934a789b5e1540ee9d83203da5"
+     "raw_sha256": "44a46bb6110fb72576237b664279ef158393aa7324c79c2ac89a4a158033db85"
     },
     "XLF": {
      "rows": 7036,
@@ -3492,7 +3492,7 @@
      "currency": "USD",
      "dividends": 111,
      "splits": 1,
-     "raw_sha256": "4dac508c5be0582d65ec8bc217069d7578229b8f2c877af18ae465feae29a694"
+     "raw_sha256": "4aa6cab20599f083f182e2cdbf5c7b6c7de39f429a29d10cbb3fecd56aebd3c8"
     },
     "XLI": {
      "rows": 7036,
@@ -3503,7 +3503,7 @@
      "currency": "USD",
      "dividends": 110,
      "splits": 0,
-     "raw_sha256": "5707d90eae82884e187e2ca633225cfca2066cdd8e1a5ebb5efcf81c20298fe4"
+     "raw_sha256": "594b8c110a5534cc7679de07aec85153b2f06d974dae49d1ad5cd5ecea810c53"
     },
     "XLK": {
      "rows": 7036,
@@ -3514,7 +3514,7 @@
      "currency": "USD",
      "dividends": 85,
      "splits": 1,
-     "raw_sha256": "2178a3f0baf374bf8b702020461fdf0dd63c69289facdd76f1d67a61b4e632e3"
+     "raw_sha256": "18095b787ea657e6a236a2e3de250f225c79fda4afde1187107ba52bea729f83"
     },
     "XLP": {
      "rows": 7036,
@@ -3525,7 +3525,7 @@
      "currency": "USD",
      "dividends": 111,
      "splits": 0,
-     "raw_sha256": "b86fc28c728934c2027ed79250959ad572f94b332a18d9bc47e9608ffb04f1a6"
+     "raw_sha256": "56b91e3a6d218d5f030ca3304a42d7d276c9670990ce77594896211697883b49"
     },
     "XLRE": {
      "rows": 2811,
@@ -3536,7 +3536,7 @@
      "currency": "USD",
      "dividends": 44,
      "splits": 0,
-     "raw_sha256": "3c519482e37bc7da1444b6cc4669b876beced29ca07d1cd9d242d6e5a640b453"
+     "raw_sha256": "0fe4441ef0f483b8e020d4b7f8e8c2e1324f4eb70a113319d1b7c78ef6dea532"
     },
     "XLU": {
      "rows": 7036,
@@ -3547,7 +3547,7 @@
      "currency": "USD",
      "dividends": 112,
      "splits": 1,
-     "raw_sha256": "8ce6a712b4c9b0495e31ffabac324851e0f02614247c799c9d2c84cceb6c629a"
+     "raw_sha256": "8f6cc5a35d03c6e52e3078734d42d1f73e6a30ead64f1cc836bee803188f9003"
     },
     "XLV": {
      "rows": 7036,
@@ -3558,7 +3558,7 @@
      "currency": "USD",
      "dividends": 106,
      "splits": 0,
-     "raw_sha256": "a5f0f703fc8162cd325716e2c8e64ed7663d073bc76169579c435023901373bb"
+     "raw_sha256": "e9413df16bce50c32ff88a0d61b7eaa15165a446e8eb457a0fef75f4ca39438a"
     },
     "XLY": {
      "rows": 7036,
@@ -3569,7 +3569,7 @@
      "currency": "USD",
      "dividends": 111,
      "splits": 1,
-     "raw_sha256": "bc4e05b4e9335d1658c25f0b0fd919a17e29783ecef2a5b9be5cc15101eb3b42"
+     "raw_sha256": "0e698123e6bfceae9a5aeeff0efbb17442da0f8d07f36bf7a7f871412e653fe0"
     },
     "XOM": {
      "rows": 14359,
@@ -3580,7 +3580,7 @@
      "currency": "USD",
      "dividends": 229,
      "splits": 5,
-     "raw_sha256": "27e3507f2f2895045ef778359c9c592adacfacffa7160e2b8e3db56763acf47f"
+     "raw_sha256": "cbed0cf697b443e0139b17f379e1f7d0cec1e100c8f1f63e08a42aab239db753"
     },
     "YUM": {
      "rows": 7355,
@@ -3591,7 +3591,7 @@
      "currency": "USD",
      "dividends": 90,
      "splits": 3,
-     "raw_sha256": "ad033f7105218ebdb18d01805963eaf3ed866a514cc0243517ac260816358e3c"
+     "raw_sha256": "9a4fb16ba05894fa131f853592d0e452c6ed46c172a95a946733ee36bd0589cf"
     }
    },
    "errors": []
@@ -3601,7 +3601,7 @@
    "terms": "Public; model probabilities, not observations",
    "layout": "recession/nyfed-yield-curve.csv.gz",
    "note": "Rows dated up to 12 months after the last spread hold the model's forecast for that month.",
-   "observed_at": "2026-12-13T01:44:26.250384+00:00",
+   "observed_at": "2026-12-13T05:15:40.569738+00:00",
    "entries": {
     "recession_model": {
      "rows": 827,
@@ -3623,7 +3623,7 @@
    "source": "Wikipedia, List of S&P 500 companies (secondary)",
    "terms": "CC BY-SA; secondary source, current members only",
    "layout": "universe/sp500-constituents.csv.gz; survivors only, no removed companies",
-   "observed_at": "2026-12-13T01:44:26.250384+00:00",
+   "observed_at": "2026-12-13T05:15:40.569738+00:00",
    "entries": {
     "universe": {
      "rows": 503,
@@ -3635,7 +3635,7 @@
       "date_added",
       "cik"
      ],
-     "raw_sha256": "126ec6fbaeaeac1d83a1fbe823a2ad5e88b26b8bfd43a36734027e66e0b1e148"
+     "raw_sha256": "02b522c477e037997f68446468231f44b299cdfaaa46226ef8012ffe44f2494f"
     }
    },
    "errors": []
@@ -3645,7 +3645,7 @@
    "terms": "Public academic dataset; cite Shiller",
    "layout": "valuation/shiller-monthly.csv.gz; recent months contain Shiller's own estimates",
    "note": "The public file ends where Shiller last updated it; it is not extended here.",
-   "observed_at": "2026-12-13T01:44:26.250384+00:00",
+   "observed_at": "2026-12-13T05:15:40.569738+00:00",
    "entries": {
     "valuation": {
      "rows": 1833,
