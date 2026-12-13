@@ -140,6 +140,26 @@ class SsgaDistributionTests(unittest.TestCase):
                 self.assertNotIn("distributions/receipts", text, path)
                 self.assertNotIn("distributions/histories", text, path)
 
+    def test_receipts_written_here_satisfy_the_v3_stage_two_audit(self):
+        from datetime import date, datetime, timezone
+        from scripts import v3_admission as va
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            raw = workbook(BASE)
+            ssga.collect(raw, "2026-12-13T07:00:00+00:00", root, {}, FUNDS)  # before the 31-dec cut
+            late = ssga.collect(raw, "2027-02-13T23:40:00+00:00", root, {}, FUNDS)  # after the margin
+            self.assertEqual(late["histories_written"], [])  # nothing changed, only a receipt
+            stamps = [(datetime(2027, 2, 14, 1, 0, tzinfo=timezone.utc),
+                       {p.relative_to(root).as_posix(): ssga.sha(p.read_bytes()) for p in root.rglob("*.json")})]
+            admission = {"cut": "2026-12-31", "held_symbols": ["XLE"]}
+            result = va.cashflows_ready(root, admission, stamps, today=date(2027, 2, 15))
+            self.assertTrue(result["ready"], result)
+            self.assertEqual(result["evidence"], {"SPY": late["receipt"], "XLE": late["receipt"]})
+            # Without that receipt, both histories date from before the cut.
+            (root / late["receipt"]).unlink()
+            self.assertEqual(va.cashflows_ready(root, admission, stamps, today=date(2027, 2, 15))
+                             ["missing_distribution_sources"], ["SPY", "XLE"])
+
     def test_registered_funds_and_stored_files_verify(self):
         self.assertEqual(len(ssga.FUNDS), 21)
         self.assertNotIn("GLD", ssga.FUNDS)
