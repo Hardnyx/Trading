@@ -131,3 +131,11 @@ La puerta publica cuando algún archivo publicado (`dist`, `package.json`, `scri
 - Los refresh lanzados por el vigilante tienen como actor a `github-actions[bot]`. GitHub avisa a quien lanza una ejecución y, en las programadas, a quien escribió el cron ([notificaciones](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs)); no dice nada de las lanzadas por el bot. Por eso el último paso del vigilante falla si el último refresh completado lo lanzó el bot y terminó en `failure`, `timed_out` o `startup_failure`. Ese fallo del vigilante sí se avisa, en cada ejecución, hasta que un refresh posterior termine sin fallo.
 - El calendario es de días hábiles, sin festivos de la bolsa.
 - Son unas 56 ejecuciones del vigilante por semana, de pocos segundos cada una.
+
+## Historias de distribuciones de State Street en el refresh (13-dic-2026)
+
+**Cambio.** `refresh-data.yml` ejecuta `scripts/ssga_distributions.py` después de todos los sellados y antes del commit de datos, con `continue-on-error` y un límite de 3 minutos. Descarga el libro público de distribuciones de los ETF SPDR, guarda en `data/distributions/` las historias de 21 fondos del universo y un recibo por día de observación, y no toca `market.json`. El commit existente ya incluye `data/distributions`, y el sellado de `timestamp-evidence.yml` cubre esa carpeta. Motivo y cobertura: [fuentes de distribuciones del emisor](fuentes-distribuciones-emisor.md).
+
+**Guard.** `ci_workflow_policy.py --verify` exige ese paso exacto: después de `seal_forecast.mjs --skip-ineligible` y de `simulator_validation.mjs --skip-ineligible`, antes del commit, con `continue-on-error`, 3 minutos y ninguna otra invocación del script. Un cambio en el script lanza el refresh por `push`, como los demás recolectores.
+
+**Límite.** Un fallo del paso se ve solo como paso fallido dentro de un refresh aprobado. El vigilante de cierres no lo detecta, y ese día puede quedar sin recibo. Para que una avería persistente no pase inadvertida hasta el vencimiento, `v3-admission.json` publica tras cada sellado la hora del último recibo (`latest_distribution_receipts`).

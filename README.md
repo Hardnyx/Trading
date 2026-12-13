@@ -96,6 +96,7 @@ El colector usa la biblioteca estándar de Python y `pypdf` para leer el calenda
 | Yahoo chart                     | Cinco años de cierres ajustados, volumen, dividendos y splits                                    | Endpoint público no oficial                   |
 | U.S. Treasury                   | Curva par nominal                                                                                | XML oficial                                   |
 | iShares                         | Duración, TIR, SEC yield y gastos de SHY/TLT con fecha                                           | Página pública del emisor                     |
+| State Street                    | Historial de distribuciones de 21 ETF SPDR: fechas ex, de registro y de pago, e importes          | Libro público del emisor; solo auditoría v3   |
 | BLS                             | IPC general/subyacente, desempleo, nóminas, salarios y participación laboral                     | Una consulta por lote; v2 con clave           |
 | FRED                            | Series macro y fechas de observación                                                             | CSV actual sin clave; API histórica con clave |
 | FMP                             | Consenso anual y revisiones entre capturas                                                       | Clave y acceso al endpoint; uso local/privado |
@@ -183,5 +184,7 @@ La pantalla de composición ahora dispone de reglas globales, grupo Treasury, in
 El refresco incorpora el calendario mensual publicado por iShares para los fondos cuya pertenencia al grupo se verifica en el documento. Para SHY y TLT también descarga el historial de importes y fechas de pago desde la ficha del emisor. El calendario se conserva con hash y primera observación; no se convierte una fecha prevista en una declaración de importe. Las distribuciones condicionales de fin de año se excluyen mientras no exista importe declarado.
 
 La simulación reconoce un derecho al cobro en la fecha exdividendo y lo convierte en efectivo o nuevas participaciones al pago. Un retiro anterior no puede usar ese derecho como liquidez. Los importes futuros sin declaración siguen estimándose desde los últimos doce meses; entre puntos de simulación se interpola el precio, sin reconstrucción intradía. Si falta un calendario completo conocido al corte, se conserva la aproximación uniforme y se indica en pantalla.
+
+Para la auditoría v3, cada refresco guarda también el historial publicado por State Street para 21 ETF SPDR, SPY incluido. Ese historial no entra al motor ([fuentes de distribuciones](docs/fuentes-distribuciones-emisor.md)).
 
 El registro puede conciliar resultados vencidos solo con una ventana completa de eventos exdividendo y sus importes, pagos y precios contrastados. Las discrepancias, ventanas incompletas y splits pendientes dejan la evaluación sin puntuar. La retención y la reinversión al cierre siguen siendo convenciones del modelo, no una liquidación fiscal ni rendimiento conciliado del broker. No se modifican previsiones anteriores para hacerlas coincidir con datos posteriores.
