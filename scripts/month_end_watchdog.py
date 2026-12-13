@@ -1,0 +1,192 @@
+"""Decide whether the month-end close still needs a market refresh.
+
+Scheduled GitHub runs of this repository have started 3 to 23 hours late
+(docs/ci-ejecucion-selectiva.md). The November 2026 monthly full-engine origin
+was lost that way. A monthly origin needs the market collected after the close
+on the cut's own New York date (the reference request dates its information
+by the New York day of collection and the cohort requires the cut), an issue
+before the next weekday's 09:30 New York open, and for v3 admission an RFC 3161
+stamp before the next weekday at 13:30 UTC.
+
+This script reads the clock, the latest published market snapshot and the
+sealed files, and answers one question: should the workflow dispatch the
+market refresh now? It writes no evidence and never fills a missed month.
+Until 23:00 New York on the cut day a dispatched refresh can still collect a
+cut-evening market. Later, and until shortly before the open, it can only
+seal the daily forecast and leave a blocked-attempt receipt for the month;
+the output says which. It dispatches at most once per close: after any
+refresh has collected the market following the close, it stops, so an
+exchange holiday on the last weekday cannot start a loop.
+
+It also answers a second question: does the month-end capture or receipt
+still lack an RFC 3161 stamp before the v3 deadline? Stamps normally follow
+the refresh through the fund review and signal ledger; if that chain does not
+run, or two authorities did not sign, the workflow dispatches the timestamp
+workflow directly. Stamping never changes the evidence it covers.
+"""
+import argparse
+import hashlib
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+NEW_YORK = ZoneInfo("America/New_York")
+CAPTURES = "data/confirmatory/full-engine-v2"
+SETTLE_MINUTES = 30   # closing prints settle before the first dispatch
+MARGIN_MINUTES = 25   # refresh, ledger and stamping finish before the deadline
+EVENING_MARGIN_MINUTES = 60  # a refresh dispatched by then collects before midnight
+STAMP_MARGIN_MINUTES = 25    # the timestamp run commits before the v3 deadline
+
+
+def next_weekday(day):
+    """Conservative next session: the next weekday, never an exchange calendar."""
+    day += timedelta(days=1)
+    while day.weekday() >= 5:
+        day += timedelta(days=1)
+    return day
+
+
+def month_end_candidate(day):
+    """Last weekday of its month, as in scripts/capture_full_engine_origin.mjs."""
+    return day.weekday() < 5 and next_weekday(day).month != day.month
+
+
+def instant(value, label):
+    if not isinstance(value, str):
+        raise ValueError("Missing " + label)
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("Timezone required for " + label)
+    return parsed.astimezone(timezone.utc)
+
+
+def candidate_cut(now):
+    """Most recent weekday whose close plus settling time has passed."""
+    day = now.astimezone(NEW_YORK).date()
+    for _ in range(7):
+        if day.weekday() < 5:
+            settled = datetime(day.year, day.month, day.day, 16, 0, tzinfo=NEW_YORK) + \
+                timedelta(minutes=SETTLE_MINUTES)
+            if now >= settled:
+                return day, settled
+        day -= timedelta(days=1)
+    raise ValueError("No weekday close in the last week")
+
+
+def dispatch_deadline(cut):
+    """Earlier of the next weekday 09:30 New York open and the v3 13:30 UTC
+    stamp deadline, minus the time the refresh chain needs."""
+    following = next_weekday(cut)
+    opening = datetime(following.year, following.month, following.day, 9, 30, tzinfo=NEW_YORK)
+    stamp = datetime(following.year, following.month, following.day, 13, 30, tzinfo=timezone.utc)
+    return min(opening, stamp) - timedelta(minutes=MARGIN_MINUTES)
+
+
+def evening_deadline(cut):
+    """Last dispatch whose refresh still collects the market on the cut's New
+    York date, which the monthly origin requires."""
+    midnight = datetime(cut.year, cut.month, cut.day, tzinfo=NEW_YORK) + timedelta(days=1)
+    return midnight - timedelta(minutes=EVENING_MARGIN_MINUTES)
+
+
+def stamp_deadline(cut):
+    """v3 admission needs two signed stamps before the next weekday at 13:30 UTC."""
+    following = next_weekday(cut)
+    return datetime(following.year, following.month, following.day, 13, 30,
+                    tzinfo=timezone.utc) - timedelta(minutes=STAMP_MARGIN_MINUTES)
+
+
+def unstamped(root, cut):
+    """Month-end capture or receipt files whose current bytes no manifest covers.
+    A manifest is kept only when at least two authorities signed it
+    (scripts/timestamp_evidence.py), so a listed hash is a two-authority stamp."""
+    index = {}
+    for manifest in sorted((root / "data/timestamps").glob("*.manifest.json")):
+        for row in json.loads(manifest.read_text(encoding="utf-8"))["files"]:
+            index[row["path"]] = row["sha256"]
+    name, base = cut.isoformat(), root / CAPTURES
+    paths = (base / "origins" / f"{name}.json.gz",
+             base / "inputs" / f"{name}.market.json.gz",
+             base / "inputs" / f"{name}.volatility.json.gz",
+             base / "attempts" / f"{name}.json",
+             base / "attempts" / "inputs" / f"{name}.market.json.gz",
+             base / "attempts" / "inputs" / f"{name}.volatility.json.gz")
+    missing = []
+    for path in paths:
+        if path.exists():
+            relative = path.relative_to(root).as_posix()
+            if index.get(relative) != hashlib.sha256(path.read_bytes()).hexdigest():
+                missing.append(relative)
+    return missing
+
+
+def decide(now, root=ROOT):
+    now = now.astimezone(timezone.utc)
+    root = Path(root)
+    cut, settled = candidate_cut(now)
+    deadline, evening = dispatch_deadline(cut), evening_deadline(cut)
+    name = cut.isoformat()
+    market_path = root / "dist/data/market.json"
+    collected = None
+    if market_path.exists():
+        collected = json.loads(market_path.read_text(encoding="utf-8")).get("generated_at")
+    files = {
+        "sealed": root / "data/forecasts" / f"{name}.json",
+        "captured": root / CAPTURES / "origins" / f"{name}.json.gz",
+        "attempted": root / CAPTURES / "attempts" / f"{name}.json",
+    }
+    state = {key: path.exists() for key, path in files.items()}
+    refreshed_after_close = collected is not None and instant(collected, "market capture") >= settled
+    if not month_end_candidate(cut):
+        reason = "not a month-end close"
+    elif now >= deadline:
+        reason = "window for the stamped capture has closed; a missed month is not filled"
+    elif any(state.values()):
+        reason = "close already sealed, captured or recorded as blocked"
+    elif refreshed_after_close:
+        reason = "a refresh already collected the market after this close"
+    elif now < evening:
+        reason = "month-end close without a refresh in its window"
+    else:
+        reason = ("month-end close without a refresh in its window, past the cut "
+                  "evening: only the daily seal and a blocked-attempt receipt remain")
+    dispatch = reason.startswith("month-end close without a refresh in its window")
+    pending = unstamped(root, cut) if month_end_candidate(cut) else []
+    stamp_until = stamp_deadline(cut)
+    return {
+        "now": now.isoformat(),
+        "candidate_cut": name,
+        "month_end_candidate": month_end_candidate(cut),
+        "dispatch_from": settled.astimezone(timezone.utc).isoformat(),
+        "capture_dispatch_until": evening.astimezone(timezone.utc).isoformat(),
+        "dispatch_until": deadline.astimezone(timezone.utc).isoformat(),
+        "market_collected_at": collected,
+        **state,
+        "dispatch": dispatch,
+        "dispatch_can_capture": dispatch and now < evening,
+        "reason": reason,
+        "unstamped": pending,
+        "stamp_until": stamp_until.astimezone(timezone.utc).isoformat(),
+        "stamp": bool(pending) and now < stamp_until,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--now", help="timezone-aware ISO instant; default: current time")
+    parser.add_argument("--github-output", help="append dispatch= and stamp=true|false to this file")
+    args = parser.parse_args(argv)
+    now = instant(args.now, "--now") if args.now else datetime.now(timezone.utc)
+    result = decide(now)
+    print(json.dumps(result, sort_keys=True))
+    if args.github_output:
+        with open(args.github_output, "a", encoding="utf-8") as handle:
+            for key in ("dispatch", "stamp"):
+                handle.write(key + "=" + ("true" if result[key] else "false") + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

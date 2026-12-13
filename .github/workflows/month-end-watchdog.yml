@@ -1,0 +1,59 @@
+name: Month-end capture watchdog
+# The monthly full-engine origin needs the market collected after the last
+# weekday's close on that New York date, an issue before the next weekday's
+# open and, for v3, a stamp before 13:30 UTC. Scheduled runs of this
+# repository start 3-23 h late. With one entry every 3 hours on days 26-31, a
+# backlog of up to about a day still lands a run between 16:30 and 23:00 New
+# York on the cut day. Each run only dispatches the existing refresh, at most
+# once per close, and never fills a missed month (scripts/month_end_watchdog.py).
+# If the month-end capture or receipt still lacks a two-authority stamp before
+# the v3 deadline, it dispatches the existing timestamp workflow instead.
+on:
+  schedule:
+    - cron: '47 */3 26-31 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: month-end-watchdog
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Decide whether the month-end close still lacks its refresh
+        id: decide
+        run: python3 scripts/month_end_watchdog.py --github-output "$GITHUB_OUTPUT"
+      - name: Dispatch the market refresh unless one is queued or running
+        if: steps.decide.outputs.dispatch == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/refresh-data.yml/runs?per_page=20" \
+            --jq '[.workflow_runs[] | select(.status != "completed")] | length')"
+          if [ "$active" -gt 0 ]; then
+            echo "A market refresh is already queued or running; it will seal this close."
+            exit 0
+          fi
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/refresh-data.yml/dispatches" -f ref=main
+          echo "Dispatched Refresh market data for the month-end close."
+      - name: Dispatch the evidence timestamps unless a run is queued or running
+        if: steps.decide.outputs.stamp == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/timestamp-evidence.yml/runs?per_page=20" \
+            --jq '[.workflow_runs[] | select(.status != "completed")] | length')"
+          if [ "$active" -gt 0 ]; then
+            echo "A timestamp run is already queued or running."
+            exit 0
+          fi
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/timestamp-evidence.yml/dispatches" -f ref=main
+          echo "Dispatched Timestamp prospective evidence for the month-end capture."

@@ -216,6 +216,7 @@ EXPECTED_SCHEDULES = {
     "refresh-data.yml": ("30 23 * * 1-5",),
     "history-archive.yml": ("17 13 * * 6",),
     "pool-opportunity.yml": ("37 2 * * 0",),
+    "month-end-watchdog.yml": ("47 */3 26-31 * *",),
 }
 
 
@@ -272,6 +273,39 @@ def validate_prospective_refresh_persistence(refresh):
     return {"failed_prospective_capture_preserved": True}
 
 
+WATCHDOG = ROOT / ".github/workflows/month-end-watchdog.yml"
+
+
+def validate_month_end_watchdog(watchdog):
+    """The watchdog may only dispatch the existing refresh and timestamp
+    workflows, each after checking for an active run; it writes nothing."""
+    triggers = events(watchdog)
+    require(
+        "  schedule:\n" in triggers and "  workflow_dispatch:" in triggers
+        and all("  " + event + ":" not in triggers
+                for event in ("push", "pull_request", "workflow_run", "workflow_call")),
+        "Month-end watchdog must run only on its schedule or by hand",
+    )
+    require(
+        "contents: write" not in watchdog and "git push" not in watchdog
+        and "git commit" not in watchdog
+        and "      actions: write\n" in watchdog
+        and "python3 scripts/month_end_watchdog.py --github-output" in watchdog
+        and "if: steps.decide.outputs.dispatch == 'true'" in watchdog
+        and "if: steps.decide.outputs.stamp == 'true'" in watchdog
+        and watchdog.count("--method POST") == 2
+        and watchdog.count("/dispatches\" -f ref=main") == 2
+        and "actions/workflows/refresh-data.yml/dispatches\" -f ref=main" in watchdog
+        and "actions/workflows/timestamp-evidence.yml/dispatches\" -f ref=main" in watchdog
+        and "actions/workflows/refresh-data.yml/runs?" in watchdog
+        and "actions/workflows/timestamp-evidence.yml/runs?" in watchdog
+        and watchdog.count("select(.status != \"completed\")") == 2,
+        "Month-end watchdog may only dispatch the refresh and the timestamps, "
+        "without writing evidence",
+    )
+    return {"month_end_watchdog_dispatch_only": True}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
@@ -291,6 +325,7 @@ def main():
                 f"{name} must leave Pages to the single data publisher")
     result.update(validate_prospective_refresh_persistence(
         REFRESH.read_text(encoding="utf-8")))
+    result.update(validate_month_end_watchdog(WATCHDOG.read_text(encoding="utf-8")))
     result.update(validate_actions_budget({
         path.name: path.read_text(encoding="utf-8")
         for path in sorted(WORKFLOW_DIR.glob("*.yml"))

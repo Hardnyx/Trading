@@ -1,8 +1,8 @@
 """Check that expensive workflows cannot silently return to every push."""
 import unittest
 from scripts.ci_workflow_policy import (
-    FAST, FULL, GATE, PAGES, WORKFLOW_DIR, validate, validate_actions_budget,
-    validate_release_gate,
+    FAST, FULL, GATE, PAGES, WATCHDOG, WORKFLOW_DIR, validate,
+    validate_actions_budget, validate_month_end_watchdog, validate_release_gate,
 )
 
 
@@ -144,6 +144,39 @@ class SelectiveCiPolicyTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "timeout"):
             validate_actions_budget({**workflows, target: extra})
+
+    def test_month_end_watchdog_only_dispatches_the_refresh(self):
+        watchdog = WATCHDOG.read_text(encoding="utf-8")
+        self.assertTrue(all(validate_month_end_watchdog(watchdog).values()))
+        for old, new in (
+                ("      actions: write\n", "      actions: write\n      contents: write\n"),
+                ("  workflow_dispatch:\n", "  workflow_dispatch:\n  push:\n    branches: [main]\n"),
+                ("if: steps.decide.outputs.dispatch == 'true'", "if: always()"),
+                ("refresh-data.yml/dispatches", "research-full.yml/dispatches"),
+                ("timestamp-evidence.yml/dispatches", "research-full.yml/dispatches"),
+                ("if: steps.decide.outputs.stamp == 'true'", "if: always()"),
+                ("timestamp-evidence.yml/runs?", "refresh-data.yml/runs?"),
+                ("          exit 0\n", "          exit 0\n        run: git push origin HEAD:main\n"),
+                ("select(.status != \"completed\")", "select(.status == \"queued\")")):
+            with self.subTest(old=old):
+                self.assertIn(old, watchdog)
+                with self.assertRaisesRegex(ValueError, "watchdog"):
+                    validate_month_end_watchdog(watchdog.replace(old, new, 1))
+
+    def test_month_end_watchdog_schedule_is_reviewed(self):
+        workflows = {
+            path.name: path.read_text(encoding="utf-8")
+            for path in WORKFLOW_DIR.glob("*.yml")
+        }
+        target = "month-end-watchdog.yml"
+        self.assertIn("- cron: '47 */3 26-31 * *'", workflows[target])
+        for changed in ("- cron: '47 */3 * * *'", "- cron: '47 */1 26-31 * *'"):
+            with self.subTest(changed=changed):
+                edited = dict(workflows)
+                edited[target] = workflows[target].replace(
+                    "- cron: '47 */3 26-31 * *'", changed, 1)
+                with self.assertRaisesRegex(ValueError, "Scheduled"):
+                    validate_actions_budget(edited)
 
 
 if __name__ == "__main__":
