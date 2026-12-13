@@ -1,22 +1,33 @@
-"""Decide whether the month-end close still needs a market refresh.
+"""Decide whether the latest weekday close still needs a market refresh.
 
 Scheduled GitHub runs of this repository have started 3 to 23 hours late
-(docs/ci-ejecucion-selectiva.md). The November 2026 monthly full-engine origin
-was lost that way. A monthly origin needs the market collected after the close
-on the cut's own New York date (the reference request dates its information
-by the New York day of collection and the cohort requires the cut), an issue
-before the next weekday's 09:30 New York open, and for v3 admission an RFC 3161
-stamp before the next weekday at 13:30 UTC.
+(docs/ci-ejecucion-selectiva.md). The daily prospective seals (proposal, risk
+and simulator) need the market collected after a close and issued before the
+next weekday's 09:30 New York open; the 23:30 UTC refresh cron missed that
+window for the closes of 1 and 2 December 2026. The November 2026 monthly
+full-engine origin was lost the same way. A monthly origin also needs the
+market collected on the cut's own New York date (the reference request dates
+its information by the New York day of collection and the cohort requires the
+cut) and, for v3 admission, an RFC 3161 stamp before the next weekday at
+13:30 UTC.
 
 This script reads the clock, the latest published market snapshot and the
 sealed files, and answers one question: should the workflow dispatch the
-market refresh now? It writes no evidence and never fills a missed month.
-Until 23:00 New York on the cut day a dispatched refresh can still collect a
-cut-evening market. Later, and until shortly before the open, it can only
-seal the daily forecast and leave a blocked-attempt receipt for the month;
-the output says which. It dispatches at most once per close: after any
-refresh has collected the market following the close, it stops, so an
-exchange holiday on the last weekday cannot start a loop.
+market refresh now? It writes no evidence and never fills a missed close.
+For the latest weekday close it dispatches while nothing is sealed for that
+close and no refresh has collected that session, until shortly before the
+next open. A refresh that fails before committing leaves the snapshot
+unchanged and is dispatched again by a later run inside the same window. A
+refresh collected after the close whose modal price date is still the previous
+session (an exchange holiday, or a provider that has not published the close)
+is retried until a collection made four hours after the settled close still
+lacks the session; then it stops, so a holiday costs two or three refreshes
+and never a loop.
+
+On the last weekday of a month, until 23:00 New York on the cut day, a
+dispatched refresh can still collect a cut-evening market for the monthly
+origin. Later it can only seal the daily forecast and leave a blocked-attempt
+receipt for the month; the output says which.
 
 It also answers a second question: does the month-end capture or receipt
 still lack an RFC 3161 stamp before the v3 deadline? Stamps normally follow
@@ -35,9 +46,14 @@ ROOT = Path(__file__).resolve().parents[1]
 NEW_YORK = ZoneInfo("America/New_York")
 CAPTURES = "data/confirmatory/full-engine-v2"
 SETTLE_MINUTES = 30   # closing prints settle before the first dispatch
-MARGIN_MINUTES = 25   # refresh, ledger and stamping finish before the deadline
+MARGIN_MINUTES = 25   # the refresh queues, collects and seals before the open
 EVENING_MARGIN_MINUTES = 60  # a refresh dispatched by then collects before midnight
 STAMP_MARGIN_MINUTES = 25    # the timestamp run commits before the v3 deadline
+RECHECK_MINUTES = 240        # a session still missing this late is a holiday or an outage
+OPEN_REASONS = (
+    "weekday close without a refresh in its window",
+    "month-end close without a refresh in its window",
+)
 
 
 def next_weekday(day):
@@ -76,12 +92,12 @@ def candidate_cut(now):
 
 
 def dispatch_deadline(cut):
-    """Earlier of the next weekday 09:30 New York open and the v3 13:30 UTC
-    stamp deadline, minus the time the refresh chain needs."""
+    """Next weekday 09:30 New York open, which closes every daily seal
+    (scripts/seal_forecast.mjs prospectiveEligibility), minus the time the
+    refresh needs to queue, collect and seal."""
     following = next_weekday(cut)
     opening = datetime(following.year, following.month, following.day, 9, 30, tzinfo=NEW_YORK)
-    stamp = datetime(following.year, following.month, following.day, 13, 30, tzinfo=timezone.utc)
-    return min(opening, stamp) - timedelta(minutes=MARGIN_MINUTES)
+    return opening - timedelta(minutes=MARGIN_MINUTES)
 
 
 def evening_deadline(cut):
@@ -126,49 +142,59 @@ def decide(now, root=ROOT):
     now = now.astimezone(timezone.utc)
     root = Path(root)
     cut, settled = candidate_cut(now)
+    month_end = month_end_candidate(cut)
     deadline, evening = dispatch_deadline(cut), evening_deadline(cut)
     name = cut.isoformat()
     market_path = root / "dist/data/market.json"
-    collected = None
+    market = {}
     if market_path.exists():
-        collected = json.loads(market_path.read_text(encoding="utf-8")).get("generated_at")
+        market = json.loads(market_path.read_text(encoding="utf-8"))
+    collected, observed = market.get("generated_at"), market.get("price_as_of")
     files = {
         "sealed": root / "data/forecasts" / f"{name}.json",
         "captured": root / CAPTURES / "origins" / f"{name}.json.gz",
         "attempted": root / CAPTURES / "attempts" / f"{name}.json",
     }
     state = {key: path.exists() for key, path in files.items()}
-    refreshed_after_close = collected is not None and instant(collected, "market capture") >= settled
-    if not month_end_candidate(cut):
-        reason = "not a month-end close"
-    elif now >= deadline:
-        reason = "window for the stamped capture has closed; a missed month is not filled"
+    collected_at = instant(collected, "market capture") if collected is not None else None
+    refreshed = collected_at is not None and collected_at >= settled
+    session = isinstance(observed, str) and observed >= name
+    exhausted = refreshed and collected_at >= settled + timedelta(minutes=RECHECK_MINUTES)
+    stale = " (the refresh after it lacked the session)" if refreshed else ""
+    if now >= deadline:
+        reason = "window before the next open has closed; a missed close is not filled"
     elif any(state.values()):
         reason = "close already sealed, captured or recorded as blocked"
-    elif refreshed_after_close:
-        reason = "a refresh already collected the market after this close"
+    elif refreshed and session:
+        reason = "a refresh already collected this session after the close"
+    elif exhausted:
+        reason = ("a refresh four hours after the close still lacked the session "
+                  "(exchange holiday or provider outage); not dispatched again")
+    elif not month_end:
+        reason = OPEN_REASONS[0] + stale
     elif now < evening:
-        reason = "month-end close without a refresh in its window"
+        reason = OPEN_REASONS[1] + stale
     else:
-        reason = ("month-end close without a refresh in its window, past the cut "
-                  "evening: only the daily seal and a blocked-attempt receipt remain")
-    dispatch = reason.startswith("month-end close without a refresh in its window")
-    pending = unstamped(root, cut) if month_end_candidate(cut) else []
+        reason = (OPEN_REASONS[1] + stale + ", past the cut evening: only the daily "
+                  "seal and a blocked-attempt receipt remain")
+    dispatch = reason.startswith(OPEN_REASONS)
+    pending = unstamped(root, cut) if month_end else []
     stamp_until = stamp_deadline(cut)
     return {
         "now": now.isoformat(),
         "candidate_cut": name,
-        "month_end_candidate": month_end_candidate(cut),
+        "month_end_candidate": month_end,
         "dispatch_from": settled.astimezone(timezone.utc).isoformat(),
-        "capture_dispatch_until": evening.astimezone(timezone.utc).isoformat(),
+        "capture_dispatch_until": evening.astimezone(timezone.utc).isoformat() if month_end else None,
         "dispatch_until": deadline.astimezone(timezone.utc).isoformat(),
         "market_collected_at": collected,
+        "market_price_as_of": observed,
         **state,
         "dispatch": dispatch,
-        "dispatch_can_capture": dispatch and now < evening,
+        "dispatch_can_capture": dispatch and month_end and now < evening,
         "reason": reason,
         "unstamped": pending,
-        "stamp_until": stamp_until.astimezone(timezone.utc).isoformat(),
+        "stamp_until": stamp_until.astimezone(timezone.utc).isoformat() if month_end else None,
         "stamp": bool(pending) and now < stamp_until,
     }
 

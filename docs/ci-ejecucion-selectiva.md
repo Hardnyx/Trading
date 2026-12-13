@@ -90,6 +90,8 @@ La puerta publica cuando algún archivo publicado (`dist`, `package.json`, `scri
 
 ## Vigilante de fin de mes (13-dic-2026)
 
+> Ampliado el mismo día a todos los cierres hábiles y renombrado a `close-watchdog.yml`, `close_watchdog.py` y `test_close_watchdog.py`; ver [vigilante de cierres](#vigilante-de-cierres-diarios-13-dic-2026). Esta sección conserva la decisión original.
+
 **Decisión pendiente resuelta sin disparador externo.** Hay dos piezas:
 
 - **Reloj de la captura mensual.** Sigue exigiendo un mercado recogido tras el cierre en la fecha de Nueva York del corte, porque la petición de referencia toma de ahí su fecha de información y la cohorte exige que sea el corte. La emisión puede terminar hasta la siguiente apertura, como el sello diario, y un intento fallido deja recibo en esa ventana. Una prueba local con las entradas del 30-nov mostró que ampliar solo la ventana no habría salvado noviembre. Detalle en [primera captura](primera-captura-motor-integral.md#november-2026-month-lost-not-filled).
@@ -104,3 +106,28 @@ La puerta publica cuando algún archivo publicado (`dist`, `package.json`, `scri
 **Comprobación local con datos reales (13-dic-2026, no es evidencia).** Se usaron las entradas archivadas del 30-nov con los relojes movidos a las 23:50 de Nueva York del corte. El motor (236 s), la captura y su archivo pasan todas las comprobaciones. `prospective_study_registry.py` concilia los archivos y `v3_admission.py` reproduce todos los hashes. Con un sello simulado a las 12:30 UTC la captura se admite y con uno a las 13:31 UTC se rechaza. No se ejecutaron el sellado real ni la publicación en Git.
 
 **Límites.** La CI aún no lo ha ejecutado; la primera prueba real es el cierre del 31-dic-2026. El mes se pierde, y no se rellena, si GitHub no inicia ninguna ejecución entre las 16:30 y las 23:00 de Nueva York del corte, si los retrasos no son uniformes o si falla el propio refresh. Un disparador externo a GitHub sigue siendo posible, pero requiere un servicio y un token que el repositorio no tiene. Los cierres ordinarios no están cubiertos. Los sellos diarios de propuesta (`data/forecasts`) y de riesgo (`data/risk-forecasts`) de los cierres del 1 y el 2-dic se perdieron porque el refresh empezó después de la siguiente apertura, con 18,9 y 22,7 h de retraso. El simulador, que emite con dos sesiones de antelación, solo perdió el del 2-dic.
+
+## Vigilante de cierres diarios (13-dic-2026)
+
+**Cambio.** El vigilante cubre ahora todos los cierres hábiles, no solo el último del mes. `close-watchdog.yml` («Market close watchdog») corre cada 3 horas todos los días (`47 */3 * * *`) y ejecuta `scripts/close_watchdog.py`. El workflow de fin de mes no llegó a ejecutarse antes del cambio de nombre.
+
+- **Cierre ordinario.** Desde las 16:30 de Nueva York, si el cierre no tiene sello y nadie ha recogido el mercado después, lanza `refresh-data.yml`. Puede hacerlo hasta 25 minutos antes de la apertura del siguiente día hábil, porque los sellos diarios vencen a las 09:30 de Nueva York (`prospectiveEligibility` en `seal_forecast.mjs`). Si un refresh falla antes de su commit, el mercado publicado no cambia y la siguiente ejecución dentro de la ventana lo relanza. Deja de lanzar cuando una recogida posterior al cierre trae la sesión del corte (`price_as_of`). Si llega sin ella, por festivo o porque el proveedor aún no publicó el cierre, vuelve a lanzar hasta que una recogida hecha 4 horas después del cierre asentado siga sin la sesión. Un festivo cuesta así dos o tres refresh y nunca un bucle.
+- **Fin de mes.** Como antes: hasta las 23:00 de Nueva York el refresh aún puede producir la captura; después solo deja el sello diario y un recibo. El límite de lanzamiento pasa a ser la apertura menos 25 minutos también en fin de mes; en invierno son las 14:05 UTC en lugar de las 13:05. Un recibo emitido en esa hora ya no se sella antes del límite v3, pero el sello diario sigue siendo válido. Una primera recogida sin la sesión del corte ya no cierra el mes: la captura toma su corte de `price_as_of`, así que esa recogida no deja recibo, y el vigilante vuelve a lanzar. El sellado de respaldo no cambia.
+
+**El cron del refresh se mantiene por ahora.** La propuesta aprobada era quitarlo. GitHub documenta que un `workflow_dispatch` hecho con `GITHUB_TOKEN` crea la ejecución, pero no dice si esa ejecución dispara sus sucesores por `workflow_run` ([disparar un workflow](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow), [eventos](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)). Si no los dispara y no hay cron, dejarían de correr la revisión del fondo, el ledger de señales, el sellado y la publicación.
+
+- Mientras tanto, el vigilante lanza el refresh primero y la ejecución del cron llega horas después como duplicado.
+- Coste: un refresh más por día hábil, con sus sucesores. La revisión del fondo omite un corte ya revisado. El ledger y el sellado solo hacen commit si hay cambios; el refresh casi siempre los tiene, porque cambia la hora de recogida.
+- Condición para quitar el cron: que el historial de Actions muestre una ejecución de `Refresh market data` lanzada por `github-actions[bot]`, seguida de `Simulated fund review` y `Stock signal validation (prospective)` con evento `workflow_run`. La primera oportunidad es el cierre del lunes 14-dic.
+
+**Reproducción sobre el historial de `main` (13-dic-2026, no es evidencia).** Se aplicó `decide()` en cada entrada del cron entre el 16-nov y el 12-dic, con el `market.json` y los sellos de `main` en ese instante, suponiendo que cada ejecución arranca a su hora. Habría lanzado el refresh a las 21:47 UTC en los 20 cierres hábiles, también el 1 y el 2-dic, cuyos sellos diarios se perdieron, y una vez en el festivo del 26-nov. En los 20 cierres el cron llegó más tarde, así que con el cron mantenido cada día hábil tendría un refresh duplicado. La reproducción no modela los retrasos del propio vigilante.
+
+**Guard.** `ci_workflow_policy.py --verify` fija los dos crons (`47 */3 * * *` y `30 23 * * 1-5`). Mantiene las restricciones del vigilante: solo `actions: write`, sin `contents: write`, commits ni push, y dos únicos POST a `refresh-data.yml` y `timestamp-evidence.yml` sobre `main`, cada uno tras comprobar que ese workflow no tiene ejecuciones activas. `tests/test_close_watchdog.py` simula retrasos uniformes de 0 a 24 h, en pasos de 10 minutos, en siete cierres ordinarios y cinco de fin de mes. Los ordinarios incluyen un viernes, una víspera de festivo y los días junto a los dos cambios de hora de 2027.
+
+**Límites.**
+
+- La CI aún no lo ha ejecutado.
+- Un cierre se pierde, y no se rellena, si no arranca ninguna ejecución del vigilante ni del cron entre el cierre y 25 minutos antes de la siguiente apertura, o si fallan todos los refresh de la ventana.
+- Los refresh lanzados por el vigilante tienen como actor a `github-actions[bot]`. GitHub avisa a quien lanza una ejecución y, en las programadas, a quien escribió el cron ([notificaciones](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs)); no dice nada de las lanzadas por el bot, así que es probable que sus fallos no lleguen a nadie. Los fallos del cron y del propio vigilante sí se avisan. Hay que resolverlo antes de quitar el cron.
+- El calendario es de días hábiles, sin festivos de la bolsa.
+- Son unas 56 ejecuciones del vigilante por semana, de pocos segundos cada una.

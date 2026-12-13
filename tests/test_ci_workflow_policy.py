@@ -2,7 +2,7 @@
 import unittest
 from scripts.ci_workflow_policy import (
     FAST, FULL, GATE, PAGES, WATCHDOG, WORKFLOW_DIR, validate,
-    validate_actions_budget, validate_month_end_watchdog, validate_release_gate,
+    validate_actions_budget, validate_close_watchdog, validate_release_gate,
 )
 
 
@@ -145,9 +145,9 @@ class SelectiveCiPolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "timeout"):
             validate_actions_budget({**workflows, target: extra})
 
-    def test_month_end_watchdog_only_dispatches_the_refresh(self):
+    def test_close_watchdog_only_dispatches_the_refresh(self):
         watchdog = WATCHDOG.read_text(encoding="utf-8")
-        self.assertTrue(all(validate_month_end_watchdog(watchdog).values()))
+        self.assertTrue(all(validate_close_watchdog(watchdog).values()))
         for old, new in (
                 ("      actions: write\n", "      actions: write\n      contents: write\n"),
                 ("  workflow_dispatch:\n", "  workflow_dispatch:\n  push:\n    branches: [main]\n"),
@@ -161,20 +161,20 @@ class SelectiveCiPolicyTests(unittest.TestCase):
             with self.subTest(old=old):
                 self.assertIn(old, watchdog)
                 with self.assertRaisesRegex(ValueError, "watchdog"):
-                    validate_month_end_watchdog(watchdog.replace(old, new, 1))
+                    validate_close_watchdog(watchdog.replace(old, new, 1))
 
-    def test_month_end_watchdog_schedule_is_reviewed(self):
+    def test_close_watchdog_schedule_is_reviewed(self):
         workflows = {
             path.name: path.read_text(encoding="utf-8")
             for path in WORKFLOW_DIR.glob("*.yml")
         }
-        target = "month-end-watchdog.yml"
-        self.assertIn("- cron: '47 */3 26-31 * *'", workflows[target])
-        for changed in ("- cron: '47 */3 * * *'", "- cron: '47 */1 26-31 * *'"):
+        target = "close-watchdog.yml"
+        self.assertIn("- cron: '47 */3 * * *'", workflows[target])
+        for changed in ("- cron: '47 */3 26-31 * *'", "- cron: '47 */1 * * *'"):
             with self.subTest(changed=changed):
                 edited = dict(workflows)
                 edited[target] = workflows[target].replace(
-                    "- cron: '47 */3 26-31 * *'", changed, 1)
+                    "- cron: '47 */3 * * *'", changed, 1)
                 with self.assertRaisesRegex(ValueError, "Scheduled"):
                     validate_actions_budget(edited)
 

@@ -61,14 +61,17 @@ Changes made in response:
 - Clocks as described above: the issue may run until the next open, the
   market still comes from the cut evening, and a late attempt leaves a
   receipt.
-- `.github/workflows/month-end-watchdog.yml` runs every 3 hours on days 26 to
-  31 and dispatches the existing refresh once per month-end close when nothing
-  has been collected after it. It dispatches until 23:00 New York, when a
-  cut-evening market is still possible, and until shortly before the open for
-  the daily seal and a receipt (`scripts/month_end_watchdog.py`). If the
-  capture or receipt exists but a file is not yet in a two-authority
-  timestamp manifest, it dispatches the timestamp workflow until 25 minutes
-  before the v3 deadline.
+- `.github/workflows/close-watchdog.yml` runs every 3 hours and dispatches the
+  existing refresh for a weekday close while no collection after the close
+  carries that session, until 25 minutes before the next open
+  (`scripts/close_watchdog.py`; a session still missing four hours after the
+  close is treated as a holiday or outage and not retried;
+  first added for month-ends only as `month-end-watchdog.yml`, extended to
+  every close the same day). On a month-end close a refresh dispatched by
+  23:00 New York can still collect a cut-evening market; a later one leaves
+  the daily seal and a receipt. If the month-end capture or receipt exists
+  but a file is not yet in a two-authority timestamp manifest, it dispatches
+  the timestamp workflow until 25 minutes before the v3 deadline.
 - `v3_admission.py` lists each month-end whose stamp deadline has passed as
   `captured`, `blocked-attempt` or `absent`. November 2026 appears as
   `absent`.
