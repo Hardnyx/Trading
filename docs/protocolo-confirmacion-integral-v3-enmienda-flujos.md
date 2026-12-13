@@ -62,7 +62,7 @@ La prueba `ranking_ic:21`, sus umbrales y la muestra de 120 meses; la vigilancia
 
 ## Límites conocidos
 
-- No se detecta un dividendo que falte a la vez en los anuncios y en el índice. Ya ha ocurrido. En las 113 instantáneas archivadas del 24-oct al 13-dic-2026, el índice de Yahoo carece de dos dividendos trimestrales de cada una de estas acciones:
+- No se detecta un dividendo que falte a la vez en los anuncios y en el índice. Ya ha ocurrido. En todas las instantáneas archivadas que traen su índice (75 de ACN y de AON y 81 de CB, del 26-oct al 13-dic-2026), el de Yahoo carece de dos dividendos trimestrales de cada una de estas acciones:
   - ACN: 10-oct-2025 y 13-ene-2026.
   - AON: noviembre de 2025 y febrero de 2026.
   - CB: septiembre y diciembre de 2025.
