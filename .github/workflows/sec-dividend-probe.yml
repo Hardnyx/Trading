@@ -15,14 +15,16 @@ on:
 permissions:
   contents: read
 
+# Both EDGAR research probes share one queue and never run at the same time;
+# a queued run waits for the running one instead of cancelling it.
 concurrency:
-  group: sec-dividend-probe
-  cancel-in-progress: true
+  group: sec-edgar-research
+  cancel-in-progress: false
 
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -1,0 +1,65 @@
+name: SEC 10-Q and 10-K dividend dates against the Yahoo index (research)
+
+on:
+  # Measures a possible second issuer route; it registers nothing.
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sec_periodic_probe.py'
+      - 'tests/test_sec_periodic_probe.py'
+      - '.github/workflows/sec-periodic-probe.yml'
+
+permissions:
+  contents: read
+
+# Both EDGAR research probes share one queue and never run at the same time;
+# a queued run waits for the running one instead of cancelling it.
+concurrency:
+  group: sec-edgar-research
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Three parts in sequence: each reads full 10-K and 10-Q documents within
+    # the 60-minute limit, and only one EDGAR client runs at a time.
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check fact and sentence extraction offline
+        run: python -m unittest tests.test_sec_periodic_probe
+      - name: Require identified SEC contact
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then
+            echo "::error::SEC_USER_AGENT is absent; no filing was read"
+            exit 1
+          fi
+      # Same archived snapshot and window as the 8-K measurement.
+      - name: Pair 8-K, 10-Q and 10-K dividend dates of payers with the Yahoo index
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+        run: >-
+          python scripts/sec_periodic_probe.py
+          --snapshot data/snapshots/2026-12/2026-12-13T070441530417Z.json
+          --since 2025-09-01 --start 2025-11-30 --end 2026-12-07
+          --shard ${{ matrix.shard }}/3
+          --output out/sec-periodic-probe-${{ matrix.shard }}.json
+      - name: Preserve the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec-periodic-probe-${{ matrix.shard }}
+          path: out/sec-periodic-probe-${{ matrix.shard }}.json
+          retention-days: 90
+          if-no-files-found: warn

@@ -281,6 +281,22 @@ class EdgarTests(unittest.TestCase):
         self.assertEqual(clock.pauses, [sec.REQUEST_INTERVAL])
         self.assertEqual(web.calls[0][1], "Research contact@example.org")
 
+    def test_a_research_probe_next_to_the_refresh_stays_below_ten_requests_per_second(self):
+        # The probes queue behind each other (see ci_workflow_policy), so at most one
+        # probe and the refresh's collector read EDGAR at the same time.
+        self.assertLess(1 / sec.REQUEST_INTERVAL + 1 / sec.RESEARCH_INTERVAL, 10)
+        clock = Clock()
+        url = "https://data.sec.gov/submissions/CIK0000000001.json"
+        web = FakeWeb({url: gzip.compress(b"{}")})
+        edgar = sec.Edgar("contact@example.org", interval=sec.RESEARCH_INTERVAL, opener=web, clock=clock,
+                          sleep=clock.sleep, max_bytes=100)
+        edgar.get(url)
+        edgar.get(url)
+        self.assertEqual(clock.pauses, [sec.RESEARCH_INTERVAL])
+        web.pages[url] = gzip.compress(bytes(range(256)))
+        with self.assertRaisesRegex(ValueError, "size limit"):
+            edgar.get(url)
+
     def test_retries_overload_and_stops_on_refusal(self):
         clock = Clock()
         url = "https://www.sec.gov/x"

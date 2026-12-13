@@ -1,9 +1,9 @@
 """Check that expensive workflows cannot silently return to every push."""
 import unittest
 from scripts.ci_workflow_policy import (
-    FAST, FULL, GATE, PAGES, REFRESH, WATCHDOG, WORKFLOW_DIR, validate,
+    EDGAR_RESEARCH, FAST, FULL, GATE, PAGES, REFRESH, WATCHDOG, WORKFLOW_DIR, validate,
     validate_actions_budget, validate_audit_only_distributions,
-    validate_close_watchdog, validate_release_gate,
+    validate_close_watchdog, validate_edgar_research_queue, validate_release_gate,
 )
 
 
@@ -233,6 +233,23 @@ class SelectiveCiPolicyTests(unittest.TestCase):
         swapped = refresh.replace(ssga + sec, sec + ssga, 1)
         with self.assertRaisesRegex(ValueError, "Audit-only"):
             validate_audit_only_distributions(swapped)
+
+    def test_edgar_research_probes_wait_for_each_other(self):
+        workflows = {name: (WORKFLOW_DIR / name).read_text(encoding="utf-8") for name in EDGAR_RESEARCH}
+        self.assertTrue(all(validate_edgar_research_queue(workflows).values()))
+        mutations = (
+            ("sec-dividend-probe.yml", "  group: sec-edgar-research\n", "  group: sec-dividend-probe\n"),
+            ("sec-periodic-probe.yml", "  cancel-in-progress: false\n", "  cancel-in-progress: true\n"),
+            ("sec-periodic-probe.yml", "      max-parallel: 1\n", "      max-parallel: 3\n"),
+            ("sec-periodic-probe.yml", "      max-parallel: 1\n", ""),
+            ("sec-dividend-probe.yml", "  workflow_dispatch:\n", "  schedule:\n    - cron: '0 3 * * *'\n"),
+        )
+        for name, old, new in mutations:
+            with self.subTest(name=name, old=old):
+                self.assertIn(old, workflows[name])
+                changed = dict(workflows, **{name: workflows[name].replace(old, new, 1)})
+                with self.assertRaises(ValueError):
+                    validate_edgar_research_queue(changed)
 
 
 if __name__ == "__main__":

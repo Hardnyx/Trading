@@ -49,6 +49,9 @@ FORMS = {"8-K", "8-K/A"}
 MAX_BYTES = 12_000_000
 MAX_PAGES = 12
 REQUEST_INTERVAL = 0.15  # seconds between requests, below EDGAR's 10 per second
+# Research probes are slower, so a probe and the refresh together stay below
+# EDGAR's 10 requests per second for one declared contact.
+RESEARCH_INTERVAL = 0.35
 DECLARATIONS = "data/distributions/declarations"
 RECEIPTS = "data/distributions/receipts/sec"
 CAPTURES = "data/confirmatory/full-engine-v2/origins"
@@ -75,10 +78,11 @@ class Edgar:
     """EDGAR client: identified contact, at most one request per interval, gzip."""
 
     def __init__(self, agent, interval=REQUEST_INTERVAL, opener=urllib.request.urlopen, clock=time.monotonic,
-                 sleep=time.sleep):
+                 sleep=time.sleep, max_bytes=MAX_BYTES):
         if not agent or not agent.strip():
             raise ValueError("SEC_USER_AGENT is required: EDGAR asks automated clients to identify a contact")
         self.agent, self.interval, self.opener, self.clock, self.sleep = agent.strip(), interval, opener, clock, sleep
+        self.max_bytes = max_bytes
         self.last = None
         self.requests = 0
 
@@ -93,8 +97,8 @@ class Edgar:
             request = urllib.request.Request(url, headers={"User-Agent": self.agent, "Accept-Encoding": "gzip"})
             try:
                 with self.opener(request, timeout=60) as response:
-                    raw = response.read(MAX_BYTES + 1)
-                    if len(raw) > MAX_BYTES:
+                    raw = response.read(self.max_bytes + 1)
+                    if len(raw) > self.max_bytes:
                         raise ValueError("document exceeds size limit")
                     return gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
             except urllib.error.HTTPError as error:
@@ -433,7 +437,8 @@ def main():
     if options.command == "verify":
         print(json.dumps(verify(), indent=1))
         return 0
-    edgar = Edgar(os.environ.get("SEC_USER_AGENT", ""))
+    edgar = Edgar(os.environ.get("SEC_USER_AGENT", ""),
+                  interval=RESEARCH_INTERVAL if options.command == "probe" else REQUEST_INTERVAL)
     if options.command == "collect":
         market = json.loads((ROOT / "dist/data/market.json").read_text(encoding="utf-8"))
         assets = {a["symbol"]: a for a in market["assets"]}

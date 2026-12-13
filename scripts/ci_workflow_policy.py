@@ -306,6 +306,27 @@ def validate_audit_only_distributions(refresh):
     return {"audit_only_distributions_after_seals": True}
 
 
+EDGAR_RESEARCH = ("sec-dividend-probe.yml", "sec-periodic-probe.yml")
+EDGAR_QUEUE = "concurrency:\n  group: sec-edgar-research\n  cancel-in-progress: false\n"
+
+
+def validate_edgar_research_queue(workflows):
+    """EDGAR research probes queue one behind the other and never run on a
+    schedule: two at once, next to the refresh, would exceed EDGAR's 10
+    requests per second for one declared contact."""
+    for name in EDGAR_RESEARCH:
+        source = workflows.get(name, "")
+        triggers = events(source)
+        require(EDGAR_QUEUE in source and source.count("concurrency:") == 1,
+                f"{name} must wait in the EDGAR research queue without cancelling")
+        require("schedule:" not in triggers and "workflow_dispatch:" in triggers,
+                f"{name} must stay manual or push-triggered")
+        parallel = re.findall(r"(?m)^[ \t]+max-parallel:[ \t]*([^\r\n]*)$", source)
+        require(source.count("strategy:") == len(parallel) and all(v.strip() == "1" for v in parallel),
+                f"{name} must run its parts one at a time")
+    return {"edgar_research_queued": True}
+
+
 WATCHDOG = ROOT / ".github/workflows/close-watchdog.yml"
 
 
@@ -370,6 +391,8 @@ def main():
     result.update(validate_audit_only_distributions(
         REFRESH.read_text(encoding="utf-8")))
     result.update(validate_close_watchdog(WATCHDOG.read_text(encoding="utf-8")))
+    result.update(validate_edgar_research_queue({
+        name: (WORKFLOW_DIR / name).read_text(encoding="utf-8") for name in EDGAR_RESEARCH}))
     result.update(validate_actions_budget({
         path.name: path.read_text(encoding="utf-8")
         for path in sorted(WORKFLOW_DIR.glob("*.yml"))
