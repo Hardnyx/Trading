@@ -39,6 +39,39 @@ class V3AdmissionTests(unittest.TestCase):
     def test_next_open_skips_weekends(self):
         self.assertEqual(va.earliest_open_utc("2026-11-27").isoformat(), "2026-11-30T13:30:00+00:00")
         self.assertEqual(va.horizon_end("2026-11-30"), date(2026, 12, 29))
+        self.assertEqual(va.observe_after("2026-11-30"), date(2027, 1, 12))
+
+    def test_observations_count_only_after_the_margin_for_exchange_closures(self):
+        # 31-dec-2026: the 21st weekday is 29-jan-2027, but 1-jan and 18-jan
+        # are NYSE holidays, so the 21st session is 2-feb-2027.
+        self.assertEqual(va.horizon_end("2026-12-31"), date(2027, 1, 29))
+        self.assertEqual(va.observe_after("2026-12-31"), date(2027, 2, 12))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            admission = {"cut": "2026-12-31", "held_symbols": ["SPY"]}
+            history = root / va.HISTORIES / "SPY/h.json"
+            history.parent.mkdir(parents=True)
+            for observed, ready in (("2027-01-30T02:00:00+00:00", False), ("2027-02-12T23:00:00+00:00", False),
+                                    ("2027-02-13T02:00:00+00:00", True)):
+                history.write_text(json.dumps({"observed_at": observed, "records": []}))
+                stamps = [(datetime(2027, 2, 13, 3, 0, tzinfo=timezone.utc),
+                           {history.relative_to(root).as_posix(): sha(history.read_bytes())})]
+                result = va.cashflows_ready(root, admission, stamps, today=date(2027, 2, 14))
+                self.assertEqual(result["ready"], ready, observed)
+            self.assertFalse(va.cashflows_ready(root, admission, stamps, today=date(2027, 2, 12))["ready"])
+
+    def test_spy_cash_flows_are_needed_even_when_not_held(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            history = root / va.HISTORIES / "IGSB/h.json"
+            history.parent.mkdir(parents=True)
+            history.write_text(json.dumps({"observed_at": "2027-01-14T02:00:00+00:00", "records": []}))
+            stamps = [(datetime(2027, 1, 14, 3, 0, tzinfo=timezone.utc),
+                       {history.relative_to(root).as_posix(): sha(history.read_bytes())})]
+            result = va.cashflows_ready(root, {"cut": "2026-11-30", "held_symbols": ["IGSB"]}, stamps,
+                                        today=date(2027, 1, 15))
+            self.assertEqual((result["ready"], result["missing_distribution_sources"]), (False, ["SPY"]))
+            self.assertEqual(result["evidence"], {"IGSB": history.relative_to(root).as_posix()})
 
     def test_admission_requires_reproduced_hashes_and_timely_stamp(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -63,16 +96,80 @@ class V3AdmissionTests(unittest.TestCase):
             folder = root / "data/distributions/histories/SPY"
             folder.mkdir(parents=True)
             history = folder / "h.json"
-            history.write_text(json.dumps({"observed_at": "2027-01-02T02:00:00+00:00", "records": []}))
-            stamps = [(datetime(2027, 1, 2, 3, 0, tzinfo=timezone.utc),
+            history.write_text(json.dumps({"observed_at": "2027-01-14T02:00:00+00:00", "records": []}))
+            stamps = [(datetime(2027, 1, 14, 3, 0, tzinfo=timezone.utc),
                        {history.relative_to(root).as_posix(): sha(history.read_bytes())})]
-            self.assertTrue(va.cashflows_ready(root, admission, stamps, today=date(2027, 1, 5))["ready"])
-            self.assertEqual(va.cashflows_ready(root, admission, [], today=date(2027, 1, 5))["missing_distribution_sources"], ["SPY"])
+            self.assertTrue(va.cashflows_ready(root, admission, stamps, today=date(2027, 1, 15))["ready"])
+            self.assertEqual(va.cashflows_ready(root, admission, [], today=date(2027, 1, 15))["missing_distribution_sources"], ["SPY"])
+
+    def test_stamped_receipt_after_horizon_covers_an_unchanged_history(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            admission = {"cut": "2026-11-30", "held_symbols": ["SPY"]}
+            history = root / va.HISTORIES / "SPY/a.json"
+            history.parent.mkdir(parents=True)
+            # Observed before the cut and never changed afterwards.
+            history.write_text(json.dumps({"observed_at": "2026-12-13T07:00:00+00:00", "records": []}))
+            pointer = history.relative_to(root).as_posix()
+            receipt = root / va.RECEIPTS / "ssga/2027-01-14T020000Z.json"
+            receipt.parent.mkdir(parents=True)
+
+            def write(observed, target=pointer, digest=None):
+                receipt.write_text(json.dumps({"observed_at": observed, "funds": {
+                    "SPY": {"history": target, "sha256": digest or sha(history.read_bytes())}}}))
+                return receipt.relative_to(root).as_posix(), sha(receipt.read_bytes())
+
+            def ready(stamps):
+                return va.cashflows_ready(root, admission, stamps, today=date(2027, 1, 15))
+
+            history_stamp = (datetime(2026, 12, 13, 8, 0, tzinfo=timezone.utc), {pointer: sha(history.read_bytes())})
+            later = datetime(2027, 1, 14, 3, 0, tzinfo=timezone.utc)
+            rel, digest = write("2027-01-14T02:00:00+00:00")
+            self.assertFalse(ready([history_stamp])["ready"])  # the receipt itself is not stamped
+            result = ready([history_stamp, (later, {rel: digest})])
+            self.assertTrue(result["ready"])
+            self.assertEqual(result["evidence"], {"SPY": rel})
+            self.assertFalse(ready([(later, {rel: digest})])["ready"])  # the history it names is not stamped
+            # A receipt dated after its own stamp, or not after the margin, does not count.
+            rel, digest = write("2027-01-14T04:00:00+00:00")
+            self.assertFalse(ready([history_stamp, (later, {rel: digest})])["ready"])
+            rel, digest = write("2027-01-12T23:00:00+00:00")
+            self.assertFalse(ready([history_stamp, (later, {rel: digest})])["ready"])
+            # It must name the held fund's own history with its current bytes.
+            for target, digest_override in ((pointer, "0" * 64),
+                                            (f"{va.HISTORIES}/SPY/../SPY/a.json", None),
+                                            (f"{va.HISTORIES}/DIA/a.json", None)):
+                rel, digest = write("2027-01-14T02:00:00+00:00", target, digest_override)
+                self.assertEqual(ready([history_stamp, (later, {rel: digest})])["missing_distribution_sources"], ["SPY"])
+
+    def test_admission_lists_held_instruments_without_a_registered_issuer_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            origin, files = bundle(root)
+            row = va.admit_origin(root, origin, [(datetime(2026, 11, 30, 23, 50, tzinfo=timezone.utc), files)])
+            self.assertEqual(row["distribution_sources"], {"SPY": "ssga-workbook"})
+            self.assertEqual(row["unregistered_distribution_sources"], [])
+        registry = va.distribution_sources()
+        self.assertEqual(registry["IGSB"], "ishares-product-page")
+        self.assertNotIn("C", registry)  # stocks have no registered issuer source yet
+        self.assertNotIn("GLD", registry)
 
     def test_repository_audit_runs_without_scores(self):
         result = va.audit()
         self.assertFalse(result["scores_read"])
         self.assertEqual(result["admitted"], sum(r["admitted"] for r in result["rows"]))
+        self.assertIsInstance(result["latest_distribution_receipts"], dict)
+
+    def test_latest_receipt_per_source_is_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(va.latest_receipts(root), {})
+            folder = root / va.RECEIPTS / "ssga"
+            folder.mkdir(parents=True)
+            for name, observed in (("2026-12-13T070000Z", "2026-12-13T07:00:00+00:00"),
+                                   ("2026-12-14T234000Z", "2026-12-14T23:40:00+00:00")):
+                (folder / f"{name}.json").write_text(json.dumps({"observed_at": observed}))
+            self.assertEqual(va.latest_receipts(root), {"ssga": "2026-12-14T23:40:00+00:00"})
 
     def test_missed_november_2026_stays_recorded_as_absent(self):
         # The 30-nov-2026 refresh ran after the same-day window then enforced;

@@ -3,10 +3,16 @@
 Stage 1, at the origin: the capture is complete, every recorded hash is
 reproduced from the archived bytes, and an RFC 3161 timestamp signed no later
 than the next possible market open covers the origin record and its inputs.
-Stage 2, at the 21-session horizon: every held instrument has an issuer
-distribution history observed and stamped after the horizon end, so the cash
-flows of the hypothetical account can be reconstructed. This audit reads no
-returns and scores nothing.
+Stage 2, at the 21-session horizon: every held instrument, and SPY as the
+reference of the net-value surveillance, has an issuer distribution history
+observed and stamped after the horizon end, so the cash flows of the
+hypothetical account can be reconstructed. A stamped receipt observed after
+the horizon end that names an unchanged, stamped history also counts. The
+horizon is counted in weekdays, which ignore exchange closures, so an
+observation counts only after a further margin of weekdays. At admission the
+audit lists the instruments that no registered issuer source covers, so the
+gap is known before the horizon ends. This audit reads no returns and scores
+nothing.
 
 It also lists every registered month whose capture deadline has passed as
 captured, blocked attempt or absent: absent months are retained, never filled.
@@ -21,6 +27,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURES = "data/confirmatory/full-engine-v2"
+HISTORIES = "data/distributions/histories"
+RECEIPTS = "data/distributions/receipts"
+BENCHMARKS = ("SPY",)  # net_economic_value:21 compares the account with SPY plus cash
+# A weekday count does not know exchange closures, so the 21st session can fall
+# after the 21st weekday. Observations count only after this many more weekdays.
+CLOSURE_MARGIN_WEEKDAYS = 10
 CONTRACT = "docs/protocolo-confirmacion-integral-v2.json"
 REQUIRED_EVIDENCE = ("market_sha256", "inputs_sha256", "model_sha256", "policy_sha256",
                      "risk_calibration_sha256", "forecast_sha256")
@@ -66,6 +78,17 @@ def first_stamp(path, digest, stamps):
     return min(times) if times else None
 
 
+def distribution_sources():
+    """Issuer distribution source registered for each symbol."""
+    try:
+        from .distributions import DISTRIBUTION_URLS
+        from .ssga_distributions import FUNDS
+    except ImportError:
+        from distributions import DISTRIBUTION_URLS
+        from ssga_distributions import FUNDS
+    return {**{s: "ishares-product-page" for s in DISTRIBUTION_URLS}, **{s: "ssga-workbook" for s in FUNDS}}
+
+
 def admit_origin(root, origin_path, stamps):
     reasons = []
     raw = (root / origin_path).read_bytes()
@@ -103,12 +126,17 @@ def admit_origin(root, origin_path, stamps):
             reasons.append(f"{rel} has no independent timestamp")
         elif deadline and when > deadline:
             reasons.append(f"{rel} stamped after the next possible open")
+    held = sorted(p["symbol"] for p in (proposal or {}).get("positions", []) if p.get("symbol") != "CASH")
+    needed = sorted(set(held) | set(BENCHMARKS))
+    registry = distribution_sources()
     return {"origin": origin_path, "cut": cut, "admitted": not reasons, "reasons": reasons,
             "deadline_utc": deadline.isoformat() if deadline else None, "stamped_utc": stamped,
-            "held_symbols": sorted(p["symbol"] for p in (proposal or {}).get("positions", []) if p.get("symbol") != "CASH")}
+            "held_symbols": held, "distribution_sources": {s: registry.get(s) for s in needed},
+            "unregistered_distribution_sources": [s for s in needed if s not in registry]}
 
 
 def horizon_end(cut, sessions=21):
+    """Weekday number `sessions` after the cut, never later than that session."""
     day, count = date.fromisoformat(cut), 0
     while count < sessions:
         day += timedelta(days=1)
@@ -117,25 +145,61 @@ def horizon_end(cut, sessions=21):
     return day
 
 
+def observe_after(cut, sessions=21):
+    """Last day whose observations do not count: the weekday horizon end plus
+    the closure margin. It certifies no exchange calendar."""
+    return horizon_end(cut, sessions + CLOSURE_MARGIN_WEEKDAYS)
+
+
+def stamped_receipts(root, stamps):
+    """Stamped observation receipts as (observed_at, path, funds). A receipt
+    claiming an observation later than its own first stamp is ignored."""
+    base = root / RECEIPTS
+    out = []
+    for path in sorted(base.rglob("*.json")) if base.exists() else []:
+        raw = path.read_bytes()
+        rel = path.relative_to(root).as_posix()
+        when = first_stamp(rel, sha(raw), stamps)
+        if when is None:
+            continue
+        data = json.loads(raw)
+        observed = datetime.fromisoformat(data["observed_at"])
+        if observed <= when:
+            out.append((observed, rel, data.get("funds", {})))
+    return out
+
+
 def cashflows_ready(root, admission, stamps, today=None):
     """Stage 2: issuer distribution histories observed after the horizon end and stamped."""
-    end = horizon_end(admission["cut"])
-    if (today or date.today()) <= end:
-        return {"ready": False, "reason": f"horizon ends {end.isoformat()}"}
-    missing = []
-    for symbol in admission["held_symbols"]:
-        folder = root / "data/distributions/histories" / symbol
-        ok = False
+    end, after = horizon_end(admission["cut"]), observe_after(admission["cut"])
+    if (today or date.today()) <= after:
+        return {"ready": False, "reason": f"weekday horizon ends {end.isoformat()}; "
+                                          f"observations count after {after.isoformat()}"}
+    missing, evidence = [], {}
+    receipts = stamped_receipts(root, stamps)
+    for symbol in sorted(set(admission["held_symbols"]) | set(BENCHMARKS)):
+        folder = root / HISTORIES / symbol
         for path in sorted(folder.glob("*.json")) if folder.exists() else []:
             data = json.loads(path.read_text(encoding="utf-8"))
             observed = datetime.fromisoformat(data["observed_at"]).date()
             rel = path.relative_to(root).as_posix()
-            if observed > end and first_stamp(rel, sha(path.read_bytes()), stamps):
-                ok = True
+            if observed > after and first_stamp(rel, sha(path.read_bytes()), stamps):
+                evidence[symbol] = rel
                 break
-        if not ok:
+        for observed, rel, funds in receipts if symbol not in evidence else ():
+            fund = funds.get(symbol) or {}
+            pointer = fund.get("history", "")
+            target = root / pointer
+            if (observed.date() > after and pointer.startswith(f"{HISTORIES}/{symbol}/")
+                    and ".." not in Path(pointer).parts and target.is_file()
+                    and sha(target.read_bytes()) == fund.get("sha256")
+                    and first_stamp(pointer, fund["sha256"], stamps)):
+                evidence[symbol] = rel
+                break
+        if symbol not in evidence:
             missing.append(symbol)
-    return {"ready": not missing, "missing_distribution_sources": missing, "horizon_end": end.isoformat()}
+    return {"ready": not missing, "missing_distribution_sources": missing, "horizon_end": end.isoformat(),
+            "observe_after": after.isoformat(), "evidence": evidence}
 
 
 def last_weekday(year, month):
@@ -170,6 +234,18 @@ def month_ends(root=ROOT, now=None):
         year, month = (year + 1, 1) if month == 12 else (year, month + 1)
 
 
+def latest_receipts(root=ROOT):
+    """Observation time of the newest receipt per audit-only source, so a
+    collector that stopped working shows up before any horizon ends."""
+    base = root / RECEIPTS
+    out = {}
+    for folder in sorted(p for p in base.iterdir() if p.is_dir()) if base.exists() else []:
+        names = sorted(folder.glob("*.json"))
+        if names:
+            out[folder.name] = json.loads(names[-1].read_text(encoding="utf-8"))["observed_at"]
+    return out
+
+
 def audit(root=ROOT, today=None, now=None):
     stamps = token_times(root)
     base = root / CAPTURES / "origins"
@@ -184,7 +260,7 @@ def audit(root=ROOT, today=None, now=None):
     return {"schema": "v3-origin-admission-v1", "origins": len(rows), "admitted": sum(r["admitted"] for r in rows),
             "rows": rows, "month_ends": months,
             "absent_months": [m["month"] for m in months if m["status"] == "absent"],
-            "scores_read": False}
+            "latest_distribution_receipts": latest_receipts(root), "scores_read": False}
 
 
 def main():
