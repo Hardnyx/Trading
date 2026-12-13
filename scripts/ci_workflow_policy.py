@@ -273,6 +273,22 @@ def validate_prospective_refresh_persistence(refresh):
     return {"failed_prospective_capture_preserved": True}
 
 
+def validate_audit_only_distributions(refresh):
+    """The State Street collector runs after every seal and cannot fail the refresh."""
+    step = ("      - name: Record State Street distribution histories for v3 cash flows (audit only)\n"
+            "        continue-on-error: true\n"
+            "        timeout-minutes: 3\n"
+            "        run: python scripts/ssga_distributions.py\n")
+    seals = ("        run: node scripts/seal_forecast.mjs --skip-ineligible\n",
+             "        run: node scripts/simulator_validation.mjs --skip-ineligible\n")
+    commit = "      - name: Commit the updated snapshot\n"
+    require(refresh.count("scripts/ssga_distributions.py") == 2 and step in refresh
+            and all(seal in refresh and refresh.index(seal) < refresh.index(step) for seal in seals)
+            and commit in refresh and refresh.index(step) < refresh.index(commit),
+            "Audit-only distribution collector must follow every seal and never fail the refresh")
+    return {"audit_only_distributions_after_seals": True}
+
+
 WATCHDOG = ROOT / ".github/workflows/close-watchdog.yml"
 
 
@@ -333,6 +349,8 @@ def main():
         require("uses: ./.github/workflows/pages.yml" not in (WORKFLOW_DIR / name).read_text(encoding="utf-8"),
                 f"{name} must leave Pages to the single data publisher")
     result.update(validate_prospective_refresh_persistence(
+        REFRESH.read_text(encoding="utf-8")))
+    result.update(validate_audit_only_distributions(
         REFRESH.read_text(encoding="utf-8")))
     result.update(validate_close_watchdog(WATCHDOG.read_text(encoding="utf-8")))
     result.update(validate_actions_budget({

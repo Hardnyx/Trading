@@ -1,8 +1,9 @@
 """Check that expensive workflows cannot silently return to every push."""
 import unittest
 from scripts.ci_workflow_policy import (
-    FAST, FULL, GATE, PAGES, WATCHDOG, WORKFLOW_DIR, validate,
-    validate_actions_budget, validate_close_watchdog, validate_release_gate,
+    FAST, FULL, GATE, PAGES, REFRESH, WATCHDOG, WORKFLOW_DIR, validate,
+    validate_actions_budget, validate_audit_only_distributions,
+    validate_close_watchdog, validate_release_gate,
 )
 
 
@@ -183,6 +184,30 @@ class SelectiveCiPolicyTests(unittest.TestCase):
                     "- cron: '47 */3 * * *'", changed, 1)
                 with self.assertRaisesRegex(ValueError, "Scheduled"):
                     validate_actions_budget(edited)
+
+    def test_audit_only_distribution_collector_cannot_delay_or_fail_a_capture(self):
+        refresh = REFRESH.read_text(encoding="utf-8")
+        self.assertTrue(all(validate_audit_only_distributions(refresh).values()))
+        step = "      - name: Record State Street distribution histories for v3 cash flows (audit only)\n"
+        block = refresh[refresh.index(step):refresh.index("      - name: Commit the updated snapshot\n")]
+        seal = "      - name: Seal one prospective proposal per original market close\n"
+        mutations = (
+            ("        continue-on-error: true\n        timeout-minutes: 3\n        run: python scripts/ssga",
+             "        timeout-minutes: 3\n        run: python scripts/ssga"),
+            ("timeout-minutes: 3\n        run: python scripts/ssga", "timeout-minutes: 30\n        run: python scripts/ssga"),
+            ("run: python scripts/ssga_distributions.py\n", "run: python scripts/ssga_distributions.py --root dist\n"),
+        )
+        for old, new in mutations:
+            with self.subTest(old=old):
+                self.assertIn(old, refresh)
+                with self.assertRaisesRegex(ValueError, "Audit-only"):
+                    validate_audit_only_distributions(refresh.replace(old, new, 1))
+        moved = refresh.replace(block, "", 1).replace(seal, block + seal, 1)
+        with self.assertRaisesRegex(ValueError, "Audit-only"):
+            validate_audit_only_distributions(moved)
+        twice = refresh.replace(block, block + "      - run: python scripts/ssga_distributions.py\n", 1)
+        with self.assertRaisesRegex(ValueError, "Audit-only"):
+            validate_audit_only_distributions(twice)
 
 
 if __name__ == "__main__":
