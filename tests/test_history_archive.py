@@ -132,3 +132,32 @@ class Inventory(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TransferDeadlineTests(unittest.TestCase):
+    def test_a_trickling_body_fails_at_its_deadline(self):
+        import io
+        from unittest import mock
+        from scripts import history_archive as ha
+
+        class Trickle(io.BytesIO):
+            def read(self, size=-1):
+                return b"x"
+        clock = iter(range(0, 1000, 10))
+        with mock.patch.object(ha.time, "monotonic", lambda: next(clock)):
+            with self.assertRaises(TimeoutError):
+                ha.read_within(Trickle(), deadline=30)
+
+    def test_a_normal_body_is_read_whole(self):
+        import io
+        from scripts import history_archive as ha
+        self.assertEqual(ha.read_within(io.BytesIO(b"a" * 200000), deadline=30), b"a" * 200000)
+
+    def test_symbols_past_the_budget_are_declared_not_attempted(self):
+        from unittest import mock
+        from scripts import history_archive as ha
+        clock = iter([0, 10**6, 10**6, 10**6])
+        with mock.patch.object(ha.time, "monotonic", lambda: next(clock)):
+            entries, errors = ha.collect_prices(["AAA", "BBB"], None, pause=0, budget_minutes=1)
+        self.assertEqual(entries, {})
+        self.assertTrue(all("not attempted" in e for e in errors) and len(errors) == 2)

@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - name: Check out the published commit
         uses: actions/checkout@v6
@@ -64,12 +64,23 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+      # GitHub intermittently loses the uploaded artifact right after upload
+      # ("Fetching artifact metadata failed", "Deployment failed, try again
+      # later"); retry once in the same run instead of leaving the site stale.
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before retrying a failed deployment
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - name: Retry the deployment once
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Verify public site serves this exact build
         env:
-          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+          SITE_URL: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
         run: |
           set -euo pipefail
           sha="$(git rev-parse HEAD)"

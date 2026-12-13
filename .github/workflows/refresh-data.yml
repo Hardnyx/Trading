@@ -2,7 +2,9 @@ name: Refresh market data
 on:
   schedule:
     # 18:30 America/Lima; after the US regular session in both DST regimes.
-    - cron: '30 23 * * *'
+    # Weekdays only: weekends bring no new close, yet each run also started
+    # the fund review, the signal ledger, timestamps and a publication.
+    - cron: '30 23 * * 1-5'
   push:
     branches: [main]
     paths:

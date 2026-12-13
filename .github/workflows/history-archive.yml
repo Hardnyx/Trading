@@ -60,13 +60,3 @@ jobs:
           done
           echo 'changed=true' >> "$GITHUB_OUTPUT"
           echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-  deploy:
-    needs: archive
-    if: needs.archive.outputs.changed == 'true'
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages.yml
-    with:
-      ref: ${{ needs.archive.outputs.commit_sha }}

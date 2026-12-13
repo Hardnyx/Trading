@@ -72,3 +72,18 @@ La puerta publica cuando algún archivo publicado (`dist`, `package.json`, `scri
 - La auditoría exige que cada decisión registre la versión del motor que la tomó, no que coincida con la actual; así una versión nueva del motor no invalida decisiones archivadas.
 
 `ci_workflow_policy.py --verify` exige que refresh, fondo y señales no desplieguen, que el publicador use la puerta y la batería Python completa, y que las señales sigan comprometiendo su evidencia. **Esperado:** un despliegue al día en lugar de tres (unos 4 minutos menos) y una corrida de sellado menos; en pushes sin cambios en los cortes, Validar aplicación pasa de 4,6 a unos 3 minutos. Pendiente de observar en las próximas ejecuciones.
+
+### Resultado observado (22-nov a 12-dic-2026) y segundo ajuste (13-dic-2026)
+
+**Observado en 21 días.** El publicador corrió dos veces al día y la puerta descartó la segunda en la mayoría de los días: un despliegue diario salvo cuando los commits de fondo y señales llegaron separados. La caché de las auditorías de cortes se aprovechó: la verificación se omitió en los pushes sin cambios en los cortes y se ejecutó en los que los tenían. Aparecieron tres gastos evitables:
+
+- **5 despliegues fallidos** con errores transitorios de GitHub («Fetching artifact metadata failed», «Deployment failed, try again later»). La web quedó un día atrasada en esas fechas.
+- **El archivo histórico semanal se colgó** el 28-nov y el 5-dic hasta el límite de 30 minutos, sin salida: un servidor que entrega bytes con cuentagotas mantiene vivo el socket aunque cada lectura tenga timeout.
+- **El refresh corrió sábados y domingos** sin cierres nuevos, y cada corrida arrastró revisión del fondo, ledger, sellado y publicación.
+
+**Ajuste.**
+- `pages.yml` reintenta una vez el despliegue tras 60 s si GitHub falla, en el mismo run.
+- `history_archive.py` corta cada descarga que supera 180 s en total, deja de empezar símbolos nuevos tras 15 minutos (los restantes quedan declarados como no intentados) e imprime su avance. Su publicación pasa por `publish-data.yml`, que ya no es solo diario.
+- El refresh programado corre de lunes a viernes (`30 23 * * 1-5`).
+
+**Retraso de los crons de GitHub.** En esas tres semanas el cron de las 23:30 UTC se lanzó entre 3 y 23 horas tarde; los semanales de minutos menos concurridos (`37 2 * * 0`, `17 13 * * 6`) también llegaron unas 7–8 horas tarde. El refresh del cierre del 30-nov empezó el 1-dic a las 11:58 UTC, fuera de la ventana del mismo día que exige la captura mensual registrada, y esa captura no se produjo. Mover el minuto no garantiza la ventana; queda como decisión pendiente (disparo externo o adaptar la captura a la regla de admisión v3).

@@ -200,7 +200,8 @@ def validate_page_reuse(pages, signal_or_publisher):
         and "python3 scripts/pages_release_gate.py" in signal_or_publisher
         and "if: needs.gate.outputs.deploy == 'true'" in signal_or_publisher
         and "skip_python_revalidation" not in signal_or_publisher
-        and "workflows: [Simulated fund review, Stock signal validation (prospective)]" in signal_or_publisher,
+        and "workflows: [Simulated fund review, Stock signal validation (prospective), Refresh historical archive]"
+        in signal_or_publisher,
         "Data updates must publish once, through the release gate and the full Python suite",
     )
     return {"safe_pages_test_reuse": True}
@@ -212,7 +213,7 @@ def validate_page_reuse(pages, signal_or_publisher):
 WORKFLOW_DIR = ROOT / ".github/workflows"
 STANDARD_RUNNERS = frozenset(("ubuntu-latest", "ubuntu-24.04"))
 EXPECTED_SCHEDULES = {
-    "refresh-data.yml": ("30 23 * * *",),
+    "refresh-data.yml": ("30 23 * * 1-5",),
     "history-archive.yml": ("17 13 * * 6",),
     "pool-opportunity.yml": ("37 2 * * 0",),
 }
@@ -285,7 +286,7 @@ def main():
     result.update(validate_page_reuse(
         PAGES.read_text(encoding="utf-8"),
         PUBLISHER.read_text(encoding="utf-8")))
-    for name in ("refresh-data.yml", "fund-review.yml", "signal-validation.yml"):
+    for name in ("refresh-data.yml", "fund-review.yml", "signal-validation.yml", "history-archive.yml"):
         require("uses: ./.github/workflows/pages.yml" not in (WORKFLOW_DIR / name).read_text(encoding="utf-8"),
                 f"{name} must leave Pages to the single data publisher")
     result.update(validate_prospective_refresh_persistence(

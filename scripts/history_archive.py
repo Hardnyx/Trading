@@ -93,12 +93,28 @@ def now():
     return dt.datetime.now(UTC)
 
 
-def fetch(url, attempts=3, timeout=90):
+def read_within(response, deadline):
+    """Read a body, failing once the whole transfer passes its deadline.
+
+    The socket timeout only bounds each read, so a server that trickles bytes
+    kept the weekly archive alive until the job timeout cancelled it.
+    """
+    start, chunks = time.monotonic(), []
+    while True:
+        chunk = response.read(1 << 16)
+        if not chunk:
+            return b"".join(chunks)
+        chunks.append(chunk)
+        if time.monotonic() - start > deadline:
+            raise TimeoutError(f"transfer exceeded {deadline} s")
+
+
+def fetch(url, attempts=3, timeout=90, deadline=180):
     for attempt in range(attempts):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
             with urllib.request.urlopen(request, timeout=timeout) as response:
-                return response.read()
+                return read_within(response, deadline)
         except (urllib.error.URLError, TimeoutError) as error:
             if isinstance(error, urllib.error.HTTPError) and error.code in (401, 403, 404):
                 raise
@@ -207,9 +223,15 @@ def parse_yahoo(raw, symbol, moment):
     return rows, events, (r.get("meta") or {}).get("currency")
 
 
-def collect_prices(symbols, moment, pause=0.35):
+def collect_prices(symbols, moment, pause=0.35, budget_minutes=15):
     entries, errors = {}, []
-    for symbol in symbols:
+    stop = time.monotonic() + budget_minutes * 60
+    for done, symbol in enumerate(symbols):
+        if time.monotonic() > stop:  # the job keeps time to write and commit what it has
+            errors.extend(f"{s}: not attempted within the {budget_minutes}-minute budget" for s in symbols[done:])
+            break
+        if done and done % 50 == 0:
+            print(f"prices: {done}/{len(symbols)}", flush=True)
         url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
                f"{symbol}?period1=0&period2=9999999999&interval=1d&events=div%2Csplits")
         try:
@@ -509,12 +531,15 @@ def main():
         errors.extend(f"{name}: {e}" for e in errs)
 
     if "prices" in wanted:
+        print("prices: start", flush=True)
         market = json.loads((ROOT / "dist" / "data" / "market.json").read_text())
         symbols = sorted(a["symbol"] for a in market["assets"] if a.get("type") in ("stock", "etf"))
         record("prices", *collect_prices(symbols, moment))
     if "macro" in wanted:
+        print("macro: start", flush=True)
         record("macro", *collect_fred())
     if "factors" in wanted:
+        print("factors: start", flush=True)
         record("factors", *collect_french())
     for name, url, parse, folder, yearly in [
         ("valuation", SHILLER, parse_shiller, "valuation/shiller-monthly", False),
@@ -522,6 +547,7 @@ def main():
         ("universe", SP500, parse_sp500, "universe/sp500-constituents", False),
     ]:
         if name in wanted:
+            print(f"{name}: start", flush=True)
             try:
                 record(name, collect_single(name, url, parse, folder, yearly), [])
             except Exception as error:
