@@ -1,0 +1,52 @@
+# Enmienda fechada de v3: flujos de las acciones
+
+**Registro:** 13-dic-2026 UTC. Contrato: [protocolo-confirmacion-integral-v3-enmienda-flujos.json](protocolo-confirmacion-integral-v3-enmienda-flujos.json). Enmienda a [v3](protocolo-confirmacion-integral-v3.json) (sha256 `6ee1533b…`), que no se modifica.
+
+**Estado al registrarla:** ninguna captura mensual, ningún origen elegible y ningún resultado confirmatorio leído. La recolección y la inferencia siguen cerradas. La eligió el propietario del repositorio (opción 2 del informe del 13-dic-2026).
+
+## Qué cambia
+
+Solo cómo verifica la segunda fase de [`v3_admission.py`](../scripts/v3_admission.py) el bloqueo de flujos cuando una captura tiene acciones. Los ETF publican una tabla de distribuciones del emisor; las acciones no. Para ellas se usan los anuncios de dividendo que la propia empresa presenta a la SEC: informes 8-K con punto 2.02, 7.01 u 8.01 y sus anexos EX-99. Esos anuncios dan el importe por acción, la fecha de registro y la fecha de pago. Se cruzan con el índice de fechas ex de Yahoo que guardan los snapshots sellados de `data/snapshots`.
+
+- **Lectura:** [`sec_dividend_declarations.py`](../scripts/sec_dividend_declarations.py) lee los 8-K presentados desde el 1-jul-2026 con la identidad de contacto de `SEC_USER_AGENT` y no funciona sin ella. Cada 8-K se lee una vez. Guarda un historial por acción en `data/distributions/declarations/` y un recibo diario en `data/distributions/receipts/sec/`. Es solo auditoría: nada llega a `market.json` ni al motor.
+- **Extracción:** [`sec_dividend_rules.py`](../scripts/sec_dividend_rules.py) cuenta una frase, o una sola de sus cláusulas, cuando nombra exactamente una fecha de pago y una de registro. El importe por acción sale de esa frase o de una de las tres anteriores que hable de un dividendo. No cuentan como importe los de acciones preferentes, depositarias o deuda, el importe anterior de un aumento («de $1,42 a $1,52»), las partes de un total ni las tasas anualizadas. Las frases que siguen siendo ambiguas se descartan.
+- **Ventana:** fechas ex posteriores al corte hasta `observe_after(corte)`, el día hábil 31 tras el corte.
+- **Cruce:** cada dividendo del índice en la ventana debe coincidir con anuncios que digan lo mismo. El importe debe coincidir con margen de 0,0005 USD tras deshacer splits posteriores; Yahoo redondea a tres decimales y guarda $0,1425 como $0,143. La fecha de registro debe ser la fecha ex o hasta 4 días después; con liquidación T+1 coinciden en días hábiles. Todo anuncio cuya fecha de registro pueda situar su fecha ex en la ventana, hasta donde llegue el índice, debe coincidir con un dividendo del índice.
+- **Observación:** deciden el primer historial de anuncios, o el recibo que lo nombra, y el primer snapshot observados después de `observe_after`. Cada uno debe tener un sello RFC 3161 no anterior a su observación declarada. El índice debe llegar al menos 4 días más allá de la ventana, para ver un anuncio cuya fecha de registro caiga en un día sin mercado.
+- **Fallo:** un dividendo sin anuncio, con anuncios contradictorios o un anuncio sin dividendo deja la acción, y con ella el origen, sin flujos verificados. No se estima ni se rellena nada.
+
+## Por qué no bolsa ni proveedor
+
+La opción elegida pedía un historial de bolsa o de proveedor con fechas de pago. Ninguno resultó utilizable de forma automática y legítima el 13-dic-2026:
+
+- El historial de dividendos de Nasdaq cierra la conexión a clientes que no son navegadores. No se suplanta un navegador.
+- Las condiciones de uso de stockanalysis.com prohíben bots, scrapers y la recogida automática.
+- Los eventos de calendario de Yahoo responden 401 sin un token de sesión de navegador y solo dan el próximo dividendo.
+- Los datos de investigación de FMP se limitan a repositorios privados, según el README.
+
+Los anuncios del emisor ante la SEC cumplen el mismo fin: fechas de pago automatizables, contrastadas con el historial de Yahoo ya sellado. Además, son documentos oficiales e inmutables.
+
+## Reglas congeladas
+
+`rules_registry` fija el hash de cada versión de las reglas de extracción y cruce. Una regla nueva va en un archivo nuevo, se añade al registro con un commit fechado y solo decide cortes posteriores a su día de registro. Cada origen se decide con la última versión registrada antes de su corte y nunca se vuelve a decidir. Así, ninguna regla escrita después de un corte, con su resultado ya visible, puede admitir o excluir ese origen. Las pruebas fallan si el archivo registrado cambia sin un registro nuevo. La versión 2 decide cortes desde el 14-dic-2026: el primero posible es el 31-dic-2026, y el 30-nov quedó ausente.
+
+## Bitácora de ensayos
+
+`trial_log` guarda cada versión medida, también las no registradas.
+
+- **Versión 1, borrador no registrado** (commit 04fbfde9, ejecución 49081677013 del 13-dic-2026). Se midió sobre las 160 acciones del snapshot generado el 13-dic-2026 a las 07:04:41 UTC, con 8-K desde el 1-sep-2025 y fechas ex entre el 30-nov-2025 y el 7-dic-2026. De 558 dividendos indexados en 133 acciones, emparejó 121. Solo 22 pagadoras quedaron completas. 89 pagadoras no tenían en ningún 8-K una frase con fecha de registro y de pago. En otras 22 descartó frases: 25 sin importe, 24 con varias fechas, 22 por otra clase de acción y 15 con varios importes. Además, tomó el importe anterior de un aumento en TXN y rechazó por redondeo binario los importes de HPE que Yahoo guarda con tres decimales.
+- **Versión 2, registrada.** Lee las redacciones que la versión 1 descartó o leyó mal; cada una es una prueba de [`test_sec_dividend_declarations.py`](../tests/test_sec_dividend_declarations.py). Se mide en CI sobre el mismo snapshot archivado (`data/snapshots/2026-12/2026-12-13T070441530417Z.json`), con la misma ventana. Su resultado se anota en el [plan](plan-validacion-predictiva.md).
+
+Estas mediciones prueban la extracción sobre dividendos pasados. No leen ningún resultado confirmatorio ni dicen nada sobre la capacidad predictiva del motor.
+
+## Qué no cambia
+
+La prueba `ranking_ic:21`, sus umbrales y la muestra de 120 meses; la vigilancia de daño; las referencias; la ejecución; los costos; la cohorte de código; la primera fase del auditor; y las historias de emisor para los ETF y SPY.
+
+## Límites conocidos
+
+- No se detecta un dividendo que falte a la vez en los anuncios y en el índice.
+- Las empresas que anuncian dividendos sin 8-K dejan sus acciones sin flujos verificados. En la medición del borrador fueron 89 de las 133 acciones con dividendos indexados, y ninguna regla de extracción las cubre: hace falta otra fuente del emisor, que exigiría un registro nuevo. Véase [fuentes de distribuciones](fuentes-distribuciones-emisor.md).
+- Yahoo también reexpresa importes anteriores por escisiones (spin-offs). Un importe reexpresado no se empareja y deja la acción sin flujos verificados en esa ventana.
+- La tolerancia de 4 días y el margen de la ventana no certifican un calendario bursátil.
+- Esto es una entrega técnica. No aporta evidencia predictiva ni económica.

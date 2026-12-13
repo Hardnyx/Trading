@@ -139,3 +139,11 @@ La puerta publica cuando algún archivo publicado (`dist`, `package.json`, `scri
 **Guard.** `ci_workflow_policy.py --verify` exige ese paso exacto: después de `seal_forecast.mjs --skip-ineligible` y de `simulator_validation.mjs --skip-ineligible`, antes del commit, con `continue-on-error`, 3 minutos y ninguna otra invocación del script. Un cambio en el script lanza el refresh por `push`, como los demás recolectores.
 
 **Límite.** Un fallo del paso se ve solo como paso fallido dentro de un refresh aprobado. El vigilante de cierres no lo detecta, y ese día puede quedar sin recibo. Para que una avería persistente no pase inadvertida hasta el vencimiento, `v3-admission.json` publica tras cada sellado la hora del último recibo (`latest_distribution_receipts`).
+
+## Anuncios de dividendo de la SEC en el refresh (13-dic-2026)
+
+**Cambio.** Tras el paso de State Street, `refresh-data.yml` ejecuta `scripts/sec_dividend_declarations.py collect` con `continue-on-error`, un límite de 6 minutos y la identidad de contacto `SEC_USER_AGENT` (secreto o variable del repositorio; nunca un correo escrito en el código). Lee los 8-K nuevos de las acciones mantenidas por capturas mensuales o propuestas de los últimos 45 días y guarda historias y un recibo en `data/distributions/`. No toca `market.json`. Entre los dos recolectores, el commit del refresh se retrasa como mucho 9 minutos. Reglas y cruce: [enmienda fechada de v3](protocolo-confirmacion-integral-v3-enmienda-flujos.md).
+
+**Guard.** `ci_workflow_policy.py --verify` exige los dos pasos en ese orden, después de ambos sellados y antes del commit, cada uno con su límite, su `continue-on-error` y una sola invocación del script. Exige también que el script y sus reglas lancen el refresh por `push`.
+
+**Medición aparte.** `sec-dividend-probe.yml` (manual, o por `push` que cambie el lector, las reglas o sus pruebas) mide la extracción sobre dividendos pasados con el snapshot archivado `data/snapshots/2026-12/2026-12-13T070441530417Z.json`. Cada revisión de las reglas deja así una ejecución y un artefacto; el resultado se anota en la bitácora de la enmienda y en el plan. No escribe en el repositorio.

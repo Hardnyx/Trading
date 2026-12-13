@@ -1,6 +1,6 @@
 # Fuentes de distribuciones del emisor para los flujos v3
 
-**Hito:** H0.3 v3, bloqueo «verificar flujos» del [protocolo](protocolo-confirmacion-integral-v3.md). **Criterio de aceptación:** cada instrumento que pueda mantener una captura mensual tiene registrada una fuente del emisor. Al vencer las 21 sesiones, `v3_admission.py` debe encontrar para él una observación posterior al horizonte y su margen, sellada por dos autoridades. **Estado (13-dic-2026):** parcial. Hay fuente para 33 de los 100 ETF y para ninguna de las 160 acciones.
+**Hito:** H0.3 v3, bloqueo «verificar flujos» del [protocolo](protocolo-confirmacion-integral-v3.md). **Criterio de aceptación:** cada instrumento que pueda mantener una captura mensual tiene registrada una fuente del emisor. Al vencer las 21 sesiones, `v3_admission.py` debe encontrar para él una observación posterior al horizonte y su margen, sellada por dos autoridades. **Estado (13-dic-2026):** parcial. Hay fuente para 33 de los 100 ETF. Para las acciones, una [enmienda fechada de v3](protocolo-confirmacion-integral-v3-enmienda-flujos.md) registra los anuncios de dividendo que el emisor presenta a la SEC; solo cubre a las empresas que publican en un 8-K la fecha de registro y la de pago.
 
 ## Qué exige la segunda fase
 
@@ -14,6 +14,7 @@ El [libro de efectivo](libro-efectivo-motor-integral.md) registra el derecho al 
 | --- | --- | --- | --- |
 | iShares, ficha de producto | 12 ETF de renta fija: AGG, EMB, HYG, IEF, IEI, IGSB, LQD, SGOV, SHV, SHY, TIP, TLT | `scripts/distributions.py` en cada refresco; un archivo por versión de la página | Sí, como `issuer_distributions` de `market.json` (sin cambios) |
 | State Street, [`spdr-etf-historical-distributions.xlsx`](https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx) | 21 ETF SPDR: BIL, DIA, JNK, KRE, SPDW, SPEM, SPSM, SPTM, SPY, XBI, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY | `scripts/ssga_distributions.py`, después de todos los sellados del refresco | No; solo auditoría |
+| SEC EDGAR, 8-K del emisor con punto 2.02, 7.01 u 8.01 y anexos EX-99 | Acciones de capturas y de propuestas de los últimos 45 días, con CIK | `scripts/sec_dividend_declarations.py collect`, después de State Street; reglas fijadas por hash en la enmienda | No; solo auditoría |
 
 ## Cómo se guarda la observación de State Street
 
@@ -38,21 +39,21 @@ Las ocho propuestas restantes tienen al menos una acción: C (5), AMZN, CMCSA, H
 
 ## Sin fuente registrada
 
-- **160 acciones.** No hay una fuente uniforme del emisor. Las páginas de relación con inversionistas son heterogéneas, los hechos XBRL de la SEC no traen fechas ex ni de pago, y los comunicados 8-K no siguen un formato común.
+- **Acciones cuyo emisor no publica fechas en un 8-K.** En la medición del borrador de reglas (ejecución 49081677013, 13-dic-2026) fueron 89 de las 133 acciones con dividendos indexados entre el 30-nov-2025 y el 7-dic-2026: C, CMCSA, HON, NKE, TFC, CI, EOG y USB entre las que ya aparecieron en propuestas. Sus anuncios están en páginas de inversionistas o agencias de noticias, no en la SEC. Los importes por periodo de la API XBRL de la SEC no traen fechas de registro ni de pago. Las etiquetas de fecha de dividendos en el iXBRL de los 10-Q y 10-K no se han medido.
 - **67 ETF:**
   - 34 iShares no cubiertos (renta variable, MUB, IAU y SLV). El lector de fichas iShares serviría para ellos, pero añadirlos a `DISTRIBUTION_URLS` cambiaría las entradas del motor; haría falta una vía solo de auditoría.
-  - 23 Vanguard, 4 Invesco, 3 Schwab, SMH (VanEck) y KWEB (KraneShares).
+  - 23 Vanguard, 4 Invesco, 3 Schwab, SMH (VanEck) y KWEB (KraneShares). Comprobado el 13-dic-2026 con un cliente identificado: las condiciones de uso de Invesco prohíben robots, minería de datos y el acceso automatizado repetido; schwabassetmanagement.com responde 403; vaneck.com entra en un bucle de redirecciones; en Vanguard no se localizaron las condiciones de uso. La ficha de KWEB publica fecha ex, de registro y de pago e importe; su robots.txt no excluye la ficha y no se encontraron condiciones de uso.
   - GLD (SPDR) no figura en el libro de State Street. Como IAU y SLV, es un fideicomiso que no hace distribuciones; los tres necesitarían una constancia registrada de que no las hay.
 
-## Decisión pendiente para las acciones
+## Decisión para las acciones (13-dic-2026)
 
-Las alternativas son:
+Las alternativas eran:
 
 1. Fuente del emisor por compañía (página de inversionistas o comunicado), registrada la primera vez que una captura la mantenga.
 2. Una enmienda fechada de v3 que acepte para acciones una historia de bolsa o proveedor con fechas de pago, contrastada con el índice de Yahoo ya sellado.
 3. Mantener el requisito tal cual. Las capturas con acciones no pasarían la segunda fase.
 
-Cualquier enmienda debe registrarse antes de leer resultados de la primera captura. En el corte del 31-dic-2026, la sesión 21 cae el 2-feb-2027.
+El propietario eligió la opción 2. Ninguna historia de bolsa o proveedor resultó utilizable de forma automática y legítima. Por eso la [enmienda](protocolo-confirmacion-integral-v3-enmienda-flujos.md) usa los anuncios del propio emisor ante la SEC, contrastados con el índice sellado de Yahoo. Se registró antes de cualquier captura mensual y decide cortes desde el 14-dic-2026; en el corte del 31-dic-2026, la sesión 21 cae el 2-feb-2027. Las acciones sin anuncio fechado en un 8-K siguen sin fuente. Una captura que las mantenga no pasa la segunda fase mientras no se registre otra fuente del emisor.
 
 ## Límites
 

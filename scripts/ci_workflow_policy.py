@@ -273,19 +273,36 @@ def validate_prospective_refresh_persistence(refresh):
     return {"failed_prospective_capture_preserved": True}
 
 
+AUDIT_ONLY_COLLECTORS = (
+    ("scripts/ssga_distributions.py",
+     "      - name: Record State Street distribution histories for v3 cash flows (audit only)\n"
+     "        continue-on-error: true\n"
+     "        timeout-minutes: 3\n"
+     "        run: python scripts/ssga_distributions.py\n"),
+    ("scripts/sec_dividend_declarations.py",
+     "      - name: Record SEC dividend declarations of held stocks for v3 cash flows (audit only)\n"
+     "        continue-on-error: true\n"
+     "        timeout-minutes: 6\n"
+     "        env:\n"
+     "          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}\n"
+     "        run: python scripts/sec_dividend_declarations.py collect\n"),
+)
+
+
 def validate_audit_only_distributions(refresh):
-    """The State Street collector runs after every seal and cannot fail the refresh."""
-    step = ("      - name: Record State Street distribution histories for v3 cash flows (audit only)\n"
-            "        continue-on-error: true\n"
-            "        timeout-minutes: 3\n"
-            "        run: python scripts/ssga_distributions.py\n")
+    """The audit-only distribution collectors run after every seal, in order,
+    and cannot fail the refresh or delay its commit by more than 9 minutes."""
     seals = ("        run: node scripts/seal_forecast.mjs --skip-ineligible\n",
              "        run: node scripts/simulator_validation.mjs --skip-ineligible\n")
     commit = "      - name: Commit the updated snapshot\n"
-    require(refresh.count("scripts/ssga_distributions.py") == 2 and step in refresh
-            and all(seal in refresh and refresh.index(seal) < refresh.index(step) for seal in seals)
-            and commit in refresh and refresh.index(step) < refresh.index(commit),
-            "Audit-only distribution collector must follow every seal and never fail the refresh")
+    require(all(seal in refresh for seal in seals) and commit in refresh,
+            "Refresh lost its seals or its snapshot commit")
+    previous = max(refresh.index(seal) for seal in seals)
+    for script, step in AUDIT_ONLY_COLLECTORS:
+        require(refresh.count(script) == 2 and step in refresh
+                and previous < refresh.index(step) < refresh.index(commit),
+                "Audit-only distribution collector must follow every seal and never fail the refresh")
+        previous = refresh.index(step)
     return {"audit_only_distributions_after_seals": True}
 
 

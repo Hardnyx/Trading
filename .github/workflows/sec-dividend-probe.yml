@@ -7,7 +7,9 @@ on:
     branches: [main]
     paths:
       - 'scripts/sec_dividend_declarations.py'
+      - 'scripts/sec_dividend_rules.py'
       - 'tests/test_sec_dividend_declarations.py'
+      - 'tests/test_protocol_v3_amendment.py'
       - '.github/workflows/sec-dividend-probe.yml'
 
 permissions:
@@ -27,7 +29,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check extraction and pairing offline
-        run: python -m unittest tests.test_sec_dividend_declarations
+        run: python -m unittest tests.test_sec_dividend_declarations tests.test_protocol_v3_amendment
       - name: Require identified SEC contact
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
@@ -36,11 +38,14 @@ jobs:
             echo "::error::SEC_USER_AGENT is absent; no filing was read"
             exit 1
           fi
+      # The archived snapshot is the one the first measurement read (generated
+      # 2026-12-13T07:04:41Z), so rule versions are compared on the same index.
       - name: Pair declarations filed since September 2025 with dividends indexed since December 2025
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
         run: >-
-          python scripts/sec_dividend_declarations.py probe --snapshot dist/data/market.json
+          python scripts/sec_dividend_declarations.py probe
+          --snapshot data/snapshots/2026-12/2026-12-13T070441530417Z.json
           --all-stocks --since 2025-09-01 --start 2025-11-30 --end 2026-12-07
           --output out/sec-dividend-probe.json
       - name: Preserve the report, including unpaired and skipped sentences

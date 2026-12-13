@@ -209,6 +209,31 @@ class SelectiveCiPolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Audit-only"):
             validate_audit_only_distributions(twice)
 
+    def test_sec_declaration_collector_follows_state_street_with_its_own_limits(self):
+        refresh = REFRESH.read_text(encoding="utf-8")
+        ssga = refresh[refresh.index("      - name: Record State Street"):
+                       refresh.index("      - name: Record SEC dividend declarations")]
+        sec = refresh[refresh.index("      - name: Record SEC dividend declarations"):
+                      refresh.index("      - name: Commit the updated snapshot\n")]
+        mutations = (
+            ("        continue-on-error: true\n        timeout-minutes: 6\n", "        timeout-minutes: 6\n"),
+            ("timeout-minutes: 6\n", "timeout-minutes: 20\n"),
+            ("          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}\n"
+             "        run: python scripts/sec_dividend_declarations.py collect\n",
+             "          SEC_USER_AGENT: contact\n        run: python scripts/sec_dividend_declarations.py collect\n"),
+            ("run: python scripts/sec_dividend_declarations.py collect\n",
+             "run: python scripts/sec_dividend_declarations.py collect --all\n"),
+            ("      - 'scripts/sec_dividend_declarations.py'\n", ""),
+        )
+        for old, new in mutations:
+            with self.subTest(old=old):
+                self.assertIn(old, refresh)
+                with self.assertRaisesRegex(ValueError, "Audit-only"):
+                    validate_audit_only_distributions(refresh.replace(old, new, 1))
+        swapped = refresh.replace(ssga + sec, sec + ssga, 1)
+        with self.assertRaisesRegex(ValueError, "Audit-only"):
+            validate_audit_only_distributions(swapped)
+
 
 if __name__ == "__main__":
     unittest.main()

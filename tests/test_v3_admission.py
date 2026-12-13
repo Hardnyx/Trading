@@ -151,8 +151,32 @@ class V3AdmissionTests(unittest.TestCase):
             self.assertEqual(row["unregistered_distribution_sources"], [])
         registry = va.distribution_sources()
         self.assertEqual(registry["IGSB"], "ishares-product-page")
-        self.assertNotIn("C", registry)  # stocks have no registered issuer source yet
+        self.assertNotIn("C", registry)  # stocks have no issuer table
         self.assertNotIn("GLD", registry)
+
+    def test_held_stocks_with_a_cik_use_sec_declarations_and_others_stay_unregistered(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            origin, _ = bundle(root)
+            path = root / va.CAPTURES / "origins/2026-11-30.json.gz"
+            capture = json.loads(gzip.decompress(path.read_bytes()))
+            capture["proposal_json"] = json.dumps({"positions": [{"symbol": s} for s in ("C", "GLD", "NOCIK", "CASH")],
+                                                   "trade_plan": {"total": 1}})
+            market = json.dumps({"assets": [{"symbol": "C", "type": "stock", "cik": 831001},
+                                            {"symbol": "GLD", "type": "etf"},
+                                            {"symbol": "NOCIK", "type": "stock"}]}).encode()
+            (root / va.CAPTURES / capture["input_market_archive"]).write_bytes(gzip.compress(market))
+            path.write_bytes(gzip.compress(json.dumps(capture).encode()))
+            row = va.admit_origin(root, origin, [])
+            self.assertEqual(row["distribution_sources"], {"C": "sec-issuer-declarations", "GLD": None,
+                                                           "NOCIK": None, "SPY": "ssga-workbook"})
+            self.assertEqual(row["unregistered_distribution_sources"], ["GLD", "NOCIK"])
+            self.assertEqual(row["held_assets"]["C"], {"type": "stock", "cik": 831001})
+            later = va.cashflows_ready(root, row, [], today=date(2027, 2, 1))
+            self.assertEqual(later["missing_distribution_sources"], ["C", "GLD", "NOCIK", "SPY"])
+            # The 30-nov cut predates the rules registered on 13-dec, so no stock of it can be decided.
+            self.assertIn("registered before the cut", later["stock_pairing"]["C"]["reason"])
+            self.assertIn("CIK", later["stock_pairing"]["NOCIK"]["reason"])
 
     def test_repository_audit_runs_without_scores(self):
         result = va.audit()

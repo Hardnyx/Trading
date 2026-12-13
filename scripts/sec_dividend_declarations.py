@@ -4,17 +4,22 @@ Stocks have no issuer distribution table like the ETF workbooks. Companies
 announce each dividend in a filed current report (8-K) or in the press release
 attached to it, stating the amount per share, the record date and the payment
 date. This module reads those filings through EDGAR's documented endpoints
-with the identified contact in SEC_USER_AGENT (it refuses to run without one)
-and extracts declarations sentence by sentence. Ex-dates are not taken from
-the filings: `match_events` pairs each declaration with an ex-date of the
-stamped Yahoo index, and any event left unpaired, paired twice or paired with
-conflicting declarations blocks the symbol.
+with the identified contact in SEC_USER_AGENT (it refuses to run without one);
+the frozen rules of sec_dividend_rules.py extract the declarations. Ex-dates
+are not taken from the filings: the v3 audit pairs the declarations with the
+stamped Yahoo ex-date index and any disagreement blocks the stock.
 
-`probe` measures that pairing on past dividends and writes a report outside
-the repository; nothing is attached to market.json, so the engine's inputs do
-not change.
+`collect` keeps, for every stock held by a monthly capture or by a daily
+proposal of the last 45 days, a history of the declarations found since
+1-jul-2026 in data/distributions/declarations/<SYMBOL>/, named by the hash of
+its content, and a daily receipt in data/distributions/receipts/sec/. Each
+filing is read once; a filing that cannot be read completely is retried on the
+next run and leaves the stock out of that day's receipt. `probe` measures the
+pairing on past dividends and writes a report outside the repository. Nothing
+is attached to market.json, so the engine's inputs do not change.
 """
 import argparse
+import collections
 import datetime as dt
 import glob
 import gzip
@@ -29,8 +34,12 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
+try:
+    from . import sec_dividend_rules as rules
+except ImportError:
+    import sec_dividend_rules as rules
+
 ROOT = Path(__file__).resolve().parents[1]
-PARSER_VERSION = "sec-dividend-declaration-v1"
 SUBMISSIONS = "https://data.sec.gov/submissions/"
 ARCHIVES = "https://www.sec.gov/Archives/edgar/data/"
 # Dividend declarations appear under results (2.02), Regulation FD (7.01) or
@@ -40,273 +49,26 @@ FORMS = {"8-K", "8-K/A"}
 MAX_BYTES = 12_000_000
 MAX_PAGES = 12
 REQUEST_INTERVAL = 0.15  # seconds between requests, below EDGAR's 10 per second
-MAX_RECORD_TO_PAY_DAYS = 120
-MAX_RECORD_AFTER_EX_DAYS = 4
-AMOUNT_TOLERANCE = 0.0005
-
-MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7,
-          "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12}
-DATE = re.compile(
-    r"\b(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,?\s+)?"
-    r"(?P<month>Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?"
-    r"|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+"
-    r"(?P<day>\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(?P<year>20\d\d)\b)?"
-    r"|\b(?P<nm>\d{1,2})/(?P<nd>\d{1,2})/(?P<ny>20\d\d|\d\d)\b")
-PAY_CUE = re.compile(r"\b(payable|paid|pay|payment date|payment|distributed)\b", re.I)
-RECORD_CUE = re.compile(r"\b(of record|record date|record holders|holders of record|record as of|record on)\b", re.I)
-AMOUNT = re.compile(r"\$\s?(?P<dollars>\d{1,4}(?:\.\d+)?)|\b(?P<cents>\d{1,3}(?:\.\d+)?)\s*cents\b", re.I)
-PER_SHARE = re.compile(r"^\s*(?:per|a|for each)\s+(?:(?:outstanding|common|ordinary|class\s+[a-c]|"
-                       r"shares?\s+of)\s+)*(?:share|stock)\b", re.I)
-ANNUAL = re.compile(r"^[^.;]{0,40}\b(annuali[sz]ed|annual rate|annually|per year|a year)\b", re.I)
-OTHER_CLASS = re.compile(r"\b(preferred|depositary|series\s+[a-z]{1,2}\b|notes?\b|debentures?)", re.I)
-DIVIDEND = re.compile(r"\bdividends?\b", re.I)
-SENTENCE_END = re.compile(r"[.;]\s+(?=[A-Z(\"'])")
-# Words after which a period does not end a sentence ("U.S. Bancorp", "Feb. 13").
-ABBREVIATIONS = {"inc", "corp", "co", "no", "nos", "ltd", "jan", "feb", "mar", "apr", "jun", "jul", "aug",
-                 "sep", "sept", "oct", "nov", "dec", "st", "mr", "ms", "dr", "vs", "u.s", "s", "u", "n.a", "l.p"}
-BLOCK_TAGS = {"p", "div", "br", "tr", "li", "table", "h1", "h2", "h3", "h4", "h5", "h6",
-              "title", "section", "article", "ul", "ol", "dl", "dt", "dd", "hr", "body"}
-CELL_TAGS = {"td", "th"}
-HIDDEN_TAGS = {"script", "style", "ix:header"}
+DECLARATIONS = "data/distributions/declarations"
+RECEIPTS = "data/distributions/receipts/sec"
+CAPTURES = "data/confirmatory/full-engine-v2/origins"
+AMENDMENT = "docs/protocolo-confirmacion-integral-v3-enmienda-flujos.json"
+COLLECT_SINCE = "2026-07-01"
+RECENT_PROPOSAL_DAYS = 45
+PUBLISHER = "SEC EDGAR"
+SOURCE = "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits"
 
 
-class _Text(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.parts = []
-        self.hidden = 0
-
-    def handle_starttag(self, tag, attrs):
-        if tag in HIDDEN_TAGS:
-            self.hidden += 1
-        elif tag in BLOCK_TAGS:
-            self.parts.append("\n")
-        elif tag in CELL_TAGS:
-            self.parts.append(" ")
-
-    def handle_endtag(self, tag):
-        if tag in HIDDEN_TAGS:
-            self.hidden = max(0, self.hidden - 1)
-        elif tag in BLOCK_TAGS:
-            self.parts.append("\n")
-        elif tag in CELL_TAGS:
-            self.parts.append(" ")
-
-    def handle_data(self, data):
-        if not self.hidden:
-            self.parts.append(re.sub(r"\s+", " ", data.replace("\xa0", " ")))
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
 
 
-def paragraphs(raw):
-    """Plain-text paragraphs of an HTML or text document."""
-    text = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
-    if re.search(r"<(html|body|p|div|table|font|span)\b", text[:20000], re.I):
-        parser = _Text()
-        parser.feed(text)
-        parser.close()
-        blocks = "".join(parser.parts).split("\n")
-    else:
-        blocks = re.split(r"\n\s*\n", text.replace("\r", ""))
-    output = []
-    for block in blocks:
-        block = re.sub(r"\s+", " ", block.replace("\xa0", " ")).strip()
-        if block:
-            output.append(block)
-    return output
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
 
 
-def sentences(paragraph):
-    output, begin = [], 0
-    for match in SENTENCE_END.finditer(paragraph):
-        word = re.search(r"([A-Za-z.]+)$", paragraph[begin:match.start()])
-        if match.group(0)[0] == "." and word and word.group(1).lower().strip(".") in ABBREVIATIONS:
-            continue
-        output.append(paragraph[begin:match.start() + 1].strip())
-        begin = match.end()
-    output.append(paragraph[begin:].strip())
-    return [s for s in output if s]
-
-
-def _two_digit_year(value):
-    year = int(value)
-    return year + 2000 if year < 100 else year
-
-
-def dates_in(sentence):
-    """(start, end, month, day, year or None) for each date written in the sentence."""
-    found = []
-    for match in DATE.finditer(sentence):
-        if match.group("month"):
-            month = MONTHS[match.group("month")[:4].lower().rstrip("t")] if match.group("month")[:4].lower() == "sept" \
-                else MONTHS[match.group("month")[:3].lower()]
-            day = int(match.group("day"))
-            year = int(match.group("year")) if match.group("year") else None
-        else:
-            month, day, year = int(match.group("nm")), int(match.group("nd")), _two_digit_year(match.group("ny"))
-        if 1 <= month <= 12 and 1 <= day <= 31:
-            found.append((match.start(), match.end(), month, day, year))
-    return found
-
-
-def _role(sentence, start, previous_end):
-    """'pay' or 'record' from the closest cue before the date, after the previous date."""
-    window = sentence[previous_end:start]
-    best = None
-    for role, cue in (("pay", PAY_CUE), ("record", RECORD_CUE)):
-        for match in cue.finditer(window):
-            distance = len(window) - match.end()
-            if distance <= 90 and (best is None or distance < best[1]):
-                best = (role, distance)
-    return best[0] if best else None
-
-
-def _resolve(month, day, year, anchor_year, filed):
-    candidates = [year] if year else [anchor_year, anchor_year + 1] if anchor_year else [filed.year, filed.year + 1]
-    for value in candidates:
-        try:
-            value_date = dt.date(value, month, day)
-        except ValueError:
-            continue
-        if year or value_date >= filed - dt.timedelta(days=90):
-            return value_date
-    return None
-
-
-def _amounts(sentence):
-    """Per-share amounts in a sentence, excluding annualized rates."""
-    output = []
-    for match in AMOUNT.finditer(sentence):
-        tail = sentence[match.end():]
-        if not PER_SHARE.match(tail) or ANNUAL.match(tail):
-            continue
-        value = float(match.group("dollars")) if match.group("dollars") else float(match.group("cents")) / 100
-        output.append(round(value, 6))
-    return output
-
-
-def declarations(text, filed):
-    """Dividend declarations (amount, record date, pay date) stated in a document.
-
-    A sentence counts when it names exactly one payment date and one record
-    date; the amount per share comes from that sentence or, when it has none,
-    from the closest earlier sentence of the same paragraph that mentions a
-    dividend. Sentences about preferred or depositary shares or debt are left
-    out, and so is any sentence whose amount is ambiguous.
-    """
-    if isinstance(filed, str):
-        filed = dt.date.fromisoformat(filed)
-    found, skipped = [], []
-    for paragraph in paragraphs(text) if not isinstance(text, list) else text:
-        parts = sentences(paragraph)
-        for index, sentence in enumerate(parts):
-            if not (PAY_CUE.search(sentence) and RECORD_CUE.search(sentence)):
-                continue
-            roles = {"pay": [], "record": []}
-            previous_end, previous_role = 0, None
-            for start, end, month, day, year in dates_in(sentence):
-                role = _role(sentence, start, previous_end)
-                # "payable on May 1 and August 1": a date joined to the previous
-                # one by a bare connector shares its role.
-                if role is None and previous_role and re.fullmatch(r"[\s,;]*(and|or|&)?[\s,;]*",
-                                                                   sentence[previous_end:start], re.I):
-                    role = previous_role
-                if role:
-                    roles[role].append((month, day, year))
-                previous_end, previous_role = end, role
-            if not roles["pay"] or not roles["record"]:
-                continue
-            excerpt = sentence[:600]
-            if len(roles["pay"]) != 1 or len(roles["record"]) != 1:
-                skipped.append({"reason": "several_dates", "excerpt": excerpt})
-                continue
-            source = sentence
-            amounts = _amounts(sentence)
-            if not amounts:
-                for earlier in reversed(parts[max(0, index - 2):index]):
-                    if DIVIDEND.search(earlier) and _amounts(earlier):
-                        source, amounts = earlier, _amounts(earlier)
-                        break
-            if not (DIVIDEND.search(sentence) or DIVIDEND.search(source)):
-                continue
-            if OTHER_CLASS.search(sentence) or OTHER_CLASS.search(source):
-                skipped.append({"reason": "other_security", "excerpt": excerpt})
-                continue
-            if len(set(amounts)) != 1:
-                skipped.append({"reason": "no_amount" if not amounts else "several_amounts", "excerpt": excerpt})
-                continue
-            (pm, pd, py), (rm, rd, ry) = roles["pay"][0], roles["record"][0]
-            record = _resolve(rm, rd, ry, py, filed)
-            pay = _resolve(pm, pd, py, record.year if record else ry, filed) if record else None
-            if record and pay and pay < record and not py:
-                pay = _resolve(pm, pd, record.year + 1, None, filed)
-            if not record or not pay or not (record <= pay <= record + dt.timedelta(days=MAX_RECORD_TO_PAY_DAYS)):
-                skipped.append({"reason": "implausible_dates", "excerpt": excerpt})
-                continue
-            found.append({"amount_per_share": amounts[0], "record_date": record.isoformat(),
-                          "pay_date": pay.isoformat(), "excerpt": excerpt if source is sentence
-                          else (source[:300] + " … " + sentence[:300])})
-    return found, skipped
-
-
-def split_factor(splits, ex_date):
-    """Product of split ratios after an ex-date (Yahoo restates earlier amounts by it)."""
-    factor = 1.0
-    for split in splits or []:
-        if split["date"] > ex_date:
-            factor *= float(split["ratio"])
-    return factor
-
-
-def _candidates(row, declared, splits):
-    """Declarations agreeing with one indexed dividend, grouped by what they state."""
-    ex_day = dt.date.fromisoformat(row["ex_date"])
-    restated = row["amount_per_share"] * split_factor(splits, row["ex_date"])
-    candidates = {}
-    for position, item in enumerate(declared):
-        record = dt.date.fromisoformat(item["record_date"])
-        if (0 <= (record - ex_day).days <= MAX_RECORD_AFTER_EX_DAYS
-                and abs(item["amount_per_share"] - restated) <= AMOUNT_TOLERANCE):
-            key = (item["record_date"], item["pay_date"], item["amount_per_share"])
-            candidates.setdefault(key, []).append(position)
-    return candidates
-
-
-def match_events(index_records, declared, start, end, splits=None, coverage_end=None):
-    """Pair each indexed ex-date in (start, end] with declarations.
-
-    A declaration pairs with an indexed dividend when the split-restated amount
-    agrees within half a tenth of a cent and its record date is the ex-date or
-    at most four days later (T+1 settlement makes them equal on business days).
-    A declaration that pairs with no indexed dividend at all, and whose record
-    date could put its ex-date in the window while the index already covered
-    that record date, is reported as unindexed: the index would miss a cash flow.
-    """
-    events, unmatched, conflicts, used = [], [], [], set()
-    for row in index_records:
-        candidates = _candidates(row, declared, splits)
-        for positions in candidates.values():
-            used.update(positions)
-        if not (start < row["ex_date"] <= end):
-            continue
-        if len(candidates) == 1:
-            (record_date, pay_date, amount), positions = next(iter(candidates.items()))
-            events.append({"ex_date": row["ex_date"], "record_date": record_date, "pay_date": pay_date,
-                           "amount_per_share": amount, "index_amount_per_share": row["amount_per_share"],
-                           "declarations": len(positions)})
-        elif not candidates:
-            unmatched.append({"ex_date": row["ex_date"], "amount_per_share": row["amount_per_share"]})
-        else:
-            conflicts.append({"ex_date": row["ex_date"], "amount_per_share": row["amount_per_share"],
-                              "declared": sorted(list(k) for k in candidates)})
-    late_end = (dt.date.fromisoformat(end) + dt.timedelta(days=MAX_RECORD_AFTER_EX_DAYS)).isoformat()
-    if coverage_end:
-        late_end = min(late_end, coverage_end)
-    unindexed = sorted({(d["record_date"], d["pay_date"], d["amount_per_share"])
-                        for i, d in enumerate(declared)
-                        if i not in used and start < d["record_date"] <= late_end})
-    return {"events": events, "unmatched": unmatched, "conflicts": conflicts,
-            "unindexed": [list(item) for item in unindexed],
-            "complete": not unmatched and not conflicts and not unindexed}
+def rules_sha256():
+    return sha(Path(rules.__file__).read_bytes())
 
 
 class Edgar:
@@ -412,36 +174,180 @@ def filing_documents(edgar, cik, accession):
     return output
 
 
-def scan_company(edgar, cik, since, log=None):
-    """Declarations in the relevant 8-K reports of one issuer since a date."""
+def read_filing(edgar, cik, filing):
+    """One filing's documents with the declarations found in each; raises if any is unreadable."""
+    documents, found, skipped = [], [], []
+    for url, kind, name in filing_documents(edgar, cik, filing["accession"]):
+        raw = edgar.get(url)
+        documents.append({"name": name, "type": kind, "sha256": sha(raw)})
+        hits, missed = rules.declarations(raw, filing["filed"])
+        for item in hits:
+            item.update({"accession": filing["accession"], "document": name, "document_type": kind,
+                         "filed": filing["filed"], "accepted_at": filing["accepted_at"], "document_sha256": sha(raw)})
+            found.append(item)
+        for item in missed:
+            item.update({"accession": filing["accession"], "document": name})
+            skipped.append(item)
+    entry = {k: filing[k] for k in ("accession", "form", "filed", "accepted_at", "items")}
+    entry["documents"] = documents
+    return entry, found, skipped
+
+
+def scan_company(edgar, cik, since, known=(), log=None):
+    """Declarations in the relevant 8-K reports of one issuer since a date, except `known` filings."""
     records, skipped, errors, examined = [], [], [], []
     for filing in company_filings(edgar, cik, since):
-        if not filing["relevant"]:
+        if not filing["relevant"] or filing["accession"] in known:
             continue
-        examined.append(filing["accession"])
         try:
-            documents = filing_documents(edgar, cik, filing["accession"])
+            entry, found, missed = read_filing(edgar, cik, filing)
         except Exception as error:  # one unreadable filing must not hide the others
-            errors.append(f"{filing['accession']}: index {str(error)[:120]}")
+            errors.append(f"{filing['accession']}: {str(error)[:120]}")
             continue
-        for url, kind, name in documents:
-            try:
-                raw = edgar.get(url)
-            except Exception as error:
-                errors.append(f"{filing['accession']}/{name}: {str(error)[:120]}")
-                continue
-            found, missed = declarations(raw, filing["filed"])
-            for item in found:
-                item.update({"accession": filing["accession"], "document": name, "document_type": kind,
-                             "filed": filing["filed"], "accepted_at": filing["accepted_at"],
-                             "document_sha256": hashlib.sha256(raw).hexdigest()})
-                records.append(item)
-            for item in missed:
-                item.update({"accession": filing["accession"], "document": name})
-                skipped.append(item)
+        examined.append(entry)
+        records.extend(found)
+        skipped.extend(missed)
         if log:
             log(f"{cik} {filing['accession']} {filing['filed']} {len(records)}")
-    return {"declarations": records, "skipped": skipped, "errors": errors, "filings_examined": examined}
+    return {"declarations": records, "skipped": skipped, "errors": errors,
+            "filings_examined": [e["accession"] for e in examined], "entries": examined}
+
+
+def target_stocks(root, assets, today):
+    """Stocks held by a monthly capture, or by a daily proposal of the last 45 days."""
+    root = Path(root)
+    held = set()
+    for path in sorted((root / CAPTURES).glob("*.json.gz")) if (root / CAPTURES).exists() else []:
+        capture = json.loads(gzip.decompress(path.read_bytes()))
+        proposal = json.loads(capture.get("proposal_json") or "null") or {}
+        held.update(p["symbol"] for p in proposal.get("positions", []))
+    first = (today - dt.timedelta(days=RECENT_PROPOSAL_DAYS)).isoformat()
+    for path in sorted((root / "data/forecasts").glob("*.json")):
+        if path.stem >= first:
+            held.update(p["symbol"] for p in json.loads(path.read_text(encoding="utf-8"))["positions"])
+    return sorted(s for s in held if assets.get(s, {}).get("type") == "stock" and assets[s].get("cik"))
+
+
+def latest_history(root, symbol):
+    folder = Path(root) / DECLARATIONS / symbol
+    best = None
+    for path in sorted(folder.glob("*.json")) if folder.exists() else []:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if best is None or data["observed_at"] > best[1]["observed_at"]:
+            best = (path, data)
+    return best
+
+
+def _order(records, keys):
+    return sorted(records, key=lambda r: tuple(str(r.get(k, "")) for k in keys))
+
+
+def history_content(cik, entries, declared, skipped):
+    return {"cik": int(cik), "since": COLLECT_SINCE, "rules_version": rules.VERSION,
+            "rules_sha256": rules_sha256(),
+            "filings_examined": _order(entries, ("filed", "accession")),
+            "declarations": _order(declared, ("record_date", "pay_date", "accession", "document", "excerpt")),
+            "skipped": _order(skipped, ("accession", "document", "reason", "excerpt"))}
+
+
+def latest_receipt(root):
+    folder = Path(root) / RECEIPTS
+    paths = sorted(folder.glob("*.json")) if folder.exists() else []
+    return json.loads(paths[-1].read_text(encoding="utf-8")) if paths else None
+
+
+def collect(edgar, assets, observed_at, root=ROOT, symbols=None, today=None, log=None):
+    """Update each target stock's history and leave a receipt of this observation."""
+    root = Path(root)
+    today = today or dt.datetime.fromisoformat(observed_at).date()
+    targets = target_stocks(root, assets, today) if symbols is None else symbols
+    current, entries_out, errors, written = rules_sha256(), {}, {}, []
+    for symbol in targets:
+        cik = assets[symbol]["cik"]
+        prior = latest_history(root, symbol)
+        reuse = prior and prior[1]["cik"] == int(cik) and prior[1]["rules_sha256"] == current \
+            and prior[1]["since"] == COLLECT_SINCE
+        base = prior[1] if reuse else {"filings_examined": [], "declarations": [], "skipped": []}
+        known = {e["accession"] for e in base["filings_examined"]}
+        try:
+            scanned = scan_company(edgar, cik, COLLECT_SINCE, known, log)
+        except Exception as error:
+            errors[symbol] = str(error)[:160]
+            continue
+        if scanned["errors"]:
+            errors[symbol] = "; ".join(scanned["errors"])[:300]
+            continue
+        content = history_content(cik, base["filings_examined"] + scanned["entries"],
+                                  base["declarations"] + scanned["declarations"],
+                                  base["skipped"] + scanned["skipped"])
+        digest = sha(canonical(content))
+        path = root / DECLARATIONS / symbol / f"{digest}.json"
+        if not path.exists():
+            document = {"schema": "issuer-dividend-declarations-v1", "symbol": symbol, "publisher": PUBLISHER,
+                        "source": SOURCE, "observed_at": observed_at, **content, "content_sha256": digest,
+                        "engine_input": False}
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(document, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            written.append(path.relative_to(root).as_posix())
+        filed = [e["filed"] for e in content["filings_examined"]]
+        entries_out[symbol] = {"history": path.relative_to(root).as_posix(), "sha256": sha(path.read_bytes()),
+                               "cik": int(cik), "filings_examined": len(filed),
+                               "declarations": len(content["declarations"]),
+                               "last_filed": max(filed) if filed else None}
+    receipt = {"schema": "issuer-dividend-declaration-receipt-v1", "publisher": PUBLISHER, "source": SOURCE,
+               "observed_at": observed_at, "since": COLLECT_SINCE, "rules_version": rules.VERSION,
+               "rules_sha256": current, "symbols": entries_out, "errors": errors, "requests": edgar.requests,
+               "engine_input": False}
+    previous = latest_receipt(root)
+    same_day = previous and previous["observed_at"][:10] == observed_at[:10]
+    unchanged = previous and previous.get("symbols") == entries_out and previous.get("errors") == errors
+    receipt_path = None
+    if (entries_out or errors) and not (same_day and unchanged):
+        stamp = dt.datetime.fromisoformat(observed_at).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H%M%SZ")
+        target = root / RECEIPTS / f"{stamp}.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(receipt, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        receipt_path = target.relative_to(root).as_posix()
+    return {"symbols": len(entries_out), "requested": len(targets), "histories_written": written,
+            "receipt": receipt_path, "errors": errors, "requests": edgar.requests}
+
+
+def registered_rules(root=ROOT):
+    path = Path(root) / AMENDMENT
+    if not path.exists():
+        return {}
+    return {r["sha256"]: r for r in json.loads(path.read_text(encoding="utf-8")).get("rules_registry", [])}
+
+
+def verify(root=ROOT):
+    """Offline check: names match content hashes, rules are registered, receipts resolve."""
+    root = Path(root)
+    registered = registered_rules(root)
+    histories = 0
+    base = root / DECLARATIONS
+    for path in sorted(base.glob("*/*.json")) if base.exists() else []:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        content = {k: data[k] for k in ("cik", "since", "rules_version", "rules_sha256", "filings_examined",
+                                        "declarations", "skipped")}
+        digest = sha(canonical(content))
+        if path.stem != digest or data["content_sha256"] != digest:
+            raise ValueError(f"{path.name}: content does not match its hash")
+        if data["symbol"] != path.parent.name or data.get("engine_input") is not False:
+            raise ValueError(f"{path.name}: identity or role changed")
+        if data["rules_sha256"] not in registered:
+            raise ValueError(f"{path.name}: extraction rules not registered")
+        histories += 1
+    receipts = 0
+    folder = root / RECEIPTS
+    for path in sorted(folder.glob("*.json")) if folder.exists() else []:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for symbol, entry in data["symbols"].items():
+            target = root / entry["history"]
+            if (not entry["history"].startswith(f"{DECLARATIONS}/{symbol}/") or not target.exists()
+                    or sha(target.read_bytes()) != entry["sha256"]):
+                raise ValueError(f"{path.name}: {symbol} history missing or changed")
+        receipts += 1
+    return {"histories": histories, "receipts": receipts}
 
 
 def latest_snapshot(root=ROOT):
@@ -460,11 +366,14 @@ def held_stocks(root=ROOT, assets=None):
 
 def probe(edgar, snapshot_path, symbols, since, start, end, log=None):
     """Pair declarations with the snapshot's Yahoo index over (start, end]; report only."""
-    snapshot = json.loads(Path(snapshot_path).read_text(encoding="utf-8"))
+    raw = Path(snapshot_path).read_bytes()
+    snapshot = json.loads(raw)
     assets = {a["symbol"]: a for a in snapshot["assets"]}
-    report = {"schema": "sec-dividend-probe-v1", "parser_version": PARSER_VERSION,
-              "snapshot": Path(snapshot_path).name, "snapshot_collected_at": snapshot.get("collected_at"),
+    report = {"schema": "sec-dividend-probe-v1", "rules_version": rules.VERSION, "rules_sha256": rules_sha256(),
+              "snapshot": Path(snapshot_path).name, "snapshot_sha256": sha(raw),
+              "snapshot_collected_at": snapshot.get("collected_at") or snapshot.get("generated_at"),
               "since": since, "window": [start, end], "symbols": {}, "research_only": True}
+    late = (dt.date.fromisoformat(end) + dt.timedelta(days=rules.MAX_RECORD_AFTER_EX_DAYS)).isoformat()
     for symbol in symbols:
         asset = assets.get(symbol)
         if not asset or asset.get("type") != "stock" or not asset.get("cik"):
@@ -472,11 +381,11 @@ def probe(edgar, snapshot_path, symbols, since, start, end, log=None):
             continue
         index = asset.get("distribution_index") or {}
         try:
-            scanned = scan_company(edgar, asset["cik"], since, log)
+            scanned = scan_company(edgar, asset["cik"], since, log=log)
         except Exception as error:
             report["symbols"][symbol] = {"cik": asset["cik"], "error": str(error)[:200]}
             continue
-        pairing = match_events(index.get("records", []), scanned["declarations"], start, end, asset.get("splits"),
+        pairing = rules.match_events(index.get("records", []), scanned["declarations"], start, end, asset.get("splits"),
                                index.get("coverage_end"))
         indexed = sum(start < r["ex_date"] <= end for r in index.get("records", []))
         report["symbols"][symbol] = {
@@ -486,8 +395,9 @@ def probe(edgar, snapshot_path, symbols, since, start, end, log=None):
             "filings_examined": len(scanned["filings_examined"]), "declarations": len(scanned["declarations"]),
             "declaration_samples": [{k: d[k] for k in ("record_date", "pay_date", "amount_per_share", "accession",
                                                          "document", "excerpt")}
-                                    for d in scanned["declarations"][:6]],
-            "skipped": scanned["skipped"][:12], "errors": scanned["errors"][:12]}
+                                    for d in scanned["declarations"] if start < d["record_date"] <= late][:12],
+            "skipped": scanned["skipped"][:20], "errors": scanned["errors"][:12],
+            "skipped_reasons": dict(collections.Counter(k["reason"] for k in scanned["skipped"]))}
     rows = [r for r in report["symbols"].values() if "error" not in r]
     payers = [r for r in rows if r["indexed_dividends"]]
     report["summary"] = {
@@ -498,6 +408,9 @@ def probe(edgar, snapshot_path, symbols, since, start, end, log=None):
         "complete_non_payers": sum(r["complete"] for r in rows if not r["indexed_dividends"]),
         "symbols_with_conflicts": sum(bool(r["conflicts"]) for r in rows),
         "symbols_with_unindexed": sum(bool(r["unindexed"]) for r in rows),
+        "payers_without_declaration_text": sum(not r["declarations"] and not r["skipped"] for r in payers),
+        "skipped_reasons": dict(sorted(sum((collections.Counter(r["skipped_reasons"]) for r in rows),
+                                           collections.Counter()).items())),
         "errors": sorted(s for s, r in report["symbols"].items() if "error" in r),
         "requests": edgar.requests}
     return report
@@ -506,6 +419,8 @@ def probe(edgar, snapshot_path, symbols, since, start, end, log=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("collect", help="update the histories of held stocks and write a receipt")
+    sub.add_parser("verify", help="check stored histories and receipts offline")
     run = sub.add_parser("probe", help="measure pairing with the Yahoo index; writes only --output")
     run.add_argument("--snapshot", help="archived market snapshot (default: latest)")
     run.add_argument("--symbols", help="comma-separated stocks (default: stocks held in sealed proposals)")
@@ -515,7 +430,16 @@ def main():
     run.add_argument("--end", required=True, help="window end (inclusive ex-date)")
     run.add_argument("--output", required=True)
     options = parser.parse_args()
+    if options.command == "verify":
+        print(json.dumps(verify(), indent=1))
+        return 0
     edgar = Edgar(os.environ.get("SEC_USER_AGENT", ""))
+    if options.command == "collect":
+        market = json.loads((ROOT / "dist/data/market.json").read_text(encoding="utf-8"))
+        assets = {a["symbol"]: a for a in market["assets"]}
+        result = collect(edgar, assets, dt.datetime.now(dt.timezone.utc).isoformat(), ROOT)
+        print(json.dumps(result, indent=1))
+        return 1 if result["errors"] else 0
     snapshot = options.snapshot or latest_snapshot()
     assets = {a["symbol"]: a for a in json.loads(Path(snapshot).read_text(encoding="utf-8"))["assets"]}
     if options.symbols:

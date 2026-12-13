@@ -1,0 +1,86 @@
+{
+ "schema": "full-engine-registration-amendment-v1",
+ "amends": {
+  "path": "docs/protocolo-confirmacion-integral-v3.json",
+  "sha256": "6ee1533b27c8d990fdf64b0b328b8aae19287dfea328797a4b3f9301203d092e"
+ },
+ "registration_day_utc": "2026-12-13",
+ "decided_by": "repository owner, option 2 of the 13-dec-2026 status report",
+ "state_at_registration": {
+  "monthly_origins_captured": 0,
+  "eligible_origins": 0,
+  "confirmatory_outcomes_read": 0,
+  "confirmatory_collection_open": false
+ },
+ "scope": "how the remaining blocker 'verify all required original source vintages, model fits, holdings and cash flows' is verified for stocks in stage 2 of scripts/v3_admission.py",
+ "unchanged": [
+  "confirmatory_test",
+  "harm_monitor",
+  "sampling",
+  "descriptive_only",
+  "economic_effect_thresholds",
+  "inherited_from_v2_unchanged",
+  "activation",
+  "post_hoc_changes_permitted",
+  "stage 1 of the admission audit",
+  "issuer distribution histories for ETFs and SPY"
+ ],
+ "stock_cash_flows": {
+  "declarations": "dividend declarations the issuer filed with SEC EDGAR: 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits, read since 2026-07-01 by scripts/sec_dividend_declarations.py and extracted with the registered rules",
+  "ex_dates": "the Yahoo ex-date index (distribution_index) of a market snapshot archived in data/snapshots",
+  "window": "ex-dates after the cut and up to observe_after(cut), the 31st weekday after the cut",
+  "pairing": "every indexed dividend in the window pairs with declarations stating one record date, one payment date and one amount; the amount agrees within 0.0005 USD after restating later splits, and the record date is the ex-date or at most 4 days later; every declaration whose record date could put its ex-date in the window, up to the index coverage, pairs with an indexed dividend",
+  "observation": "the first declaration history (or receipt naming it) and the first snapshot observed after observe_after(cut), each covered by an RFC 3161 timestamp not earlier than its stated observation; the index reaches at least 4 days past the window",
+  "failure": "an unpaired, doubly paired or unindexed dividend, or missing evidence, leaves the stock and therefore the origin without verified cash flows; nothing is estimated or filled"
+ },
+ "exchange_or_vendor_sources_not_used": {
+  "nasdaq_dividend_history": "the endpoint closed the connection to a non-browser client (HTTP/2 INTERNAL_ERROR) on 13-dec-2026; browser impersonation is not used",
+  "stockanalysis_com": "its terms of use forbid bots, scrapers and other automated collection",
+  "yahoo_calendar_events": "answered 401 without a browser session token and gives only the next dividend",
+  "financial_modeling_prep": "the README limits its research data to private repositories"
+ },
+ "rules_registry": [
+  {
+   "version": "sec-dividend-declaration-v2",
+   "path": "scripts/sec_dividend_rules.py",
+   "sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+   "registered_day_utc": "2026-12-13"
+  }
+ ],
+ "trial_log": [
+  {
+   "version": "sec-dividend-declaration-v1",
+   "registered": false,
+   "code": "rules inside scripts/sec_dividend_declarations.py at commit 04fbfde9 (file sha256 3cc5a877bec4437f726df56b0a21f804b3a6925c32d6dbf382d1648c7c337044)",
+   "measurement": "GitHub Actions run 49081677013 (sec-dividend-probe), finished 2026-12-13T07:42:53Z",
+   "input": "the 160 stocks of dist/data/market.json generated 2026-12-13T07:04:41Z (archived as data/snapshots/2026-12/2026-12-13T070441530417Z.json); 8-K filings since 2025-09-01; ex-dates in (2025-11-30, 2026-12-07]",
+   "result": {
+    "stocks_with_indexed_dividends": 133,
+    "indexed_dividends": 558,
+    "paired": 121,
+    "complete_payers": 22,
+    "complete_non_payers": 27,
+    "payers_without_any_dated_declaration_sentence": 89,
+    "payers_with_skipped_sentences": 22,
+    "skipped_sentences": {
+     "no_amount": 25,
+     "several_dates": 24,
+     "other_security": 22,
+     "several_amounts": 15
+    },
+    "unindexed": "TXN: the previous amount of an increase ($1.42 instead of $1.52); HPE: four declarations of $0.1425 against indexed $0.143, rejected by binary floating point at the 0.0005 tolerance",
+    "conflicts": 0
+   },
+   "decision": "not registered; version 2 reads the wordings it skipped or misread, with each of them as a test"
+  }
+ ],
+ "rule_changes": "a new extraction or pairing rule goes in a new file appended to rules_registry by a dated commit; an origin is decided with the last version registered before its cut, and a decided origin is never decided again",
+ "known_limits": [
+  "a dividend missed by both the filings and the index is not detected",
+  "issuers that announce dividends without an 8-K leave their stocks without verified cash flows: in the measurement of the unregistered draft, 89 of the 133 stocks with indexed dividends had no 8-K sentence with a record and a payment date",
+  "the 4-day record-date tolerance and the window margin do not certify an exchange calendar",
+  "an amount that is right but bound to the wrong record date can only pair if the index has a dividend of the same amount within 4 days of it",
+  "Yahoo also restates earlier amounts for spin-offs; a restated amount does not pair and leaves the stock without verified cash flows for that window"
+ ],
+ "post_hoc_changes_permitted": false
+}
