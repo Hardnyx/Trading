@@ -61,3 +61,22 @@ jobs:
           fi
           gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/timestamp-evidence.yml/dispatches" -f ref=main
           echo "Dispatched Timestamp prospective evidence for the month-end capture."
+      # GitHub notifies whoever starts a run; a refresh dispatched from here is
+      # started by github-actions[bot]. Failing this scheduled job instead
+      # notifies the person who scheduled the watchdog, on each run until a
+      # later refresh completes without failure.
+      - name: Report a failed refresh that this watchdog dispatched
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/refresh-data.yml/runs?status=completed&per_page=1" \
+            --jq '.workflow_runs[0] | [.conclusion, .triggering_actor.login, .html_url] | @tsv')"
+          read -r conclusion actor url <<< "$last"
+          if [ "$actor" = 'github-actions[bot]' ]; then
+            case "$conclusion" in
+              failure|timed_out|startup_failure)
+                echo "::error::The last market refresh dispatched by this watchdog ended in ${conclusion}: ${url}"
+                exit 1 ;;
+            esac
+          fi
+          echo "Last completed refresh: ${conclusion:-none} (${actor:-none})"

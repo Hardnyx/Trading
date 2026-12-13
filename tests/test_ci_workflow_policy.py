@@ -157,7 +157,13 @@ class SelectiveCiPolicyTests(unittest.TestCase):
                 ("if: steps.decide.outputs.stamp == 'true'", "if: always()"),
                 ("timestamp-evidence.yml/runs?", "refresh-data.yml/runs?"),
                 ("          exit 0\n", "          exit 0\n        run: git push origin HEAD:main\n"),
-                ("select(.status != \"completed\")", "select(.status == \"queued\")")):
+                ("select(.status != \"completed\")", "select(.status == \"queued\")"),
+                ("      - name: Report a failed refresh that this watchdog dispatched\n",
+                 "      - name: Report a failed refresh that this watchdog dispatched\n"
+                 "        if: steps.decide.outputs.dispatch == 'true'\n"),
+                ("[ \"$actor\" = 'github-actions[bot]' ]", "[ \"$actor\" = 'nobody' ]"),
+                ("failure|timed_out|startup_failure)", "timed_out)"),
+                ("                exit 1 ;;", "                exit 0 ;;")):
             with self.subTest(old=old):
                 self.assertIn(old, watchdog)
                 with self.assertRaisesRegex(ValueError, "watchdog"):

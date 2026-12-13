@@ -303,7 +303,16 @@ def validate_close_watchdog(watchdog):
         "Close watchdog may only dispatch the refresh and the timestamps, "
         "without writing evidence",
     )
-    return {"close_watchdog_dispatch_only": True}
+    report = watchdog.split("      - name: Report a failed refresh that this watchdog dispatched\n", 1)
+    require(
+        len(report) == 2 and "        if:" not in report[1].split("\n      - name:", 1)[0]
+        and "refresh-data.yml/runs?status=completed&per_page=1" in report[1]
+        and "[ \"$actor\" = 'github-actions[bot]' ]" in report[1]
+        and "failure|timed_out|startup_failure)" in report[1]
+        and "exit 1 ;;" in report[1],
+        "Close watchdog must fail visibly after a failed refresh it dispatched",
+    )
+    return {"close_watchdog_dispatch_only": True, "dispatched_refresh_failures_reported": True}
 
 
 def main():
