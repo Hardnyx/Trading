@@ -181,6 +181,7 @@ Fuera del repositorio, se ejecutaron los pasos bash del workflow con un `gh` y u
 - A las 22:16:54 y 22:16:56 lanzó la revisión del fondo ([49661292879](https://github.com/Hardnyx/Trading/actions/runs/49661292879)) y el ledger de señales ([49661296598](https://github.com/Hardnyx/Trading/actions/runs/49661296598)).
 - Cuando ambos terminaron, a las 22:18:29 y 22:18:31, lanzó el sellado ([49661592489](https://github.com/Hardnyx/Trading/actions/runs/49661592489)) y la publicación ([49661596430](https://github.com/Hardnyx/Trading/actions/runs/49661596430)).
 - Las seis ejecuciones terminaron con éxito. Las lanzadas por el vigilante tienen como actor a `github-actions[bot]`.
+- La decisión del vigilante fue la esperada para un cierre que no es de fin de mes: corte 2026-12-15, `dispatch=true`, `stamp=false` y `hold=false`. Se omitieron el sellado de respaldo y la espera, y no hubo otra ejecución del vigilante.
 - Sellos diarios del cierre: riesgo a las 22:13:54 y propuesta a las 22:16:27 UTC, elegible hasta la apertura del 16-dic. A las 22:19:48, DigiCert, Sectigo, FreeTSA y SSL.com firmaron los 24 archivos nuevos ([`d9b19f4`](https://github.com/Hardnyx/Trading/commit/d9b19f41)).
 - Queda comprobado en CI el camino de los sucesores. La espera de fin de mes sigue sin probar hasta el 30 y el 31-dic.
 
