@@ -22,13 +22,20 @@ OUT = ROOT / "data/timestamps"
 EVIDENCE = ("data/confirmatory", "data/distributions", "data/forecasts", "data/fund", "data/holdings",
             "data/risk-forecasts", "data/signal-validation", "data/simulator-validation", "data/snapshots",
             "data/validation-reviews", "data/volatility-parameters")
-AUTHORITIES = {
-    "digicert": {"url": "http://timestamp.digicert.com", "ca": "system"},
-    "sectigo": {"url": "http://timestamp.sectigo.com", "ca": "system"},
-    "freetsa": {"url": "https://freetsa.org/tsr", "ca": "data/timestamps/freetsa-cacert.pem"},
-}
 FREETSA_CA_SHA256 = "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438"
-SYSTEM_CA = "/etc/ssl/certs/ca-certificates.crt"
+# Each authority is checked against its own pinned root, never the runner's
+# TLS bundle: that bundle drops old roots (DigiCert Assured ID Root CA, 2006,
+# is already gone) and trusting all of it would let one authority's token
+# pass under another's name. Since 15-dec-2026 (until then, digicert and
+# sectigo used /etc/ssl/certs/ca-certificates.crt).
+AUTHORITIES = {
+    "digicert": {"url": "http://timestamp.digicert.com", "ca": "data/timestamps/digicert-trusted-root-g4.pem",
+                 "ca_sha256": "ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee"},
+    "sectigo": {"url": "http://timestamp.sectigo.com", "ca": "data/timestamps/usertrust-rsa-root.pem",
+                "ca_sha256": "8a3dbcb92ab1c6277647fe2ab8536b5c982abbfdb1f1df5728e01b906aba953a"},
+    "freetsa": {"url": "https://freetsa.org/tsr", "ca": "data/timestamps/freetsa-cacert.pem",
+                "ca_sha256": FREETSA_CA_SHA256},
+}
 MINIMUM_TOKENS = 2
 
 
@@ -81,14 +88,28 @@ def request_token(url, tsq_bytes, timeout=30):
 
 
 def ca_file(name, root=ROOT):
-    ca = AUTHORITIES[name]["ca"]
-    return SYSTEM_CA if ca == "system" else str(root / ca)
+    return str(root / AUTHORITIES[name]["ca"])
+
+
+def verified_time(manifest_path, token_path, name, root=ROOT):
+    """Signed time of a token that OpenSSL verifies over the manifest bytes, else None.
+
+    The chain must end at the authority's pinned root and its certificates
+    are checked at the signed time (-attime), so a token stays verifiable
+    after its signer expires (DigiCert's and Sectigo's current ones in 2037).
+    """
+    try:
+        signed = parse_token_time(token_time(token_path))
+    except (ValueError, subprocess.CalledProcessError):
+        return None
+    result = subprocess.run(["openssl", "ts", "-verify", "-data", str(manifest_path), "-in", str(token_path),
+                             "-CAfile", ca_file(name, root), "-attime", str(int(signed.timestamp()))],
+                            capture_output=True, text=True)
+    return signed if result.returncode == 0 and "Verification: OK" in result.stdout else None
 
 
 def verify_token(manifest_path, token_path, name, root=ROOT):
-    result = subprocess.run(["openssl", "ts", "-verify", "-data", str(manifest_path), "-in", str(token_path),
-                             "-CAfile", ca_file(name, root)], capture_output=True, text=True)
-    return result.returncode == 0 and "Verification: OK" in result.stdout
+    return verified_time(manifest_path, token_path, name, root) is not None
 
 
 def token_time(token_path):
@@ -141,6 +162,7 @@ def stamp(root=ROOT, now=None):
                 if verify_token(manifest, token, authority, root):
                     tokens[authority] = token_time(token)
                 else:
+                    tokens[authority + "_error"] = "token not verified against the pinned root at its signed time"
                     token.unlink()
             except Exception as error:  # an authority being down must not lose the others
                 tokens[authority + "_error"] = f"{type(error).__name__}: {str(error)[:120]}"
@@ -160,9 +182,9 @@ def verify(root=ROOT):
     Files changed after their last stamp are not errors: the next run stamps
     the new version, and the manifests keep every earlier one.
     """
-    ca = root / AUTHORITIES["freetsa"]["ca"]
-    if sha256(ca) != FREETSA_CA_SHA256:
-        raise ValueError("FreeTSA CA certificate changed")
+    for name, spec in AUTHORITIES.items():
+        if sha256(root / spec["ca"]) != spec["ca_sha256"]:
+            raise ValueError(f"{name} pinned root certificate changed")
     manifests = sorted((root / "data/timestamps").glob("*.manifest.json"))
     for manifest in manifests:
         stem = manifest.name[:-len(".manifest.json")]

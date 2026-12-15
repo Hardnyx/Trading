@@ -10,15 +10,19 @@ El primer bloqueo operativo del [protocolo v3](protocolo-confirmacion-integral-v
 
 1. Tras cada actualización de mercado, revisión de señales y revisión del fondo, el workflow lista los archivos de evidencia nuevos o cambiados (pronósticos sellados, capturas mensuales del motor, revisiones del fondo, ledgers de señales y riesgo, y las capturas de datos de mercado, holdings y volatilidad).
 2. Escribe un manifiesto con el SHA-256 de cada uno y pide a **DigiCert, Sectigo y FreeTSA** que firmen el hash del manifiesto. Exige al menos dos firmas válidas o no registra nada.
-3. Guarda el manifiesto y los tokens `.tsr`. La CI rápida verifica todos los tokens en cada cambio.
+3. Guarda el manifiesto y los tokens `.tsr`. La CI rápida verifica todos los tokens en cada cambio. Desde el 15-dic-2026, cada token se verifica contra la raíz fijada de su autoridad y a la hora que firmó ([detalle](#raíces-fijadas-y-verificación-a-la-hora-firmada-15-dic-2026)).
 
 ## Verificar a mano
 
+Cada autoridad tiene su raíz en `data/timestamps/`: `digicert-trusted-root-g4.pem` (DigiCert), `usertrust-rsa-root.pem` (Sectigo) y `freetsa-cacert.pem` (FreeTSA). `-attime` comprueba los certificados a la hora firmada, no a la de hoy.
+
 ```bash
-openssl ts -verify -data data/timestamps/<sello>.manifest.json -in data/timestamps/<sello>.digicert.tsr -CAfile /etc/ssl/certs/ca-certificates.crt
-openssl ts -verify -data data/timestamps/<sello>.manifest.json -in data/timestamps/<sello>.freetsa.tsr -CAfile data/timestamps/freetsa-cacert.pem
+t=$(date -u -d "$(openssl ts -reply -in data/timestamps/<sello>.digicert.tsr -text | sed -n 's/^Time stamp: //p')" +%s)
+openssl ts -verify -data data/timestamps/<sello>.manifest.json -in data/timestamps/<sello>.digicert.tsr -CAfile data/timestamps/digicert-trusted-root-g4.pem -attime "$t"
 sha256sum <archivo listado en el manifiesto>
 ```
+
+Para Sectigo y FreeTSA se cambian el token y la raíz.
 
 ## Qué prueba y qué no
 
@@ -35,3 +39,26 @@ Prueba que cada archivo existía con ese contenido **a más tardar** a la hora f
 **Pruebas.** `tests/test_timestamp_evidence.py` crea dos autoridades locales con OpenSSL, una en segundos enteros y otra en milisegundos, y comprueba que la auditoría lee ambas tal como OpenSSL las imprime. `ci_workflow_policy.py --verify` fija el orden de los pasos: sellado, auditoría tolerante, commit y fallo final.
 
 **Límites.** No cambia las autoridades, el mínimo de dos firmas ni las reglas de admisión. Si dos de las tres autoridades fallan a la vez el 31-dic, no hay sello y el mes no se rellena.
+
+## Raíces fijadas y verificación a la hora firmada (15-dic-2026)
+
+**Antes.** Los tokens de DigiCert y Sectigo se verificaban contra el paquete de raíces TLS del sistema y a la hora actual. Ese paquete no sirve para un estudio de diez años:
+- Mozilla retira la confianza web de las raíces por antigüedad, y Ubuntu solo incluye las raíces con esa confianza. DigiCert Assured ID Root CA (2006) ya no está en el paquete de este contenedor. USERTrust RSA (2010), el ancla de Sectigo, y DigiCert Trusted Root G4 (2013) son las siguientes del calendario. Las fechas exactas dependen de Mozilla y no se han verificado aquí.
+- Los firmantes actuales caducan en junio (Sectigo) y noviembre (DigiCert) de 2037, antes del veredicto v3. Comprobados a la hora actual, sus tokens dejarían de verificar.
+- Además, el paquete entero valía para las dos autoridades. Un token de Sectigo guardado con el nombre de DigiCert también verificaba, así que nada aseguraba que las dos firmas vinieran de autoridades distintas.
+
+**Cambio.** Cada autoridad tiene una raíz fijada por hash en `timestamp_evidence.py`:
+
+| Autoridad | Raíz | SHA-256 del certificado (DER) | Válida hasta |
+|---|---|---|---|
+| DigiCert | DigiCert Trusted Root G4 | `552F7BDCF1A7AF9E6CE672017F4F12ABF77240C78E761AC203D1D9D20AC89988` | 15-ene-2038 |
+| Sectigo | USERTrust RSA Certification Authority | `E793C9B02FD8AA13E21C31228ACCB08119643B749C898964B1746D46C3D4CBD2` | 18-ene-2038 |
+| FreeTSA | raíz de FreeTSA (sin cambios) | `A6379E7CECC05FAA3CBF076013D745E327BBBAA38C0B9AF22469D4701D18AABC` | 7-mar-2041 |
+
+`verify_token` comprueba la cadena con `-attime` a la hora firmada del token. Así sirve para `--verify`, para el sellado y para la auditoría v3. Si un token nuevo no verifica, el sellado lo anota como error de esa autoridad en vez de descartarlo en silencio.
+
+**Auditoría con entradas congeladas.** Sobre los 45 manifiestos de `main`, el código anterior y el nuevo dan exactamente la misma hora de sello y los mismos archivos en `token_times`, y la misma auditoría de admisión. Los 45 tokens de DigiCert, los 45 de Sectigo y los 32 de FreeTSA verifican contra su raíz, y ninguno verifica con la raíz de otra autoridad. Comprobados con la hora fijada en el 1-ene-2040, como haría ese día el código anterior, fallan los 90 de DigiCert y Sectigo. Los 32 de FreeTSA aún verifican, porque su firmante caduca en febrero de 2040.
+
+**Pruebas.** `tests/test_timestamp_evidence.py` comprueba los hashes de las tres raíces y que el último manifiesto con tres firmas solo verifica cada token con su propia autoridad. También crea un firmante local que caduca a los tres segundos y comprueba que, tras caducar, OpenSSL rechaza su token a la hora actual («certificate has expired») y `verified_time` lo acepta a la hora firmada.
+
+**Límites.** No se comprueba la revocación de certificados, ni antes ni ahora. Si una autoridad cambia de raíz, sus tokens nuevos no verificarán hasta que un commit revisado añada la raíz nueva. Mientras tanto quedan dos autoridades y el sellado lo anota como error. Los tokens se apoyan en firmas RSA y ECDSA actuales; renovar los sellos antes de que esos algoritmos se debiliten queda fuera de este cambio.
