@@ -35,6 +35,9 @@ AUTHORITIES = {
                 "ca_sha256": "8a3dbcb92ab1c6277647fe2ab8536b5c982abbfdb1f1df5728e01b906aba953a"},
     "freetsa": {"url": "https://freetsa.org/tsr", "ca": "data/timestamps/freetsa-cacert.pem",
                 "ca_sha256": FREETSA_CA_SHA256},
+    # Fourth authority since 15-dec-2026, so two signatures remain likely when two others fail.
+    "sslcom": {"url": "http://ts.ssl.com", "ca": "data/timestamps/sslcom-root-rsa.pem",
+               "ca_sha256": "2e368debd3626ea9c5d94c582d80050a530b505aa77ba231eb13e4d208c36d67"},
 }
 MINIMUM_TOKENS = 2
 

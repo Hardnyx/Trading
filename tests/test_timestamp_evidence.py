@@ -87,15 +87,18 @@ class TimestampEvidenceTests(unittest.TestCase):
             self.skipTest("openssl unavailable")
         for name, spec in te.AUTHORITIES.items():
             self.assertEqual(te.sha256(ROOT / spec["ca"]), spec["ca_sha256"], name)
-        manifests = sorted((ROOT / "data/timestamps").glob("*.manifest.json"), reverse=True)
-        stem = next(m.name[:-len(".manifest.json")] for m in manifests
-                    if all((m.parent / f"{m.name[:-len('.manifest.json')]}.{a}.tsr").exists() for a in te.AUTHORITIES))
-        manifest = ROOT / "data/timestamps" / f"{stem}.manifest.json"
+        covered = 0
         for name in te.AUTHORITIES:
+            published = sorted((ROOT / "data/timestamps").glob(f"*.{name}.tsr"))
+            if not published:  # an authority added after the last stamp has no token yet
+                continue
+            covered += 1
+            token = published[-1]
+            manifest = token.with_name(token.name[:-len(f".{name}.tsr")] + ".manifest.json")
             for other in te.AUTHORITIES:
-                with self.subTest(token=name, checked_as=other):
-                    self.assertEqual(te.verify_token(manifest, manifest.parent / f"{stem}.{name}.tsr", other),
-                                     name == other)
+                with self.subTest(token=token.name, checked_as=other):
+                    self.assertEqual(te.verify_token(manifest, token, other), name == other)
+        self.assertGreaterEqual(covered, 3)
 
     def test_token_stays_verifiable_after_its_signer_expires(self):
         if not shutil.which("openssl"):

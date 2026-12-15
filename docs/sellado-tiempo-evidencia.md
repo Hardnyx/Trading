@@ -9,12 +9,12 @@ El primer bloqueo operativo del [protocolo v3](protocolo-confirmacion-integral-v
 ## Cómo funciona
 
 1. Tras cada actualización de mercado, revisión de señales y revisión del fondo, el workflow lista los archivos de evidencia nuevos o cambiados (pronósticos sellados, capturas mensuales del motor, revisiones del fondo, ledgers de señales y riesgo, y las capturas de datos de mercado, holdings y volatilidad).
-2. Escribe un manifiesto con el SHA-256 de cada uno y pide a **DigiCert, Sectigo y FreeTSA** que firmen el hash del manifiesto. Exige al menos dos firmas válidas o no registra nada.
+2. Escribe un manifiesto con el SHA-256 de cada uno y pide a **DigiCert, Sectigo, FreeTSA y, desde el 15-dic-2026, SSL.com** que firmen el hash del manifiesto. Exige al menos dos firmas válidas o no registra nada.
 3. Guarda el manifiesto y los tokens `.tsr`. La CI rápida verifica todos los tokens en cada cambio. Desde el 15-dic-2026, cada token se verifica contra la raíz fijada de su autoridad y a la hora que firmó ([detalle](#raíces-fijadas-y-verificación-a-la-hora-firmada-15-dic-2026)).
 
 ## Verificar a mano
 
-Cada autoridad tiene su raíz en `data/timestamps/`: `digicert-trusted-root-g4.pem` (DigiCert), `usertrust-rsa-root.pem` (Sectigo) y `freetsa-cacert.pem` (FreeTSA). `-attime` comprueba los certificados a la hora firmada, no a la de hoy.
+Cada autoridad tiene su raíz en `data/timestamps/`: `digicert-trusted-root-g4.pem` (DigiCert), `usertrust-rsa-root.pem` (Sectigo), `freetsa-cacert.pem` (FreeTSA) y `sslcom-root-rsa.pem` (SSL.com). `-attime` comprueba los certificados a la hora firmada, no a la de hoy.
 
 ```bash
 t=$(date -u -d "$(openssl ts -reply -in data/timestamps/<sello>.digicert.tsr -text | sed -n 's/^Time stamp: //p')" +%s)
@@ -22,7 +22,7 @@ openssl ts -verify -data data/timestamps/<sello>.manifest.json -in data/timestam
 sha256sum <archivo listado en el manifiesto>
 ```
 
-Para Sectigo y FreeTSA se cambian el token y la raíz.
+Para las demás autoridades se cambian el token y la raíz.
 
 ## Qué prueba y qué no
 
@@ -38,7 +38,7 @@ Prueba que cada archivo existía con ese contenido **a más tardar** a la hora f
 
 **Pruebas.** `tests/test_timestamp_evidence.py` crea dos autoridades locales con OpenSSL, una en segundos enteros y otra en milisegundos, y comprueba que la auditoría lee ambas tal como OpenSSL las imprime. `ci_workflow_policy.py --verify` fija el orden de los pasos: sellado, auditoría tolerante, commit y fallo final.
 
-**Límites.** No cambia las autoridades, el mínimo de dos firmas ni las reglas de admisión. Si dos de las tres autoridades fallan a la vez el 31-dic, no hay sello y el mes no se rellena.
+**Límites.** No cambia el mínimo de dos firmas ni las reglas de admisión. Con la [cuarta autoridad](#cuarta-autoridad-sslcom-15-dic-2026), el sello del 31-dic solo falla si tres de las cuatro fallan a la vez durante todos los reintentos; en ese caso el mes no se rellena.
 
 ## Raíces fijadas y verificación a la hora firmada (15-dic-2026)
 
@@ -54,6 +54,7 @@ Prueba que cada archivo existía con ese contenido **a más tardar** a la hora f
 | DigiCert | DigiCert Trusted Root G4 | `552F7BDCF1A7AF9E6CE672017F4F12ABF77240C78E761AC203D1D9D20AC89988` | 15-ene-2038 |
 | Sectigo | USERTrust RSA Certification Authority | `E793C9B02FD8AA13E21C31228ACCB08119643B749C898964B1746D46C3D4CBD2` | 18-ene-2038 |
 | FreeTSA | raíz de FreeTSA (sin cambios) | `A6379E7CECC05FAA3CBF076013D745E327BBBAA38C0B9AF22469D4701D18AABC` | 7-mar-2041 |
+| SSL.com (desde el 15-dic-2026) | SSL.com Root Certification Authority RSA | `85666A562EE0BE5CE925C1D8890A6F76A87EC16D4D7D5F29EA7419CF20123B69` | 12-feb-2041 |
 
 `verify_token` comprueba la cadena con `-attime` a la hora firmada del token. Así sirve para `--verify`, para el sellado y para la auditoría v3. Si un token nuevo no verifica, el sellado lo anota como error de esa autoridad en vez de descartarlo en silencio.
 
@@ -62,3 +63,19 @@ Prueba que cada archivo existía con ese contenido **a más tardar** a la hora f
 **Pruebas.** `tests/test_timestamp_evidence.py` comprueba los hashes de las tres raíces y que el último manifiesto con tres firmas solo verifica cada token con su propia autoridad. También crea un firmante local que caduca a los tres segundos y comprueba que, tras caducar, OpenSSL rechaza su token a la hora actual («certificate has expired») y `verified_time` lo acepta a la hora firmada.
 
 **Límites.** No se comprueba la revocación de certificados, ni antes ni ahora. Si una autoridad cambia de raíz, sus tokens nuevos no verificarán hasta que un commit revisado añada la raíz nueva. Mientras tanto quedan dos autoridades y el sellado lo anota como error. Los tokens se apoyan en firmas RSA y ECDSA actuales; renovar los sellos antes de que esos algoritmos se debiliten queda fuera de este cambio.
+
+## Cuarta autoridad: SSL.com (15-dic-2026)
+
+**Por qué.** Con tres autoridades y FreeTSA caída una semana, bastaba con que fallara DigiCert o Sectigo para perder un sello. El de la captura del 31-dic no admite reintento después de las 13:30 UTC del 1-ene. Con cuatro, hacen falta dos firmas válidas de cuatro.
+
+**Elección.** Se pidió un sello de un hash aleatorio a cinco autoridades públicas, y todas respondieron. Se descartaron:
+- Entrust, porque firma con el mismo certificado que Sectigo («Sectigo Public Time Stamping Signer R37»), así que no es independiente.
+- Apple, porque su firmante caduca en enero de 2027 y su CA de sellado en abril de 2027, y su raíz no está en el paquete de Mozilla para contrastarla.
+- GlobalSign, porque su raíz R6 caduca en diciembre de 2034, antes del final del estudio.
+- Certum, que también es independiente, queda como alternativa. Su token llega con un certificado cruzado que caduca en 2029, así que habría que fijar su raíz autofirmada «Certum Trusted Network CA 2», válida hasta 2046. Con una cuarta autoridad basta.
+
+SSL.com (SSL Corp, Houston) no comparte operador con las otras tres. Su raíz está en el paquete de Mozilla con la misma huella que la del token y vale hasta 2041. Su firmante actual vale hasta junio de 2036.
+
+**Ensayo, no es evidencia.** Sobre un archivo sintético en una raíz temporal fuera del repositorio, las cuatro firmaron, los cuatro tokens verificaron contra su raíz fijada y `token_times` leyó el sello. El token de SSL.com no verifica con ninguna de las otras tres raíces.
+
+**Límites.** Los manifiestos anteriores no tienen token de SSL.com y no lo tendrán. Si SSL.com cambia de raíz, sus tokens nuevos se anotan como error hasta que un commit revisado añada la raíz.
