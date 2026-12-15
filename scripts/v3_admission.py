@@ -65,9 +65,9 @@ def earliest_open_utc(cut):
 def token_times(root=ROOT):
     """Signed time per manifest (earliest valid token) and the hashes it covers."""
     try:
-        from .timestamp_evidence import AUTHORITIES, verify_token
+        from .timestamp_evidence import AUTHORITIES, parse_token_time, verify_token
     except ImportError:
-        from timestamp_evidence import AUTHORITIES, verify_token
+        from timestamp_evidence import AUTHORITIES, parse_token_time, verify_token
     out = []
     for manifest in sorted((root / "data/timestamps").glob("*.manifest.json")):
         stem = manifest.name[:-len(".manifest.json")]
@@ -78,7 +78,7 @@ def token_times(root=ROOT):
                 text = subprocess.run(["openssl", "ts", "-reply", "-in", str(token), "-text"],
                                       capture_output=True, text=True, check=True).stdout
                 stamp = next(line.split(":", 1)[1].strip() for line in text.splitlines() if line.startswith("Time stamp:"))
-                times.append(datetime.strptime(stamp.replace(" GMT", ""), "%b %d %H:%M:%S %Y").replace(tzinfo=timezone.utc))
+                times.append(parse_token_time(stamp))
         if len(times) >= 2:
             files = {r["path"]: r["sha256"] for r in json.loads(manifest.read_text(encoding="utf-8"))["files"]}
             out.append((sorted(times)[1], files))  # second-earliest: at least two authorities agree it existed

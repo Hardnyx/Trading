@@ -273,6 +273,39 @@ def validate_prospective_refresh_persistence(refresh):
     return {"failed_prospective_capture_preserved": True}
 
 
+STAMPER = ROOT / ".github/workflows/timestamp-evidence.yml"
+# In this order, each exactly once: a failed admission audit must not discard
+# tokens that cannot be signed again for the same time.
+STAMPER_STEPS = (
+    "      - name: Stamp new or changed evidence with independent authorities\n"
+    "        run: python scripts/timestamp_evidence.py\n",
+    "      - name: Audit v3 admission of monthly captures\n"
+    "        id: admission\n"
+    "        continue-on-error: true\n"
+    "        run: |\n"
+    "          python scripts/v3_admission.py > \"$RUNNER_TEMP/v3-admission.json\"\n"
+    "          mv \"$RUNNER_TEMP/v3-admission.json\" data/timestamps/v3-admission.json\n",
+    "      - name: Commit the tokens\n"
+    "        run: |\n"
+    "          git add data/timestamps\n",
+    "      - name: Fail after committing the tokens when the admission audit failed\n"
+    "        if: steps.admission.outcome == 'failure'\n"
+    "        run: |\n",
+)
+
+
+def validate_timestamp_persistence(stamper):
+    """Signed tokens are committed before an admission-audit failure fails the run."""
+    positions = [stamper.find(step) for step in STAMPER_STEPS]
+    last = stamper[positions[-1]:] if positions[-1] >= 0 else ""
+    require(all(p >= 0 and stamper.count(step) == 1 for p, step in zip(positions, STAMPER_STEPS))
+            and positions == sorted(positions)
+            and stamper.count("scripts/v3_admission.py") == 1
+            and "exit 1" in last and "\n      - " not in last,
+            "Timestamp tokens must be committed before an admission-audit failure fails the run")
+    return {"timestamp_tokens_committed_before_audit_failure": True}
+
+
 AUDIT_ONLY_COLLECTORS = (
     ("scripts/ssga_distributions.py",
      "      - name: Record State Street distribution histories for v3 cash flows (audit only)\n"
@@ -437,6 +470,7 @@ def main():
         REFRESH.read_text(encoding="utf-8")))
     result.update(validate_audit_only_distributions(
         REFRESH.read_text(encoding="utf-8")))
+    result.update(validate_timestamp_persistence(STAMPER.read_text(encoding="utf-8")))
     result.update(validate_close_watchdog(WATCHDOG.read_text(encoding="utf-8")))
     result.update(validate_edgar_research_queue({
         name: (WORKFLOW_DIR / name).read_text(encoding="utf-8") for name in EDGAR_RESEARCH}))

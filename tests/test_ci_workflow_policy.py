@@ -1,9 +1,10 @@
 """Check that expensive workflows cannot silently return to every push."""
 import unittest
 from scripts.ci_workflow_policy import (
-    EDGAR_RESEARCH, FAST, FULL, GATE, PAGES, REFRESH, WATCHDOG, WORKFLOW_DIR, validate,
+    EDGAR_RESEARCH, FAST, FULL, GATE, PAGES, REFRESH, STAMPER, STAMPER_STEPS, WATCHDOG, WORKFLOW_DIR, validate,
     validate_actions_budget, validate_audit_only_distributions,
     validate_close_watchdog, validate_edgar_research_queue, validate_release_gate,
+    validate_timestamp_persistence,
 )
 
 
@@ -243,6 +244,31 @@ class SelectiveCiPolicyTests(unittest.TestCase):
         twice = refresh.replace(block, block + "      - run: python scripts/ssga_distributions.py\n", 1)
         with self.assertRaisesRegex(ValueError, "Audit-only"):
             validate_audit_only_distributions(twice)
+
+    def test_failed_admission_audit_cannot_discard_signed_tokens(self):
+        stamper = STAMPER.read_text(encoding="utf-8")
+        self.assertTrue(all(validate_timestamp_persistence(stamper).values()))
+        audit, commit, fail = STAMPER_STEPS[1:]
+        fail_block = stamper[stamper.index(fail):]
+        mutations = (
+            ("        continue-on-error: true\n        run: |\n          python scripts/v3_admission.py",
+             "        run: |\n          python scripts/v3_admission.py"),
+            ('python scripts/v3_admission.py > "$RUNNER_TEMP/v3-admission.json"',
+             "python scripts/v3_admission.py > data/timestamps/v3-admission.json"),
+            ("        if: steps.admission.outcome == 'failure'\n", "        if: false\n"),
+            (fail_block, fail_block.replace("exit 1", "exit 0")),
+            (fail_block, ""),
+            (commit, fail_block + commit),
+            (audit, ""),
+            (commit, audit + commit),
+            (fail_block, fail_block + "      - run: python scripts/v3_admission.py\n"),
+            (fail_block, fail_block + "      - run: echo after\n"),
+        )
+        for old, new in mutations:
+            with self.subTest(new=new[:60]):
+                self.assertIn(old, stamper)
+                with self.assertRaisesRegex(ValueError, "Timestamp tokens"):
+                    validate_timestamp_persistence(stamper.replace(old, new, 1))
 
     def test_sec_declaration_collector_follows_state_street_with_its_own_limits(self):
         refresh = REFRESH.read_text(encoding="utf-8")

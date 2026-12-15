@@ -10,10 +10,11 @@ says nothing about when they were first created or about their correctness.
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import tempfile
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +95,28 @@ def token_time(token_path):
     text = subprocess.run(["openssl", "ts", "-reply", "-in", str(token_path), "-text"],
                           capture_output=True, text=True, check=True).stdout
     return next((line.split(":", 1)[1].strip() for line in text.splitlines() if line.startswith("Time stamp:")), None)
+
+
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+TOKEN_TIME = re.compile(r"(?P<month>[A-Z][a-z]{2}) +(?P<day>\d{1,2}) (?P<hour>\d{2}):(?P<minute>\d{2}):"
+                        r"(?P<second>\d{2})(?:\.(?P<fraction>\d+))? (?P<year>\d{4}) GMT")
+
+
+def parse_token_time(value):
+    """UTC datetime of a time OpenSSL prints for a token, e.g. 'Dec 15 17:03:45.508 2026 GMT'.
+
+    RFC 3161 lets an authority sign a fraction of a second, and FreeTSA has
+    done so since 15-dec-2026. A fraction finer than a microsecond is rounded
+    up, so 'existed no later than' the returned time stays true. Any other
+    shape raises ValueError instead of being guessed.
+    """
+    match = TOKEN_TIME.fullmatch(str(value).strip())
+    if not match or match["month"] not in MONTHS:
+        raise ValueError(f"Unrecognized token time: {value!r}")
+    fraction = match["fraction"] or ""
+    when = datetime(int(match["year"]), MONTHS.index(match["month"]) + 1, int(match["day"]), int(match["hour"]),
+                    int(match["minute"]), int(match["second"]), int((fraction + "000000")[:6]), tzinfo=timezone.utc)
+    return when + timedelta(microseconds=1) if fraction[6:].strip("0") else when
 
 
 def stamp(root=ROOT, now=None):

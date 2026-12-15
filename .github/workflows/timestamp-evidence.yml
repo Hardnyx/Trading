@@ -27,8 +27,14 @@ jobs:
         run: python scripts/timestamp_evidence.py --verify
       - name: Stamp new or changed evidence with independent authorities
         run: python scripts/timestamp_evidence.py
+      # The tokens cannot be signed again for the same time, so an audit
+      # failure must not keep them from being committed.
       - name: Audit v3 admission of monthly captures
-        run: python scripts/v3_admission.py > data/timestamps/v3-admission.json
+        id: admission
+        continue-on-error: true
+        run: |
+          python scripts/v3_admission.py > "$RUNNER_TEMP/v3-admission.json"
+          mv "$RUNNER_TEMP/v3-admission.json" data/timestamps/v3-admission.json
       - name: Commit the tokens
         run: |
           git add data/timestamps
@@ -48,4 +54,9 @@ jobs:
             sleep 3
           done
           echo "Timestamp push failed after 4 attempts" >&2
+          exit 1
+      - name: Fail after committing the tokens when the admission audit failed
+        if: steps.admission.outcome == 'failure'
+        run: |
+          echo "The v3 admission audit failed; the tokens were committed without a new audit" >&2
           exit 1
