@@ -174,6 +174,16 @@ Fuera del repositorio, se ejecutaron los pasos bash del workflow con un `gh` y u
 - El cron del refresh se mantiene como respaldo. Cada día hábil sigue teniendo un refresh duplicado.
 - Lanzar los sucesores no cambia datos, sellos ni reglas de admisión.
 
+**Primera cadena completa en vivo (15-dic-2026, 22:07–22:23 UTC).**
+
+- La entrada del cron de las 21:47 UTC no había arrancado a las 22:07. El vigilante se lanzó a mano ([49659499683](https://github.com/Hardnyx/Trading/actions/runs/49659499683)). Esta ejecución no dice nada de la puntualidad del cron.
+- Lanzó el refresh del cierre del 15-dic a las 22:08:47 ([49659725599](https://github.com/Hardnyx/Trading/actions/runs/49659725599)), que terminó con éxito a las 22:16:42.
+- A las 22:16:54 y 22:16:56 lanzó la revisión del fondo ([49661292879](https://github.com/Hardnyx/Trading/actions/runs/49661292879)) y el ledger de señales ([49661296598](https://github.com/Hardnyx/Trading/actions/runs/49661296598)).
+- Cuando ambos terminaron, a las 22:18:29 y 22:18:31, lanzó el sellado ([49661592489](https://github.com/Hardnyx/Trading/actions/runs/49661592489)) y la publicación ([49661596430](https://github.com/Hardnyx/Trading/actions/runs/49661596430)).
+- Las seis ejecuciones terminaron con éxito. Las lanzadas por el vigilante tienen como actor a `github-actions[bot]`.
+- Sellos diarios del cierre: riesgo a las 22:13:54 y propuesta a las 22:16:27 UTC, elegible hasta la apertura del 16-dic. A las 22:19:48, DigiCert, Sectigo, FreeTSA y SSL.com firmaron los 24 archivos nuevos ([`d9b19f4`](https://github.com/Hardnyx/Trading/commit/d9b19f41)).
+- Queda comprobado en CI el camino de los sucesores. La espera de fin de mes sigue sin probar hasta el 30 y el 31-dic.
+
 ## Historias de distribuciones de State Street en el refresh (13-dic-2026)
 
 **Cambio.** `refresh-data.yml` ejecuta `scripts/ssga_distributions.py` después de todos los sellados y antes del commit de datos, con `continue-on-error` y un límite de 3 minutos. Descarga el libro público de distribuciones de los ETF SPDR, guarda en `data/distributions/` las historias de 21 fondos del universo y un recibo por día de observación, y no toca `market.json`. El commit existente ya incluye `data/distributions`, y el sellado de `timestamp-evidence.yml` cubre esa carpeta. Motivo y cobertura: [fuentes de distribuciones del emisor](fuentes-distribuciones-emisor.md).
