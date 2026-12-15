@@ -109,6 +109,8 @@ La puerta publica cuando algún archivo publicado (`dist`, `package.json`, `scri
 
 ## Vigilante de cierres diarios (13-dic-2026)
 
+> Ampliado el 15-dic-2026: el vigilante lanza ahora los sucesores del refresh que lanza y se mantiene activo alrededor de cada cierre de fin de mes; ver [sucesores y espera](#sucesores-del-refresh-lanzado-y-espera-de-fin-de-mes-15-dic-2026). Esta sección conserva la decisión del 13-dic.
+
 **Cambio.** El vigilante cubre ahora todos los cierres hábiles, no solo el último del mes. `close-watchdog.yml` («Market close watchdog») corre cada 3 horas todos los días (`47 */3 * * *`) y ejecuta `scripts/close_watchdog.py`. El workflow de fin de mes no llegó a ejecutarse antes del cambio de nombre.
 
 - **Cierre ordinario.** Desde las 16:30 de Nueva York, si el cierre no tiene sello y nadie ha recogido el mercado después, lanza `refresh-data.yml`. Puede hacerlo hasta 25 minutos antes de la apertura del siguiente día hábil, porque los sellos diarios vencen a las 09:30 de Nueva York (`prospectiveEligibility` en `seal_forecast.mjs`). Si un refresh falla antes de su commit, el mercado publicado no cambia y la siguiente ejecución dentro de la ventana lo relanza. Deja de lanzar cuando una recogida posterior al cierre trae la sesión del corte (`price_as_of`). Si llega sin ella, por festivo o porque el proveedor aún no publicó el cierre, vuelve a lanzar hasta que una recogida hecha 4 horas después del cierre asentado siga sin la sesión. Un festivo cuesta así dos o tres refresh y nunca un bucle.
@@ -131,6 +133,46 @@ La puerta publica cuando algún archivo publicado (`dist`, `package.json`, `scri
 - Los refresh lanzados por el vigilante tienen como actor a `github-actions[bot]`. GitHub avisa a quien lanza una ejecución y, en las programadas, a quien escribió el cron ([notificaciones](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs)); no dice nada de las lanzadas por el bot. Por eso el último paso del vigilante falla si el último refresh completado lo lanzó el bot y terminó en `failure`, `timed_out` o `startup_failure`. Ese fallo del vigilante sí se avisa, en cada ejecución, hasta que un refresh posterior termine sin fallo.
 - El calendario es de días hábiles, sin festivos de la bolsa.
 - Son unas 56 ejecuciones del vigilante por semana, de pocos segundos cada una.
+
+## Sucesores del refresh lanzado y espera de fin de mes (15-dic-2026)
+
+**Observación del 14 y el 15-dic.**
+
+- El vigilante corrió el 15-dic a las 12:14 UTC ([49537446679](https://github.com/Hardnyx/Trading/actions/runs/49537446679)). Lanzó el refresh del cierre del lunes 14-dic ([49537625278](https://github.com/Hardnyx/Trading/actions/runs/49537625278)), con `github-actions[bot]` como actor. El refresh terminó con éxito a las 12:23 UTC. Su commit [`d9e69db`](https://github.com/Hardnyx/Trading/commit/d9e69db50d926019b87c87cd1ae004d315fa22a2) dejó los sellos diarios antes de la apertura de las 14:30 UTC: riesgo a las 12:20:04, propuesta a las 12:23:10 y simulador a las 12:23:12 UTC. La entrada del cron del lunes, a las 23:30 UTC, seguía sin arrancar 15,6 horas después. Sin el vigilante, ese cierre se habría perdido.
+- No arrancó ningún sucesor por `workflow_run`: ni la revisión del fondo, ni el ledger de señales, ni el sellado, ni la publicación. Los archivos del 14-dic quedaron sin sello RFC 3161 hasta el siguiente sellado. Queda así contestado lo que la documentación de GitHub no decía: un refresh lanzado con `GITHUB_TOKEN` no dispara sus sucesores.
+- Entre el 13-dic a las 06:47 UTC y el 15-dic a las 15:00 UTC vencieron 19 entradas del cron del vigilante. GitHub arrancó 3, a las 22:20, 14:57 y 12:14 UTC; el hueco mayor fue de 21,3 horas. Con una ejecución al día a hora variable, la tarde de un fin de mes (16:30–23:00 de Nueva York, 6,5 horas) recibe una ejecución más o menos uno de cada cuatro meses (6,5/24). Es una estimación con tres observaciones, no una medida. Con los retrasos recientes, de 8 a 13 horas, el cron del refresh tampoco llega a esa tarde.
+
+**Cambio.**
+
+- **Sucesores.** Tras lanzar un refresh, el vigilante espera a que termine (`close_watchdog.py --wait-for`, que consulta la API cada 30 s). Si el refresh terminó con éxito, lanza la revisión del fondo y el ledger de señales. Cuando ambos terminan, lanza el sellado y la publicación. Es el orden de `workflow_run`. El ledger recibe `not-requested` como estado del refresh, y `validation_watch.py` lo trata igual que un refresh correcto. Las esperas acaban 45 minutos después de la decisión; si una se agota, el sellado y la publicación se lanzan igualmente.
+- **Espera de fin de mes.** Desde 27 horas antes de que asiente un cierre de fin de mes, cada ejecución duerme hasta 50 minutos y lanza la siguiente, salvo que ya haya otra en cola (`hold`). Después del cierre, la cadena sigue mientras quede un refresh o un sello por lanzar para ese corte; mira cada 20 minutos y nunca pasa del límite de sello v3. Termina en cuanto la captura o el recibo tienen sello de dos autoridades, cuando un festivo agota los reintentos o al llegar ese límite. Las 27 horas cubren cualquier hueco entre ejecuciones programadas de hasta 27 horas.
+- El paso de espera corre aunque falle un paso anterior (`!cancelled()`), así que un lanzamiento fallido no corta la cadena.
+- El límite del trabajo pasa de 5 a 55 minutos.
+
+**Coste.** Cada cierre de fin de mes ocupa hasta unas 28 horas de runner, casi todo durmiendo. Son hasta 33 ejecuciones encadenadas antes del cierre y unas pocas después. Una ejecución que lanza un refresh dura entre 10 y 15 minutos en lugar de unos segundos, según lo que tarden el refresh y sus sucesores. El repositorio es público y usa runners estándar.
+
+**Guard.** `ci_workflow_policy.py --verify` fija, para cada paso que lanza algo:
+
+- su condición exacta;
+- las comprobaciones que preceden a su primer lanzamiento;
+- los workflows que lanza, en orden.
+
+Esos pasos son cinco: el refresh; la revisión y el ledger; el sellado y la publicación; el sellado de respaldo; el propio vigilante. El guard exige además el límite de 55 minutos y sigue prohibiendo `contents: write`, commits y push. `tests/test_ci_workflow_policy.py` rechaza 28 mutaciones, más un lanzamiento adelantado a su comprobación y uno añadido.
+
+`tests/test_close_watchdog.py` comprueba dos cosas:
+
+- Una sola ejecución programada en las 27 horas previas alcanza, encadenando, una ejecución que aún puede capturar la tarde del corte. Se prueba en cuatro fines de mes de invierno y de verano, con hasta 2 minutos de cola por ejecución.
+- Las esperas, contra una API simulada.
+
+Fuera del repositorio, se ejecutaron los pasos bash del workflow con un `gh` y una API simulados en siete escenarios; el orden de los lanzamientos fue el esperado.
+
+**Límites.**
+
+- La CI aún no ha ejecutado los pasos nuevos. Los sucesores se probarán en el próximo refresh que lance el vigilante; la espera, el 30 y el 31-dic.
+- Las ejecuciones encadenadas tienen como actor a `github-actions[bot]`, y GitHub no avisa a nadie de sus fallos. Solo avisa la siguiente ejecución programada, a través del paso final si falló un refresh lanzado por el vigilante.
+- Si GitHub no arranca ninguna ejecución programada en las 27 horas previas al cierre ni dentro de su tarde, el mes se pierde y no se rellena.
+- El cron del refresh se mantiene como respaldo. Cada día hábil sigue teniendo un refresh duplicado.
+- Lanzar los sucesores no cambia datos, sellos ni reglas de admisión.
 
 ## Historias de distribuciones de State Street en el refresh (13-dic-2026)
 

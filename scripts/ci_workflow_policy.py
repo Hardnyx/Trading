@@ -328,11 +328,53 @@ def validate_edgar_research_queue(workflows):
 
 
 WATCHDOG = ROOT / ".github/workflows/close-watchdog.yml"
+# Each watchdog step that dispatches: its exact condition, the checks that
+# must precede its first dispatch, and the workflows it dispatches, in order.
+WATCHDOG_STEPS = {
+    "Dispatch the market refresh unless one is queued or running": (
+        "if: steps.decide.outputs.dispatch == 'true'",
+        ("actions/workflows/refresh-data.yml/runs?", "select(.status != \"completed\")",
+         "if [ \"$active\" -gt 0 ]; then"),
+        ("refresh-data.yml",)),
+    "Start the fund review and the signal ledger after that refresh": (
+        "if: steps.refresh.outputs.since != ''",
+        ("python3 scripts/close_watchdog.py --wait-for refresh-data.yml",
+         "if [ \"$conclusion\" != 'success' ]; then"),
+        ("fund-review.yml", "signal-validation.yml")),
+    "Stamp and publish after the review and the signal ledger": (
+        "if: steps.successors.outputs.since != ''",
+        ("for workflow in fund-review.yml signal-validation.yml; do",
+         "python3 scripts/close_watchdog.py --wait-for \"$workflow\""),
+        ("timestamp-evidence.yml", "publish-data.yml")),
+    "Dispatch the evidence timestamps unless a run is queued or running": (
+        "if: steps.decide.outputs.stamp == 'true'",
+        ("actions/workflows/timestamp-evidence.yml/runs?", "select(.status != \"completed\")",
+         "if [ \"$active\" -gt 0 ]; then"),
+        ("timestamp-evidence.yml",)),
+    "Keep watching the month-end close until it is captured and stamped": (
+        "if: ${{ !cancelled() && steps.decide.outputs.hold == 'true' }}",
+        ("python3 scripts/close_watchdog.py --sleep-until \"$SLEEP_UNTIL\"",
+         "actions/workflows/close-watchdog.yml/runs?",
+         "select(.status != \\\"completed\\\" and .id != ${GITHUB_RUN_ID})",
+         "if [ \"$queued\" -gt 0 ]; then"),
+        ("close-watchdog.yml",)),
+}
+
+
+def watchdog_steps(watchdog):
+    """Step blocks of the watchdog job keyed by name."""
+    blocks = {}
+    for block in watchdog.split("\n      - ")[1:]:
+        first = block.split("\n", 1)[0]
+        if first.startswith("name: "):
+            blocks[first[len("name: "):]] = block
+    return blocks
 
 
 def validate_close_watchdog(watchdog):
-    """The watchdog may only dispatch the existing refresh and timestamp
-    workflows, each after checking for an active run; it writes nothing."""
+    """The watchdog may only dispatch the refresh, the successors that a
+    token-dispatched refresh does not start, the timestamps and itself, each
+    after its own check; it writes nothing."""
     triggers = events(watchdog)
     require(
         "  schedule:\n" in triggers and "  workflow_dispatch:" in triggers
@@ -340,23 +382,28 @@ def validate_close_watchdog(watchdog):
                 for event in ("push", "pull_request", "workflow_run", "workflow_call")),
         "Close watchdog must run only on its schedule or by hand",
     )
+    steps = watchdog_steps(watchdog)
+    message = ("Close watchdog may only dispatch the refresh, its successors, the timestamps "
+               "and itself, each after its check, without writing evidence")
     require(
         "contents: write" not in watchdog and "git push" not in watchdog
         and "git commit" not in watchdog
         and "      actions: write\n" in watchdog
+        and "    timeout-minutes: 55\n" in watchdog
         and "python3 scripts/close_watchdog.py --github-output" in watchdog
-        and "if: steps.decide.outputs.dispatch == 'true'" in watchdog
-        and "if: steps.decide.outputs.stamp == 'true'" in watchdog
-        and watchdog.count("--method POST") == 2
-        and watchdog.count("/dispatches\" -f ref=main") == 2
-        and "actions/workflows/refresh-data.yml/dispatches\" -f ref=main" in watchdog
-        and "actions/workflows/timestamp-evidence.yml/dispatches\" -f ref=main" in watchdog
-        and "actions/workflows/refresh-data.yml/runs?" in watchdog
-        and "actions/workflows/timestamp-evidence.yml/runs?" in watchdog
-        and watchdog.count("select(.status != \"completed\")") == 2,
-        "Close watchdog may only dispatch the refresh and the timestamps, "
-        "without writing evidence",
+        and watchdog.count("--method POST") == sum(len(rule[2]) for rule in WATCHDOG_STEPS.values())
+        and watchdog.count("/dispatches") == watchdog.count("--method POST"),
+        message,
     )
+    for name, (condition, gates, targets) in WATCHDOG_STEPS.items():
+        block = steps.get(name, "")
+        conditions = [line.strip() for line in block.split("\n") if line.startswith("        if:")]
+        posts = [line.strip() for line in block.split("\n") if "--method POST" in line]
+        expected = ['gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/'
+                    + target + '/dispatches" -f ref=main' for target in targets]
+        head = block.split("--method POST", 1)[0]
+        require(conditions == [condition] and posts == expected
+                and all(gate in head for gate in gates), message)
     report = watchdog.split("      - name: Report a failed refresh that this watchdog dispatched\n", 1)
     require(
         len(report) == 2 and "        if:" not in report[1].split("\n      - name:", 1)[0]

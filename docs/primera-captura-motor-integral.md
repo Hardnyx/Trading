@@ -72,6 +72,15 @@ Changes made in response:
   the daily seal and a receipt. If the month-end capture or receipt exists
   but a file is not yet in a two-authority timestamp manifest, it dispatches
   the timestamp workflow until 25 minutes before the v3 deadline.
+- 15 December 2026: the first refresh the watchdog dispatched (the 14
+  December close) sealed before the open, but it started none of its
+  workflow_run successors, and GitHub started 3 of 19 watchdog entries. The
+  watchdog now waits for each refresh it dispatches and then starts the fund
+  review and the signal ledger, followed by the timestamps and the
+  publication. From 27 hours before a month-end close until its capture or
+  receipt is stamped, each run sleeps up to 50 minutes and then dispatches
+  the next one
+  ([details](ci-ejecucion-selectiva.md#sucesores-del-refresh-lanzado-y-espera-de-fin-de-mes-15-dic-2026)).
 - `v3_admission.py` lists each month-end whose stamp deadline has passed as
   `captured`, `blocked-attempt` or `absent`. November 2026 appears as
   `absent`.

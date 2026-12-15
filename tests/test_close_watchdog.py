@@ -1,5 +1,7 @@
 """Market close watchdog decisions on synthetic clocks and files; no network."""
+import contextlib
 import hashlib
+import io
 import json
 import subprocess
 import sys
@@ -267,9 +269,183 @@ class CloseWatchdogTests(unittest.TestCase):
             subprocess.run([sys.executable, str(repository / "scripts/close_watchdog.py"),
                             "--now", "2026-12-16T14:30:00Z", "--github-output", str(output)],
                            cwd=repository, check=True, capture_output=True)
-            self.assertEqual(output.read_text(encoding="utf-8"), "dispatch=false\nstamp=false\n")
+            self.assertEqual(output.read_text(encoding="utf-8"),
+                             "dispatch=false\nstamp=false\nhold=false\n"
+                             "follow_until=2026-12-16T15:15:00+00:00\nsleep_until=\n")
         with self.assertRaisesRegex(ValueError, "Timezone"):
             cw.main(["--now", "2026-12-31T22:00:00"])
+        # An empty --sleep-until (no hold) returns at once.
+        self.assertEqual(cw.main(["--sleep-until", ""]), 0)
+
+    def test_hold_starts_hold_hours_before_a_month_end_close(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = repo(Path(tmp), collected="2026-12-30T22:00:00Z", price_as_of="2026-12-30")
+            touch(root, "data/forecasts/2026-12-30.json")
+            settles = at("2026-12-31T21:30:00Z")
+            early = cw.decide(settles - timedelta(hours=27, minutes=1), root)
+            self.assertFalse(early["hold"], early["hold_reason"])
+            self.assertEqual(early["sleep_until"], "")
+            first = cw.decide(settles - timedelta(hours=27), root)
+            self.assertTrue(first["hold"], first["hold_reason"])
+            self.assertEqual(first["candidate_cut"], "2026-12-29")
+            self.assertEqual(first["sleep_until"], "2026-12-30T19:20:00+00:00")
+            last = cw.decide(at("2026-12-31T21:00:00Z"), root)
+            self.assertTrue(last["hold"])
+            self.assertEqual(last["sleep_until"], "2026-12-31T21:30:00+00:00")
+            # Ordinary closes never hold, also the day after a month-end.
+            for now in ("2026-12-15T22:00:00Z", "2027-01-04T22:00:00Z", "2026-12-24T12:00:00Z"):
+                with self.subTest(now=now):
+                    self.assertFalse(cw.decide(at(now), root)["hold"])
+
+    def test_hold_after_a_month_end_close_only_while_something_is_left_to_dispatch(self):
+        base = "data/confirmatory/full-engine-v2"
+        files = (f"{base}/origins/2026-12-31.json.gz",
+                 f"{base}/inputs/2026-12-31.market.json.gz",
+                 f"{base}/inputs/2026-12-31.volatility.json.gz")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = repo(Path(tmp), collected="2026-12-31T12:00:00Z", price_as_of="2026-12-30")
+            open_window = cw.decide(at("2026-12-31T21:31:00Z"), root)
+            self.assertTrue(open_window["dispatch_can_capture"])
+            self.assertTrue(open_window["hold"], open_window["hold_reason"])
+            self.assertEqual(open_window["sleep_until"], "2026-12-31T21:51:00+00:00")
+            self.assertEqual(open_window["follow_until"], "2026-12-31T22:16:00+00:00")
+            # Captured, not yet stamped: hold until the stamp deadline.
+            repo(root, collected="2026-12-31T21:35:00Z", price_as_of="2026-12-31")
+            touch(root, "data/forecasts/2026-12-31.json")
+            for relative in files:
+                (root / relative).parent.mkdir(parents=True, exist_ok=True)
+                (root / relative).write_bytes(relative.encode())
+            captured = cw.decide(at("2026-12-31T22:00:00Z"), root)
+            self.assertFalse(captured["dispatch"])
+            self.assertTrue(captured["stamp"] and captured["hold"])
+            late = cw.decide(at("2027-01-01T13:05:00Z"), root)
+            self.assertFalse(late["stamp"] or late["hold"], late["hold_reason"])
+            # Stamped: nothing is left, the chain stops.
+            stamps = root / "data/timestamps"
+            stamps.mkdir(parents=True)
+            rows = [{"path": r, "sha256": hashlib.sha256(r.encode()).hexdigest()} for r in files]
+            (stamps / "2026-12-31T220500Z.manifest.json").write_text(
+                json.dumps({"files": rows}), encoding="utf-8")
+            done = cw.decide(at("2026-12-31T22:10:00Z"), root)
+            self.assertFalse(done["hold"], done["hold_reason"])
+            self.assertEqual(done["sleep_until"], "")
+
+    def test_a_holiday_month_end_stops_the_hold_once_the_retries_end(self):
+        # A provider without the session four hours after the close: no
+        # dispatch, no stamp, so no more held runs.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = repo(Path(tmp), collected="2027-01-01T01:40:00Z", price_as_of="2026-12-30")
+            result = cw.decide(at("2027-01-01T02:00:00Z"), root)
+            self.assertFalse(result["dispatch"], result["reason"])
+            self.assertFalse(result["hold"], result["hold_reason"])
+            retry = cw.decide(at("2026-12-31T23:00:00Z"),
+                              repo(root, collected="2026-12-31T22:00:00Z", price_as_of="2026-12-30"))
+            self.assertTrue(retry["dispatch"] and retry["hold"])
+
+    def test_one_scheduled_run_within_the_hold_horizon_reaches_the_cut_evening(self):
+        # GitHub started about one of eight watchdog entries a day. Whenever
+        # the first run lands in the 27 hours before the close settles, held
+        # runs (each starting up to 2 minutes after the previous one ends)
+        # reach a run that can still capture the cut evening.
+        for cut in ("2026-12-31", "2027-01-29", "2027-04-30", "2027-07-30"):
+            day = date.fromisoformat(cut)
+            settles = datetime(day.year, day.month, day.day, 16, 30,
+                               tzinfo=cw.NEW_YORK).astimezone(timezone.utc)
+            with tempfile.TemporaryDirectory() as tmp:
+                root = repo(Path(tmp), collected=cut + "T12:00:00Z")
+                for minutes in range(0, 27 * 60 + 1, 10):
+                    with self.subTest(cut=cut, minutes_before=minutes):
+                        now, runs = settles - timedelta(minutes=minutes), 0
+                        while True:
+                            result = cw.decide(now, root)
+                            if result["candidate_cut"] == cut and result["dispatch_can_capture"]:
+                                break
+                            self.assertTrue(result["hold"], result["hold_reason"])
+                            now = at(result["sleep_until"]) + timedelta(minutes=2)
+                            runs += 1
+                        self.assertLess(now - settles, timedelta(minutes=3))
+                        self.assertLessEqual(runs, 33)
+
+    def test_time_budget_fits_the_job_timeout(self):
+        source = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn(f"    timeout-minutes: {cw.JOB_TIMEOUT_MINUTES}\n", source)
+        self.assertLess(cw.FOLLOW_MINUTES, cw.HOLD_SLEEP_MINUTES)
+        self.assertLessEqual(cw.HOLD_SLEEP_MINUTES + 5, cw.JOB_TIMEOUT_MINUTES)
+        self.assertLessEqual(cw.JOB_TIMEOUT_MINUTES, 60)
+        clock = lambda: at("2026-12-31T12:00:00Z")
+        slept = []
+        self.assertEqual(cw.sleep_until(at("2026-12-31T20:00:00Z"), clock, slept.append),
+                         cw.HOLD_SLEEP_MINUTES * 60)
+        self.assertEqual(cw.sleep_until(at("2026-12-31T12:10:00Z"), clock, slept.append), 600)
+        self.assertEqual(cw.sleep_until(at("2026-12-31T11:00:00Z"), clock, slept.append), 0)
+        self.assertEqual(slept, [cw.HOLD_SLEEP_MINUTES * 60, 600])
+
+
+def run(run_id, created, status="completed", conclusion="success",
+        event="workflow_dispatch", actor=cw.BOT):
+    return {"id": run_id, "created_at": created, "status": status, "conclusion": conclusion,
+            "event": event, "triggering_actor": {"login": actor}}
+
+
+class FakeClock:
+    def __init__(self, start):
+        self.now = at(start)
+
+    def __call__(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.now += timedelta(seconds=seconds)
+
+
+class WaitForRunTests(unittest.TestCase):
+    since = at("2026-12-15T21:35:00Z")
+
+    def test_only_runs_dispatched_by_the_workflow_token_after_the_dispatch_count(self):
+        runs = [run(1, "2026-12-15T21:30:00Z"),
+                run(2, "2026-12-15T21:35:05Z", event="workflow_run"),
+                run(3, "2026-12-15T21:35:06Z", actor="someone"),
+                run(5, "2026-12-15T21:35:09Z"),
+                run(4, "2026-12-15T21:34:30Z")]
+        self.assertEqual(cw.dispatched_run(runs, self.since)["id"], 4)
+        self.assertEqual(cw.dispatched_run(runs[:4], self.since)["id"], 5)
+        self.assertIsNone(cw.dispatched_run(runs[:3], self.since))
+
+    def test_waits_for_the_run_to_appear_and_complete(self):
+        clock, calls = FakeClock("2026-12-15T21:35:02Z"), []
+        responses = [{"workflow_runs": []},
+                     {"workflow_runs": [run(7, "2026-12-15T21:35:03Z", "queued", None)]},
+                     run(7, "2026-12-15T21:35:03Z", "in_progress", None),
+                     OSError("connection reset"),
+                     run(7, "2026-12-15T21:35:03Z", "completed", "failure")]
+
+        def fetch(path):
+            calls.append(path)
+            answer = responses.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+        until = at("2026-12-15T22:20:00Z")
+        with contextlib.redirect_stderr(io.StringIO()) as errors:
+            self.assertEqual(cw.wait_for_run(fetch, "refresh-data.yml", self.since, until,
+                                             clock, clock.sleep), "failure")
+        self.assertIn("GitHub API poll failed: connection reset", errors.getvalue())
+        self.assertEqual(calls[0], "actions/workflows/refresh-data.yml/runs?event=workflow_dispatch&per_page=20")
+        self.assertEqual(calls[2:], ["actions/runs/7"] * 3)
+        self.assertEqual(clock(), at("2026-12-15T21:37:02Z"))
+
+    def test_gives_up_at_the_deadline(self):
+        until = at("2026-12-15T21:40:00Z")
+        clock = FakeClock("2026-12-15T21:35:02Z")
+        self.assertEqual(cw.wait_for_run(lambda path: {"workflow_runs": []}, "fund-review.yml",
+                                         self.since, until, clock, clock.sleep), "missing")
+        self.assertEqual(clock(), until)
+        clock = FakeClock("2026-12-15T21:35:02Z")
+        pending = run(8, "2026-12-15T21:35:04Z", "in_progress", None)
+        fetch = lambda path: {"workflow_runs": [pending]} if "event=" in path else pending
+        self.assertEqual(cw.wait_for_run(fetch, "fund-review.yml", self.since, until,
+                                         clock, clock.sleep), "timeout")
+        self.assertEqual(clock(), until)
 
 
 if __name__ == "__main__":

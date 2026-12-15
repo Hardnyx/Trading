@@ -3,15 +3,21 @@ name: Market close watchdog
 # close and issued before the next weekday's 09:30 New York open. The monthly
 # full-engine origin also needs the collection on the cut's New York date and,
 # for v3, a stamp before 13:30 UTC. Scheduled runs of this repository start
-# 3-23 h late, so a single refresh cron misses closes. One entry every 3 hours
-# means a backlog of up to about a day still lands a run in each close's
-# window. Each run only dispatches the existing refresh, while no refresh has
-# collected the market after the latest close, and never fills a missed close
-# (scripts/close_watchdog.py). If the month-end capture or receipt still lacks
-# a two-authority stamp before the v3 deadline, it dispatches the existing
-# timestamp workflow instead. The refresh keeps its own cron as a fallback
-# until a refresh dispatched from here is seen to start its workflow_run
-# successors (docs/ci-ejecucion-selectiva.md).
+# 3-23 h late or not at all: from 13 to 15 December 2026 GitHub started about
+# one of the eight daily entries below. Each run only dispatches the existing
+# refresh, while no refresh has collected the market after the latest close,
+# and never fills a missed close (scripts/close_watchdog.py).
+#
+# A refresh dispatched with the workflow token starts none of its workflow_run
+# successors (refresh 49537625278, 15 December 2026). This job waits for the
+# refresh it dispatched and starts the fund review and the signal ledger, then
+# the timestamps and the publication, as workflow_run would. From 27 hours
+# before a month-end close until its capture or receipt carries a two-authority
+# stamp, each run sleeps up to 50 minutes and dispatches the next one, so the
+# close no longer depends on when GitHub starts a scheduled run. If the
+# month-end capture or receipt still lacks that stamp before the v3 deadline,
+# a run dispatches the timestamp workflow directly. The refresh keeps its own
+# cron as a fallback (docs/ci-ejecucion-selectiva.md).
 on:
   schedule:
     - cron: '47 */3 * * *'
@@ -24,7 +30,9 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # Waits for dispatched runs end 45 minutes after the decision; a held run
+    # sleeps until at most 50 minutes after it (scripts/close_watchdog.py).
+    timeout-minutes: 55
     permissions:
       contents: read
       actions: write
@@ -36,6 +44,7 @@ jobs:
         id: decide
         run: python3 scripts/close_watchdog.py --github-output "$GITHUB_OUTPUT"
       - name: Dispatch the market refresh unless one is queued or running
+        id: refresh
         if: steps.decide.outputs.dispatch == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -46,8 +55,43 @@ jobs:
             echo "A market refresh is already queued or running; it will seal this close."
             exit 0
           fi
+          echo "since=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
           gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/refresh-data.yml/dispatches" -f ref=main
           echo "Dispatched Refresh market data for the latest close."
+      # The refresh above has github-actions[bot] as its actor, so its
+      # workflow_run successors never start. These two steps start them in the
+      # same order: review and ledger after a successful refresh, then the
+      # timestamps and the publication once both have ended.
+      - name: Start the fund review and the signal ledger after that refresh
+        id: successors
+        if: steps.refresh.outputs.since != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SINCE: ${{ steps.refresh.outputs.since }}
+          UNTIL: ${{ steps.decide.outputs.follow_until }}
+        run: |
+          conclusion="$(python3 scripts/close_watchdog.py --wait-for refresh-data.yml --since "$SINCE" --until "$UNTIL")"
+          echo "The dispatched refresh ended: ${conclusion}"
+          if [ "$conclusion" != 'success' ]; then
+            exit 0
+          fi
+          echo "since=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/fund-review.yml/dispatches" -f ref=main
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/signal-validation.yml/dispatches" -f ref=main
+          echo "Dispatched the fund review and the signal ledger."
+      - name: Stamp and publish after the review and the signal ledger
+        if: steps.successors.outputs.since != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SINCE: ${{ steps.successors.outputs.since }}
+          UNTIL: ${{ steps.decide.outputs.follow_until }}
+        run: |
+          for workflow in fund-review.yml signal-validation.yml; do
+            echo "${workflow} ended: $(python3 scripts/close_watchdog.py --wait-for "$workflow" --since "$SINCE" --until "$UNTIL")"
+          done
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/timestamp-evidence.yml/dispatches" -f ref=main
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/publish-data.yml/dispatches" -f ref=main
+          echo "Dispatched the timestamps and the publication."
       - name: Dispatch the evidence timestamps unless a run is queued or running
         if: steps.decide.outputs.stamp == 'true'
         env:
@@ -61,6 +105,23 @@ jobs:
           fi
           gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/timestamp-evidence.yml/dispatches" -f ref=main
           echo "Dispatched Timestamp prospective evidence for the month-end capture."
+      # Runs even after a failed step, so that a month-end close keeps a run
+      # alive. It stops when close_watchdog.py answers hold=false.
+      - name: Keep watching the month-end close until it is captured and stamped
+        if: ${{ !cancelled() && steps.decide.outputs.hold == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLEEP_UNTIL: ${{ steps.decide.outputs.sleep_until }}
+        run: |
+          python3 scripts/close_watchdog.py --sleep-until "$SLEEP_UNTIL"
+          queued="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/close-watchdog.yml/runs?per_page=20" \
+            --jq "[.workflow_runs[] | select(.status != \"completed\" and .id != ${GITHUB_RUN_ID})] | length")"
+          if [ "$queued" -gt 0 ]; then
+            echo "Another watchdog run is queued; it keeps watching."
+            exit 0
+          fi
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/close-watchdog.yml/dispatches" -f ref=main
+          echo "Dispatched the next watchdog run."
       # GitHub notifies whoever starts a run; a refresh dispatched from here is
       # started by github-actions[bot]. Failing this scheduled job instead
       # notifies the person who scheduled the watchdog, on each run until a

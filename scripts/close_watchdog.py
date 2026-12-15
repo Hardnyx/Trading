@@ -34,10 +34,27 @@ still lack an RFC 3161 stamp before the v3 deadline? Stamps normally follow
 the refresh through the fund review and signal ledger; if that chain does not
 run, or two authorities did not sign, the workflow dispatches the timestamp
 workflow directly. Stamping never changes the evidence it covers.
+
+A refresh dispatched with the workflow token starts none of its workflow_run
+successors (refresh 49537625278, 15 December 2026). With --wait-for the
+workflow waits for each run it dispatched, so that it can start the fund
+review and the signal ledger, then the timestamps and the publication, itself.
+
+GitHub started about one of the eight daily watchdog entries from 13 to 15
+December 2026, so a month-end close cannot rely on a scheduled run landing in
+its evening. The third answer, hold, keeps one run alive from HOLD_HOURS
+before a month-end close until its capture or receipt is stamped: each run
+sleeps until sleep_until (--sleep-until) and dispatches the next one. It
+stops at the v3 stamp deadline, and as soon as the watchdog has nothing left
+to dispatch for that close.
 """
 import argparse
 import hashlib
 import json
+import os
+import sys
+import time
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -50,6 +67,14 @@ MARGIN_MINUTES = 25   # the refresh queues, collects and seals before the open
 EVENING_MARGIN_MINUTES = 60  # a refresh dispatched by then collects before midnight
 STAMP_MARGIN_MINUTES = 25    # the timestamp run commits before the v3 deadline
 RECHECK_MINUTES = 240        # a session still missing this late is a holiday or an outage
+HOLD_HOURS = 27              # a month-end close settling this soon keeps one run alive
+HOLD_RECHECK_MINUTES = 20    # after a month-end close, the next run looks again this soon
+FOLLOW_MINUTES = 45          # waits for dispatched runs end this long after the decision
+HOLD_SLEEP_MINUTES = 50      # a held run sleeps until at most this long after the decision
+JOB_TIMEOUT_MINUTES = 55     # timeout-minutes of the watchdog job
+POLL_SECONDS = 30            # GITHUB_TOKEN allows 1,000 API requests per hour per repository
+DISPATCH_SKEW_SECONDS = 60   # runner and API clocks may differ slightly
+BOT = "github-actions[bot]"
 OPEN_REASONS = (
     "weekday close without a refresh in its window",
     "month-end close without a refresh in its window",
@@ -180,6 +205,8 @@ def decide(now, root=ROOT):
     dispatch = reason.startswith(OPEN_REASONS)
     pending = unstamped(root, cut) if month_end else []
     stamp_until = stamp_deadline(cut)
+    stamp = bool(pending) and now < stamp_until
+    hold_until, hold_reason = hold_target(now, cut, month_end, dispatch or stamp)
     return {
         "now": now.isoformat(),
         "candidate_cut": name,
@@ -195,22 +222,124 @@ def decide(now, root=ROOT):
         "reason": reason,
         "unstamped": pending,
         "stamp_until": stamp_until.astimezone(timezone.utc).isoformat() if month_end else None,
-        "stamp": bool(pending) and now < stamp_until,
+        "stamp": stamp,
+        "hold": hold_until is not None,
+        "hold_reason": hold_reason,
+        "follow_until": (now + timedelta(minutes=FOLLOW_MINUTES)).isoformat(),
+        "sleep_until": (min(hold_until, now + timedelta(minutes=HOLD_SLEEP_MINUTES)).isoformat()
+                        if hold_until is not None else ""),
     }
+
+
+def hold_target(now, cut, month_end, pending):
+    """When the next watchdog run should look again, or None to let the
+    schedule take over. A month-end close keeps one run alive from HOLD_HOURS
+    before it settles; after it settles, only while this run still had a
+    refresh or a stamp to dispatch for it, and never past its v3 stamp
+    deadline."""
+    if month_end:
+        if pending and now < stamp_deadline(cut):
+            return (now + timedelta(minutes=HOLD_RECHECK_MINUTES),
+                    "month-end close still lacks its refresh or stamp")
+        return None, "month-end close needs nothing more from the watchdog"
+    upcoming = next_weekday(cut)
+    while True:
+        settles = datetime(upcoming.year, upcoming.month, upcoming.day, 16, 0, tzinfo=NEW_YORK) + \
+            timedelta(minutes=SETTLE_MINUTES)
+        if settles - now > timedelta(hours=HOLD_HOURS):
+            return None, "no month-end close within the hold horizon"
+        if month_end_candidate(upcoming):
+            return settles.astimezone(timezone.utc), "month-end close settles within the hold horizon"
+        upcoming = next_weekday(upcoming)
+
+
+def dispatched_run(runs, since):
+    """The first run that the workflow token dispatched at or after `since`."""
+    floor = since - timedelta(seconds=DISPATCH_SKEW_SECONDS)
+    found = [run for run in runs
+             if run.get("event") == "workflow_dispatch"
+             and (run.get("triggering_actor") or {}).get("login") == BOT
+             and instant(run.get("created_at"), "run creation") >= floor]
+    return min(found, key=lambda run: (run["created_at"], run["id"])) if found else None
+
+
+def wait_for_run(fetch, workflow, since, until, clock, sleep, poll=POLL_SECONDS):
+    """Conclusion of the run that the workflow token dispatched for `workflow`
+    at or after `since`; 'missing' if none appeared and 'timeout' if it was
+    still running by `until`. An API error counts as one more poll."""
+    run_id = None
+    while True:
+        try:
+            if run_id is None:
+                runs = fetch(f"actions/workflows/{workflow}/runs?event=workflow_dispatch&per_page=20")
+                run = dispatched_run(runs["workflow_runs"], since)
+                run_id = run["id"] if run else None
+            else:
+                run = fetch(f"actions/runs/{run_id}")
+            if run is not None and run.get("status") == "completed":
+                return run.get("conclusion") or "unknown"
+        except (OSError, ValueError, KeyError) as error:
+            print(f"GitHub API poll failed: {error}", file=sys.stderr)
+        remaining = (until - clock()).total_seconds()
+        if remaining <= 0:
+            return "missing" if run_id is None else "timeout"
+        sleep(min(poll, remaining))
+
+
+def github_fetch(path):
+    """GET one repository API path with the job's GITHUB_TOKEN."""
+    base = os.environ.get("GITHUB_API_URL", "https://api.github.com").rstrip("/")
+    request = urllib.request.Request(
+        f"{base}/repos/{os.environ['GITHUB_REPOSITORY']}/{path}",
+        headers={"Accept": "application/vnd.github+json",
+                 "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                 "X-GitHub-Api-Version": "2022-11-28",
+                 "User-Agent": "close-watchdog"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def utc_now():
+    return datetime.now(timezone.utc)
+
+
+def sleep_until(until, clock=utc_now, sleep=time.sleep):
+    """Sleep until `until`, never longer than HOLD_SLEEP_MINUTES."""
+    seconds = min((until - clock()).total_seconds(), HOLD_SLEEP_MINUTES * 60)
+    if seconds > 0:
+        sleep(seconds)
+    return max(seconds, 0)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--now", help="timezone-aware ISO instant; default: current time")
-    parser.add_argument("--github-output", help="append dispatch= and stamp=true|false to this file")
+    parser.add_argument("--github-output",
+                        help="append dispatch=, stamp=, hold=, follow_until= and sleep_until= to this file")
+    parser.add_argument("--wait-for", metavar="WORKFLOW",
+                        help="print the conclusion of the run this token dispatched for WORKFLOW")
+    parser.add_argument("--since", help="with --wait-for: instant just before the dispatch")
+    parser.add_argument("--until", help="with --wait-for: give up at this instant")
+    parser.add_argument("--sleep-until", metavar="INSTANT",
+                        help="sleep until INSTANT, at most HOLD_SLEEP_MINUTES; empty means no sleep")
     args = parser.parse_args(argv)
+    if args.wait_for:
+        print(wait_for_run(github_fetch, args.wait_for, instant(args.since, "--since"),
+                           instant(args.until, "--until"), utc_now, time.sleep))
+        return 0
+    if args.sleep_until is not None:
+        if args.sleep_until:
+            sleep_until(instant(args.sleep_until, "--sleep-until"))
+        return 0
     now = instant(args.now, "--now") if args.now else datetime.now(timezone.utc)
     result = decide(now)
     print(json.dumps(result, sort_keys=True))
     if args.github_output:
         with open(args.github_output, "a", encoding="utf-8") as handle:
-            for key in ("dispatch", "stamp"):
+            for key in ("dispatch", "stamp", "hold"):
                 handle.write(key + "=" + ("true" if result[key] else "false") + "\n")
+            for key in ("follow_until", "sleep_until"):
+                handle.write(key + "=" + result[key] + "\n")
     return 0
 
 

@@ -146,17 +146,35 @@ class SelectiveCiPolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "timeout"):
             validate_actions_budget({**workflows, target: extra})
 
-    def test_close_watchdog_only_dispatches_the_refresh(self):
+    def test_close_watchdog_only_dispatches_the_refresh_its_successors_and_itself(self):
         watchdog = WATCHDOG.read_text(encoding="utf-8")
         self.assertTrue(all(validate_close_watchdog(watchdog).values()))
+        hold = "if: ${{ !cancelled() && steps.decide.outputs.hold == 'true' }}"
         for old, new in (
                 ("      actions: write\n", "      actions: write\n      contents: write\n"),
                 ("  workflow_dispatch:\n", "  workflow_dispatch:\n  push:\n    branches: [main]\n"),
+                ("    timeout-minutes: 55\n", "    timeout-minutes: 60\n"),
                 ("if: steps.decide.outputs.dispatch == 'true'", "if: always()"),
                 ("refresh-data.yml/dispatches", "research-full.yml/dispatches"),
+                ("fund-review.yml/dispatches", "research-full.yml/dispatches"),
+                ("signal-validation.yml/dispatches", "research-full.yml/dispatches"),
+                ("publish-data.yml/dispatches", "pages.yml/dispatches"),
+                ("close-watchdog.yml/dispatches", "refresh-data.yml/dispatches"),
                 ("timestamp-evidence.yml/dispatches", "research-full.yml/dispatches"),
                 ("if: steps.decide.outputs.stamp == 'true'", "if: always()"),
+                ("if: steps.refresh.outputs.since != ''", "if: always()"),
+                ("if: steps.successors.outputs.since != ''", "if: always()"),
+                (hold, "if: always()"),
+                (hold, "if: steps.decide.outputs.hold == 'true'"),
                 ("timestamp-evidence.yml/runs?", "refresh-data.yml/runs?"),
+                ("close-watchdog.yml/runs?", "refresh-data.yml/runs?"),
+                ("          if [ \"$conclusion\" != 'success' ]; then\n",
+                 "          if [ \"$conclusion\" = 'never' ]; then\n"),
+                ("--wait-for refresh-data.yml", "--wait-for fund-review.yml"),
+                ("for workflow in fund-review.yml signal-validation.yml; do",
+                 "for workflow in fund-review.yml; do"),
+                ("python3 scripts/close_watchdog.py --sleep-until \"$SLEEP_UNTIL\"\n", ""),
+                (" and .id != ${GITHUB_RUN_ID}", ""),
                 ("          exit 0\n", "          exit 0\n        run: git push origin HEAD:main\n"),
                 ("select(.status != \"completed\")", "select(.status == \"queued\")"),
                 ("      - name: Report a failed refresh that this watchdog dispatched\n",
@@ -165,10 +183,27 @@ class SelectiveCiPolicyTests(unittest.TestCase):
                 ("[ \"$actor\" = 'github-actions[bot]' ]", "[ \"$actor\" = 'nobody' ]"),
                 ("failure|timed_out|startup_failure)", "timed_out)"),
                 ("                exit 1 ;;", "                exit 0 ;;")):
-            with self.subTest(old=old):
+            with self.subTest(old=old, new=new):
                 self.assertIn(old, watchdog)
                 with self.assertRaisesRegex(ValueError, "watchdog"):
                     validate_close_watchdog(watchdog.replace(old, new, 1))
+        # A dispatch moved ahead of its check, or one more dispatch anywhere.
+        refresh = ('          echo "since=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"\n'
+                   '          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/'
+                   'refresh-data.yml/dispatches" -f ref=main\n')
+        self.assertIn(refresh, watchdog)
+        moved = watchdog.replace(refresh, "", 1).replace(
+            "          active=\"$(gh api \"repos/${GITHUB_REPOSITORY}/actions/workflows/refresh-data.yml/runs?",
+            refresh + "          active=\"$(gh api \"repos/${GITHUB_REPOSITORY}/actions/workflows/refresh-data.yml/runs?", 1)
+        extra = watchdog.replace(
+            '          echo "Dispatched the next watchdog run."\n',
+            '          echo "Dispatched the next watchdog run."\n'
+            '          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/'
+            'refresh-data.yml/dispatches" -f ref=main\n', 1)
+        for changed in (moved, extra):
+            self.assertNotEqual(changed, watchdog)
+            with self.assertRaisesRegex(ValueError, "watchdog"):
+                validate_close_watchdog(changed)
 
     def test_close_watchdog_schedule_is_reviewed(self):
         workflows = {
