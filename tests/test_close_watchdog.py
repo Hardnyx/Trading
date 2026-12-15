@@ -47,6 +47,16 @@ class CloseWatchdogTests(unittest.TestCase):
         self.assertTrue(cw.month_end_candidate(date(2027, 2, 26)))
         self.assertFalse(cw.month_end_candidate(date(2026, 11, 27)))
         self.assertFalse(cw.month_end_candidate(date(2027, 1, 31)))
+        # Memorial Day is the last weekday of May 2027: the close before it is the cut.
+        self.assertTrue(cw.month_end_candidate(date(2027, 5, 28)))
+        self.assertFalse(cw.month_end_candidate(date(2027, 5, 31)))
+
+    def test_the_hold_reaches_a_cut_followed_by_a_month_end_holiday(self):
+        # 27 h before the 28-may-2027 close settles (16:30 New York, 20:30 UTC).
+        until, reason = cw.hold_target(at("2027-05-27T17:31:00Z"), date(2027, 5, 26), False, False)
+        self.assertEqual(until, at("2027-05-28T20:30:00Z"))
+        self.assertEqual(reason, "month-end close settles within the hold horizon")
+        self.assertIsNone(cw.hold_target(at("2027-05-27T17:29:00Z"), date(2027, 5, 26), False, False)[0])
 
     def test_ordinary_close_dispatches_until_shortly_before_the_next_open(self):
         with tempfile.TemporaryDirectory() as tmp:

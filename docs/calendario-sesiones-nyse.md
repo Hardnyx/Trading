@@ -24,6 +24,10 @@
 
 `python scripts/exchange_calendar.py sessions --cut AAAA-MM-DD` escribe la evidencia `verified-us-exchange-sessions-v1`. Incluye `original_source_verified`, el hash de la fuente y las sesiones desde el corte hasta la sesión 21. El puente exige además un cierre publicado por primera vez para cada sesión y ninguno fuera de ellas, así que contrasta la regla con los precios archivados.
 
+## Corte de fin de mes (15-dic-2026)
+
+`month_end_session` toma la última sesión de cada mes según la regla sola, sin la lista de cierres extraordinarios, porque la captura decide el corte la misma tarde y aún no puede conocerlos. `monthEndSession` hace lo mismo dentro de [`capture_full_engine_origin.mjs`](../scripts/capture_full_engine_origin.mjs), y una prueba compara ambas versiones en los 468 meses de 2022 a 2060. El registro prospectivo, `v3_admission.py` y el vigilante de cierres usan la versión de Python. Frente al último día hábil, solo cambian los meses en que ese día es festivo. Dentro de la ventana de v3 son mayo de 2027, marzo de 2029 y mayo de 2032, con cortes el 28-may-2027, el 29-mar-2029 y el 28-may-2032. En el pasado, marzo de 2024: el 29-mar fue Viernes Santo y SPY no cerró ese día. [Protocolo v3](protocolo-confirmacion-integral-v3.md#preparación-de-la-activación-15-dic-2026).
+
 ## Límites
 
 - No sustituye el margen de 10 días hábiles de la segunda fase de `v3_admission.py`. Cambiarlo exigiría una enmienda fechada y el margen ya es conservador.

@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {
-  lastWeekdayCandidate,buildFullEngineCapture,preserveFullEngineCapture,
+  monthEndSession,buildFullEngineCapture,preserveFullEngineCapture,
   recordBlockedMonthlyCapture,withinPostCloseWindow,onCutEvening,
 } from '../scripts/capture_full_engine_origin.mjs';
 import {prospectiveEligibility} from '../scripts/seal_forecast.mjs';
@@ -31,11 +31,23 @@ function bundle(){
     marketBytes:Buffer.from(JSON.stringify(market)),volatilityBytes:Buffer.from(JSON.stringify(volatility)),
     proposal,request,issuedAt:issued,sourceHashes,registration:reg});
 }
-test('only a conservative final weekday qualifies as a candidate',()=>{
-  assert.equal(lastWeekdayCandidate('2026-11-30'),true);
-  assert.equal(lastWeekdayCandidate('2026-11-27'),false);
-  assert.equal(lastWeekdayCandidate('2026-11-29'),false);
-  assert.throws(()=>lastWeekdayCandidate('2026-02-30'),/Invalid calendar date/);
+test('only the last exchange session of a month qualifies as a cut',()=>{
+  assert.equal(monthEndSession('2026-11-30'),true);
+  assert.equal(monthEndSession('2026-11-27'),false);
+  assert.equal(monthEndSession('2026-11-29'),false);
+  // 1-jan-2027 is a holiday in the next month; 31-dec-2026 stays the cut.
+  assert.equal(monthEndSession('2026-12-31'),true);
+  // Memorial Day 2027 is the last weekday of May; the May cut is the Friday before.
+  assert.equal(monthEndSession('2027-05-31'),false);
+  assert.equal(monthEndSession('2027-05-28'),true);
+  // Good Friday 2029 is the last weekday of March; observed Good Friday 2024 as well.
+  assert.equal(monthEndSession('2029-03-30'),false);
+  assert.equal(monthEndSession('2029-03-29'),true);
+  assert.equal(monthEndSession('2024-03-28'),true);
+  // New Year's Day 2028 falls on a Saturday; 31-dec-2027 ends the year and stays open.
+  assert.equal(monthEndSession('2027-12-31'),true);
+  assert.throws(()=>monthEndSession('2026-02-30'),/Invalid calendar date/);
+  assert.throws(()=>monthEndSession('2021-12-31'),/starts in 2022/);
 });
 test('first original archive binds the proposal to model, policy and raw inputs',()=>{
   const result=bundle(),r=result.candidate;
@@ -128,6 +140,26 @@ test('blocked attempts reject future or unregistered capture inputs',()=>{
     assert.throws(()=>recordBlockedMonthlyCapture({...args,marketBytes:Buffer.from('{}')}),/do not match/);
     assert.throws(()=>recordBlockedMonthlyCapture({...args,stage:'fake-success'}),/Unknown/);
     assert.deepEqual(existsSync(resolve(root,'data/confirmatory/full-engine-v2/attempts')),false);
+  }finally{rmSync(root,{recursive:true,force:true});}
+});
+
+test('a month whose last weekday is a holiday keeps its last session as the cut',()=>{
+  const root=mkdtempSync(join(tmpdir(),'trading-holiday-month-'));
+  try{
+    // 31-may-2027 is Memorial Day: the evening of Friday 28-may is the May capture.
+    const may='2027-05-28',evening='2027-05-28T21:30:00Z',issue='2027-05-28T22:10:00Z',
+      m={...market,price_as_of:may,generated_at:evening,assets:[{symbol:'SPY',price_date:may,
+        history:[{date:'2027-05-27',close:100,adj_close:100},{date:may,close:101,adj_close:101}]}]},
+      v={as_of:may,source_market_generated_at:evening},
+      args={root,market:m,volatility:v,marketBytes:Buffer.from(JSON.stringify(m)),
+        volatilityBytes:Buffer.from(JSON.stringify(v)),issuedAt:issue,
+        stage:'monthly-full-engine-capture',reason:'Missing eligible order'};
+    const recorded=recordBlockedMonthlyCapture(args);
+    assert.equal(recorded.status,'blocked-attempt-recorded');
+    assert.equal(recorded.path,'data/confirmatory/full-engine-v2/attempts/2027-05-28.json');
+    const thursday={...m,price_as_of:'2027-05-27'};
+    assert.equal(recordBlockedMonthlyCapture({...args,market:thursday,
+      marketBytes:Buffer.from(JSON.stringify(thursday))}).status,'not-month-end');
   }finally{rmSync(root,{recursive:true,force:true});}
 });
 

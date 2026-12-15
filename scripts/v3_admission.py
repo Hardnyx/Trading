@@ -37,6 +37,7 @@ RECEIPTS = "data/distributions/receipts"
 DECLARATIONS = "data/distributions/declarations"
 SNAPSHOTS = "data/snapshots"
 AMENDMENT = "docs/protocolo-confirmacion-integral-v3-enmienda-flujos.json"
+ACTIVATION = "data/confirmatory/v3-activation.json"  # written and verified by scripts/v3_activation.py
 # The ex-date index must reach this many days past the window, so a declared
 # dividend whose record date falls on a closed day just after it is still seen.
 INDEX_LEAD_DAYS = 4
@@ -367,12 +368,13 @@ def cashflows_ready(root, admission, stamps, today=None):
             "observe_after": after.isoformat(), "evidence": evidence, "stock_pairing": stocks}
 
 
-def last_weekday(year, month):
-    """Conservative month-end cut of the capture code: last weekday, no exchange calendar."""
-    day = date(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)
-    while day.weekday() >= 5:
-        day -= timedelta(days=1)
-    return day
+def month_end_cut(year, month):
+    """Cut the capture code takes for a month: its last session under NYSE Rule 7.2."""
+    try:
+        from .exchange_calendar import month_end_cut as cut
+    except ImportError:
+        from exchange_calendar import month_end_cut as cut
+    return cut(year, month)
 
 
 def month_ends(root=ROOT, now=None):
@@ -382,7 +384,7 @@ def month_ends(root=ROOT, now=None):
                                ["sampling"]["first_possible_cut"])
     rows, year, month = [], first.year, first.month
     while True:
-        cut = last_weekday(year, month)
+        cut = month_end_cut(year, month)
         deadline = earliest_open_utc(cut.isoformat())
         if deadline > now:
             return rows
@@ -394,7 +396,7 @@ def month_ends(root=ROOT, now=None):
                 status = "blocked-attempt"
             else:
                 status = "absent"
-            rows.append({"month": name[:7], "conservative_cut": name,
+            rows.append({"month": name[:7], "cut": name,
                          "deadline_utc": deadline.isoformat(), "status": status})
         year, month = (year + 1, 1) if month == 12 else (year, month + 1)
 
@@ -426,8 +428,10 @@ def audit(root=ROOT, today=None, now=None):
     registry = json.loads(amendment.read_text(encoding="utf-8")).get("rules_registry", []) \
         if amendment.exists() else []
     conflicts = rules_registration_conflicts(registry, [r["cut"] for r in rows if r.get("cut")])
-    return {"schema": "v3-origin-admission-v1", "origins": len(rows), "admitted": sum(r["admitted"] for r in rows),
-            "rows": rows, "month_ends": months,
+    record = json.loads((root / ACTIVATION).read_text(encoding="utf-8")) if (root / ACTIVATION).exists() else None
+    activation = {key: record[key] for key in ("recorded_day_utc", "first_eligible_cut")} if record else None
+    return {"schema": "v3-origin-admission-v2", "origins": len(rows), "admitted": sum(r["admitted"] for r in rows),
+            "activation": activation, "rows": rows, "month_ends": months,
             "absent_months": [m["month"] for m in months if m["status"] == "absent"],
             "latest_distribution_receipts": latest_receipts(root),
             "rules_registration_conflicts": [{"cut": c, "version": v} for c, v in conflicts],

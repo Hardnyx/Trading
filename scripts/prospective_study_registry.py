@@ -9,6 +9,11 @@ from pathlib import Path
 import re
 import subprocess
 
+try:
+    from .exchange_calendar import month_end_session
+except ImportError:
+    from exchange_calendar import month_end_session
+
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = "docs/protocolo-confirmacion-integral-v2.json"
 ORIGINS = "data/confirmatory/full-engine-v2/origins"
@@ -280,12 +285,7 @@ def validate_capture_archives(root, origin):
             HEX.fullmatch(digest) is not None,
             "Source tree contains invalid paths or hashes")
     day = iso_day(cut, "decision cut")
-    require(day.weekday() < 5 and
-            (lambda next_day:
-                next_day.strftime("%Y-%m") != day.strftime("%Y-%m"))(
-                    next(d for i in range(1, 5)
-                         if (d := day + timedelta(days=i)).weekday() < 5)),
-            "Not a conservative monthly close")
+    require(month_end_session(day), "Not the last exchange session of its month")
     require(all(origin.get(field) is False for field in
                 ("original_price_vintages_certified", "source_publication_certified",
                  "account_cashflows_certified", "full_engine_confirmatory_eligible",
@@ -360,12 +360,7 @@ def inspect_blocked_attempt_archives(root=ROOT):
         record = json.loads(path.read_bytes())
         cut = record.get("cut")
         day = iso_day(cut, "blocked attempt cut")
-        require(day >= date(2026, 11, 9) and
-                day.weekday() < 5 and
-                (lambda next_day: next_day.strftime("%Y-%m") !=
-                    day.strftime("%Y-%m"))(
-                    next(d for i in range(1, 5)
-                         if (d := day + timedelta(days=i)).weekday() < 5)),
+        require(day >= date(2026, 11, 9) and month_end_session(day),
                 "Blocked attempt is outside the original prospective month-end")
         require(path.name == cut + ".json" and
                 record.get("schema") ==

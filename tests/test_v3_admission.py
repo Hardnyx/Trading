@@ -201,9 +201,11 @@ class V3AdmissionTests(unittest.TestCase):
         # no origin or attempt exists, and none may be added afterwards.
         result = va.audit(now=datetime(2026, 12, 13, tzinfo=timezone.utc))
         self.assertEqual(result["month_ends"], [{
-            "month": "2026-11", "conservative_cut": "2026-11-30",
+            "month": "2026-11", "cut": "2026-11-30",
             "deadline_utc": "2026-12-01T13:30:00+00:00", "status": "absent"}])
         self.assertEqual(result["absent_months"], ["2026-11"])
+        # The activation record appears only after a capture is admitted (scripts/v3_activation.py).
+        self.assertEqual(result["activation"] is None, not (va.ROOT / va.ACTIVATION).exists())
 
     def test_month_ends_list_captures_attempts_and_absences_after_each_deadline(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -220,12 +222,27 @@ class V3AdmissionTests(unittest.TestCase):
             self.assertEqual([(m["month"], m["status"]) for m in before],
                              [("2026-11", "absent"), ("2026-12", "captured")])
             after = va.month_ends(root, datetime(2027, 3, 2, tzinfo=timezone.utc))
-            self.assertEqual([(m["month"], m["conservative_cut"], m["status"]) for m in after],
+            self.assertEqual([(m["month"], m["cut"], m["status"]) for m in after],
                              [("2026-11", "2026-11-30", "absent"),
                               ("2026-12", "2026-12-31", "captured"),
                               ("2027-01", "2027-01-29", "blocked-attempt"),
                               ("2027-02", "2027-02-26", "absent")])
             self.assertEqual(after[-1]["deadline_utc"], "2027-03-01T13:30:00+00:00")
+
+    def test_a_month_whose_last_weekday_is_a_holiday_is_cut_at_its_last_session(self):
+        # Memorial Day falls on 31-may-2027: the capture code takes 28-may, and
+        # its deadline stays the next weekday (the holiday) at 13:30 UTC.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / va.CONTRACT).write_text(json.dumps(
+                {"sampling": {"first_possible_cut": "2026-11-09"}}), encoding="utf-8")
+            (root / va.CAPTURES / "origins").mkdir(parents=True)
+            (root / va.CAPTURES / "origins/2027-05-28.json.gz").write_bytes(b"")
+            rows = {m["month"]: m for m in va.month_ends(root, datetime(2027, 6, 2, tzinfo=timezone.utc))}
+            self.assertEqual((rows["2027-05"]["cut"], rows["2027-05"]["status"]), ("2027-05-28", "captured"))
+            self.assertEqual(rows["2027-05"]["deadline_utc"], "2027-05-31T13:30:00+00:00")
+            self.assertEqual(va.month_end_cut(2029, 3).isoformat(), "2029-03-29")
 
 
 if __name__ == "__main__":

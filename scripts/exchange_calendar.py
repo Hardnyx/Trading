@@ -92,8 +92,8 @@ def rule_holidays(year):
     }
 
 
-def closed_days(year):
-    """Weekdays the exchange is closed in a year: observed holidays and listed closures."""
+def rule_closed_days(year):
+    """Weekdays the rule closes in a year, without the unscheduled closures."""
     if year < FIRST_YEAR:
         raise ValueError(f"the registered rule is not applied before {FIRST_YEAR}")
     closed = {}
@@ -109,6 +109,39 @@ def closed_days(year):
             day += dt.timedelta(days=1)
         if day.year == year:
             closed[day] = name
+    return closed
+
+
+def month_end_session(day):
+    """Last session of its month under the rule alone.
+
+    The monthly capture (monthEndSession in scripts/capture_full_engine_origin.mjs)
+    decides its cut this way on the cut evening, when a later unscheduled closure
+    is not yet listed; the two must agree (tests/test_exchange_calendar.py).
+    """
+    day = dt.date.fromisoformat(day) if isinstance(day, str) else day
+    closed = rule_closed_days(day.year)
+    if day.weekday() >= 5 or day in closed:
+        return False
+    later = day + dt.timedelta(days=1)
+    while later.month == day.month:
+        if later.weekday() < 5 and later not in closed:
+            return False
+        later += dt.timedelta(days=1)
+    return True
+
+
+def month_end_cut(year, month):
+    """The day month_end_session accepts in a month."""
+    day = dt.date(year + month // 12, month % 12 + 1, 1) - dt.timedelta(days=1)
+    while not month_end_session(day):
+        day -= dt.timedelta(days=1)
+    return day
+
+
+def closed_days(year):
+    """Weekdays the exchange is closed in a year: observed holidays and listed closures."""
+    closed = rule_closed_days(year)
     for text, reason in UNSCHEDULED_CLOSURES.items():
         day = dt.date.fromisoformat(text)
         if day.year == year:

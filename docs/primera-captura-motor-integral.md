@@ -2,11 +2,11 @@
 
 **Milestone:** H3.1, integration of original forward-captured production decisions; confirmatory collection is not activated.
 
-The existing daily `scripts/seal_forecast.mjs` invokes `referenceRequest` and `composeMultiStart`. When its first prospective post-close decision is made on the **last calendar weekday** of a New York month, the same computed proposal is passed to `scripts/capture_full_engine_origin.mjs`. This does not run a second optimizer or tune a parameter after observing outcomes.
+The existing daily `scripts/seal_forecast.mjs` invokes `referenceRequest` and `composeMultiStart`. When its first prospective post-close decision is made on the **last exchange session** of a New York month, the same computed proposal is passed to `scripts/capture_full_engine_origin.mjs`. This does not run a second optimizer or tune a parameter after observing outcomes.
 
 The receipt saves the original market and volatility byte streams to immutable gzip archives, plus the unchanged JSON of the canonical reference request and full proposal. SHA256 hashes bind those inputs to the original code-file manifest, decision cut and calibration cutoff. The first `*.json.gz` receipt is never replaced; an already-sealed month is not silently overwritten. The nightly data workflow adds these files directly to `main` alongside the source snapshot. No brokerage API or trading action is called.
 
-**Exchange-calendar limitation:** A last weekday is a conservative candidate, not an independently certified last NYSE trading session. A month whose last weekday is an exchange holiday may be missed; missing months are not filled after the fact. The original market must contain SPY's exact cut and reference and calibration dates no later than the cut. Future-observed source metadata causes a refusal.
+**Exchange calendar (since 15-dec-2026):** the cut is the last session of the month under NYSE Rule 7.2, the rule `scripts/exchange_calendar.py` derives from its Federal Register text (`monthEndSession`). Until then the code accepted only the last weekday, which would have lost May 2027, March 2029 and May 2032, whose last weekday is a holiday; their cuts are 28 May 2027, 29 March 2029 and 28 May 2032. An unscheduled closure on a month's last weekday is not foreseen, and that month would be missed; missing months are not filled after the fact. The original market must contain SPY's exact cut and reference and calibration dates no later than the cut. Future-observed source metadata causes a refusal.
 
 **Clocks (since 13-dec-2026).** The market must be collected after 16:00 New York time **on the cut's own New York date**. The reason is that `referenceRequest` takes `informationAsOf` from the New York day of collection (`informationDate` in `policy.mjs`), and the cohort requires it to equal the cut. A snapshot collected the next morning, even before the open, is therefore a different information set. The issue may complete until the conservative next-session open, the next weekday at 09:30 New York; this is the window of the daily seal (`withinPostCloseWindow`), so a run that starts before midnight and ends after it is still captured. A blocked-attempt receipt is accepted for any market and attempt time in that close-to-open window. Before this date the capture and its receipt both required the cut's New York date. `tests/post-close-window-cases.json` holds the shared vectors that the capture and `prospective_study_registry.py` must both reproduce.
 
@@ -84,6 +84,15 @@ Changes made in response:
 - `v3_admission.py` lists each month-end whose stamp deadline has passed as
   `captured`, `blocked-attempt` or `absent`. November 2026 appears as
   `absent`.
+- 15 December 2026: the capture, the registry, the admission audit and the
+  watchdog take the month-end cut from NYSE Rule 7.2 instead of the last
+  weekday. The JavaScript and Python versions are compared over the 468
+  months of 2022 to 2060. With the archived 30-November inputs and the clocks
+  moved to the cut evening, the engine gave the same weights as on 13
+  December, and the capture passed every check. The code that captures hashes
+  is part of the cohort, so this is changed before the first capture, not
+  after. `scripts/v3_activation.py` writes the dated activation record once a
+  capture is admitted ([v3 protocol](protocolo-confirmacion-integral-v3.md#preparación-de-la-activación-15-dic-2026)).
 
 A second local what-if used the same inputs with the clocks moved to 23:50
 New York on the cut day. The engine, the capture and the archive passed every

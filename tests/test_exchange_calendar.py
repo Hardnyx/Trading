@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import subprocess
 import tempfile
 import unittest
 from datetime import date
@@ -69,6 +70,30 @@ class CalendarTests(unittest.TestCase):
                                 "2027-01-04", "2027-01-05"])
         self.assertEqual(cal.easter(2027), date(2027, 3, 28))
         self.assertEqual(cal.easter(2038), date(2038, 4, 25))
+
+    def test_month_end_cut_is_the_last_rule_session_of_each_month(self):
+        self.assertEqual(cal.month_end_cut(2026, 12), date(2026, 12, 31))  # 1-jan-2027 is next month
+        self.assertEqual(cal.month_end_cut(2027, 5), date(2027, 5, 28))    # Memorial Day on 31-may
+        self.assertEqual(cal.month_end_cut(2029, 3), date(2029, 3, 29))    # Good Friday on 30-mar
+        self.assertEqual(cal.month_end_cut(2024, 3), date(2024, 3, 28))    # observed: no SPY close on 29-mar
+        self.assertEqual(cal.month_end_cut(2027, 12), date(2027, 12, 31))  # stays open before a Saturday 1-jan
+        self.assertFalse(cal.month_end_session(date(2027, 5, 31)))
+        self.assertFalse(cal.month_end_session(date(2027, 1, 30)))
+        # The listed unscheduled closure is outside the rule, as in the capture code.
+        self.assertNotIn(date(2025, 1, 9), cal.rule_closed_days(2025))
+        self.assertIn(date(2025, 1, 9), cal.closed_days(2025))
+
+    def test_the_capture_code_takes_the_same_month_end_cuts(self):
+        # monthEndSession in the cohort's capture code against this module, 2022-2060.
+        cuts = [cal.month_end_cut(year, month).isoformat() for year in range(2022, 2061) for month in range(1, 13)]
+        script = ("const {monthEndSession}=await import(process.argv[1]);const out=[];"
+                  "for(let t=Date.UTC(2022,0,1);t<=Date.UTC(2060,11,31);t+=86400000){"
+                  "const d=new Date(t).toISOString().slice(0,10);if(monthEndSession(d))out.push(d);}"
+                  "console.log(JSON.stringify(out));")
+        module = (Path(cal.ROOT) / "scripts/capture_full_engine_origin.mjs").as_uri()
+        run = subprocess.run(["node", "--input-type=module", "-e", script, module], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout), cuts)
 
     def test_source_must_state_the_rule_and_is_stored_by_hash(self):
         self.assertTrue(cal.check_source(official_text()))

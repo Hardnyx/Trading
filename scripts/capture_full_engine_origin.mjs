@@ -33,15 +33,60 @@ function nextWeekday(cut) {
   while([0,6].includes(next.getUTCDay()));
   return next.toISOString().slice(0,10);
 }
-export function lastWeekdayCandidate(cut) {
+const DAY_MS=86400000;
+const isoDay=ms=>new Date(ms).toISOString().slice(0,10);
+const mod=(a,n)=>((a%n)+n)%n;
+function nthWeekday(year,month,weekday,n){
+  // n-th weekday (0 = Sunday) of a 1-based month; n = -1 is the last one.
+  if(n>0){
+    const first=Date.UTC(year,month-1,1);
+    return first+(mod(weekday-new Date(first).getUTCDay(),7)+7*(n-1))*DAY_MS;
+  }
+  const last=Date.UTC(year,month,0);
+  return last-mod(new Date(last).getUTCDay()-weekday,7)*DAY_MS;
+}
+function goodFriday(year){
+  // Anonymous Gregorian algorithm for Western Easter Sunday, minus two days.
+  const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,
+    f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=mod(19*a+b-d-g+15,30),
+    i=Math.floor(c/4),k=c%4,m=mod(32+2*e+2*i-h-k,7),n=Math.floor((a+11*h+22*m)/451),
+    t=h+m-7*n+114;
+  return Date.UTC(year,Math.floor(t/31)-1,t%31+1)-2*DAY_MS;
+}
+/** Weekdays NYSE Rule 7.2 (86 FR 55068) closes in a year, as rule_closed_days
+ * in scripts/exchange_calendar.py: a Saturday holiday closes the Friday before
+ * unless that Friday ends a month, a Sunday holiday the Monday after.
+ * Unscheduled closures are not known in advance and are not listed here. */
+function ruleClosedDays(year){
+  check(Number.isInteger(year)&&year>=2022,'The registered exchange rule starts in 2022');
+  const closed=new Set();
+  for(let day of [Date.UTC(year,0,1),nthWeekday(year,1,1,3),nthWeekday(year,2,1,3),
+    goodFriday(year),nthWeekday(year,5,1,-1),Date.UTC(year,5,19),Date.UTC(year,6,4),
+    nthWeekday(year,9,1,1),nthWeekday(year,11,4,4),Date.UTC(year,11,25)]){
+    const weekday=new Date(day).getUTCDay();
+    if(weekday===6){
+      if(isoDay(day-DAY_MS).slice(0,7)!==isoDay(day).slice(0,7))continue;
+      day-=DAY_MS;
+    }else if(weekday===0)day+=DAY_MS;
+    if(new Date(day).getUTCFullYear()===year)closed.add(isoDay(day));
+  }
+  return closed;
+}
+/** Monthly cut of the registered rule, the last exchange session of the New
+ * York calendar month: a weekday the rule keeps open, after which every
+ * weekday of the month is a rule closure (31-may-2027, Memorial Day, makes
+ * 28-may-2027 the May cut). A month whose last weekday becomes an unscheduled
+ * closure is not captured. */
+export function monthEndSession(cut) {
   check(/^\d{4}-\d\d-\d\d$/.test(cut),'Invalid origin cut');
-  const day=new Date(cut+'T12:00:00Z');
-  check(!Number.isNaN(day.getTime())&&day.toISOString().slice(0,10)===cut,
-    'Invalid calendar date');
-  if([0,6].includes(day.getUTCDay()))return false;
-  // Conservative: a final trading session followed by an exchange holiday
-  // may be missed. Never use a weekday approximation as an exchange certificate.
-  return nextWeekday(cut).slice(0,7)!==cut.slice(0,7);
+  const day=Date.parse(cut+'T00:00:00Z');
+  check(Number.isFinite(day)&&isoDay(day)===cut,'Invalid calendar date');
+  const closed=ruleClosedDays(Number(cut.slice(0,4))),
+    open=ms=>![0,6].includes(new Date(ms).getUTCDay())&&!closed.has(isoDay(ms));
+  if(!open(day))return false;
+  for(let later=day+DAY_MS;isoDay(later).slice(0,7)===cut.slice(0,7);later+=DAY_MS)
+    if(open(later))return false;
+  return true;
 }
 /** Prospective window of a monthly issue or blocked attempt: at or after the
  * cut's 16:00 New York close and before the conservative next-session open,
@@ -96,7 +141,7 @@ function requireNoFuture(source,issued,depth=0){
 export function buildFullEngineCapture({market,volatility,marketBytes,volatilityBytes,
   proposal,request,issuedAt,sourceHashes,registration}) {
   const cut=market.price_as_of,month=cut?.slice(0,7);
-  check(lastWeekdayCandidate(cut),'Not the conservative month-end closing session');
+  check(monthEndSession(cut),'Not the last exchange session of its month');
   const t=parseTime(issuedAt,'issuance'),capture=parseTime(market.generated_at,'market capture');
   check(onCutEvening(cut,market.generated_at),
     'Monthly market capture was not collected after the close on the cut evening');
@@ -230,7 +275,7 @@ export function preserveFullEngineCapture(root,bundle) {
 export function recordBlockedMonthlyCapture({root=ROOT,market,volatility,
   marketBytes,volatilityBytes,issuedAt,stage,reason}) {
   const cut=market?.price_as_of;
-  if(typeof cut!=='string'||cut<'2026-11-09'||!lastWeekdayCandidate(cut))
+  if(typeof cut!=='string'||cut<'2026-11-09'||!monthEndSession(cut))
     return {status:'not-month-end'};
   check(['daily-origin-seal','monthly-full-engine-capture'].includes(stage),
     'Unknown prospective failure stage');
@@ -289,7 +334,7 @@ export function recordBlockedMonthlyCapture({root=ROOT,market,volatility,
 export function captureMonthlyProposal({market,volatility,marketBytes,volatilityBytes,
   proposal,request,issuedAt,root=ROOT}) {
   const cut=market.price_as_of;
-  if(!lastWeekdayCandidate(cut))return {status:'not-month-end',cut};
+  if(!monthEndSession(cut))return {status:'not-month-end',cut};
   const registration=JSON.parse(readFileSync(resolve(root,
     'docs/protocolo-confirmacion-integral-v2.json')));
   const data=buildFullEngineCapture({market,volatility,marketBytes,volatilityBytes,

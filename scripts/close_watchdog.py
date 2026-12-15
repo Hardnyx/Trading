@@ -59,6 +59,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+try:
+    from .exchange_calendar import month_end_session
+except ImportError:
+    from exchange_calendar import month_end_session
+
 ROOT = Path(__file__).resolve().parents[1]
 NEW_YORK = ZoneInfo("America/New_York")
 CAPTURES = "data/confirmatory/full-engine-v2"
@@ -90,8 +95,9 @@ def next_weekday(day):
 
 
 def month_end_candidate(day):
-    """Last weekday of its month, as in scripts/capture_full_engine_origin.mjs."""
-    return day.weekday() < 5 and next_weekday(day).month != day.month
+    """Last session of its month under NYSE Rule 7.2, as monthEndSession in
+    scripts/capture_full_engine_origin.mjs decides the monthly cut."""
+    return month_end_session(day)
 
 
 def instant(value, label):
