@@ -1,0 +1,78 @@
+{
+ "schema": "issuer-dividend-declarations-v1",
+ "symbol": "NFLX",
+ "publisher": "SEC EDGAR",
+ "source": "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits",
+ "observed_at": "2026-12-17T00:49:47.987947+00:00",
+ "cik": 1065280,
+ "since": "2026-07-01",
+ "rules_version": "sec-dividend-declaration-v2",
+ "rules_sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+ "filings_examined": [
+  {
+   "accession": "0001065280-26-000211",
+   "form": "8-K",
+   "filed": "2026-07-16",
+   "accepted_at": "2026-07-16T20:03:19.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "nflx-20260716.htm",
+     "type": "8-K",
+     "sha256": "fe11ed2fdcb32ac748806377c6d947f5de8c209940d260d4336ecf5b860b1938"
+    },
+    {
+     "name": "ex991_q226.htm",
+     "type": "EX-99.1",
+     "sha256": "9c5b905b41fe2198b251e5ff1729191cb59bd717934f4e7e32bf80b04a0f0221"
+    }
+   ]
+  },
+  {
+   "accession": "0001193125-26-312575",
+   "form": "8-K",
+   "filed": "2026-07-22",
+   "accepted_at": "2026-07-22T21:20:20.000Z",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "d171951d8k.htm",
+     "type": "8-K",
+     "sha256": "df5f516eddc5c4fe02bd799d08e52d7b602ee2aa5201dba169bc61415deb33d1"
+    }
+   ]
+  },
+  {
+   "accession": "0001065280-26-000290",
+   "form": "8-K",
+   "filed": "2026-10-20",
+   "accepted_at": "2026-10-20T20:01:55.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "nflx-20261020.htm",
+     "type": "8-K",
+     "sha256": "ef98a2543c72e2ee50de379393dd2fbed95e9acf56806e236de7d37afb078e11"
+    },
+    {
+     "name": "ex991_q326.htm",
+     "type": "EX-99.1",
+     "sha256": "a05948b2d57d52fd9520ac87dc8adc4c8f4ef382ae7065131f2ff7f7b5398ac3"
+    }
+   ]
+  }
+ ],
+ "declarations": [],
+ "skipped": [],
+ "content_sha256": "8d67ffd5cf6a3ec47888dd6f57dc66398c723a9cadcfe9fa893afb04a562f0ce",
+ "engine_input": false
+}

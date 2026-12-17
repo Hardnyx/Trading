@@ -1,0 +1,98 @@
+{
+ "schema": "issuer-dividend-declarations-v1",
+ "symbol": "NUE",
+ "publisher": "SEC EDGAR",
+ "source": "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits",
+ "observed_at": "2026-12-17T00:49:47.987947+00:00",
+ "cik": 73309,
+ "since": "2026-07-01",
+ "rules_version": "sec-dividend-declaration-v2",
+ "rules_sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+ "filings_examined": [
+  {
+   "accession": "0001193125-26-318190",
+   "form": "8-K",
+   "filed": "2026-07-27",
+   "accepted_at": "2026-07-27T20:43:41.000Z",
+   "items": [
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "d468854d8k.htm",
+     "type": "8-K",
+     "sha256": "b81c72b71ce3f65d8ffa0788d2115ce02115af2a0d2d331dc8b5ae5eaf40e7a6"
+    },
+    {
+     "name": "d468854dex991.htm",
+     "type": "EX-99.1",
+     "sha256": "cccf9d68bca4bf771b6ad6879ee9510941804e9cd605d6a0d21a7ac1d205be5f"
+    },
+    {
+     "name": "d468854dex992.htm",
+     "type": "EX-99.2",
+     "sha256": "c673385fe236a59b50b271924e4a45aa0ace82f8360bedd53cf4e3838d2c006d"
+    }
+   ]
+  },
+  {
+   "accession": "0001193125-26-432117",
+   "form": "8-K",
+   "filed": "2026-10-26",
+   "accepted_at": "2026-10-26T20:54:01.000Z",
+   "items": [
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "d129328d8k.htm",
+     "type": "8-K",
+     "sha256": "6ed137f8314b6d34687158666834591c56cc93cc258f2486d664f2f09451245b"
+    },
+    {
+     "name": "d129328dex991.htm",
+     "type": "EX-99.1",
+     "sha256": "c7a6357de1816b9b0c7dde988ab829a556ad59f7f3a241a457e1fbc8618055f6"
+    },
+    {
+     "name": "d129328dex992.htm",
+     "type": "EX-99.2",
+     "sha256": "d343d8d1bf50be9ce5d8aa44f71831094b446c919959fdbf3480b6c0d938d700"
+    }
+   ]
+  }
+ ],
+ "declarations": [
+  {
+   "amount_per_share": 0.56,
+   "record_date": "2026-06-30",
+   "pay_date": "2026-08-11",
+   "excerpt": "On June 9, 2026, Nucor’s Board of Directors declared a cash dividend of $0.56 per share. … This cash dividend is payable on August 11, 2026, to stockholders of record as of June 30, 2026 and is Nucor’s 213th consecutive quarterly cash dividend.",
+   "accession": "0001193125-26-318190",
+   "document": "d468854dex991.htm",
+   "document_type": "EX-99.1",
+   "filed": "2026-07-27",
+   "accepted_at": "2026-07-27T20:43:41.000Z",
+   "document_sha256": "cccf9d68bca4bf771b6ad6879ee9510941804e9cd605d6a0d21a7ac1d205be5f"
+  },
+  {
+   "amount_per_share": 0.56,
+   "record_date": "2026-09-30",
+   "pay_date": "2026-11-10",
+   "excerpt": "On September 18, 2026, Nucor’s Board of Directors declared a cash dividend of $0.56 per share. … This cash dividend is payable on November 10, 2026, to stockholders of record as of September 30, 2026 and is Nucor’s 214th consecutive quarterly cash dividend.",
+   "accession": "0001193125-26-432117",
+   "document": "d129328dex991.htm",
+   "document_type": "EX-99.1",
+   "filed": "2026-10-26",
+   "accepted_at": "2026-10-26T20:54:01.000Z",
+   "document_sha256": "c7a6357de1816b9b0c7dde988ab829a556ad59f7f3a241a457e1fbc8618055f6"
+  }
+ ],
+ "skipped": [],
+ "content_sha256": "d279d7889bada77427e29e5bda7f70ce6cfaa26fed46f84078c6eb300a12f701",
+ "engine_input": false
+}

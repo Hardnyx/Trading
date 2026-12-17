@@ -1,0 +1,113 @@
+{
+ "schema": "issuer-dividend-declarations-v1",
+ "symbol": "META",
+ "publisher": "SEC EDGAR",
+ "source": "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits",
+ "observed_at": "2026-12-17T00:49:47.987947+00:00",
+ "cik": 1326801,
+ "since": "2026-07-01",
+ "rules_version": "sec-dividend-declaration-v2",
+ "rules_sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+ "filings_examined": [
+  {
+   "accession": "0001628280-26-050596",
+   "form": "8-K",
+   "filed": "2026-07-29",
+   "accepted_at": "2026-07-29T20:03:23.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "meta-20260729.htm",
+     "type": "8-K",
+     "sha256": "0201ff87d8b82512b7a4f5ec0ba2d2fec7d6cd12d5cb786770d9383a91d57451"
+    },
+    {
+     "name": "meta-06302026xexhibit991.htm",
+     "type": "EX-99.1",
+     "sha256": "14856d1fdd0ab101bfbdbde1ec6d96fea85f9507971f4747468a7f678ab5516f"
+    }
+   ]
+  },
+  {
+   "accession": "0001628280-26-066700",
+   "form": "8-K",
+   "filed": "2026-10-21",
+   "accepted_at": "2026-10-21T20:03:35.000Z",
+   "items": [
+    "1.01",
+    "2.02",
+    "8.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "meta-20261019.htm",
+     "type": "8-K",
+     "sha256": "76b7df89dce12acb7991bc49fdc60240c4744e25a9f07ac30945d75c8da5c80d"
+    },
+    {
+     "name": "meta-09302026xexhibit991.htm",
+     "type": "EX-99.1",
+     "sha256": "6bf8e2a87790d956b8e280730d1c5cd4d9551da3031404bbce0da4ec4b0ced16"
+    }
+   ]
+  },
+  {
+   "accession": "0001193125-26-450074",
+   "form": "8-K",
+   "filed": "2026-11-05",
+   "accepted_at": "2026-11-05T21:58:46.000Z",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "d166273d8k.htm",
+     "type": "8-K",
+     "sha256": "fe6e0f98079c2f8c914a7a761ea7989e814a400c6742d6440fb180c9aaf9f51c"
+    }
+   ]
+  },
+  {
+   "accession": "0001193125-26-458525",
+   "form": "8-K",
+   "filed": "2026-11-12",
+   "accepted_at": "2026-11-12T21:27:49.000Z",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "d177728d8k.htm",
+     "type": "8-K",
+     "sha256": "27d79d7b671c60ea00c1b504b7b6a9111d1ad679b68e640990d88875ae19c32b"
+    }
+   ]
+  },
+  {
+   "accession": "0001628280-26-075541",
+   "form": "8-K",
+   "filed": "2026-11-23",
+   "accepted_at": "2026-11-23T21:54:12.000Z",
+   "items": [
+    "8.01"
+   ],
+   "documents": [
+    {
+     "name": "meta-20261118.htm",
+     "type": "8-K",
+     "sha256": "036f651297be2aa03ba48fab591bdf29e2114d47117f660d21c5b95806b65f3e"
+    }
+   ]
+  }
+ ],
+ "declarations": [],
+ "skipped": [],
+ "content_sha256": "60940b85a696a1f9f2a813f1fd88373b60ab846f859049b7094761354eaf51b8",
+ "engine_input": false
+}
