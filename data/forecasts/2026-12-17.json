@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "origin_type": "first-capture-forward-shadow-no-trading",
+  "research_only": true,
+  "issued_at": "2026-12-18T02:40:15.436Z",
+  "issue_ny_date": "2026-12-17",
+  "original_price_as_of": "2026-12-17",
+  "market_collected_at": "2026-12-18T02:36:27.075375+00:00",
+  "maturity_date": "2027-12-17",
+  "eligibility": {
+    "eligible": true,
+    "reason": "Original-close-to-next-session-window",
+    "next_session_start_estimate": "2026-12-18T09:30 America/New_York",
+    "warning": "Weekday calendar is conservative and does not certify exchange holidays."
+  },
+  "market_sha256": "a938783f2c04cc9a6d69d681b34024e56f00ae57ff67dab2e01adc45fb06dc3a",
+  "volatility_sha256": "168913b9a67ede7f6cfa51b70d3b7d9061689af13c1d18d31b7c537273bff8a7",
+  "engine_version": "0.35.0",
+  "model_settings": {
+    "horizon": 1,
+    "seed": 20261024,
+    "volatility_mode": "hybrid",
+    "mandate": {
+      "objective": "growth",
+      "referenceCurrency": "USD",
+      "horizon": 1,
+      "maxDrawdown": 0.25,
+      "maxDrawdownProbability": 0.25,
+      "minimumCash": 0.05,
+      "monthlyWithdrawal": 0,
+      "withdrawals": [],
+      "terminalTarget": 0,
+      "capitalFloor": 0,
+      "maxLiquidityFailure": 0.02,
+      "fxSpot": 1,
+      "fxAnnualChange": 0,
+      "fxVolatility": 0,
+      "fxMarketCorrelation": 0,
+      "fxConfirmed": false,
+      "benchmark": "SPY",
+      "riskAversion": 5,
+      "dividendPolicy": "cash",
+      "dividendWithholding": 0,
+      "cashYield": 0,
+      "region": "us"
+    },
+    "capital": 100000,
+    "initial_cost": 42.7317321844897
+  },
+  "model_status": "proposed",
+  "positions": [
+    {
+      "symbol": "LQD",
+      "weight": 0.35
+    },
+    {
+      "symbol": "HYG",
+      "weight": 0.15
+    },
+    {
+      "symbol": "CASH",
+      "weight": 0.05
+    },
+    {
+      "symbol": "IGSB",
+      "weight": 0.15
+    },
+    {
+      "symbol": "AEP",
+      "weight": 0.1
+    },
+    {
+      "symbol": "C",
+      "weight": 0.15
+    },
+    {
+      "symbol": "NEM",
+      "weight": 0.05
+    }
+  ],
+  "forecast": {
+    "expected_return": 0.05645282642425879,
+    "median_return": 0.044674390727412194,
+    "p05": -0.09712015610435984,
+    "p95": 0.22803066860742274,
+    "probability_loss": 0.3,
+    "simulated_cvar95": 0.12181356806573695
+  },
+  "note": "This is a sealed prior forecast, not proven predictive skill. It may never be silently altered by newer API data."
+}

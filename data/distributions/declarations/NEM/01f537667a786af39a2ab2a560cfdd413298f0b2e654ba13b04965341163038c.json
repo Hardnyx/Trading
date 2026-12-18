@@ -1,0 +1,148 @@
+{
+ "schema": "issuer-dividend-declarations-v1",
+ "symbol": "NEM",
+ "publisher": "SEC EDGAR",
+ "source": "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits",
+ "observed_at": "2026-12-18T02:40:20.752890+00:00",
+ "cik": 1164727,
+ "since": "2026-07-01",
+ "rules_version": "sec-dividend-declaration-v2",
+ "rules_sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+ "filings_examined": [
+  {
+   "accession": "0001164727-26-000034",
+   "form": "8-K",
+   "filed": "2026-07-23",
+   "accepted_at": "2026-07-23T20:05:29.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "nem-20260723.htm",
+     "type": "8-K",
+     "sha256": "ef28987309146272c075a0e0164a9d95755f233fe1d44b1911672797e6b7d27f"
+    },
+    {
+     "name": "newmontq22026earningsrelea.htm",
+     "type": "EX-99.1",
+     "sha256": "d9ec6b7e08753aa944f9ad0a80db49b23b0d1e468e6a9c5466d5d1ba2041728f"
+    }
+   ]
+  },
+  {
+   "accession": "0001104659-26-095968",
+   "form": "8-K",
+   "filed": "2026-08-13",
+   "accepted_at": "2026-08-13T20:31:11.000Z",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "tm2623048d1_8k.htm",
+     "type": "8-K",
+     "sha256": "1482be55e8def02e903cc8fcfe94c83ba01aeefddd98e4091dd88c83cbb8f2db"
+    },
+    {
+     "name": "tm2623048d1_ex99-1.htm",
+     "type": "EX-99.1",
+     "sha256": "799452d4bf9f0c0c6f6a857149c52f22f84d2491a07ce9b80fdb3328588390c3"
+    }
+   ]
+  },
+  {
+   "accession": "0001164727-26-000041",
+   "form": "8-K",
+   "filed": "2026-10-22",
+   "accepted_at": "2026-10-22T20:05:51.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "nem-20261022.htm",
+     "type": "8-K",
+     "sha256": "b41e7ba391533814baaf497a5cafb2207e419283addd8f6ee214752e4a76f577"
+    },
+    {
+     "name": "newmontq32026earningsrelea.htm",
+     "type": "EX-99.1",
+     "sha256": "e6e7c7874400df60f6681f0015b3ab74c0f05ec25f631b729fd635122e315269"
+    }
+   ]
+  }
+ ],
+ "declarations": [
+  {
+   "amount_per_share": 0.26,
+   "record_date": "2026-09-03",
+   "pay_date": "2026-09-28",
+   "excerpt": "1 Newmont's Board of Directors declared a dividend of $0.26 per share of common stock for the second quarter of 2026, payable on September 28, 2026 to holders of record at the close of business on September 3, 2026.",
+   "accession": "0001164727-26-000034",
+   "document": "newmontq22026earningsrelea.htm",
+   "document_type": "EX-99.1",
+   "filed": "2026-07-23",
+   "accepted_at": "2026-07-23T20:05:29.000Z",
+   "document_sha256": "d9ec6b7e08753aa944f9ad0a80db49b23b0d1e468e6a9c5466d5d1ba2041728f"
+  },
+  {
+   "amount_per_share": 0.26,
+   "record_date": "2026-09-03",
+   "pay_date": "2026-09-28",
+   "excerpt": "In line with this commitment, a dividend of $0.26 per share for the second quarter of 2026 has been declared payable on September 28, 2026, to holders of record of such common stock at the close of business on September 3, 2026.",
+   "accession": "0001164727-26-000034",
+   "document": "newmontq22026earningsrelea.htm",
+   "document_type": "EX-99.1",
+   "filed": "2026-07-23",
+   "accepted_at": "2026-07-23T20:05:29.000Z",
+   "document_sha256": "d9ec6b7e08753aa944f9ad0a80db49b23b0d1e468e6a9c5466d5d1ba2041728f"
+  },
+  {
+   "amount_per_share": 0.26,
+   "record_date": "2026-11-25",
+   "pay_date": "2026-12-21",
+   "excerpt": "1 Newmont's Board of Directors declared a dividend of $0.26 per share of common stock for the third quarter of 2026, payable on December 21, 2026 to holders of record at the close of business on November 25, 2026.",
+   "accession": "0001164727-26-000041",
+   "document": "newmontq32026earningsrelea.htm",
+   "document_type": "EX-99.1",
+   "filed": "2026-10-22",
+   "accepted_at": "2026-10-22T20:05:51.000Z",
+   "document_sha256": "e6e7c7874400df60f6681f0015b3ab74c0f05ec25f631b729fd635122e315269"
+  },
+  {
+   "amount_per_share": 0.26,
+   "record_date": "2026-11-25",
+   "pay_date": "2026-12-21",
+   "excerpt": "In line with this commitment, a dividend of $0.26 per share for the third quarter of 2026 has been declared payable on December 21, 2026, to holders of record of such common stock at the close of business on November 25, 2026.",
+   "accession": "0001164727-26-000041",
+   "document": "newmontq32026earningsrelea.htm",
+   "document_type": "EX-99.1",
+   "filed": "2026-10-22",
+   "accepted_at": "2026-10-22T20:05:51.000Z",
+   "document_sha256": "e6e7c7874400df60f6681f0015b3ab74c0f05ec25f631b729fd635122e315269"
+  }
+ ],
+ "skipped": [
+  {
+   "reason": "no_amount",
+   "excerpt": "Future dividends beyond the dividend payable on September 28, 2026 to holders of record at the close of business on September 3, 2026 have not yet been approved or declared by the Board of Directors, and an annualized dividend payout or dividend yield has not been declared by the Board.",
+   "context": "Such uncertainties could result in operating sites being placed into care and maintenance and impact estimates, costs and timing of projects. … Uncertainties in geopolitical conditions could impact certain planning assumptions, including, but not limited to commodity and currency prices, costs and supply chain availabilities.",
+   "accession": "0001164727-26-000034",
+   "document": "newmontq22026earningsrelea.htm"
+  },
+  {
+   "reason": "no_amount",
+   "excerpt": "Dividends: Future dividends beyond the dividend payable on December 21, 2026 to holders of record at the close of business on November 25, 2026 have not yet been approved or declared by the Board of Directors, and an annualized dividend payout or dividend yield has not been declared by the Board.",
+   "context": "Such uncertainties could result in operating sites being placed into care and maintenance and impact estimates, costs and timing of projects. … Uncertainties in geopolitical conditions could impact certain planning assumptions, including, but not limited to commodity and currency prices, costs and supply chain availabilities.",
+   "accession": "0001164727-26-000041",
+   "document": "newmontq32026earningsrelea.htm"
+  }
+ ],
+ "content_sha256": "01f537667a786af39a2ab2a560cfdd413298f0b2e654ba13b04965341163038c",
+ "engine_input": false
+}

@@ -1,0 +1,84 @@
+{
+ "schema": "issuer-dividend-declarations-v1",
+ "symbol": "AEP",
+ "publisher": "SEC EDGAR",
+ "source": "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits",
+ "observed_at": "2026-12-18T02:40:20.752890+00:00",
+ "cik": 4904,
+ "since": "2026-07-01",
+ "rules_version": "sec-dividend-declaration-v2",
+ "rules_sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+ "filings_examined": [
+  {
+   "accession": "0000004904-26-000055",
+   "form": "8-K",
+   "filed": "2026-07-30",
+   "accepted_at": "2026-07-30T10:59:36.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "aep-20260730.htm",
+     "type": "8-K",
+     "sha256": "2efc3a49c0005557422a87f216c8b912d7140c91e6a7346b74f7729acdcfccf3"
+    },
+    {
+     "name": "a2q20268kpressreleaseex991.htm",
+     "type": "EX-99",
+     "sha256": "422a9c5fb3918b75228cb2e85e78f8b39c8bfa9cafca2cdfc3b6fcf12ddd517b"
+    }
+   ]
+  },
+  {
+   "accession": "0000004904-26-000069",
+   "form": "8-K",
+   "filed": "2026-10-28",
+   "accepted_at": "2026-10-28T10:59:45.000Z",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "aep-20261028.htm",
+     "type": "8-K",
+     "sha256": "5e4b2e2986c8cb93a5792e39688f0d51fafea8bfde4a9841d76e4670ea1a7ff2"
+    },
+    {
+     "name": "a3q20268kpressreleaseex991.htm",
+     "type": "EX-99",
+     "sha256": "25c2f7d107eb6147873607cc0db390953dd2f4dc600a7e886aa9fbe14b4c81cd"
+    }
+   ]
+  },
+  {
+   "accession": "0000004904-26-000074",
+   "form": "8-K",
+   "filed": "2026-12-08",
+   "accepted_at": "2026-12-08T21:03:21.000Z",
+   "items": [
+    "5.02",
+    "7.01",
+    "9.01"
+   ],
+   "documents": [
+    {
+     "name": "aep-20261208.htm",
+     "type": "8-K",
+     "sha256": "1a6966595f63019b9286320859c4844372f72fa42e11a5335d4ea036101df6e6"
+    },
+    {
+     "name": "ex991-aep8k12x2026.htm",
+     "type": "EX-99.1",
+     "sha256": "2584d273b377fc3a493bbdb33a7cb070397abaeb6941ff706a5c83204f54aeea"
+    }
+   ]
+  }
+ ],
+ "declarations": [],
+ "skipped": [],
+ "content_sha256": "f9820dcd8795a2b4be009189ebc5d68aed2fc513720b4981fdb2dbe8bc0cafbb",
+ "engine_input": false
+}

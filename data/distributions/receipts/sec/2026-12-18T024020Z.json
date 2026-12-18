@@ -1,0 +1,94 @@
+{
+ "schema": "issuer-dividend-declaration-receipt-v1",
+ "publisher": "SEC EDGAR",
+ "source": "issuer 8-K reports with item 2.02, 7.01 or 8.01 and their EX-99 exhibits",
+ "observed_at": "2026-12-18T02:40:20.752890+00:00",
+ "since": "2026-07-01",
+ "rules_version": "sec-dividend-declaration-v2",
+ "rules_sha256": "2bec82baad27100910185b6956896cbd6d67110963666e6e2d83f4f948e6014b",
+ "symbols": {
+  "AEP": {
+   "history": "data/distributions/declarations/AEP/f9820dcd8795a2b4be009189ebc5d68aed2fc513720b4981fdb2dbe8bc0cafbb.json",
+   "sha256": "d6d291189cd54325fc052059549264b67d8a24004bfe904ab8a70478bd61b1f2",
+   "cik": 4904,
+   "filings_examined": 3,
+   "declarations": 0,
+   "last_filed": "2026-12-08"
+  },
+  "C": {
+   "history": "data/distributions/declarations/C/508e69badc458d525cf82b94ca441e8b9eeb2c209dcfabd2d981f340973673fb.json",
+   "sha256": "904c8746735ed0743cad2116dbb1166fdb9d15e091b59618fe8a9f9284a95355",
+   "cik": 831001,
+   "filings_examined": 2,
+   "declarations": 0,
+   "last_filed": "2026-10-13"
+  },
+  "CI": {
+   "history": "data/distributions/declarations/CI/1f1f5a983ccc75f208dde88bdb6a31a42a4b974fba6c817cda3ba9a14f754a71.json",
+   "sha256": "d2443d375e89063637e541250bdb24931e7a471c548658511613d91b79163525",
+   "cik": 1739940,
+   "filings_examined": 4,
+   "declarations": 0,
+   "last_filed": "2026-12-11"
+  },
+  "EOG": {
+   "history": "data/distributions/declarations/EOG/4c7490810559950ce3447de03fee4654bac17d0f373c9f5dce6bab5e497a9f76.json",
+   "sha256": "8f99649c30c53dff39689d1cd9a664ce2fc8fe30ce7013d952db5c09554a6d99",
+   "cik": 821189,
+   "filings_examined": 4,
+   "declarations": 0,
+   "last_filed": "2026-11-05"
+  },
+  "HON": {
+   "history": "data/distributions/declarations/HON/ab2b545527d4944a380da4909d850e6eb65b1b826b20f6a1a4a9c107e773ca25.json",
+   "sha256": "ec0fa405e0d6b9aca9354d80b7905d50397c8f879260d229bb1060c07f3d096b",
+   "cik": 773840,
+   "filings_examined": 4,
+   "declarations": 0,
+   "last_filed": "2026-11-30"
+  },
+  "META": {
+   "history": "data/distributions/declarations/META/60940b85a696a1f9f2a813f1fd88373b60ab846f859049b7094761354eaf51b8.json",
+   "sha256": "fc701f3b5a685977024d07decc6bd2a65aa80d88397aa1c656d2da2799d1ef14",
+   "cik": 1326801,
+   "filings_examined": 5,
+   "declarations": 0,
+   "last_filed": "2026-11-23"
+  },
+  "NEM": {
+   "history": "data/distributions/declarations/NEM/01f537667a786af39a2ab2a560cfdd413298f0b2e654ba13b04965341163038c.json",
+   "sha256": "42364cb7fa72889127e2502da7ad7de69b7f35eadd84dc967fef286aeeb5909e",
+   "cik": 1164727,
+   "filings_examined": 3,
+   "declarations": 4,
+   "last_filed": "2026-10-22"
+  },
+  "NFLX": {
+   "history": "data/distributions/declarations/NFLX/8d67ffd5cf6a3ec47888dd6f57dc66398c723a9cadcfe9fa893afb04a562f0ce.json",
+   "sha256": "8e264dfe795361f565a9240a243303dce2736d6120915fd5377079d13890ed60",
+   "cik": 1065280,
+   "filings_examined": 3,
+   "declarations": 0,
+   "last_filed": "2026-10-20"
+  },
+  "NUE": {
+   "history": "data/distributions/declarations/NUE/d279d7889bada77427e29e5bda7f70ce6cfaa26fed46f84078c6eb300a12f701.json",
+   "sha256": "56ccf1ffce178b6fcc3e3cbabcfa7aa318d1706209d77769eb0cd964f05675dc",
+   "cik": 73309,
+   "filings_examined": 2,
+   "declarations": 2,
+   "last_filed": "2026-10-26"
+  },
+  "USB": {
+   "history": "data/distributions/declarations/USB/aa1bb9acd5323a4fc6ff5ef988cc570c4aa1b5f7b9138ab0b800e8887ec2fe8f.json",
+   "sha256": "1a67c01f62cf5033e7e6ec8cd821cdae4eb432831f1e6251a82881dbdb6185de",
+   "cik": 36104,
+   "filings_examined": 4,
+   "declarations": 0,
+   "last_filed": "2026-11-06"
+  }
+ },
+ "errors": {},
+ "requests": 28,
+ "engine_input": false
+}
