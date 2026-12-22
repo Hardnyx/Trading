@@ -97,8 +97,8 @@
  },
  "benchmarks": {
   "method": "total-return-adjusted-closes",
-  "balanced_60_40": -0.018177,
-  "spy": -0.035765,
+  "balanced_60_40": -0.01477,
+  "spy": -0.032621,
   "tbills": 0.003689
  },
  "rebalances": [
@@ -250,9 +250,9 @@
  "risk": {
   "method": "engine EWMA price kernel, one year, zero-mean risk only",
   "paths": 2000,
-  "var95": 0.228488,
-  "cvar95": 0.286762,
-  "volatility": 0.157918,
+  "var95": 0.233094,
+  "cvar95": 0.294346,
+  "volatility": 0.162823,
   "budget": 0.3,
   "within_budget": true
  },
@@ -350,8 +350,8 @@
   },
   "benchmarks": {
    "method": "total-return-adjusted-closes",
-   "balanced_60_40": -0.018177,
-   "spy": -0.035765,
+   "balanced_60_40": -0.01477,
+   "spy": -0.032621,
    "tbills": 0.003689
   },
   "rebalances": [
