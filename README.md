@@ -24,6 +24,8 @@ El [plan de validación predictiva](docs/plan-validacion-predictiva.md) define e
 
 El modelo de producción y sus pronósticos **siguen siendo experimentales**. La versión 0.8.0 añade investigaciones independientes sobre vintages/point-in-time, GJR multifactorial, coexcedencias y colas, Student-t bivariante, registros de eventos SEC y estabilidad de selección. Estas pruebas no se convierten automáticamente en nuevas reglas de inversión.
 
+[**Dictamen: qué está respaldado y qué no**](docs/conclusion-validacion-predictiva.md)
+
 [**Estado de validación, resultados, límites y comandos reproducibles**](docs/estado-validacion.md)
 
 [Pendientes priorizados y criterios de cierre](docs/pendientes.md)
