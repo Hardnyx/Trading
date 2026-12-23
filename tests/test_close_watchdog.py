@@ -145,29 +145,38 @@ class CloseWatchdogTests(unittest.TestCase):
                 result = cw.decide(at("2027-01-01T06:00:00Z"), root)
                 self.assertFalse(result["dispatch"])
 
-    def test_a_collection_without_the_session_is_retried_for_four_hours(self):
-        # Christmas 2026 is a Friday weekday without a session; on 31 December a
-        # provider that has not yet published the close looks the same. The
-        # first refresh after the close keeps the previous session, so the
-        # watchdog tries again, and stops once a collection four hours after
-        # the settled close still lacks it: two or three refreshes, never a loop.
-        for cut, previous in (("2026-12-25", "2026-12-24"), ("2026-12-31", "2026-12-30")):
+    def test_a_session_still_missing_is_retried_until_the_open(self):
+        # Yahoo published the 22-dic-2026 close only after two evening
+        # collections. On a weekday the NYSE calendar lists as a session, a
+        # collection that keeps the previous session is retried until the
+        # dispatch deadline before the next open, not abandoned after 4 hours.
+        for cut, previous in (("2026-12-22", "2026-12-21"), ("2026-12-31", "2026-12-30")):
             with self.subTest(cut=cut), tempfile.TemporaryDirectory() as tmp:
                 settled = at(cut + "T21:30:00Z")
                 root = repo(Path(tmp), collected=cut + "T21:50:00Z", price_as_of=previous)
                 again = cw.decide(settled + timedelta(hours=3, minutes=17), root)
                 self.assertTrue(again["dispatch"], again["reason"])
                 self.assertIn("lacked the session", again["reason"])
-                self.assertEqual(again["market_price_as_of"], previous)
                 self.assertEqual(again["dispatch_can_capture"], cut == "2026-12-31")
-                last = (settled + timedelta(hours=3, minutes=59)).isoformat()
-                repo(root, collected=last, price_as_of=previous)
-                self.assertTrue(cw.decide(settled + timedelta(hours=6), root)["dispatch"])
-                stop = (settled + timedelta(hours=4)).isoformat()
-                repo(root, collected=stop, price_as_of=previous)
-                result = cw.decide(settled + timedelta(hours=6), root)
-                self.assertFalse(result["dispatch"])
-                self.assertIn("not dispatched again", result["reason"])
+                soon = cw.decide(settled + timedelta(minutes=40), root)
+                self.assertFalse(soon["dispatch"], soon["reason"])
+                self.assertIn("next run retries", soon["reason"])
+                self.assertEqual(soon["hold"], cut == "2026-12-31")
+                late = (settled + timedelta(hours=6)).isoformat()
+                repo(root, collected=late, price_as_of=previous)
+                morning = cw.decide(settled + timedelta(hours=13), root)
+                self.assertTrue(morning["dispatch"], morning["reason"])
+                self.assertFalse(morning["dispatch_can_capture"])
+                closed = cw.decide(at(morning["dispatch_until"]) + timedelta(minutes=1), root)
+                self.assertFalse(closed["dispatch"])
+
+    def test_a_calendar_holiday_is_never_dispatched(self):
+        # Christmas 2026 is a Friday without a session: no refresh at all.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = repo(Path(tmp), collected="2026-12-24T19:00:00Z", price_as_of="2026-12-24")
+            result = cw.decide(at("2026-12-26T02:00:00Z"), root)
+            self.assertFalse(result["dispatch"], result["reason"])
+            self.assertIn("no session", result["reason"])
 
     def test_friday_close_stays_open_over_the_weekend(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -340,17 +349,20 @@ class CloseWatchdogTests(unittest.TestCase):
             self.assertFalse(done["hold"], done["hold_reason"])
             self.assertEqual(done["sleep_until"], "")
 
-    def test_a_holiday_month_end_stops_the_hold_once_the_retries_end(self):
-        # A provider without the session four hours after the close: no
-        # dispatch, no stamp, so no more held runs.
+    def test_a_month_end_session_still_missing_keeps_the_hold_until_the_stamp_deadline(self):
+        # A provider without the 31-dic session at 21:00 New York: the
+        # watchdog keeps dispatching and holding, and stops at the v3 stamp
+        # deadline before the next open.
         with tempfile.TemporaryDirectory() as tmp:
             root = repo(Path(tmp), collected="2027-01-01T01:40:00Z", price_as_of="2026-12-30")
-            result = cw.decide(at("2027-01-01T02:00:00Z"), root)
-            self.assertFalse(result["dispatch"], result["reason"])
-            self.assertFalse(result["hold"], result["hold_reason"])
-            retry = cw.decide(at("2026-12-31T23:00:00Z"),
-                              repo(root, collected="2026-12-31T22:00:00Z", price_as_of="2026-12-30"))
-            self.assertTrue(retry["dispatch"] and retry["hold"])
+            waiting = cw.decide(at("2027-01-01T02:00:00Z"), root)
+            self.assertFalse(waiting["dispatch"], waiting["reason"])
+            self.assertTrue(waiting["hold"], waiting["hold_reason"])
+            result = cw.decide(at("2027-01-01T02:30:00Z"), root)
+            self.assertTrue(result["dispatch"] and result["hold"], result["reason"])
+            self.assertTrue(result["dispatch_can_capture"])
+            done = cw.decide(at(result["stamp_until"]) + timedelta(minutes=1), root)
+            self.assertFalse(done["hold"], done["hold_reason"])
 
     def test_one_scheduled_run_within_the_hold_horizon_reaches_the_cut_evening(self):
         # GitHub started about one of eight watchdog entries a day. Whenever

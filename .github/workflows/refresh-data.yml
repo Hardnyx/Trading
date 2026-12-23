@@ -2,9 +2,11 @@ name: Refresh market data
 on:
   schedule:
     # 18:30 America/Lima; after the US regular session in both DST regimes.
-    # Weekdays only: weekends bring no new close, yet each run also started
-    # the fund review, the signal ledger, timestamps and a publication.
-    - cron: '30 23 * * 1-5'
+    # The close watchdog dispatches the refresh for every weekday close, and
+    # from 15 to 23 December 2026 this cron only repeated it 2-3 h later,
+    # with the whole successor chain. It stays on the days that can hold a
+    # month-end cut, as a path independent of the watchdog's code.
+    - cron: '30 23 26-31 * *'
   push:
     branches: [main]
     paths:

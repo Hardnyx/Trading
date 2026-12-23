@@ -20,9 +20,12 @@ next open. A refresh that fails before committing leaves the snapshot
 unchanged and is dispatched again by a later run inside the same window. A
 refresh collected after the close whose modal price date is still the previous
 session (an exchange holiday, or a provider that has not published the close)
-is retried until a collection made four hours after the settled close still
-lacks the session; then it stops, so a holiday costs two or three refreshes
-and never a loop.
+is retried while the NYSE Rule 7.2 calendar (scripts/exchange_calendar.py)
+says the weekday had a session, until shortly before the next open: Yahoo
+published the 22-dic-2026 close after two evening collections, and the earlier
+rule, which took a session still missing four hours after the close for a
+holiday, gave up on it. A weekday the calendar lists as closed is never
+dispatched.
 
 On the last weekday of a month, until 23:00 New York on the cut day, a
 dispatched refresh can still collect a cut-evening market for the monthly
@@ -60,9 +63,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 try:
-    from .exchange_calendar import month_end_session
+    from .exchange_calendar import closed_days, month_end_session
 except ImportError:
-    from exchange_calendar import month_end_session
+    from exchange_calendar import closed_days, month_end_session
 
 ROOT = Path(__file__).resolve().parents[1]
 NEW_YORK = ZoneInfo("America/New_York")
@@ -71,9 +74,9 @@ SETTLE_MINUTES = 30   # closing prints settle before the first dispatch
 MARGIN_MINUTES = 25   # the refresh queues, collects and seals before the open
 EVENING_MARGIN_MINUTES = 60  # a refresh dispatched by then collects before midnight
 STAMP_MARGIN_MINUTES = 25    # the timestamp run commits before the v3 deadline
-RECHECK_MINUTES = 240        # a session still missing this late is a holiday or an outage
 HOLD_HOURS = 27              # a month-end close settling this soon keeps one run alive
 HOLD_RECHECK_MINUTES = 20    # after a month-end close, the next run looks again this soon
+RETRY_MINUTES = 40           # a collection that lacked the session is retried no sooner than this
 FOLLOW_MINUTES = 45          # waits for dispatched runs end this long after the decision
 HOLD_SLEEP_MINUTES = 50      # a held run sleeps until at most this long after the decision
 JOB_TIMEOUT_MINUTES = 55     # timeout-minutes of the watchdog job
@@ -190,17 +193,19 @@ def decide(now, root=ROOT):
     collected_at = instant(collected, "market capture") if collected is not None else None
     refreshed = collected_at is not None and collected_at >= settled
     session = isinstance(observed, str) and observed >= name
-    exhausted = refreshed and collected_at >= settled + timedelta(minutes=RECHECK_MINUTES)
+    closed = closed_days(cut.year).get(cut)
     stale = " (the refresh after it lacked the session)" if refreshed else ""
     if now >= deadline:
         reason = "window before the next open has closed; a missed close is not filled"
+    elif closed:
+        reason = f"the exchange calendar lists no session on this weekday ({closed}); nothing to collect"
     elif any(state.values()):
         reason = "close already sealed, captured or recorded as blocked"
     elif refreshed and session:
         reason = "a refresh already collected this session after the close"
-    elif exhausted:
-        reason = ("a refresh four hours after the close still lacked the session "
-                  "(exchange holiday or provider outage); not dispatched again")
+    elif refreshed and now < collected_at + timedelta(minutes=RETRY_MINUTES):
+        reason = (f"the last collection lacked the session less than {RETRY_MINUTES} minutes ago; "
+                  "the next run retries")
     elif not month_end:
         reason = OPEN_REASONS[0] + stale
     elif now < evening:
@@ -212,7 +217,8 @@ def decide(now, root=ROOT):
     pending = unstamped(root, cut) if month_end else []
     stamp_until = stamp_deadline(cut)
     stamp = bool(pending) and now < stamp_until
-    hold_until, hold_reason = hold_target(now, cut, month_end, dispatch or stamp)
+    waiting = reason.endswith("the next run retries")
+    hold_until, hold_reason = hold_target(now, cut, month_end, dispatch or stamp or waiting)
     return {
         "now": now.isoformat(),
         "candidate_cut": name,

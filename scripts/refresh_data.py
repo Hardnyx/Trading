@@ -397,6 +397,29 @@ def filings(cik, cutoff):
     return output
 
 
+CLOSE_SETTLE_MINUTES = 15  # closing auction prints settle after 16:00 New York
+
+
+def bar_still_open(day, now, regular_end):
+    """Whether the daily bar of `day` is still today's unfinished session.
+
+    Yahoo moves meta.currentTradingPeriod to the next session during the New
+    York evening. Comparing with its end alone then dropped the finished close
+    and the whole collection fell back to the previous session (all 260 assets
+    on 22-dic-2026 at 20:54 and 22:32 New York). The bar is open only before
+    today's close plus settling time, or before an earlier provider end (a
+    half-day session).
+    """
+    if day != new_york_date(dt.datetime.fromtimestamp(now, UTC)):
+        return False
+    local = dt.datetime.fromtimestamp(now, UTC).astimezone(NEW_YORK)
+    close = local.replace(hour=16, minute=0, second=0, microsecond=0).timestamp()
+    opening = local.replace(hour=9, minute=30, second=0, microsecond=0).timestamp()
+    if regular_end and opening <= regular_end < close:  # a half day ends earlier; another day's end is ignored
+        close = regular_end
+    return now < close + CLOSE_SETTLE_MINUTES * 60
+
+
 def prices(symbol, cutoff):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=5y&interval=1d&events=div%2Csplits"
     body = json.loads(download(url, f"prices-5y-{symbol}.json", max_age=3600))
@@ -413,7 +436,7 @@ def prices(symbol, cutoff):
     rows = []
     for i, timestamp in enumerate(response["timestamp"]):
         day = dt.datetime.fromtimestamp(timestamp, UTC).date().isoformat()
-        if day > cutoff or (day == new_york_date() and now < regular_end):
+        if day > cutoff or bar_still_open(day, now, regular_end):
             continue
         close = number(quote["close"][i])
         adj = number(adjusted[i])

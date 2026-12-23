@@ -213,7 +213,7 @@ def validate_page_reuse(pages, signal_or_publisher):
 WORKFLOW_DIR = ROOT / ".github/workflows"
 STANDARD_RUNNERS = frozenset(("ubuntu-latest", "ubuntu-24.04"))
 EXPECTED_SCHEDULES = {
-    "refresh-data.yml": ("30 23 * * 1-5",),
+    "refresh-data.yml": ("30 23 26-31 * *",),
     "history-archive.yml": ("17 13 * * 6",),
     "pool-opportunity.yml": ("37 2 * * 0",),
     "close-watchdog.yml": ("47 */3 * * *",),

@@ -17,7 +17,7 @@ name: Market close watchdog
 # close no longer depends on when GitHub starts a scheduled run. If the
 # month-end capture or receipt still lacks that stamp before the v3 deadline,
 # a run dispatches the timestamp workflow directly. The refresh keeps its own
-# cron as a fallback (docs/ci-ejecucion-selectiva.md).
+# cron on days 26-31 as a month-end fallback (docs/ci-ejecucion-selectiva.md).
 on:
   schedule:
     - cron: '47 */3 * * *'
