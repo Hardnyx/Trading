@@ -31,6 +31,7 @@ if __package__:
     from .distributions import price_distribution_index, enrich_distributions
     from .equity_valuation import enrich_equity_valuations
     from .earnings_history import annual_eps_history, growth_replay, replay_metrics
+    from .exchange_calendar import sessions
 else:
     from data_providers import FRED_SERIES, ProviderError, analyst_estimates, fred_series, fred_csv_series, fred_observation, retained_estimates
     from universe import AUTO_CIK, expanded_universe
@@ -39,6 +40,7 @@ else:
     from distributions import price_distribution_index, enrich_distributions
     from equity_valuation import enrich_equity_valuations
     from earnings_history import annual_eps_history, growth_replay, replay_metrics
+    from exchange_calendar import sessions
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".cache"
@@ -463,7 +465,66 @@ def apply_pending_dividend(rows, dividends, day):
             row["adj_close"] = round(row["adj_close"] * factor, 6)
 
 
-def prices(symbol, cutoff):
+def session_day(timestamp):
+    return dt.datetime.fromtimestamp(timestamp, UTC).date().isoformat()
+
+
+def previous_close(symbol, day):
+    """Official close of the session before `day`, which the one-day chart of `day` keeps.
+
+    None when that chart shows another session.
+    """
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1d&interval=1d"
+    body = json.loads(download(url, f"prices-1d-{symbol}.json", max_age=3600))
+    chart = (body.get("chart", {}).get("result") or [{}])[0]
+    stamps, price = chart.get("timestamp") or [], number(chart.get("meta", {}).get("chartPreviousClose"))
+    return price if stamps and session_day(stamps[-1]) == day and price and price > 0 else None
+
+
+def insert_session(rows, dividends, day, close, volume=None):
+    """Put a session between the bars around it, on the same adjusted basis."""
+    earlier, later = [r for r in rows if r["date"] < day], [r for r in rows if r["date"] > day]
+    amount = lambda after, last: sum(x["amount"] for x in dividends if after < session_day(x["date"]) <= last)
+    going_ex, following = amount(earlier[-1]["date"], day), amount(day, later[0]["date"] if later else "9999")
+    if going_ex:
+        apply_pending_dividend(earlier, dividends, day)
+    if following and not going_ex:  # the provider already discounted it from the bar before
+        factor = earlier[-1]["adj_close"] / earlier[-1]["close"]
+    else:
+        factor = (later[0]["adj_close"] / later[0]["close"] if later else 1) * (1 - following / close)
+    return earlier + [{"date": day, "close": round(close, 6), "adj_close": round(close * factor, 6), "volume": volume}] + later
+
+
+def fill_blank_sessions(symbol, rows, listed, dividends, cutoff, published):
+    """Recover recent sessions before the last listed one whose daily bar is blank.
+
+    Yahoo blanked the bar of 22-dic-2026 for more than 22 hours, so the next
+    refresh would have joined 21 and 23-dic as one session and moved every
+    outcome counted in sessions. The close comes from the market already
+    published, or from the previous close in the chart of the next session.
+    A session that cannot be recovered stops the update of the asset: the
+    refresh keeps the last complete history and is repeated later.
+    """
+    recent = listed[-10:]
+    if len(rows) < 2 or len(recent) < 2:
+        return rows, []
+    have, filled = {r["date"] for r in rows}, []
+    for day in sorted(set(recent[:-1]) & set(sessions(recent[0], recent[-1])) - have):
+        if not rows[0]["date"] < day <= cutoff:
+            continue
+        before = [r for r in rows if r["date"] < day][-1]
+        old, base = published.get(day), published.get(before["date"])
+        close, volume = (old["close"] * before["close"] / base["close"], old.get("volume")) if old and base else (None, None)
+        if close is None and day == recent[-2]:
+            close = previous_close(symbol, recent[-1])
+        if close is None:
+            raise ValueError(f"Falta el cierre del {day}")
+        rows = insert_session(rows, dividends, day, close, volume)
+        filled.append(day)
+    return rows, filled
+
+
+def prices(symbol, cutoff, published=()):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=5y&interval=1d&events=div%2Csplits"
     body = json.loads(download(url, f"prices-5y-{symbol}.json", max_age=3600))
     response = body.get("chart", {}).get("result")
@@ -485,9 +546,13 @@ def prices(symbol, cutoff):
         adj = number(adjusted[i])
         if close and adj and close > 0 and adj > 0:
             rows.append({"date": day, "close": round(close, 6), "adj_close": round(adj, 6), "volume": quote["volume"][i]})
-    filled = finished_close(response.get("meta", {}), rows, cutoff, now, regular_end)
+    meta, dividends = response.get("meta", {}), response.get("events", {}).get("dividends", {}).values()
+    moments = [*response["timestamp"], *([meta["regularMarketTime"]] if meta.get("regularMarketTime") else [])]
+    rows, recovered = fill_blank_sessions(symbol, rows, sorted({session_day(t) for t in moments}), dividends, cutoff,
+                                          {r["date"]: r for r in published or ()})
+    filled = finished_close(meta, rows, cutoff, now, regular_end)
     if filled:
-        apply_pending_dividend(rows, response.get("events", {}).get("dividends", {}).values(), filled["date"])
+        apply_pending_dividend(rows, dividends, filled["date"])
         rows.append(filled)
     if len(rows) < 63:
         raise ValueError("Historia insuficiente")
@@ -501,6 +566,7 @@ def prices(symbol, cutoff):
     return {"splits": splits, "history": rows, "price": rows[-1]["close"], "price_date": rows[-1]["date"],
             "price_observed_at": index["observed_at"],
             "price_source": "regular-session-quote" if filled else "daily-bar",
+            "recovered_sessions": recovered,
             "distribution_index": index,
             "change": rows[-1]["close"] / rows[-2]["close"] - 1,
             "dividend_per_share": round(dividend_sum, 6), "currency": response["meta"].get("currency", "USD"),
@@ -730,7 +796,7 @@ def build_asset(spec, cutoff, previous):
     asset = {"symbol": symbol, "name": name, "sector": sector, "type": "stock" if cik else "etf", "cik": cik,
              "assumptions": {"growth": growth, "multiple": multiple, "discount": 0.10, "horizon": 3}}
     try:
-        asset.update(prices(symbol, cutoff))
+        asset.update(prices(symbol, cutoff, (previous.get(symbol) or {}).get("history")))
     except Exception as exc:
         old = previous.get(symbol)
         if not old or not old.get("history"):
@@ -738,7 +804,7 @@ def build_asset(spec, cutoff, previous):
         rows = [row for row in old["history"] if row["date"] <= cutoff]
         if len(rows) < 2:
             return None, [f"{symbol}: precios anteriores al corte no disponibles ({error_label(exc)})"]
-        asset.update({k: old.get(k) for k in ["history", "price", "price_date", "price_observed_at", "price_source", "change", "dividend_per_share", "currency", "source_url", "distribution_index", "splits", "price_adjustments"]})
+        asset.update({k: old.get(k) for k in ["history", "price", "price_date", "price_observed_at", "price_source", "recovered_sessions", "change", "dividend_per_share", "currency", "source_url", "distribution_index", "splits", "price_adjustments"]})
         if old.get("price_adjustments"):
             # A retained snapshot was already classified; restore the full
             # provider event list so the classification is recomputed.
