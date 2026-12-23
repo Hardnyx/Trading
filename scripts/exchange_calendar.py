@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_URL = "https://www.govinfo.gov/content/pkg/FR-2021-10-05/html/2021-21742.htm"
 SOURCE_CITATION = "86 FR 55068 (5-oct-2021), SEC Release No. 34-93183, SR-NYSE-2021-56"
 SOURCES = "data/confirmatory/exchange-calendar"
-USER_AGENT = "TradingResearch/0.3 (https://github.com/Hardnyx/Trading)"
+USER_AGENT = "Mozilla/5.0 (compatible; research-client)"
 MAX_BYTES = 2_000_000
 # Statements of the rule the stored text must contain, whitespace-normalized.
 RULE_STATEMENTS = (

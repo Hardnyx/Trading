@@ -52,7 +52,7 @@ GICS_ES = {
     "Utilities": "Servicios públicos", "Communication Services": "Comunicación", "Real Estate": "Inmobiliario",
     "Materials": "Materiales", "Consumer Staples": "Consumo básico",
 }
-UA = "TradingResearch/0.3 (https://github.com/Hardnyx/Trading)"
+UA = "Mozilla/5.0 (compatible; research-client)"
 
 
 def epoch(day):
