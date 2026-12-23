@@ -94,7 +94,7 @@ export function fundPanel(fund, market, saved = null) {
       shares: fmt(Math.abs(o.trade_shares), 2), whole: fmt(Math.abs(o.trade_whole_shares), 0), price: money(o.price, 2) })).join('') }) : '';
   const sh = fund.shadow;
   const shadow = sh && Array.isArray(sh.holdings) ? template('fund-shadow', { policy: sh.policy,
-    summary: `Mismo fondo con acciones ajustadas por volatilidad (prueba respaldada 1964–2018). Objetivo en acciones ${pct(sh.equity_target, 0)}` +
+    summary: `Mismo fondo con acciones ajustadas por volatilidad. La regla está respaldada en EE. UU. (1964–2018); en Europa, Japón y Asia-Pacífico (1995–2021) quedó inconclusa. Objetivo en acciones ${pct(sh.equity_target, 0)}` +
       (sh.volatility ? ` · volatilidad al ${dateLabel(sh.volatility.month_end)} ${pct(sh.volatility.sigma, 1)} frente a su media ${pct(sh.volatility.sigma_bar, 1)}` : '') +
       ` · valor ${money(sh.value, 0)} (${pct(sh.return_since_inception, 2, true)}) frente a ${money(fund.value, 0)} del fondo. ` +
       'Solo podrá reemplazar al fondo con un registro nuevo tras al menos 12 objetivos mensuales.',

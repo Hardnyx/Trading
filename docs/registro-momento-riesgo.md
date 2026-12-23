@@ -23,3 +23,9 @@ La proporción de acciones cambia en promedio 5 puntos por mes, entre los límit
 Es una mejora moderada: más retorno por unidad de riesgo y una caída máxima algo menor, en los dos subperiodos. **No es independiente de la literatura:** Moreira y Muir (2017) estudiaron carteras gestionadas por volatilidad con estos mismos datos de French, y trabajos posteriores encontraron resultados más débiles fuera de muestra en otros factores. Solo cubre acciones de EE. UU. y bonos aproximados por duración.
 
 Según el registro, un resultado respaldado no modifica `fondo-v2`: habilita una versión nueva, `fondo-v3`, con su propio registro e historial.
+
+## Corrección y réplica (23-dic-2026 UTC)
+
+**Costos.** Las cifras de arriba restan los costos de operar del valor de la mezcla, pero no de los rendimientos mensuales con los que se calcula el Sharpe. Con los costos incluidos, la diferencia es de +0,040 y no de +0,043, con p = 0,033. El veredicto no cambia.
+
+**Fuera de EE. UU.** La misma regla en Europa, Japón y Asia-Pacífico, 1995–2021, quedó [inconclusa](registro-momento-riesgo-replica.md): +0,018, p = 0,27. El respaldo sigue siendo solo de EE. UU.

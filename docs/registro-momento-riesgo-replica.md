@@ -40,3 +40,27 @@ Es decir: un resultado inconcluso es probable aunque la regla funcione, y con ef
 - De estos archivos se habían contado los peores meses para la prueba de la pérdida mensual. No se había calculado ninguna cartera.
 
 **Límites.** Estas bolsas se mueven en parte con la de EE. UU., así que la réplica no es del todo independiente. Cada mercado se ajusta por su propia volatilidad; `fondo-v3` usa la de EE. UU. para todas sus acciones. Los bonos y las letras son de EE. UU. No se permite cambiar el diseño después de ver el resultado.
+
+## Resultado (23-dic-2026 UTC)
+
+Registro publicado en [`b72763b5`](https://github.com/Hardnyx/Trading/commit/b72763b50fd261ab1056e217dca2296e5f1979f5) antes de ejecutar. Se corrió una vez: `python scripts/risk_timing_replication.py`. Detalle: [auditorias/momento-riesgo-replica-1995-2021.json](auditorias/momento-riesgo-replica-1995-2021.json).
+
+| | Sharpe fijo | Sharpe ajustado | Diferencia | Caída máxima fija | Caída máxima ajustada |
+|---|---:|---:|---:|---:|---:|
+| Europa | 0,484 | 0,547 | +0,063 | −44,4 % | −39,8 % |
+| Japón | 0,189 | 0,176 | −0,014 | −47,6 % | −52,6 % |
+| Asia-Pacífico | 0,430 | 0,435 | +0,005 | −45,3 % | −39,9 % |
+| **Media** | | | **+0,018** (p = 0,27) | −45,8 % | −44,1 % |
+
+**Veredicto: inconclusa.** La mejora media es menos de la mitad que en EE. UU. y cabe en el azar. Solo Europa mejora con claridad; Japón empeora, también en la caída máxima.
+
+**La mejora no es estable en el tiempo.** Esto es solo descriptivo. Fuera de EE. UU. fue de +0,096 entre 1995 y 2008 y de −0,088 entre 2009 y 2021. Mirado después, en EE. UU. casi toda viene también de los años posteriores a 1995: +0,006 hasta junio de 1995, +0,091 entre 1995 y 2008 y +0,101 entre 2009 y 2018.
+
+**Error de costos encontrado al revisar.** La función compartida por las dos pruebas resta los costos de operar del valor de la mezcla, pero no de los rendimientos mensuales con los que se calcula el Sharpe. Las dos se repitieron con una segunda implementación que sí los resta: `python scripts/risk_timing_replication.py --costs` ([detalle](auditorias/momento-riesgo-costos.json)). Ningún veredicto cambia.
+
+| Con los costos incluidos | Diferencia de Sharpe | p | Veredicto |
+|---|---:|---:|---|
+| EE. UU., 1964–2018 | +0,040 (era +0,043) | 0,033 (era 0,022) | Respaldada |
+| Los tres mercados, 1995–2021 | +0,015 (era +0,018) | 0,30 (era 0,27) | Inconclusa |
+
+**Qué corresponde hacer, según lo registrado:** `fondo-v3` sigue en sombra y la página dice que la regla solo tiene respaldo en EE. UU. `fondo-v2` no cambia.

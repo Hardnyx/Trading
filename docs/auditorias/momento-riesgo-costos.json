@@ -1,0 +1,37 @@
+{
+ "schema": "risk-timing-costs-v1",
+ "computed_on_utc": "2026-12-23",
+ "reason": "simulate() took the trading costs from the value of the mix, not from the monthly returns behind the Sharpe ratio",
+ "us_1964_2018": {
+  "gain": 0.0396,
+  "bootstrap_p_one_sided": 0.033,
+  "sharpe": {
+   "static": 0.4295,
+   "timed": 0.4691
+  },
+  "max_drawdown_excess": {
+   "static": -0.4408,
+   "timed": -0.399
+  },
+  "verdict": "supported",
+  "gain_by_period_after_the_fact": {
+   "1964-01..1995-06": 0.0061,
+   "1995-07..2008-12": 0.0907,
+   "2009-01..2018-12": 0.1012
+  }
+ },
+ "abroad_1995_2021": {
+  "gain": 0.0147,
+  "bootstrap_p_one_sided": 0.3021,
+  "gain_by_market": {
+   "europe": 0.0594,
+   "japan": -0.0176,
+   "asia_pacific": 0.0023
+  },
+  "mean_max_drawdown_excess": {
+   "static": -0.4581,
+   "timed": -0.4418
+  },
+  "verdict": "inconclusive"
+ }
+}

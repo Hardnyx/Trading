@@ -57,6 +57,28 @@ class RiskTimingReplicationTests(unittest.TestCase):
         self.assertAlmostEqual(gain, gate["sharpe_difference"], places=4)
         self.assertAlmostEqual(p, gate["bootstrap_p_one_sided"], delta=0.012)
 
+    def test_the_second_implementation_only_differs_in_the_costs(self):
+        gate = json.loads(r.GATE.read_text(encoding="utf-8"))
+        for days, design in ((r.daily_inputs(), gate), (r.market_days(DESIGN, "japan"), DESIGN)):
+            monthly, _ = r.simulate(days, design)
+            period = design["period"]["first_month"], design["period"]["last_month"]
+            for name in ("static", "timed"):
+                free = list(r.net_returns(days, *period, name == "timed", cost=0).values())
+                np.testing.assert_allclose(free, monthly[name], atol=1e-12)
+                paid = list(r.net_returns(days, *period, name == "timed").values())
+                self.assertTrue(all(b <= a for a, b in zip(free, paid)))
+                self.assertGreater(sum(free) - sum(paid), 0)
+
+    def test_published_verdicts_hold_with_the_costs_inside(self):
+        costs = json.loads(r.COSTS.read_text(encoding="utf-8"))
+        result = json.loads(r.OUTPUT.read_text(encoding="utf-8"))
+        gate = json.loads((ROOT / "docs/auditorias/momento-riesgo-1964-2018.json").read_text(encoding="utf-8"))
+        self.assertEqual((costs["us_1964_2018"]["verdict"], costs["abroad_1995_2021"]["verdict"]), (gate["verdict"], result["verdict"]))
+        self.assertEqual(result["design_sha256"], hashlib.sha256(r.DESIGN.read_bytes()).hexdigest())
+        self.assertEqual((gate["verdict"], result["verdict"]), ("supported", "inconclusive"))
+        page = (ROOT / "dist/assets/js/ui/fund-view.mjs").read_text(encoding="utf-8")
+        self.assertIn("respaldada en EE. UU. (1964–2018); en Europa, Japón y Asia-Pacífico (1995–2021) quedó inconclusa", page)
+
     def test_the_verdict_follows_the_registered_rule(self):
         self.assertEqual(r.decide(0.03, 0.04, -0.40, -0.41), "supported")
         self.assertEqual(r.decide(0.03, 0.04, -0.40, -0.43), "inconclusive")

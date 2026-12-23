@@ -1,0 +1,93 @@
+{
+ "schema": "risk-timing-replication-result-v1",
+ "design_sha256": "59cc79a2db67f731993fbe3cb66d710bc5d4fa92880fa9efc89f601af6b0a1d1",
+ "months": 318,
+ "gain": 0.0181,
+ "bootstrap_p_one_sided": 0.2695,
+ "mean_max_drawdown_excess": {
+  "static": -0.4579,
+  "timed": -0.4409
+ },
+ "verdict": "inconclusive",
+ "markets": {
+  "europe": {
+   "sharpe": {
+    "static": 0.4843,
+    "timed": 0.5469
+   },
+   "gain": 0.0627,
+   "annual_excess_return": {
+    "static": 0.0575,
+    "timed": 0.0632
+   },
+   "annual_volatility": {
+    "static": 0.1188,
+    "timed": 0.1155
+   },
+   "max_drawdown_excess": {
+    "static": -0.4444,
+    "timed": -0.3979
+   },
+   "months_at_limits": {
+    "60%": 102,
+    "90%": 93
+   },
+   "mean_abs_monthly_change_of_equity": 0.0496
+  },
+  "japan": {
+   "sharpe": {
+    "static": 0.1893,
+    "timed": 0.1757
+   },
+   "gain": -0.0136,
+   "annual_excess_return": {
+    "static": 0.0224,
+    "timed": 0.0224
+   },
+   "annual_volatility": {
+    "static": 0.1182,
+    "timed": 0.1273
+   },
+   "max_drawdown_excess": {
+    "static": -0.4761,
+    "timed": -0.5259
+   },
+   "months_at_limits": {
+    "60%": 54,
+    "90%": 125
+   },
+   "mean_abs_monthly_change_of_equity": 0.0673
+  },
+  "asia_pacific": {
+   "sharpe": {
+    "static": 0.4297,
+    "timed": 0.4351
+   },
+   "gain": 0.0054,
+   "annual_excess_return": {
+    "static": 0.06,
+    "timed": 0.0614
+   },
+   "annual_volatility": {
+    "static": 0.1397,
+    "timed": 0.1411
+   },
+   "max_drawdown_excess": {
+    "static": -0.4531,
+    "timed": -0.3989
+   },
+   "months_at_limits": {
+    "60%": 76,
+    "90%": 125
+   },
+   "mean_abs_monthly_change_of_equity": 0.0567
+  }
+ },
+ "descriptive": {
+  "gain_by_period": {
+   "1995-07..2008-12": 0.0958,
+   "2009-01..2021-12": -0.0883
+  }
+ },
+ "limits": "The markets are new for the rule, the years are not: these stock markets move partly with the US, so the replication is not fully independent. Indices at local close, not the funds. Each market is timed by its own volatility, while fondo-v3 uses US volatility for all its equity. US bonds and bills in the three mixes. Current data revision."
+}

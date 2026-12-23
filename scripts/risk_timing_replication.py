@@ -2,24 +2,29 @@
 
 The rule, its limits and its costs are the ones of risk_timing_gate.simulate(),
 unchanged. --power uses only the US months already examined by that gate.
+--costs repeats both tests with a second implementation: simulate() takes the
+trading costs from the value of the mix but not from its monthly returns.
 """
 import argparse
 import csv
 import gzip
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import numpy as np
 
 if __package__:
-    from .risk_timing_gate import DESIGN as GATE, ROOT, daily_inputs, max_drawdown, read_series, sharpe, simulate
+    from .risk_timing_gate import DESIGN as GATE, ROOT, bootstrap_p as gate_bootstrap, daily_inputs, max_drawdown, read_series, sharpe, simulate
 else:
-    from risk_timing_gate import DESIGN as GATE, ROOT, daily_inputs, max_drawdown, read_series, sharpe, simulate
+    from risk_timing_gate import DESIGN as GATE, ROOT, bootstrap_p as gate_bootstrap, daily_inputs, max_drawdown, read_series, sharpe, simulate
 
 DESIGN = ROOT / "docs/estudio-momento-riesgo-replica-v1.json"
 OUTPUT = ROOT / "docs/auditorias/momento-riesgo-replica-1995-2021.json"
 POWER = ROOT / "docs/auditorias/momento-riesgo-replica-potencia.json"
+COSTS = ROOT / "docs/auditorias/momento-riesgo-costos.json"
+FIXED = np.array([0.70, 0.25, 0.05])
 
 
 def market_days(design, market):
@@ -116,12 +121,62 @@ def run(design):
             "limits": design["limits"]}
 
 
+def net_returns(days, first, last, timed, cost=0.0007):
+    """Monthly returns over bills with the trading cost of each month end taken from that month's return."""
+    months, growth, sigma, variance = [], [], [], None
+    for day, *returns in days:
+        if not months or months[-1] != day[:7]:
+            months.append(day[:7]); growth.append(np.ones(3)); sigma.append(0.0)
+        growth[-1] = growth[-1] * (1 + np.array(returns))
+        variance = returns[0]**2 if variance is None else 0.94 * variance + 0.06 * returns[0]**2
+        sigma[-1] = math.sqrt(252 * variance)
+    weights, out = FIXED, {}
+    for i, month in enumerate(months):
+        if not first <= month <= last:
+            continue
+        value, target = weights * growth[i], FIXED
+        if timed and i >= 60:
+            share = min(0.90, max(0.60, 0.70 * np.mean(sigma[:i]) / sigma[i]))
+            target = np.array([share, 0.95 - share, 0.05])
+        traded = np.abs(value / value.sum() - target).sum() / 2
+        out[month], weights = value.sum() * (1 - cost * traded) - growth[i][2], target
+    return out
+
+
+def costs(design):
+    """Both registered tests with the trading costs inside the monthly returns."""
+    gate = json.loads(GATE.read_text(encoding="utf-8"))
+    pair = lambda days, period: [np.array(list(net_returns(days, period["first_month"], period["last_month"], t).values()))
+                                 for t in (True, False)]
+    us_days = daily_inputs()
+    timed, static = pair(us_days, gate["period"])
+    gain, p = gate_bootstrap(timed, static, 10000, 20261114)
+    us = {"gain": round(gain, 4), "bootstrap_p_one_sided": round(p, 4), "sharpe": {"static": round(sharpe(static), 4), "timed": round(sharpe(timed), 4)},
+          "max_drawdown_excess": {"static": round(max_drawdown(static), 4), "timed": round(max_drawdown(timed), 4)},
+          "verdict": decide(gain, p, max_drawdown(static), max_drawdown(timed))}
+    months = list(net_returns(us_days, gate["period"]["first_month"], gate["period"]["last_month"], True))
+    us["gain_by_period_after_the_fact"] = {}
+    for a, b in (("1964-01", "1995-06"), ("1995-07", "2008-12"), ("2009-01", "2018-12")):
+        at = [i for i, m in enumerate(months) if a <= m <= b]
+        us["gain_by_period_after_the_fact"][f"{a}..{b}"] = round(sharpe(timed[at]) - sharpe(static[at]), 4)
+    pairs = [pair(market_days(design, m), design["period"]) for m in design["markets"]]
+    timed, static = (np.array([x[k] for x in pairs]) for k in (0, 1))
+    gain, p = bootstrap_p(timed, static, design["test"]["draws"], np.random.default_rng(design["test"]["seed"]))
+    worst = [float(np.mean([max_drawdown(x) for x in m])) for m in (static, timed)]
+    abroad = {"gain": round(gain, 4), "bootstrap_p_one_sided": round(p, 4),
+              "gain_by_market": {m: round(sharpe(t) - sharpe(s), 4) for m, t, s in zip(design["markets"], timed, static)},
+              "mean_max_drawdown_excess": {"static": round(worst[0], 4), "timed": round(worst[1], 4)}, "verdict": decide(gain, p, *worst)}
+    return {"schema": "risk-timing-costs-v1", "computed_on_utc": "2026-12-23", "reason": "simulate() took the trading costs from the value of the mix, not from the monthly returns behind the Sharpe ratio",
+            "us_1964_2018": us, "abroad_1995_2021": abroad}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--power", action="store_true")
+    parser.add_argument("--costs", action="store_true")
     options = parser.parse_args()
     design = json.loads(DESIGN.read_text(encoding="utf-8"))
-    result, path = (power(design), POWER) if options.power else (run(design), OUTPUT)
+    result, path = (power(design), POWER) if options.power else (costs(design), COSTS) if options.costs else (run(design), OUTPUT)
     path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in result.items() if k != "limits"}, indent=1))
 
