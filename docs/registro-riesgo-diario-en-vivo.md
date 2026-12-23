@@ -14,6 +14,8 @@
 
 El archivo se escribe una vez. Autoridades independientes firman su hora minutos después, y solo cuenta si esa firma es anterior a la apertura siguiente. Una sesión perdida se excluye y se informa; nunca se rellena.
 
+**Cuándo se anota el resultado.** Lo que se movió cada fondo se anota diez sesiones después. La fuente de precios tarda en descontar los dividendos: de octubre a diciembre de 2026 llegaron tarde 102 de 221, algunos siete sesiones. Sin esa espera, un dividendo de AGG contaría como una pérdida de más de un día normal.
+
 **Dos afirmaciones y su regla de veredicto:**
 
 - **R1 · El modelo anticipa el riesgo.** Cada día se comparan dos cosas: cuánto se aparta del promedio el riesgo que el modelo esperaba y cuánto se apartó el movimiento real. Si el modelo acierta, el producto de las dos es positivo en promedio; si el riesgo no se puede anticipar, es cero. *Respaldada* si es mayor que cero con la exigencia de cualquiera de las tres lecturas. *No respaldada* si al final no es positivo.
@@ -23,17 +25,19 @@ En los demás casos, *inconclusa*.
 
 | Lectura | Sesiones válidas | Fecha aproximada | Exigencia (p) | R1 respaldada a esa fecha, según 1990–2021 |
 |---|---:|---|---:|---:|
-| Primera | 63 | finales de marzo de 2027 | 0,010 | 54 % |
-| Segunda | 126 | comienzos de julio de 2027 | 0,015 | 75 % |
-| Tercera | 252 | enero de 2028 | 0,025 | 97 % |
+| Primera | 63 | mediados de abril de 2027 | 0,010 | 54 % |
+| Segunda | 126 | finales de julio de 2027 | 0,015 | 75 % |
+| Tercera | 252 | comienzos de febrero de 2028 | 0,025 | 97 % |
 
-Las fechas suponen que se pierde un 7 % de las sesiones, como desde octubre (3 de 41).
+Las fechas incluyen la espera de diez sesiones y suponen que se pierde un 7 % de los días, como desde octubre (3 de 41).
 
 **Entre lecturas solo se publica el número de sesiones.** El programa se niega a calcular el resultado antes: `python scripts/fund_daily_risk_verdict.py --status` cuenta y `--look 63` evalúa.
 
 **Falsos aciertos.** En series simuladas con riesgo constante y días extremos, la regla completa habría dado R1 por respaldada el 2,4 % de las veces. Tiene un punto débil: el riesgo viene por rachas largas, y una racha puede coincidir por azar con un pronóstico que no la ve. Con pronósticos de otra época puestos a propósito, la regla se habría equivocado el 28 % de las veces. Por eso R1 respaldada significará «mejor que suponer siempre el riesgo promedio», no «el mejor modelo de riesgo». En cada lectura se publicará además, como descripción, si dentro del periodo los días con más riesgo esperado fueron los que más se movieron. El cálculo está en `scripts/fund_daily_risk_power.py` ([resultado](auditorias/riesgo-diario-en-vivo-potencia.json)).
 
 Si el límite diario se supera de verdad un 5,3 % de los días, como en la historia, R2 quedaría respaldada unas tres de cada cuatro veces.
+
+**Cambios antes de empezar.** La primera versión de este registro ([`ef66b11`](https://github.com/Hardnyx/Trading/commit/ef66b117), 19:40 UTC) anotaba el resultado al día siguiente y daba fechas dos semanas anteriores. La espera se añadió el mismo 23-dic, antes del cierre de la primera sesión, al medir el retraso de los dividendos. Las afirmaciones, la medida y las exigencias son las mismas.
 
 **Cómo se eligió la medida.** Con historia ya examinada (EE. UU., mercados desarrollados y Treasury), por su capacidad de dar una respuesta pronto. Se compararon cuatro medidas, tres promedios (500, 1.000 y 1.250 sesiones) y tres formas de agrupar la cartera. Ninguna sesión de la prueba existía todavía.
 

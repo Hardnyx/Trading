@@ -7,7 +7,9 @@
  "sample": {
   "first_cut": "2026-12-23",
   "record": "data/fund/daily-risk/<cut>.json, written once per close by the daily review of the fund",
-  "valid_session": "forecast sealed after the close and before the next weekday 09:30 New York, stamped by at least two independent authorities before the next exchange open, and with the price of the next exchange session",
+  "valid_session": "forecast sealed after the close and before the next weekday 09:30 New York, stamped by at least two independent authorities before the next exchange open, and with the return of the next exchange session",
+  "settle_sessions": 10,
+  "outcome": "return of the next exchange session on adjusted closes, written once by the daily review when ten later sessions exist: from October to December 2026 the source discounted 102 of 221 distributions late, up to 7 sessions after they went ex",
   "missing": "a session that does not meet it is left out and listed; nothing is imputed",
   "looks": [{"sessions": 63, "alpha": 0.01}, {"sessions": 126, "alpha": 0.015}, {"sessions": 252, "alpha": 0.025}],
   "order": "each look uses the first valid sessions in date order and waits until no earlier one is pending",

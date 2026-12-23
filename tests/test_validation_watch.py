@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts.validation_watch import series_diagnostic, holm, review_decision, build_diagnostics, update_watch
+from scripts.validation_watch import ROOT, SETTLE, series_diagnostic, holm, review_decision, build_diagnostics, update_watch
 
 
 def entry(i, hit=False, horizon=1, status="scored"):
@@ -63,8 +63,8 @@ class ValidationWatch(unittest.TestCase):
         self.assertAlmostEqual(d["qlike_gain"], .1)
         self.assertIsNotNone(d["crps_gain_block95"])
 
-    def fixture(self):
-        dates = [(date(2026, 1, 1)+timedelta(days=i)).isoformat() for i in range(6)]
+    def fixture(self, days=6):
+        dates = [(date(2026, 1, 1)+timedelta(days=i)).isoformat() for i in range(days)]
         snapshot = {"price_as_of": dates[-1], "generated_at": dates[-1]+"T23:00:00Z",
                     "assets": [{"symbol": "SPY", "history": [{"date": d, "adj_close": 100} for d in dates]}]}
         forecast = {"input_price_as_of": dates[0], "issue_ny_date": dates[0], "issued_at": dates[0]+"T23:00:00Z",
@@ -78,12 +78,17 @@ class ValidationWatch(unittest.TestCase):
         return snapshot, forecast, score
 
     def test_mature_missing_or_incompatible_score_is_not_reported_as_pending(self):
-        snapshot, forecast, score = self.fixture()
+        snapshot, forecast, score = self.fixture(4+SETTLE-1)
+        self.assertEqual(build_diagnostics(snapshot, [forecast], {}, "1.0.0")["issues"], [])  # still waiting for late distributions
+        snapshot, forecast, score = self.fixture(4+SETTLE)
         d = build_diagnostics(snapshot, [forecast], {}, "1.0.0")
         self.assertEqual(d["issues"][0]["code"], "missing-or-incompatible-mature-score")
         key = (forecast["input_price_as_of"], 1)
         score["issued_at"] = "wrong"
         self.assertTrue(build_diagnostics(snapshot, [forecast], {key: score}, "1.0.0")["issues"])
+
+    def test_the_watch_waits_as_long_as_the_ledger(self):
+        self.assertIn(f"export const SETTLE={SETTLE};", (ROOT/"scripts/simulator_validation.mjs").read_text(encoding="utf-8"))
 
     def test_old_kernels_unverified_publications_and_late_publications_do_not_count(self):
         snapshot, forecast, score = self.fixture()

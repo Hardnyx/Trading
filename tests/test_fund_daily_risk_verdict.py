@@ -28,7 +28,7 @@ class FundDailyRiskTests(unittest.TestCase):
         return out, {r["cut"]: next_open(r["cut"]) - timedelta(hours=9) for r in out}
 
     def test_only_sealed_stamped_and_settled_sessions_count(self):
-        records, times = self.chain(20)
+        records, times = self.chain(WAIT + 10)
         records[2]["forecast"] = None
         times[self.cuts[4]] = next_open(self.cuts[4])
         del times[self.cuts[6]]
@@ -36,13 +36,13 @@ class FundDailyRiskTests(unittest.TestCase):
         records[20]["outcomes"][0]["session"] = session_after(self.cuts[20], 1)  # a gap: the bar is not the next session
         valid, pending, excluded = classify(records, times, self.design)
         self.assertEqual(sorted(excluded), [self.cuts[k] for k in (2, 4, 6, 8)])
-        self.assertEqual(pending, [self.cuts[19], self.cuts[20]])
-        self.assertEqual(len(valid) + len(pending) + len(excluded), 21)
+        self.assertEqual(pending, [self.cuts[19], self.cuts[WAIT + 10]])
+        self.assertEqual(len(valid) + len(pending) + len(excluded), WAIT + 11)
         records[9]["outcomes"] = [{"cut": self.cuts[8], "session": self.cuts[9], "returns": dict.fromkeys(self.weights, 0)}]
         self.assertIn(self.cuts[8], [v["cut"] for v in classify(records, times, self.design)[0]])
         early = [self.record("2026-12-22"), *records]
         self.assertEqual(len(classify(early, times, self.design)[0]), len(valid) + 1)
-        self.assertGreater(WAIT, 1)
+        self.assertGreater(WAIT, self.design["sample"]["settle_sessions"] + 10)
 
     def test_a_changed_model_ends_the_test(self):
         records, times = self.chain(3)

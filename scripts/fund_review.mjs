@@ -17,6 +17,7 @@ import { economicClass } from "../dist/assets/js/economic-exposure.mjs?v=0.35.0"
 import { generatePaths, PRICE_KERNEL_VERSION } from "../dist/assets/js/path-model.mjs?v=0.35.0";
 import { withinPostCloseWindow } from "./capture_full_engine_origin.mjs";
 import { REPLAY_PROTOCOL, replayInputs } from "./price_risk_replay.mjs";
+import { SETTLE } from "./simulator_validation.mjs";
 import { FUND_POLICY, emptyFundState, fundRequest, overlap, rebalanceOrders } from "../dist/assets/js/fund-policy.mjs";
 import { FUND_V2, FUND_V3, mixWeights, reviewStrategic, timedEquityShare, volatilityForCut } from "../dist/assets/js/strategic-fund.mjs";
 
@@ -259,16 +260,17 @@ export function nextSessionRisk(market, target, settings = DAILY_RISK) {
   return { parts, limit: round(-returns[Math.floor(returns.length * settings.tail)], 8) };
 }
 
-/** Returns of the first bar after each sealed cut. The date of that bar is
- * kept because a missing close could make it a later session: the scorer
- * accepts only the next exchange session, whenever its price appears. */
-export function outcomesAfter(records, market, recent = 10) {
+/** Returns of the first bar after each sealed cut, noted once ten later
+ * sessions exist: the source discounts some distributions days after they go
+ * ex. The date of that bar is kept because a missing close could make it a
+ * later session: the scorer accepts only the next exchange session. */
+export function outcomesAfter(records, market, settle = SETTLE, recent = 30) {
   const known = new Set(records.flatMap(r => r.outcomes.map(o => o.cut + "|" + o.session)));
   return records.filter(r => r.forecast).slice(-recent).flatMap(({ cut, forecast }) => {
     const bars = forecast.parts.map(p => {
       const history = market.assets.find(a => a.symbol === p.symbol)?.history.filter(r => r.date <= market.price_as_of) || [],
         i = history.findIndex(r => r.date === cut);
-      return { symbol: p.symbol, before: history[i], after: i < 0 ? undefined : history[i + 1] };
+      return { symbol: p.symbol, before: history[i], after: i < 0 || history.length < i + 2 + settle ? undefined : history[i + 1] };
     }), session = bars[0].after?.date;
     if (!session || known.has(cut + "|" + session) || !bars.every(b => b.after?.date === session && b.before.adj_close > 0 && b.after.adj_close > 0)) return [];
     return [{ cut, session, returns: Object.fromEntries(bars.map(b => [b.symbol, round(b.after.adj_close / b.before.adj_close - 1, 8)])) }];
@@ -330,8 +332,47 @@ export function emptyStrategicState(policy = FUND_V2) {
     cash: policy.initialCapital, positions: [], peak: null };
 }
 
+/**
+ * State of a strategic fund at its last review and its value at each one,
+ * replayed from the recorded trades on the adjusted closes of `market`.
+ * The source discounts some distributions days after they go ex; carried from
+ * one cut to the next, the fund lost them for good (0.7 % by 21-dic-2026).
+ */
+export function replayFund(reviews, market, policy = FUND_V2) {
+  const bar = (symbol, date) => {
+    const row = market.assets.find(a => a.symbol === symbol)?.history.find(r => r.date === date);
+    if (!(row?.close > 0 && row.adj_close > 0)) throw Error(`Falta el cierre de ${symbol} del ${date}`);
+    return row;
+  };
+  let cash = policy.initialCapital, lots = [], peak = null;
+  const values = {}, worth = (lot, date) => lot.amount * bar(lot.symbol, date).adj_close / bar(lot.symbol, lot.since).adj_close;
+  for (const { date, status, target } of reviews) {
+    const value = values[date] = cash + lots.reduce((sum, lot) => sum + worth(lot, date), 0);
+    peak = Math.max(peak ?? 0, value);
+    if (status !== "rebalance") continue;
+    lots = target.filter(t => t.symbol !== "CASH" && t.weight > 0).map(t => ({ symbol: t.symbol, since: date, amount: t.weight * value }));
+    cash = value - lots.reduce((sum, lot) => sum + lot.amount, 0);
+  }
+  const last = reviews.at(-1).date;
+  return { values, state: { ...emptyStrategicState(policy), inception: reviews[0].date, as_of: last, cash, peak,
+    positions: lots.map(lot => ({ symbol: lot.symbol, quantity: worth(lot, last) / bar(lot.symbol, last).close })) } };
+}
+
+/** Stored state of a fund with every distribution known today. */
+function currentState(dir, market, policy) {
+  const path = dir + "/state.json", stored = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : emptyStrategicState(policy);
+  if (!stored.as_of) return stored;
+  try {
+    const { state } = replayFund(readReviews(dir), market, policy);
+    if (state.as_of === stored.as_of) return state;
+    throw Error(`las revisiones acaban el ${state.as_of}`);
+  } catch (error) { console.error(`${policy.id} sin recalcular: ${error.message}`); return stored; }
+}
+
 /** Public summary of fondo-v2 for the web page, with fondo-v1 archived. */
 export function publicStrategicFund(state, reviews, snapshot, archived = null, policy = FUND_V2) {
+  let values = {};
+  try { values = replayFund(reviews, snapshot, policy).values; } catch { /* the recorded values stay */ }
   const asset = s => snapshot.assets.find(a => a.symbol === s);
   const value = holdingsValue(state, snapshot),
     target = reviews.at(-1)?.target ?? mixWeights(policy.mix, policy);
@@ -361,7 +402,7 @@ export function publicStrategicFund(state, reviews, snapshot, archived = null, p
       drift: last.drift, orders: last.orders },
     benchmarks: state.inception ? benchmarkReturns(snapshot, state.inception, state.as_of) : null,
     rebalances: reviews.filter(r => r.status === "rebalance").map(r => r.date),
-    history: reviews.map(r => ({ date: r.date, status: r.status, value: r.value })),
+    history: reviews.map(r => ({ date: r.date, status: r.status, value: values[r.date] ? round(values[r.date], 2) : r.value })),
     evidence: {
       moves_money: ["mandate weights", "broad market diversification", "drift rebalancing"],
       supported_not_yet_used: ["bond carry anchor (docs/registro-anclas-valoracion.md)"],
@@ -372,7 +413,7 @@ export function publicStrategicFund(state, reviews, snapshot, archived = null, p
 }
 
 function writePublic(snapshot) {
-  const state = JSON.parse(readFileSync(V2_DIR + "/state.json", "utf8"));
+  const state = currentState(V2_DIR, snapshot, FUND_V2);
   const v1 = existsSync(V1_DIR + "/state.json") ? JSON.parse(readFileSync(V1_DIR + "/state.json", "utf8")) : null;
   const archived = v1 && [{ policy: v1.policy, from: v1.inception, until: "2026-11-14",
     reason: "Reemplazado: sus apuestas regionales se basaban en un ancla de acciones no respaldada.",
@@ -384,14 +425,14 @@ function writePublic(snapshot) {
     fund.review_flag = (fund.review_flag ? fund.review_flag + " " : "") +
       `El riesgo simulado (CVaR 95 % ${(fund.risk.cvar95 * 100).toFixed(1)} %) supera el presupuesto de ${(fund.risk.budget * 100).toFixed(0)} %: revisar el mandato; no genera operaciones.`;
   if (existsSync(V3_DIR + "/state.json")) {
-    const shadow = publicStrategicFund(JSON.parse(readFileSync(V3_DIR + "/state.json", "utf8")), readReviews(V3_DIR), snapshot, null, FUND_V3);
+    const shadow = publicStrategicFund(currentState(V3_DIR, snapshot, FUND_V3), readReviews(V3_DIR), snapshot, null, FUND_V3);
     const { archived: _a, evidence: _e, prices: _p, names: _n, ...rest } = shadow;
     fund.shadow = { ...rest, role: "shadow", registration: "docs/fondo-v3-registro.json",
       promotion_rule: "only by a new registration after at least 12 monthly targets" };
   }
-  // Progress of the live risk test: sessions with a result, never the result.
+  // Progress of the live risk test: sealed forecasts, never a result.
   fund.live_test = { registration: "docs/registro-riesgo-diario-en-vivo.md", looks: [63, 126, 252],
-    sessions: new Set(readDaily().flatMap(r => r.outcomes.map(o => o.cut))).size };
+    sealed: readDaily().filter(r => r.forecast).length };
   writeFileSync("dist/data/fund.json", JSON.stringify(fund, null, 1) + "\n");
 }
 
@@ -423,8 +464,7 @@ export function reviewV2(market, previous, policy = FUND_V2, mix = null) {
 }
 
 function reviewShadow(market, marketBytes) {
-  const statePath = V3_DIR + "/state.json";
-  const previous = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : { ...emptyStrategicState(FUND_V3) };
+  const statePath = V3_DIR + "/state.json", previous = currentState(V3_DIR, market, FUND_V3);
   if (previous.as_of && previous.as_of >= market.price_as_of) return;
   const { mix, volatility } = v3Mix(marketReturns(market), market.price_as_of);
   const { state, record } = reviewV2(market, previous, FUND_V3, mix);
@@ -445,8 +485,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     try { sealDailyRisk(market, marketBytes); }
     catch (error) { console.error("Riesgo diario sin sellar: " + error.message); }
   }
-  const statePath = V2_DIR + "/state.json";
-  const previous = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : emptyStrategicState();
+  const statePath = V2_DIR + "/state.json", previous = currentState(V2_DIR, market, FUND_V2);
   if (process.argv.includes("--publish-only") || (previous.as_of && previous.as_of >= market.price_as_of)) {
     if (previous.as_of === market.price_as_of) writePublic(market);
     console.log(JSON.stringify({ skipped: true, reason: "cut already reviewed", as_of: previous.as_of }));

@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DESIGN = ROOT / "docs/estudio-riesgo-diario-en-vivo-v1.json"
 RECORDS = "data/fund/daily-risk"
 OUTPUT = ROOT / "docs/auditorias/riesgo-diario-en-vivo.json"
-WAIT = 10  # later records in which the review still looks for the price of the next session
+WAIT = 30  # later records in which the review still notes the return of the next session
 
 
 def read_records(root=ROOT):

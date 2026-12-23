@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {FUND_V2,mixWeights,maxDrift,ordersFor,reviewStrategic,sessionsBetween} from '../dist/assets/js/strategic-fund.mjs';
 import {validFund,personalMix} from '../dist/assets/js/ui/fund-view.mjs';
-import {publicStrategicFund,emptyStrategicState,reviewV2} from '../scripts/fund_review.mjs';
+import {publicStrategicFund,emptyStrategicState,reviewV2,holdingsValue} from '../scripts/fund_review.mjs';
 
 const prices={VTI:400,VXUS:80,AGG:100};
 const near=(a,b,e=1e-9)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);
@@ -77,6 +77,35 @@ test('a review publishes a valid page summary and replays identically',()=>{
   const again=reviewV2(later,a.state);
   assert.equal(again.record.status,'hold');
   assert.match(again.record.reason,/^Mantener/);
+});
+
+test('a distribution the source discounts late still reaches the fund, before and after a rebalance',async()=>{
+  const {replayFund}=await import('../scripts/fund_review.mjs');
+  const dates=['2026-11-13','2026-11-16','2026-11-17','2026-11-18','2026-11-19'],flat=[100,100,100,100,100],
+    shares={VTI:[100,100,150,150,150],VXUS:[100,98,98,98,98],AGG:flat,SPY:flat,BIL:flat};
+  // VXUS pays 2 on the second day; the source lists it only from the market of `known` on
+  const market=(day,known)=>({price_as_of:dates[day],generated_at:dates[day]+'T22:00:00Z',assets:Object.entries(shares).map(([symbol,closes])=>({
+    symbol,type:'etf',name:symbol,price:closes[day],history:closes.slice(0,day+1).map((close,i)=>({date:dates[i],close,
+      adj_close:symbol==='VXUS'&&i<1&&day>=known?close*.98:close}))}))});
+  const run=(known,replay)=>{
+    let state=emptyStrategicState();const reviews=[],nav=[];
+    for(let day=0;day<5;day++){
+      const m=market(day,known),from=replay&&reviews.length?replayFund(reviews,m).state:state,step=reviewV2(m,from);
+      state=step.state;reviews.push(step.record);nav.push(holdingsValue(state,m));
+    }
+    return {reviews,nav,state};
+  };
+  const onTime=run(1,true),late=run(3,true),carried=run(3,false);
+  assert.deepEqual(onTime.reviews.map(x=>x.status),['rebalance','hold','rebalance','hold','hold']);
+  near(onTime.nav.at(-1),121000,1e-6);
+  near(late.nav[2],121000-560,1e-6);          // not listed yet
+  near(late.nav.at(-1),121000,1e-6);          // recovered, although the fund was rebalanced in between
+  near(carried.nav.at(-1),121000-560,1e-6);   // what the fund did until 23-dic-2026
+  const known=run(1,false);                   // with nothing late, replaying changes nothing
+  for(const p of known.state.positions)near(p.quantity,onTime.state.positions.find(q=>q.symbol===p.symbol).quantity,1e-9);
+  const page=publicStrategicFund(late.state,late.reviews,market(4,3));
+  near(page.history[1].value,100000,.01);near(page.history.at(-1).value,page.value,.01);
+  assert.throws(()=>replayFund(late.reviews,{...market(4,3),assets:[]}),/Falta el cierre/);
 });
 
 test('fondo-v3 uses only volatility known at the previous month end',async()=>{

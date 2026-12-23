@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DAILY_RISK, nextSessionRisk, outcomesAfter } from "../scripts/fund_review.mjs";
+import { SETTLE } from "../scripts/simulator_validation.mjs";
 import { FUND_V2, mixWeights } from "../dist/assets/js/strategic-fund.mjs";
 import { liveTest } from "../dist/assets/js/ui/fund-view.mjs";
 import { PRICE_KERNEL_VERSION } from "../dist/assets/js/path-model.mjs?v=0.35.0";
@@ -44,29 +45,31 @@ test("nothing after the cut reaches the forecast", () => {
   assert.throws(() => nextSessionRisk(market(900), target, settings), /Falta historia diaria/);
 });
 
-test("each outcome is the first later bar, recorded once with its date", () => {
-  const m = market(), cut = m.price_as_of, next = m.dates[1100], after = m.dates[1101], forecast = nextSessionRisk(m, target, settings),
+test("each outcome is the first later bar, noted once with its date when the adjusted closes are complete", () => {
+  assert.equal(design.sample.settle_sessions, SETTLE);
+  const m = market(1100, 14), cut = m.price_as_of, next = m.dates[1100], after = m.dates[1100 + SETTLE], forecast = nextSessionRisk(m, target, settings),
     sealed = [{ cut, forecast, outcomes: [] }];
-  assert.deepEqual(outcomesAfter(sealed, m), []);
-  const [o] = outcomesAfter(sealed, { ...m, price_as_of: next });
+  assert.deepEqual(outcomesAfter(sealed, { ...m, price_as_of: m.dates[1099 + SETTLE] }), []);
+  // a distribution of the next session that the source discounts nine sessions later is part of the return
+  const paid = { ...m, price_as_of: after, assets: m.assets.map(a => ({ ...a, history: a.history.map((r, i) => i < 1100 ? { ...r, adj_close: r.adj_close * 0.99 } : r) })) };
+  near(outcomesAfter(sealed, paid)[0].returns.AGG, (1 + outcomesAfter(sealed, { ...m, price_as_of: after })[0].returns.AGG) / 0.99 - 1, 1e-7);
+  const [o] = outcomesAfter(sealed, { ...m, price_as_of: after });
   assert.deepEqual([o.cut, o.session, Object.keys(o.returns)], [cut, next, ["VTI", "VXUS", "AGG"]]);
   const bars = m.assets[0].history;
   near(o.returns.VTI, bars[1100].adj_close / bars[1099].adj_close - 1, 1e-8);
   const later = [...sealed, { cut: next, forecast: null, outcomes: [o] }];
-  assert.deepEqual(outcomesAfter(later, { ...m, price_as_of: after }), []);
+  assert.deepEqual(outcomesAfter(later, { ...m, price_as_of: m.dates[1101 + SETTLE] }), []);
   // a close the source has not published yet gives a later date, and the right one is still added when it appears
-  const gap = { ...m, price_as_of: after, assets: m.assets.map(a => ({ ...a, history: a.history.filter(r => r.date !== next) })) },
+  const last = m.dates[1101 + SETTLE], gap = { ...m, price_as_of: last, assets: m.assets.map(a => ({ ...a, history: a.history.filter(r => r.date !== next) })) },
     [wrong] = outcomesAfter(sealed, gap);
-  assert.equal(wrong.session, after);
-  assert.equal(outcomesAfter([...sealed, { cut: after, forecast: null, outcomes: [wrong] }], { ...m, price_as_of: after })[0].session, next);
-  const partial = { ...m, price_as_of: after, assets: m.assets.map((a, k) => k ? a : { ...a, history: a.history.filter(r => r.date !== next) }) };
+  assert.equal(wrong.session, m.dates[1101]);
+  assert.equal(outcomesAfter([...sealed, { cut: last, forecast: null, outcomes: [wrong] }], { ...m, price_as_of: last })[0].session, next);
+  const partial = { ...m, price_as_of: last, assets: m.assets.map((a, k) => k ? a : { ...a, history: a.history.filter(r => r.date !== next) }) };
   assert.deepEqual(outcomesAfter(sealed, partial), []);
 });
 
-test("the page counts sessions towards the next look and never shows a result", () => {
+test("the page counts sealed forecasts and never shows a result", () => {
   const looks = design.sample.looks.map(l => l.sessions);
-  assert.match(liveTest({ looks, sessions: 5 }), /lleva 5 de las 63 sesiones/);
-  assert.match(liveTest({ looks, sessions: 63 }), /lleva 63 de las 126 sesiones/);
-  assert.equal(liveTest({ looks, sessions: 252 }), "");
+  assert.match(liveTest({ looks, sealed: 5 }), /Pronósticos sellados: 5\. El resultado se lee con 63, 126 y 252 días válidos\.$/);
   assert.equal(liveTest(undefined), "");
 });

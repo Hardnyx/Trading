@@ -15,6 +15,10 @@ import { ewmaCovariance } from '../dist/assets/js/risk-math.mjs?v=0.35.0';
 
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const HORIZONS=[1,5,21], LEAD=2, GRID=100;
+/** Later sessions an outcome waits for. From October to December 2026 Yahoo discounted 102 of 221
+ * distributions after the first market that held their ex-date, up to 7 sessions later, and a score is
+ * written once: without the wait a distribution counts as a loss for good. */
+export const SETTLE=10;
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const nyDate=stamp=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(stamp));
 const average=values=>values.length?values.reduce((a,b)=>a+b,0)/values.length:null;
@@ -131,6 +135,7 @@ export function scoreKernelForecast(origin,snapshot,horizon) {
     price_kernel_version:origin.price_kernel_version,
     reason:'Realized return would start on or before publication date',horizon_sessions:horizon,
     input_price_as_of:origin.input_price_as_of,issued_at:origin.issued_at,origin_date:start.date};
+  if(future.length<origin.lead_sessions+horizon+SETTLE)return null;
   const rows=origin.records.filter(r=>r.horizon_sessions===horizon).map(row=>{
     let y=0;
     for(const position of row.weights||[{symbol:row.symbol,weight:1}]){

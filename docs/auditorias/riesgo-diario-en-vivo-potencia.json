@@ -1,6 +1,6 @@
 {
  "schema": "fund-daily-risk-live-power-v1",
- "design_sha256": "5ce15244f44315e7a1e958a4b2f065595a8c26b399f0383bd65dc784ce3a197e",
+ "design_sha256": "765bf2cbca5f32fc500f7ee4b7b7f0e25b24e25449ef858551250f05c72ba4ff",
  "returns_sha256": "e7db3cbb72474ac6df8d202abe3bcd03a1e576d6d12add8b70d77ded7e71bfdb",
  "supported_by_look": {
   "history_1990_2021": {

@@ -64,8 +64,8 @@ export function mixResult(fund, mix) {
 
 /** Progress of the registered live test; its result is only read at each look. */
 export function liveTest(test) {
-  const next = test?.looks?.find(n => n > test.sessions);
-  return next ? ` Desde el 23 de diciembre de 2026 se prueba en vivo si el modelo anticipa el riesgo del día siguiente: lleva ${fmt(test.sessions, 0)} de las ${next} sesiones de su próxima lectura.` : '';
+  return test?.looks ? ' Desde el 23 de diciembre de 2026 se prueba en vivo si el modelo anticipa el riesgo del día siguiente. ' +
+    `Pronósticos sellados: ${fmt(test.sealed, 0)}. El resultado se lee con ${test.looks.slice(0, -1).join(', ')} y ${test.looks.at(-1)} días válidos.` : '';
 }
 
 export function fundPanel(fund, market, saved = null) {
@@ -117,6 +117,7 @@ export function fundPanel(fund, market, saved = null) {
     evidence: 'Mueven dinero solo el mandato, la diversificación de mercado y el rebalanceo. Las apuestas del motor (valoración, duración, momento de riesgo, acciones individuales) están apagadas hasta que una prueba registrada las respalde.' + liveTest(fund.live_test),
     rows, orders, shadow, mixer, chart: fundChart(fund),
     footnote: (fund.archived?.length ? `Archivado: ${fund.archived.map(a => `${a.policy} (${a.reason})`).join(' ')} ` : '') +
+      'Corrección del 23 de diciembre de 2026: el valor omitía los dividendos que la fuente de precios publica tarde, un 0,7 % del fondo. ' +
       'Simulación de investigación; un rendimiento pasado o esperado no garantiza resultados.',
   });
 }

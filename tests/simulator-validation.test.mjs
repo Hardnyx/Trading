@@ -4,7 +4,7 @@ import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {resolve} from 'node:path';
 import {buildKernelForecast,scoreKernelForecast,scoreDistribution,distributionSummary,
-  summarizeKernelValidation,updateKernelLedger} from '../scripts/simulator_validation.mjs';
+  summarizeKernelValidation,updateKernelLedger,SETTLE} from '../scripts/simulator_validation.mjs';
 import {PRICE_KERNEL_VERSION} from '../dist/assets/js/path-model.mjs?v=0.35.0';
 
 const constant=value=>distributionSummary(Array(100).fill(value));
@@ -13,13 +13,17 @@ function origin(issue='2026-10-23'){
     lead_sessions:2,price_kernel_version:PRICE_KERNEL_VERSION,
     records:[{symbol:'AAA',horizon_sessions:1,kernel:constant(.1),ewma_zero_mean:constant(0)}]};
 }
-function realized(cut='2026-10-28'){
+/** Four closes and `later` sessions after them. */
+function realized(later=SETTLE){
   const history=[{date:'2026-10-23',adj_close:50},{date:'2026-10-26',adj_close:52},
-    {date:'2026-10-27',adj_close:55},{date:'2026-10-28',adj_close:60.5}];
-  return {price_as_of:cut,assets:['AAA','SPY'].map(symbol=>({symbol,history}))};
+    {date:'2026-10-27',adj_close:55},{date:'2026-10-28',adj_close:60.5},
+    ...Array.from({length:later},(_,k)=>({date:'2026-11-'+String(k+2).padStart(2,'0'),adj_close:70}))];
+  return {price_as_of:history.at(-1).date,assets:['AAA','SPY'].map(symbol=>({symbol,history}))};
 }
 test('the score waits for the exact future origin and maturity, using only observed sessions',()=>{
-  assert.equal(scoreKernelForecast(origin(),realized('2026-10-27'),1),null);
+  assert.equal(scoreKernelForecast(origin(),{...realized(),price_as_of:'2026-10-27'},1),null);
+  // the adjusted closes may still miss a distribution, and a score is written once
+  assert.equal(scoreKernelForecast(origin(),realized(SETTLE-1),1),null);
   const score=scoreKernelForecast(origin(),realized(),1);
   assert.equal(score.origin_date,'2026-10-27');assert.equal(score.maturity_date,'2026-10-28');
   assert.ok(Math.abs(score.rows[0].kernel.realized-.1)<1e-12);
@@ -28,7 +32,7 @@ test('the score waits for the exact future origin and maturity, using only obser
   assert.equal(scoreKernelForecast(origin('2026-10-27'),realized(),1).status,'nonprospective');
 });
 test('missing original outcome is visible and cannot silently shift to another date',()=>{
-  const snapshot=realized();snapshot.assets[0]={...snapshot.assets[0],history:snapshot.assets[0].history.slice(0,-1)};
+  const snapshot=realized();snapshot.assets[0]={...snapshot.assets[0],history:snapshot.assets[0].history.filter(r=>r.date!=='2026-10-28')};
   const score=scoreKernelForecast(origin(),snapshot,1);
   assert.equal(score.rows[0].status,'missing-original-outcome');assert.equal(score.maturity_date,'2026-10-28');
 });

@@ -22,6 +22,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = "monthly-validation-review-v1"
 HORIZONS = (1, 5, 21)
+SETTLE = 10  # sessions simulator_validation.mjs waits for late distributions before it writes a score
 
 
 def digest(raw):
@@ -171,6 +172,8 @@ def build_diagnostics(snapshot, forecasts, scores, current_kernel):
                 start, end = future[forecast["lead_sessions"]-1], future[forecast["lead_sessions"]+horizon-1]
             if start <= max(forecast["issue_ny_date"], ny_day(pub["committed_at"])):
                 issues.append({"area": "kernel", "code": "nonprospective-origin", "origin": cut, "horizon": horizon})
+                continue
+            if not score and len(future) < forecast["lead_sessions"]+horizon+SETTLE:
                 continue
             if not score or score.get("status") != "scored" or score.get("price_kernel_version") != current_kernel or score.get("issued_at") != forecast["issued_at"] or score.get("origin_date") != start or score.get("maturity_date") != end or end <= start:
                 issues.append({"area": "kernel", "code": "missing-or-incompatible-mature-score", "origin": cut, "horizon": horizon})
