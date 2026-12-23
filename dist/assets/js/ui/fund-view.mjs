@@ -106,7 +106,8 @@ export function fundPanel(fund, market, saved = null) {
     source: `Pesos registrados: ${fund.target.map(t => `${t.symbol === 'CASH' ? 'efectivo' : t.symbol} ${pct(t.weight, 0)}`).join(' · ')} · precios ${dateLabel(fund.as_of)}`,
     metrics, reviewDate: review ? dateLabel(review.date) : '—', decision: review?.reason || 'Sin revisiones todavía.',
     rule: `Solo opera si algún componente se aparta más de ${fmt(fund.threshold * 100, 0)} pp de su objetivo; entonces vuelve a los pesos registrados. ${fund.rebalances.length} operación(es) desde el inicio. ` +
-      (fund.risk?.cvar95 != null ? `Control de riesgo del motor: pérdida media en el peor 5 % de los años simulados (CVaR 95 %) ${pct(fund.risk.cvar95, 1)}, presupuesto ${pct(fund.risk.budget, 0)}; volatilidad simulada ${pct(fund.risk.volatility, 1)}. Solo avisa, no opera.` : (fund.risk?.error || '')),
+      (fund.risk?.cvar95 != null ? `Control de riesgo del motor: pérdida media en el peor 5 % de los años simulados (CVaR 95 %) ${pct(fund.risk.cvar95, 1)}, presupuesto ${pct(fund.risk.budget, 0)}; volatilidad simulada ${pct(fund.risk.volatility, 1)}. Solo avisa, no opera. ` +
+        'En la historia de EE. UU. de 1928 a 2018 esta cifra anual se cumplió: 4 de 91 años fueron peores que el límite del 5 %. A un mes el mismo modelo se quedó corto: pasó en el 10 % de los meses y no en el 5 %, sobre todo antes de 1987.' : (fund.risk?.error || '')),
     evidence: 'Mueven dinero solo el mandato, la diversificación de mercado y el rebalanceo. Las apuestas del motor (valoración, duración, momento de riesgo, acciones individuales) están apagadas hasta que una prueba registrada las respalde.',
     rows, orders, shadow, mixer, chart: fundChart(fund),
     footnote: (fund.archived?.length ? `Archivado: ${fund.archived.map(a => `${a.policy} (${a.reason})`).join(' ')} ` : '') +

@@ -44,3 +44,26 @@ En los demás casos, *inconclusa*.
 **Sensibilidad.** En la cartera de mercado, la prueba mensual rechaza desde 53 meses peores que lo anunciado (6,9 %). Si la tasa real fuera del 7 %, lo detectaría algo más de la mitad de las veces; si fuera del 8 %, casi nueve de cada diez. La anual se respalda con 4 años o menos de 91 y se rechaza desde 10, así que entre medias queda inconclusa.
 
 **Límites.** El fondo también tiene acciones de otros países y un fondo agregado de bonos, sin historia diaria tan larga. La serie es la revisión actual. La cifra anual tiene pocos años independientes. La prueba trata del riesgo, no del rendimiento esperado, la selección ni el valor neto, y la historia no garantiza el futuro. No se permite cambiar el diseño después de ver el resultado.
+
+## Resultado (23-dic-2026 UTC)
+
+Registro publicado en [`5e0ceb7`](https://github.com/Hardnyx/Trading/commit/5e0ceb71ebbe55df422090821469e6a26518daca) antes de ejecutar. Se corrió una vez: `node scripts/fund_risk_holdout.mjs` y `python scripts/fund_risk_holdout_verdict.py`. Detalle: [auditorias/riesgo-fondo-1928-2018.json](auditorias/riesgo-fondo-1928-2018.json).
+
+| Afirmación | Mercado | Mezcla del fondo | Veredicto |
+|---|---|---|---|
+| **A · La pérdida mensual se cumple** (se espera un 5 % de meses peores) | 78 de 763: 10,2 % (8,2–12,6 %) | 33 de 383: 8,6 % (6,0–11,9 %) | **No respaldada** |
+| **B · El modelo anticipa el riesgo** (mejora del CRPS) | +1,7 %, p = 0,040 | +1,1 %, p = 0,11 | **Inconclusa** |
+| **C · La pérdida anual se cumple** (se espera un 5 % de años peores) | 4 de 91: 4,4 % (1,2–10,9 %) | 3 de 55: 5,5 % (1,1–15,1 %) | **Respaldada** |
+
+**La cifra que muestra el fondo, la anual, se cumplió.** Los años peores que lo anunciado empezaron en dic-1936, dic-1972, dic-1973 y dic-2007. En esos cuatro, el mercado perdió en promedio un 29,1 %, frente a un 30,2 % anunciado para el peor 5 % de los años. El promedio esconde fallos: en 2008 perdió un 37,5 % y lo anunciado era un 32,4 %.
+
+**La cifra mensual se queda corta.** Los meses peores que lo anunciado fueron el doble de los previstos en la cartera de mercado. A un día la cifra se cumple (4,8 % en el mercado y 4,3 % en la mezcla) y a cinco días ya no (8,9 % y 9,8 %).
+
+**De dónde viene el fallo.** Esto se miró después y no es una prueba ([cálculo](auditorias/riesgo-fondo-1928-2018-seguimiento.json), `python scripts/fund_risk_holdout_followup.py`):
+
+- **El centro del pronóstico.** El ensayo mensual supone que seguirá el rendimiento medio de los últimos 500 días, y tras dos años buenos eso reduce la pérdida anunciada. La cifra anual del fondo no lo hace: usa media cero. Con media cero, los meses peores habrían sido 52 de 763 (6,8 %) y 23 de 383 (6,0 %).
+- **Días que se encadenan.** Entre 1964 y 1986, un día de subida o bajada del índice tendía a repetirse al siguiente (autocorrelación de 0,24), y el modelo supone que los días son independientes. Las pérdidas de un mes se acumulaban más de lo previsto. Desde 1987 esa autocorrelación es casi cero, y la cifra mensual se cumplió: 9 de 184 meses en el mercado y 7 de 184 en la mezcla.
+
+**Anticipar el riesgo.** A un día, el modelo mejora con claridad al riesgo promedio (6,8 % y 2,4 %, p < 0,001). A 21 sesiones la ventaja se reduce y en la mezcla del fondo no alcanza el umbral registrado.
+
+**Qué corresponde hacer, según lo registrado:** el panel del fondo dice desde hoy, junto a su cifra de riesgo, que la anual se cumplió y que la mensual se quedó corta. Se propone un modelo mensual corregido, con media cero y un ajuste cuando los días se encadenan, que necesita su propio registro y datos no usados aquí. No cambian los pesos, las órdenes ni los parámetros del fondo.

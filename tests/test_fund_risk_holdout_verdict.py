@@ -11,8 +11,9 @@ import numpy as np
 from scipy.stats import norm
 
 from scripts.fund_risk_holdout_inputs import treasury_returns
-from scripts.fund_risk_holdout_verdict import (DESIGN, LEVELS, ROOT, constant_risk, coverage, crps, daily_returns,
-                                               digest, evaluate, verdicts)
+from scripts.fund_risk_holdout_followup import OUTPUT as FOLLOWUP, variance_ratio
+from scripts.fund_risk_holdout_verdict import (DESIGN, LEVELS, OUTPUT, ROOT, constant_risk, coverage, crps,
+                                               daily_returns, digest, evaluate, verdicts)
 
 
 def cell(p=.4, excess=.4, top=.08, gain=.01, gain_p=.001):
@@ -86,6 +87,20 @@ class FundRiskHoldoutTests(unittest.TestCase):
         self.assertEqual(good["descriptive"]["x"]["21_sessions"]["crps_gain_over_flat_ewma"]["mean"], 0)
         self.assertEqual(small["verdicts"]["A_monthly_calibration"], "not-supported")
         self.assertGreater(small["A"][0]["rate"], .1)
+
+    def test_published_result_belongs_to_the_registration_and_the_page_repeats_it(self):
+        report = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        self.assertEqual(report["design_sha256"], digest(DESIGN))
+        self.assertEqual(report["verdicts"], verdicts(report["A"], report["B"], report["C"], self.design))
+        self.assertEqual(json.loads(FOLLOWUP.read_text(encoding="utf-8"))["result_sha256"], digest(OUTPUT))
+        page, year, month = (ROOT / "dist/assets/js/ui/fund-view.mjs").read_text(encoding="utf-8"), report["C"][0], report["A"][0]
+        self.assertIn(f"{year['exceptions']} de {year['origins']} años", page)
+        self.assertIn(f"en el {100*month['rate']:.0f} % de los meses", page)
+
+    def test_variance_ratio_sees_chained_days(self):
+        shocks = np.random.default_rng(8).normal(0, .01, 6000)
+        self.assertAlmostEqual(variance_ratio(shocks, 21), 1, delta=.15)
+        self.assertGreater(variance_ratio(shocks[1:] + .3*shocks[:-1], 21), 1.4)
 
     def test_registration_is_frozen(self):
         self.assertFalse(self.design["post_hoc_changes_permitted"])

@@ -1,0 +1,165 @@
+{
+ "schema": "fund-risk-holdout-followup-v1",
+ "role": "descriptive, after the result; not a test",
+ "result_sha256": "7749dff07908d3f0ec57dc8e1f600e10f65700f05245e800bca8d68e14e7e978",
+ "targets": {
+  "us_market": {
+   "same_forecast_with_zero_mean": {
+    "origins": 763,
+    "exceptions": 52,
+    "rate": 0.06815203145478375,
+    "exact95": [
+     0.05131456741124451,
+     0.08841492023673139
+    ]
+   },
+   "periods": {
+    "1928-1945": {
+     "daily_autocorrelation": 0.073,
+     "variance_ratio_21_sessions": 1.263,
+     "registered_forecast": {
+      "origins": 208,
+      "exceptions": 21,
+      "rate": 0.10096153846153846,
+      "exact95": [
+       0.06359021998710962,
+       0.1501850568094311
+      ]
+     },
+     "same_forecast_with_zero_mean": {
+      "origins": 208,
+      "exceptions": 17,
+      "rate": 0.08173076923076923,
+      "exact95": [
+       0.04833165329395044,
+       0.12763442116826942
+      ]
+     }
+    },
+    "1946-1963": {
+     "daily_autocorrelation": 0.137,
+     "variance_ratio_21_sessions": 1.314,
+     "registered_forecast": {
+      "origins": 172,
+      "exceptions": 26,
+      "rate": 0.1511627906976744,
+      "exact95": [
+       0.1011827816205969,
+       0.2135920137380102
+      ]
+     },
+     "same_forecast_with_zero_mean": {
+      "origins": 172,
+      "exceptions": 11,
+      "rate": 0.06395348837209303,
+      "exact95": [
+       0.032354808602362915,
+       0.1115477467397408
+      ]
+     }
+    },
+    "1964-1986": {
+     "daily_autocorrelation": 0.243,
+     "variance_ratio_21_sessions": 1.598,
+     "registered_forecast": {
+      "origins": 199,
+      "exceptions": 22,
+      "rate": 0.11055276381909548,
+      "exact95": [
+       0.07059293271809089,
+       0.1625850894817531
+      ]
+     },
+     "same_forecast_with_zero_mean": {
+      "origins": 199,
+      "exceptions": 20,
+      "rate": 0.10050251256281408,
+      "exact95": [
+       0.06247738223070605,
+       0.1509461257473289
+      ]
+     }
+    },
+    "1987-2008": {
+     "daily_autocorrelation": 0.004,
+     "variance_ratio_21_sessions": 0.873,
+     "registered_forecast": {
+      "origins": 184,
+      "exceptions": 9,
+      "rate": 0.04891304347826087,
+      "exact95": [
+       0.022607047867207578,
+       0.09081900608408215
+      ]
+     },
+     "same_forecast_with_zero_mean": {
+      "origins": 184,
+      "exceptions": 4,
+      "rate": 0.021739130434782608,
+      "exact95": [
+       0.005954204601543235,
+       0.05472280310704142
+      ]
+     }
+    }
+   }
+  },
+  "fund_mix": {
+   "same_forecast_with_zero_mean": {
+    "origins": 383,
+    "exceptions": 23,
+    "rate": 0.06005221932114883,
+    "exact95": [
+     0.03844512388051255,
+     0.08874778958144192
+    ]
+   },
+   "periods": {
+    "1964-1986": {
+     "daily_autocorrelation": 0.238,
+     "variance_ratio_21_sessions": 1.61,
+     "registered_forecast": {
+      "origins": 199,
+      "exceptions": 26,
+      "rate": 0.1306532663316583,
+      "exact95": [
+       0.08715357401130312,
+       0.18555041731858163
+      ]
+     },
+     "same_forecast_with_zero_mean": {
+      "origins": 199,
+      "exceptions": 18,
+      "rate": 0.09045226130653267,
+      "exact95": [
+       0.05449126561035852,
+       0.13918530063325493
+      ]
+     }
+    },
+    "1987-2008": {
+     "daily_autocorrelation": 0.013,
+     "variance_ratio_21_sessions": 0.872,
+     "registered_forecast": {
+      "origins": 184,
+      "exceptions": 7,
+      "rate": 0.03804347826086957,
+      "exact95": [
+       0.01542996964425102,
+       0.07681052046154979
+      ]
+     },
+     "same_forecast_with_zero_mean": {
+      "origins": 184,
+      "exceptions": 5,
+      "rate": 0.02717391304347826,
+      "exact95": [
+       0.008880926605534443,
+       0.062272536103494945
+      ]
+     }
+    }
+   }
+  }
+ }
+}
