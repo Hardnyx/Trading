@@ -99,7 +99,7 @@
   "method": "total-return-adjusted-closes",
   "balanced_60_40": -0.014577,
   "spy": -0.030879,
-  "tbills": 0.00051
+  "tbills": 0.004005
  },
  "rebalances": [
   "2026-11-13"
@@ -362,7 +362,7 @@
    "method": "total-return-adjusted-closes",
    "balanced_60_40": -0.014577,
    "spy": -0.030879,
-   "tbills": 0.00051
+   "tbills": 0.004005
   },
   "rebalances": [
    "2026-11-13",
