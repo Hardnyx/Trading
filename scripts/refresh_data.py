@@ -403,12 +403,10 @@ CLOSE_SETTLE_MINUTES = 15  # closing auction prints settle after 16:00 New York
 def bar_still_open(day, now, regular_end):
     """Whether the daily bar of `day` is still today's unfinished session.
 
-    Yahoo moves meta.currentTradingPeriod to the next session during the New
-    York evening. Comparing with its end alone then dropped the finished close
-    and the whole collection fell back to the previous session (all 260 assets
-    on 22-dic-2026 at 20:54 and 22:32 New York). The bar is open only before
-    today's close plus settling time, or before an earlier provider end (a
-    half-day session).
+    Decided with New York time, not with Yahoo's meta.currentTradingPeriod
+    alone, which can already describe another session. The bar is open only
+    before today's close plus settling time, or before an earlier provider end
+    (a half-day session).
     """
     if day != new_york_date(dt.datetime.fromtimestamp(now, UTC)):
         return False
@@ -418,6 +416,51 @@ def bar_still_open(day, now, regular_end):
     if regular_end and opening <= regular_end < close:  # a half day ends earlier; another day's end is ignored
         close = regular_end
     return now < close + CLOSE_SETTLE_MINUTES * 60
+
+
+def half_day(day):
+    """Sessions the exchange normally ends at 13:00: Thanksgiving Friday, Christmas Eve, 3 July."""
+    return (day.month == 11 and day.weekday() == 4 and 23 <= day.day <= 29) or \
+        (day.month, day.day) in ((12, 24), (7, 3))
+
+
+def finished_close(meta, rows, cutoff, now, regular_end):
+    """The last finished session when Yahoo has blanked its daily bar.
+
+    Some hours after the close Yahoo leaves the day's bar with a null close
+    and fills it later: on 23-dic-2026 at midday all 160 sampled symbols still
+    had none for 22-dic. The same response keeps the regular-session price and
+    its time, which after the close is that session's official close. It is
+    used only for a day after the last published bar, once the session is over
+    by New York time, and only if the quote was taken at the close.
+    """
+    moment, price = meta.get("regularMarketTime"), number(meta.get("regularMarketPrice"))
+    if not rows or not isinstance(moment, (int, float)) or not price or price <= 0:
+        return None
+    local = dt.datetime.fromtimestamp(moment, UTC).astimezone(NEW_YORK)
+    day = local.date()
+    if not rows[-1]["date"] < day.isoformat() <= cutoff or bar_still_open(day.isoformat(), now, regular_end):
+        return None
+    at_close = local.hour * 60 + local.minute >= (12 if half_day(day) else 15) * 60 + 55
+    if not at_close or now - moment < CLOSE_SETTLE_MINUTES * 60:
+        return None
+    return {"date": day.isoformat(), "close": round(price, 6), "adj_close": round(price, 6),
+            "volume": number(meta.get("regularMarketVolume"))}
+
+
+def apply_pending_dividend(rows, dividends, day):
+    """Adjust earlier closes for a distribution that goes ex on a filled day.
+
+    A published adjusted series already discounts it; one that still has the
+    previous adjusted close equal to its close does not.
+    """
+    amount = sum(x["amount"] for x in dividends
+                 if dt.datetime.fromtimestamp(x["date"], UTC).date().isoformat() == day)
+    previous = rows[-1]
+    if amount > 0 and abs(previous["adj_close"] / previous["close"] - 1) < 1e-6:
+        factor = 1 - amount / previous["close"]
+        for row in rows:
+            row["adj_close"] = round(row["adj_close"] * factor, 6)
 
 
 def prices(symbol, cutoff):
@@ -442,6 +485,10 @@ def prices(symbol, cutoff):
         adj = number(adjusted[i])
         if close and adj and close > 0 and adj > 0:
             rows.append({"date": day, "close": round(close, 6), "adj_close": round(adj, 6), "volume": quote["volume"][i]})
+    filled = finished_close(response.get("meta", {}), rows, cutoff, now, regular_end)
+    if filled:
+        apply_pending_dividend(rows, response.get("events", {}).get("dividends", {}).values(), filled["date"])
+        rows.append(filled)
     if len(rows) < 63:
         raise ValueError("Historia insuficiente")
     dividend_sum = sum(x["amount"] for x in response.get("events", {}).get("dividends", {}).values()
@@ -453,6 +500,7 @@ def prices(symbol, cutoff):
     index = price_distribution_index(response, rows, symbol, dt.datetime.now(UTC).isoformat())
     return {"splits": splits, "history": rows, "price": rows[-1]["close"], "price_date": rows[-1]["date"],
             "price_observed_at": index["observed_at"],
+            "price_source": "regular-session-quote" if filled else "daily-bar",
             "distribution_index": index,
             "change": rows[-1]["close"] / rows[-2]["close"] - 1,
             "dividend_per_share": round(dividend_sum, 6), "currency": response["meta"].get("currency", "USD"),
@@ -690,7 +738,7 @@ def build_asset(spec, cutoff, previous):
         rows = [row for row in old["history"] if row["date"] <= cutoff]
         if len(rows) < 2:
             return None, [f"{symbol}: precios anteriores al corte no disponibles ({error_label(exc)})"]
-        asset.update({k: old.get(k) for k in ["history", "price", "price_date", "price_observed_at", "change", "dividend_per_share", "currency", "source_url", "distribution_index", "splits", "price_adjustments"]})
+        asset.update({k: old.get(k) for k in ["history", "price", "price_date", "price_observed_at", "price_source", "change", "dividend_per_share", "currency", "source_url", "distribution_index", "splits", "price_adjustments"]})
         if old.get("price_adjustments"):
             # A retained snapshot was already classified; restore the full
             # provider event list so the classification is recomputed.
