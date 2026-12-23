@@ -14,7 +14,8 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { composeMultiStart } from "../dist/assets/js/composer.mjs?v=0.35.0";
 import { economicClass } from "../dist/assets/js/economic-exposure.mjs?v=0.35.0";
-import { generatePaths } from "../dist/assets/js/path-model.mjs?v=0.35.0";
+import { generatePaths, PRICE_KERNEL_VERSION } from "../dist/assets/js/path-model.mjs?v=0.35.0";
+import { withinPostCloseWindow } from "./capture_full_engine_origin.mjs";
 import { REPLAY_PROTOCOL, replayInputs } from "./price_risk_replay.mjs";
 import { FUND_POLICY, emptyFundState, fundRequest, overlap, rebalanceOrders } from "../dist/assets/js/fund-policy.mjs";
 import { FUND_V2, FUND_V3, mixWeights, reviewStrategic, timedEquityShare, volatilityForCut } from "../dist/assets/js/strategic-fund.mjs";
@@ -238,7 +239,43 @@ export function monthlyLoss(market, target, settings = MONTHLY_LOSS) {
     drift: round(drift), autocorrelation: round(chained), factor: round(factor) };
 }
 
-const V2_DIR = "data/fund/fondo-v2", V1_DIR = "data/fund/fondo-v1", V3_DIR = "data/fund/fondo-v3";
+/**
+ * Risk of the next session, for the registered live test
+ * (docs/registro-riesgo-diario-en-vivo.md): what the kernel expects of each
+ * part, its average over the last 1000 sessions, and the loss that one day in
+ * twenty should exceed with the whole mix. It never creates orders.
+ */
+export const DAILY_RISK = { average: 1000, tail: 0.05, paths: 10000, seed: RISK_BUDGET.seed };
+export function nextSessionRisk(market, target, settings = DAILY_RISK) {
+  const invested = investedIn(target), size = values => Math.sqrt(values.reduce((sum, r) => sum + r * r, 0) / values.length);
+  const parts = invested.map(({ symbol, weight }) => {
+    const prices = market.assets.find(a => a.symbol === symbol).history.filter(r => r.date <= market.price_as_of)
+      .slice(-settings.average - 1).map(r => r.adj_close), daily = prices.slice(1).map((p, i) => p / prices[i] - 1);
+    if (daily.length < settings.average || !daily.every(Number.isFinite)) throw Error("Falta historia diaria de " + symbol);
+    return { symbol, weight: round(weight), expected: round(size(centeredReturns(market, [{ symbol, weight: 1 }], settings, 252, 1).returns), 8),
+      average: round(size(daily), 8), average_move: round(daily.reduce((sum, r) => sum + Math.abs(r), 0) / daily.length, 8) };
+  });
+  const { returns } = centeredReturns(market, invested, settings, 252, 1);
+  return { parts, limit: round(-returns[Math.floor(returns.length * settings.tail)], 8) };
+}
+
+/** Returns of the first bar after each sealed cut. The date of that bar is
+ * kept because a missing close could make it a later session: the scorer
+ * accepts only the next exchange session, whenever its price appears. */
+export function outcomesAfter(records, market, recent = 10) {
+  const known = new Set(records.flatMap(r => r.outcomes.map(o => o.cut + "|" + o.session)));
+  return records.filter(r => r.forecast).slice(-recent).flatMap(({ cut, forecast }) => {
+    const bars = forecast.parts.map(p => {
+      const history = market.assets.find(a => a.symbol === p.symbol)?.history.filter(r => r.date <= market.price_as_of) || [],
+        i = history.findIndex(r => r.date === cut);
+      return { symbol: p.symbol, before: history[i], after: i < 0 ? undefined : history[i + 1] };
+    }), session = bars[0].after?.date;
+    if (!session || known.has(cut + "|" + session) || !bars.every(b => b.after?.date === session && b.before.adj_close > 0 && b.after.adj_close > 0)) return [];
+    return [{ cut, session, returns: Object.fromEntries(bars.map(b => [b.symbol, round(b.after.adj_close / b.before.adj_close - 1, 8)])) }];
+  });
+}
+
+const V2_DIR = "data/fund/fondo-v2", V1_DIR = "data/fund/fondo-v1", V3_DIR = "data/fund/fondo-v3", DAILY_DIR = "data/fund/daily-risk";
 
 /** Daily market returns: French Mkt-RF + RF, then VTI adjusted closes after its last day. */
 export function marketReturns(market, folder = "data/history/factors/ff5-daily") {
@@ -264,6 +301,23 @@ export function v3Mix(returns, cut, policy = FUND_V3) {
   const v = volatilityForCut(returns, cut, policy.timing.lambda);
   const equity = v ? timedEquityShare(v.sigma, v.sigmaBar, policy.timing) : policy.timing.base;
   return { mix: { equity, usShare: policy.mix.usShare, cash: policy.mix.cash }, volatility: v };
+}
+
+const readDaily = () => existsSync(DAILY_DIR) ? readdirSync(DAILY_DIR).filter(f => f.endsWith(".json")).sort()
+  .map(f => JSON.parse(readFileSync(`${DAILY_DIR}/${f}`, "utf8"))) : [];
+
+/** Writes the record of a cut once. After the next open only outcomes are kept. */
+function sealDailyRisk(market, marketBytes, issuedAt = new Date().toISOString()) {
+  const path = `${DAILY_DIR}/${market.price_as_of}.json`;
+  if (existsSync(path)) return;
+  const inTime = withinPostCloseWindow(market.price_as_of, issuedAt);
+  if (!inTime && issuedAt.slice(0, 10) <= market.price_as_of) return; // the session may still be open
+  const record = { schema: "fund-daily-risk-v1", cut: market.price_as_of, issued_at: issuedAt, policy: FUND_V2.id,
+    price_kernel_version: PRICE_KERNEL_VERSION, market_sha256: sha(marketBytes),
+    forecast: inTime ? nextSessionRisk(market, mixWeights(FUND_V2.mix)) : null, outcomes: outcomesAfter(readDaily(), market) };
+  if (!inTime) record.reason = "El cierre se capturó después de la apertura siguiente.";
+  mkdirSync(DAILY_DIR, { recursive: true });
+  writeFileSync(path, JSON.stringify(record, null, 1) + "\n", { flag: "wx" });
 }
 
 function readReviews(dir) {
@@ -335,6 +389,9 @@ function writePublic(snapshot) {
     fund.shadow = { ...rest, role: "shadow", registration: "docs/fondo-v3-registro.json",
       promotion_rule: "only by a new registration after at least 12 monthly targets" };
   }
+  // Progress of the live risk test: sessions with a result, never the result.
+  fund.live_test = { registration: "docs/registro-riesgo-diario-en-vivo.md", looks: [63, 126, 252],
+    sessions: new Set(readDaily().flatMap(r => r.outcomes.map(o => o.cut))).size };
   writeFileSync("dist/data/fund.json", JSON.stringify(fund, null, 1) + "\n");
 }
 
@@ -382,7 +439,12 @@ function reviewShadow(market, marketBytes) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const marketBytes = readFileSync("dist/data/market.json"), market = JSON.parse(marketBytes);
-  if (!process.argv.includes("--publish-only")) reviewShadow(market, marketBytes);
+  if (!process.argv.includes("--publish-only")) {
+    reviewShadow(market, marketBytes);
+    // The live risk record never stops the review of the fund.
+    try { sealDailyRisk(market, marketBytes); }
+    catch (error) { console.error("Riesgo diario sin sellar: " + error.message); }
+  }
   const statePath = V2_DIR + "/state.json";
   const previous = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : emptyStrategicState();
   if (process.argv.includes("--publish-only") || (previous.as_of && previous.as_of >= market.price_as_of)) {

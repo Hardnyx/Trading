@@ -1,0 +1,25 @@
+{
+ "schema": "fund-daily-risk-live-power-v1",
+ "design_sha256": "5ce15244f44315e7a1e958a4b2f065595a8c26b399f0383bd65dc784ce3a197e",
+ "returns_sha256": "e7db3cbb72474ac6df8d202abe3bcd03a1e576d6d12add8b70d77ded7e71bfdb",
+ "supported_by_look": {
+  "history_1990_2021": {
+   "63": 0.539,
+   "126": 0.752,
+   "252": 0.969
+  },
+  "constant_risk_fat_tails": {
+   "63": 0.002,
+   "126": 0.012,
+   "252": 0.024
+  },
+  "history_with_forecasts_of_another_epoch": {
+   "63": 0.157,
+   "126": 0.22,
+   "252": 0.275
+  }
+ },
+ "starting_dates": 319,
+ "simulated_tests": 900,
+ "note": "Starting dates overlap, so the shares describe history and are not independent trials."
+}
