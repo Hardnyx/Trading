@@ -1,0 +1,394 @@
+{
+ "schema": "evidence-timestamp-manifest-v1",
+ "created_utc": "2026-12-23T20:34:49.646034+00:00",
+ "files": [
+  {
+   "path": "data/distributions/histories/AGG/5074a5444d2e1f7d091667628539ee55aea11993ce66224931e764ee86dc2141.json",
+   "sha256": "e4d46e5e8ca1f1c6ce583a1541d5cd39539c1a43583df73ad5329d2446d7973c"
+  },
+  {
+   "path": "data/distributions/histories/EMB/987c5a2fab198770eb3c19620fc91f589886849e8f7c42966b41a295aae492e8.json",
+   "sha256": "7dfa5d4e5c413630627609f2ab5b688d28bdd90e1021f02669a7febcb3a66a21"
+  },
+  {
+   "path": "data/distributions/histories/HYG/2ed8834e956135b4cc4cfaefb76d5c70a0b5d57770c34a57ada8bd27a08f1b04.json",
+   "sha256": "4511ff7b3d6c7c7f5f199b5f5eb2712dca33ab15969615532986f821ea9da169"
+  },
+  {
+   "path": "data/distributions/histories/IEF/fae206cd6eff2cb2287d0f27b42d4c5311688812c0559ad67d28a63dd718f84b.json",
+   "sha256": "2ec7b76c5a34136de8ee98ffc57e16a0a11e0e769f7a7ec2dde5bf90e69d3f6a"
+  },
+  {
+   "path": "data/distributions/histories/IEI/82cd43226f6054edb4c7e5b543ec3cd17ca6249a6f528680b212beb71b7a09eb.json",
+   "sha256": "741314e2eeb18d3b72cb8d265a2fc77336deeae813c54106e7777155b8ca6612"
+  },
+  {
+   "path": "data/distributions/histories/IGSB/9f54a66ff040da18a9fafec1a9634da802538a53e0435c833454916a95a6f043.json",
+   "sha256": "fc1605e5156959b221fc542c505fa76432f3a123d3f6fe5560c6231cc6b30d2a"
+  },
+  {
+   "path": "data/distributions/histories/LQD/a826991719c283645ebd9e3ad0a7651b32dd677e427c100deb5c383d3fb587d8.json",
+   "sha256": "cbe744a78dd843d1b580fae88540b7ab15ddf6049f9ea8370400c277adadf27b"
+  },
+  {
+   "path": "data/distributions/histories/SGOV/0af465e21c483e159b0b3a6c41a79e582764673def6b8b926d8d8bb119a4252e.json",
+   "sha256": "36d77bd6476e3b706c2f95eb63dc4382e33610e8cef83ba11f832d6560638df4"
+  },
+  {
+   "path": "data/distributions/histories/SHV/3920017ff0d2b4c34499b8eeb461d9cd13cae13bef416fc1fc85c5c81cb7e190.json",
+   "sha256": "43bfaa37feba7d7133612b27f5fbb82c8ccf434c5b8a79dee2f8ef017c7d1f34"
+  },
+  {
+   "path": "data/distributions/histories/SHY/bcc45320979d23cf522e30b59c1ff39f3bd8b98dc805ef3c4d36056f230588ae.json",
+   "sha256": "bcedc86db475c7bace5d3596165cf4b95ceccb47cfc709fe945a7b50dab5a544"
+  },
+  {
+   "path": "data/distributions/histories/TIP/30100a719891276d82deaca0927314651c7bb3cdb4f1bf7092a4f427e4d93eaa.json",
+   "sha256": "5c0e82ede1c704ac8a63c67c74f7d68f331468b5c5447a6d29ef6c502ff98e95"
+  },
+  {
+   "path": "data/distributions/histories/TLT/829d9d55fb08ba657f3cbec02d5dff830c92bf69a4f7c4c328230535e21e605f.json",
+   "sha256": "a7a89bcbad420de6a9f5bf42d24f841816e6f0c87f4cf4dc118824afa86a9aa9"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-10-26.json",
+   "sha256": "89a078a00903e460a7312221b1590f789897fbbe24c899ae20d5693137fe904d"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-10-27.json",
+   "sha256": "8a814d19ba620a1723218a52b69ab9b7a8a93cc9b9a99d4fe3f1b96fb865aaa5"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-10-28.json",
+   "sha256": "544ba2479816665533def8222895eda7fb0c416ded4c6ffbdf7b4148f8a90b81"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-10-29.json",
+   "sha256": "4cb1aa309355152547c1d72c7070331f21c1a2904325137143efc1ddcb1d7b35"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-10-30.json",
+   "sha256": "036ceba462c355fe8b6389e1348f24a5532fd38b53ce7d4bd4b616bd68a4e7e0"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-02.json",
+   "sha256": "64e7dd34bc7c2a767c7c78ff453a116454f6fa8620cb405508bf6ff5cad5595d"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-03.json",
+   "sha256": "3876347b156fc30d4cb026aeb30554864b83ff62d154e11c80183ba93a392714"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-04.json",
+   "sha256": "fa8805c0acad64ff4cba891850c0ad4c905c6b576f3f461a3328beec52123396"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-05.json",
+   "sha256": "03fe321bd90b0971d27b44c280572e12acc650b3c57dfabfb93bc9bbb7c000f1"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-06.json",
+   "sha256": "b9a60b11f13b3c1f62aa54df53b04fa2f8252a26e86129159ef158c7544be3e2"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-09.json",
+   "sha256": "5df6a278c8f39caea6d25ab339438ba5258ce1a8886972f726f2524d59aaa18e"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-10.json",
+   "sha256": "262fe75657fc3faa05feebc8fae67c7c72ada06f02359506814d0d46c0f1f957"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-11.json",
+   "sha256": "68d1b1f77ee5ca3eb86b6a9def183c9a84d9edf529b77bbc2317ae5b4044c6e1"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-12.json",
+   "sha256": "46aabd3c8bfdf4cf9650171644afe926bd4a3643ceb3a595241a98788f2d33fb"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-13.json",
+   "sha256": "97f1ca6c708dd8313070ba84a8ae94a151fd67f25a64cd37db1eef90d0f2e411"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-16.json",
+   "sha256": "aeadebf7999569665208fdc25d46c552ed3f9a8e4d7dc1c6fbd0a61eda76a0b1"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-17.json",
+   "sha256": "a0b4fa2da567718a574da1de449acd047608afd800f41d4bea586ff75ac323af"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-18.json",
+   "sha256": "e6c67d2af9c3d26fbe65c9d5253f944513f6146b3b9a52d78a028d1a1b1b3da6"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-19.json",
+   "sha256": "f61e07094dcb762f0bfb4b24b3f120e4e5e0d72767b40cae66ba6b7441f12398"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-20.json",
+   "sha256": "5fd74959fda14bb0ae5d6b2474823b2ac26b0bedc53fbd5710c37620cb5d1caf"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-23.json",
+   "sha256": "dc4c70dd242b4c6dc21c60b18367636ce92bdf25e862d1214a69a87f1954bf1a"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-24.json",
+   "sha256": "05a3d3e9007b31a490cbf8d06b9b79b24d44d3de4b956f8029daf0168096bd83"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-25.json",
+   "sha256": "fdf61f3e0a4b28ec6e58f5c510cff1d4b0babd72e3d3be9c8b8f02a4837563cb"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-27.json",
+   "sha256": "a13af4cf921b045ea0ea7a8e694eda57deb3772d940f7843a70e9a059aabda2e"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-11-30.json",
+   "sha256": "150c56d837b74ab1328d464727a13c0fc76222296990759b9abdeb46d1cf3dda"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-12-03.json",
+   "sha256": "eebd26eaa037673fafeafc571d354fd16920546eef6b447aa53f8129eb0120f9"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-12-04.json",
+   "sha256": "30c8045d32aa141ef7ffca69d851d0104a5996e14cb5cb5b8b2ddaed5a306f57"
+  },
+  {
+   "path": "data/risk-forecasts/scores/settled/2026-12-07.json",
+   "sha256": "4970a6a1af73e5a358a329bbca457109edeea0dc180b775fb35020497c409f16"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-10-27.h1.json.gz",
+   "sha256": "2c421b1ce954e03277f4b68e9690f1b76eb76a2bdfb9b35a1f04f0f221483f59"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-10-27.h21.json.gz",
+   "sha256": "279ddc5526f2cc9daf011e5b92629b4c8c38aaf3e09a5c719aa3b763bd2f761f"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-10-27.h5.json.gz",
+   "sha256": "d52342c445830909cc9ac4519a00372ed08bed32e24899d7deac8be94c8eced5"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-10-28.h1.json.gz",
+   "sha256": "4ed1020fc5e71cac9f061ebf45e1f769ea6811a655f77d4467c78483b069f4e4"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-10-28.h21.json.gz",
+   "sha256": "72e7113bbb948292a73b8fde7548b4dacd63294a74d4cc6a238c7a2d7896937d"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-10-28.h5.json.gz",
+   "sha256": "9a387f48e3b3b7a19813383ffa9582df097d5f5919832ac648413ca5869b3f4e"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-10-29.h1.json.gz",
+   "sha256": "27af5da965fbb768e025915f331946b65c3372232fe5bb2f0192af2b9618d5d3"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-10-29.h21.json.gz",
+   "sha256": "f354adc8f0e0a1b321f88176833ccf5a3de3b53ec389fddf0a4623e66476ab6a"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-10-29.h5.json.gz",
+   "sha256": "b5f997034e73438c1d5a433c9ecf95d9f2f1922a3488c5fb44ef5323a8daf44c"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-10-30.h1.json.gz",
+   "sha256": "d11ebbea0f132b3a493a8a22b4054debce308656389c485e8d409c7a7aabf295"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-10-30.h21.json.gz",
+   "sha256": "95d400d904dc12943b513df1bf78f91e69eb9185c4bd5ff734a833502c04a490"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-10-30.h5.json.gz",
+   "sha256": "321c8998c3c0244b206fdc79627f32e83e442abaedd0cf29ea6861d151eecd5c"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-02.h1.json.gz",
+   "sha256": "2df37bdd68de198e1a6a10789dbc5dc3ed0f69222f46122a65ae3b7489a82f9d"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-02.h21.json.gz",
+   "sha256": "6f752daca019ff0acee0251da3ced75458f5cce3c2f87af793d1b87fa9bd35bb"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-02.h5.json.gz",
+   "sha256": "337e33d8a97fb11c35222452f1451edac2b8433fb5abbec9b5b730b45c33d900"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-03.h1.json.gz",
+   "sha256": "455b4ebf0dcd8ea61ba0ba418af3289c99a50d761db4473c6a4f7de694e2584f"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-03.h21.json.gz",
+   "sha256": "1938309cafbd6d6939cc011de9700e29920f5d11c8953a6f729399823f0a1467"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-03.h5.json.gz",
+   "sha256": "240b36272148cd45ec29a6b0a917426b704e545bbe67676dcca16d2d17ea5650"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-04.h1.json.gz",
+   "sha256": "d42fb18b4e4e3ade2a2bd139d73bd628e65389cf5eeada026af7d447b6c305d9"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-04.h21.json.gz",
+   "sha256": "b2f6d985fa883c10e97b7a9113e79315e95077dd7c98079575c8da01ebea3771"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-04.h5.json.gz",
+   "sha256": "7371f9366d260c802bbfe105b3f91e440a1fef96d9a428bfe05ff0665d738bf5"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-05.h1.json.gz",
+   "sha256": "5317f8650ca7f4aff2ee9d66af9b48b2f44d972880a7fc796569d25880c73077"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-05.h5.json.gz",
+   "sha256": "70daef28be6e0a56ef8ded9c20b6734f63e59078972f53504ad06eee45828414"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-06.h1.json.gz",
+   "sha256": "68be9f5f36aacb5a6e28eaa17fd088d2e773d5d3bb90a33fea53b7cf852ed634"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-06.h5.json.gz",
+   "sha256": "75ce8f01a5c3bccf3c1ce9fbdfa5973d997aceb13ee0e762fc8a7a0c524be151"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-09.h1.json.gz",
+   "sha256": "c805546103016345026b5fe4a518ccc7fbaa532a62fe289b6051ec7c37cd9fb5"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-09.h5.json.gz",
+   "sha256": "75a345cd3aaf58e91564f10d26856088808a24ec27a165f927a07c128f8659b2"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-10.h1.json.gz",
+   "sha256": "3cefd00831cb19b75a35e162c0f65f92370c5627aea4fabce9e99c94f39884ff"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-10.h5.json.gz",
+   "sha256": "eb81a7cd056cf36f8f10a1baa7fdbc8fedf6965336d38be6fa8fc576e0b79653"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-11.h1.json.gz",
+   "sha256": "32384df935f27e44dee99d68b5916d1bedf8a0eb6b8392174bd6ec786dfbf564"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-11.h5.json.gz",
+   "sha256": "a3a04db84796959ff52a221cedef8df4e35e768bcb3cf5db6f3846e6ef5212e9"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-12.h1.json.gz",
+   "sha256": "5fa43aba7b1e02cf659d98a01ac9db82dcd7849db9d18532333f38ad8f02ccc0"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-12.h5.json.gz",
+   "sha256": "8a9a32090bad3e069519e6b9adfd0d709ed901462fb15d5e83b8c3f8c39dba1d"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-13.h1.json.gz",
+   "sha256": "26ec92a77a3c062bab06a21e8c8fe7b17154c2a9fcd7ce5afa809faa1dfbf21a"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-13.h5.json.gz",
+   "sha256": "632652b1eef6ceb297dbccd12fcef921dd6620f7e1edda757dfad837cc3c7136"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-16.h1.json.gz",
+   "sha256": "4bbc5f1abbf340b8f70edb7c0c94d8aab0890ec603faad89d35bb7eb068055f3"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-16.h5.json.gz",
+   "sha256": "431ed41db690d1c65f7716e67dcfd9fc2f6a6dbc7fd4e2a18fc3783b8f64f01a"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-17.h1.json.gz",
+   "sha256": "8083ec6e5d6115daeb7fd6ae5f621e4cafecdc65c3b06469393eced4a1a8735e"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-17.h5.json.gz",
+   "sha256": "67ed18630eff396fd87d04583a3bc7cd78c494894c805b01a6e4ee0eff92b527"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-18.h1.json.gz",
+   "sha256": "861782047070957ada2bf46868aff999d681f96b5996cadb46bfcf7218b78a25"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-18.h5.json.gz",
+   "sha256": "e410f6058f98e90d79cc13b69b370b5761fac21f9167e683fa945f93640fefc2"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-19.h1.json.gz",
+   "sha256": "b1074fa4c05993d23bf366d46b1070fc453075aa2da1fd9f1fffb6604bcbe054"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-19.h5.json.gz",
+   "sha256": "fb09aafd0df620610041fbe7c9374e3ccc6c49e5ca2c26cdec379f66c2c5728a"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-20.h1.json.gz",
+   "sha256": "697acacdd9e71c07bedd8fd6735f323997bdd2e52f64a1b1cf2f8004253dccc0"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-20.h5.json.gz",
+   "sha256": "8099250fae73d4c2fa2c9a622fcf2eca64ee0dfee8db4faed87c124a471238b0"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-23.h1.json.gz",
+   "sha256": "97c63c95ebbd4152223477ebf3bd14a093c90e5e53c9f49434d0e4024c35c288"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-23.h5.json.gz",
+   "sha256": "dff5c2d008e6f84b501d969a8da4ed20bf649171372053e9976c5a1f650b25bf"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-24.h1.json.gz",
+   "sha256": "4265cad15ffa5ee4ea4fca7013d5bff9b0f6a65def283a8eda8e5bce8510b30b"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-24.h5.json.gz",
+   "sha256": "303907e0befe4d10c2a7c65fdaf028f566af7080728c39d120400765317318e4"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-25.h1.json.gz",
+   "sha256": "396ae6b87cb7c2d35fb5440d198d5934c8c442ee88acf84f766179ae499b7d8b"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-25.h5.json.gz",
+   "sha256": "c11fa404ae19925f36997e541879e14ece0a51d28d21b3f746635b4f91e27869"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-27.h1.json.gz",
+   "sha256": "aadd10e516cd7ff15f33d17bf1e7ee443ee94a019b7c0e970e6e70cff0f65788"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-27.h5.json.gz",
+   "sha256": "ba88fed0bc1c621dd0e7a52674aa7a826cf46e1897da62afc104a9cdcf5a7b96"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-11-30.h1.json.gz",
+   "sha256": "52ffbd9e58c638a9259f2068f6e94fea803a721286079602c0271004dafafc9d"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-12-01.h1.json.gz",
+   "sha256": "920abdfcfad3146f3a93d9a9de98d676047a50dead885645dc78b0c01a7d05dd"
+  },
+  {
+   "path": "data/simulator-validation/settled/2026-12-03.h1.json.gz",
+   "sha256": "700ea0a0cd5c57c916d42331c80c839c6443e758575e01aaaf4af78873956f3a"
+  },
+  {
+   "path": "data/snapshots/2026-12/2026-12-23T203045191169Z.json",
+   "sha256": "c6bf82716bc7b9f7046109f04d33e496404edde3ff303c2530a89e97ec43f6f8"
+  }
+ ]
+}
