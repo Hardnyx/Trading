@@ -1,0 +1,517 @@
+{
+ "schema": "fund-monthly-loss-verdict-v1",
+ "design_sha256": "1f642be7be98afc6fe3e7ce6736d3dec208d2575ae8a6ff73a8d138b8e2b52c3",
+ "returns_sha256": "e7db3cbb72474ac6df8d202abe3bcd03a1e576d6d12add8b70d77ded7e71bfdb",
+ "verdicts": {
+  "A_monthly_loss_holds": "inconclusive",
+  "B_better_than_the_replaced_forecast": "supported",
+  "figure_may_be_shown": false
+ },
+ "A": [
+  {
+   "target": "europe",
+   "origins": 312,
+   "exceptions": 14,
+   "rate": 0.04487179487179487,
+   "exact95": [
+    0.024745753607917302,
+    0.07414183926017213
+   ],
+   "kupiec_p": 0.6725436611105249,
+   "excess_p": 0.6975762810256354,
+   "christoffersen_p": 0.6507674896009157
+  },
+  {
+   "target": "japan",
+   "origins": 312,
+   "exceptions": 14,
+   "rate": 0.04487179487179487,
+   "exact95": [
+    0.024745753607917302,
+    0.07414183926017213
+   ],
+   "kupiec_p": 0.6725436611105249,
+   "excess_p": 0.6975762810256354,
+   "christoffersen_p": 0.6507674896009157
+  },
+  {
+   "target": "asia_pacific",
+   "origins": 312,
+   "exceptions": 21,
+   "rate": 0.0673076923076923,
+   "exact95": [
+    0.04214408651358466,
+    0.10104886988878072
+   ],
+   "kupiec_p": 0.18171431559876056,
+   "excess_p": 0.10491479876943303,
+   "christoffersen_p": 0.6929824070522796
+  }
+ ],
+ "B": {
+  "months": 312,
+  "mean": 0.00037331378585519283,
+  "monthly_sd": 0.002909584581182579,
+  "standard_error": 0.00016181773429235465,
+  "statistic": 2.3070016861114233,
+  "one_sided_p": 0.018399816001839982,
+  "interval95": [
+   2.4742078602634236e-05,
+   0.0007218854931077515
+  ],
+  "share_positive": 0.2467948717948718,
+  "lags": 22,
+  "relative": 0.059564064359120816
+ },
+ "descriptive": {
+  "europe": {
+   "proposed": {
+    "origins": 312,
+    "exceptions": 14,
+    "rate": 0.04487179487179487,
+    "exact95": [
+     0.024745753607917302,
+     0.07414183926017213
+    ],
+    "kupiec_p": 0.6725436611105249,
+    "excess_p": 0.6975762810256354,
+    "christoffersen_p": 0.6507674896009157
+   },
+   "replaced": {
+    "origins": 312,
+    "exceptions": 28,
+    "rate": 0.08974358974358974,
+    "exact95": [
+     0.060463381945774844,
+     0.12709093356603182
+    ],
+    "kupiec_p": 0.003585929552407084,
+    "excess_p": 0.0022609528327660225,
+    "christoffersen_p": 0.710142743815567
+   },
+   "zero_mean_only": {
+    "origins": 312,
+    "exceptions": 17,
+    "rate": 0.05448717948717949,
+    "exact95": [
+     0.032057538003910625,
+     0.08580777724733282
+    ],
+    "kupiec_p": 0.7198194816875565,
+    "excess_p": 0.39336948571994584,
+    "christoffersen_p": 0.9387993058512364
+   },
+   "loss_gain_over_replaced": {
+    "months": 312,
+    "mean": 0.00013370601137413786,
+    "monthly_sd": 0.0028775801245571843,
+    "standard_error": 0.00013986754104585353,
+    "statistic": 0.9559473940440866,
+    "one_sided_p": 0.1840681593184068,
+    "interval95": [
+     -0.00016758276753984263,
+     0.00043499479028811833
+    ],
+    "share_positive": 0.22115384615384615,
+    "lags": 22,
+    "relative": 0.02460619784435066
+   },
+   "loss_gain_over_zero_mean_only": {
+    "months": 312,
+    "mean": -2.9205079171187864e-05,
+    "monthly_sd": 0.0004925692284409698,
+    "standard_error": 2.316080545869152e-05,
+    "statistic": -1.2609699271158326,
+    "one_sided_p": 0.8818811811881881,
+    "interval95": [
+     -7.909578821729712e-05,
+     2.068562987492139e-05
+    ],
+    "share_positive": 0.03205128205128205,
+    "lags": 22,
+    "relative": -0.005540789699182403
+   },
+   "mean_factor": 1.0268839519230768,
+   "mean_announced_loss": 0.07473589102564103,
+   "periods": {
+    "1992-2000": {
+     "origins": 93,
+     "exceptions": 1,
+     "rate": 0.010752688172043012,
+     "exact95": [
+      0.00027219744200713896,
+      0.05845816451438038
+     ],
+     "kupiec_p": 0.036469334643543,
+     "excess_p": 0.9915219633070561,
+     "christoffersen_p": 0.8821444039160757
+    },
+    "2001-2010": {
+     "origins": 105,
+     "exceptions": 7,
+     "rate": 0.06666666666666667,
+     "exact95": [
+      0.02722159644206538,
+      0.1325432715823519
+     ],
+     "kupiec_p": 0.4548927435640877,
+     "excess_p": 0.2721998129328544,
+     "christoffersen_p": 0.38759088303489675
+    },
+    "2011-2021": {
+     "origins": 114,
+     "exceptions": 6,
+     "rate": 0.05263157894736842,
+     "exact95": [
+      0.019557203885543308,
+      0.11104016710828311
+     ],
+     "kupiec_p": 0.8982500297466147,
+     "excess_p": 0.5080288235315202,
+     "christoffersen_p": 0.41192070106894463
+    }
+   }
+  },
+  "japan": {
+   "proposed": {
+    "origins": 312,
+    "exceptions": 14,
+    "rate": 0.04487179487179487,
+    "exact95": [
+     0.024745753607917302,
+     0.07414183926017213
+    ],
+    "kupiec_p": 0.6725436611105249,
+    "excess_p": 0.6975762810256354,
+    "christoffersen_p": 0.6507674896009157
+   },
+   "replaced": {
+    "origins": 312,
+    "exceptions": 18,
+    "rate": 0.057692307692307696,
+    "exact95": [
+     0.03454689132255692,
+     0.08964821807757713
+    ],
+    "kupiec_p": 0.5423964527689835,
+    "excess_p": 0.30052050274630454,
+    "christoffersen_p": 0.9651196460816175
+   },
+   "zero_mean_only": {
+    "origins": 312,
+    "exceptions": 14,
+    "rate": 0.04487179487179487,
+    "exact95": [
+     0.024745753607917302,
+     0.07414183926017213
+    ],
+    "kupiec_p": 0.6725436611105249,
+    "excess_p": 0.6975762810256354,
+    "christoffersen_p": 0.6507674896009157
+   },
+   "loss_gain_over_replaced": {
+    "months": 312,
+    "mean": 6.201465490850676e-06,
+    "monthly_sd": 0.0027600719110362965,
+    "standard_error": 0.0001544471697279403,
+    "statistic": 0.040152665159060845,
+    "one_sided_p": 0.48451515484845153,
+    "interval95": [
+     -0.00032649330290288406,
+     0.0003388962338845854
+    ],
+    "share_positive": 0.2980769230769231,
+    "lags": 22,
+    "relative": 0.0010564458115869563
+   },
+   "loss_gain_over_zero_mean_only": {
+    "months": 312,
+    "mean": -6.202323717948719e-05,
+    "monthly_sd": 0.0009956061276244943,
+    "standard_error": 4.060131665197686e-05,
+    "statistic": -1.527616400008304,
+    "one_sided_p": 0.922580774192258,
+    "interval95": [
+     -0.00014948256494706161,
+     2.543609058808722e-05
+    ],
+    "share_positive": 0.016025641025641024,
+    "lags": 22,
+    "relative": -0.010690165153458544
+   },
+   "mean_factor": 1.0319185737179488,
+   "mean_announced_loss": 0.09218648397435898,
+   "periods": {
+    "1992-2000": {
+     "origins": 93,
+     "exceptions": 7,
+     "rate": 0.07526881720430108,
+     "exact95": [
+      0.030796951674986313,
+      0.1489503705056799
+     ],
+     "kupiec_p": 0.29654438645289827,
+     "excess_p": 0.1839061682520111,
+     "christoffersen_p": 0.5285519534058041
+    },
+    "2001-2010": {
+     "origins": 105,
+     "exceptions": 2,
+     "rate": 0.01904761904761905,
+     "exact95": [
+      0.002315136740075059,
+      0.0671157603022928
+     ],
+     "kupiec_p": 0.09759359826257528,
+     "excess_p": 0.970101690069728,
+     "christoffersen_p": 0.7794276436244263
+    },
+    "2011-2021": {
+     "origins": 114,
+     "exceptions": 5,
+     "rate": 0.043859649122807015,
+     "exact95": [
+      0.014392308867052023,
+      0.09938865280032208
+     ],
+     "kupiec_p": 0.7588642884768413,
+     "excess_p": 0.6792110747756476,
+     "christoffersen_p": 0.4961654889098056
+    }
+   }
+  },
+  "asia_pacific": {
+   "proposed": {
+    "origins": 312,
+    "exceptions": 21,
+    "rate": 0.0673076923076923,
+    "exact95": [
+     0.04214408651358466,
+     0.10104886988878072
+    ],
+    "kupiec_p": 0.18171431559876056,
+    "excess_p": 0.10491479876943303,
+    "christoffersen_p": 0.6929824070522796
+   },
+   "replaced": {
+    "origins": 312,
+    "exceptions": 39,
+    "rate": 0.125,
+    "exact95": [
+     0.09041766201389977,
+     0.16689748693336506
+    ],
+    "kupiec_p": 2.5433420448785247e-07,
+    "excess_p": 1.7941088384013624e-07,
+    "christoffersen_p": 0.90290459972045
+   },
+   "zero_mean_only": {
+    "origins": 312,
+    "exceptions": 28,
+    "rate": 0.08974358974358974,
+    "exact95": [
+     0.060463381945774844,
+     0.12709093356603182
+    ],
+    "kupiec_p": 0.003585929552407084,
+    "excess_p": 0.0022609528327660225,
+    "christoffersen_p": 0.710142743815567
+   },
+   "loss_gain_over_replaced": {
+    "months": 312,
+    "mean": 0.0009800338807005899,
+    "monthly_sd": 0.005981352723416619,
+    "standard_error": 0.00031362804876876045,
+    "statistic": 3.1248285494489467,
+    "one_sided_p": 0.0030599694003059967,
+    "interval95": [
+     0.00030444745700178375,
+     0.0016556203043993959
+    ],
+    "share_positive": 0.16987179487179488,
+    "lags": 22,
+    "relative": 0.13070006409281626
+   },
+   "loss_gain_over_zero_mean_only": {
+    "months": 312,
+    "mean": 0.00032107547802347924,
+    "monthly_sd": 0.002852671342299922,
+    "standard_error": 0.00015047131156100706,
+    "statistic": 2.1337986270778417,
+    "one_sided_p": 0.026099739002609975,
+    "interval95": [
+     -3.054891201632187e-06,
+     0.0006452058472485907
+    ],
+    "share_positive": 0.08653846153846154,
+    "lags": 22,
+    "relative": 0.046945084638284305
+   },
+   "mean_factor": 1.1255941153846154,
+   "mean_announced_loss": 0.07589789423076923,
+   "periods": {
+    "1992-2000": {
+     "origins": 93,
+     "exceptions": 7,
+     "rate": 0.07526881720430108,
+     "exact95": [
+      0.030796951674986313,
+      0.1489503705056799
+     ],
+     "kupiec_p": 0.29654438645289827,
+     "excess_p": 0.1839061682520111,
+     "christoffersen_p": 0.2826616706359695
+    },
+    "2001-2010": {
+     "origins": 105,
+     "exceptions": 7,
+     "rate": 0.06666666666666667,
+     "exact95": [
+      0.02722159644206538,
+      0.1325432715823519
+     ],
+     "kupiec_p": 0.4548927435640877,
+     "excess_p": 0.2721998129328544,
+     "christoffersen_p": 0.46300494237985834
+    },
+    "2011-2021": {
+     "origins": 114,
+     "exceptions": 7,
+     "rate": 0.06140350877192982,
+     "exact95": [
+      0.025041319674763633,
+      0.12242691621974269
+     ],
+     "kupiec_p": 0.5890162152586077,
+     "excess_p": 0.34435456576301443,
+     "christoffersen_p": 0.3361129368766549
+    }
+   }
+  },
+  "fund_mix": {
+   "proposed": {
+    "origins": 260,
+    "exceptions": 10,
+    "rate": 0.038461538461538464,
+    "exact95": [
+     0.018595281976580676,
+     0.06959294205488481
+    ],
+    "kupiec_p": 0.3744010620672623,
+    "excess_p": 0.8409241623797237,
+    "christoffersen_p": 0.3842013790708786
+   },
+   "replaced": {
+    "origins": 260,
+    "exceptions": 27,
+    "rate": 0.10384615384615385,
+    "exact95": [
+     0.06955823817677775,
+     0.1474874608511057
+    ],
+    "kupiec_p": 0.00045860444378500765,
+    "excess_p": 0.000304218428864898,
+    "christoffersen_p": 0.17479923868669414
+   },
+   "zero_mean_only": {
+    "origins": 260,
+    "exceptions": 18,
+    "rate": 0.06923076923076923,
+    "exact95": [
+     0.04154374938080104,
+     0.10720931548723332
+    ],
+    "kupiec_p": 0.17765755376489134,
+    "excess_p": 0.10389107845249214,
+    "christoffersen_p": 0.8035734966283041
+   },
+   "loss_gain_over_replaced": {
+    "months": 260,
+    "mean": 0.00030198268238376414,
+    "monthly_sd": 0.003232920475935471,
+    "standard_error": 0.00017183160931402944,
+    "statistic": 1.7574338248318349,
+    "one_sided_p": 0.05395946040539595,
+    "interval95": [
+     -7.182006307477479e-05,
+     0.0006757854278423031
+    ],
+    "share_positive": 0.14615384615384616,
+    "lags": 20,
+    "relative": 0.07952470207978708
+   },
+   "loss_gain_over_zero_mean_only": {
+    "months": 260,
+    "mean": 2.2428119590922414e-05,
+    "monthly_sd": 0.0012665717385826145,
+    "standard_error": 6.287496423005781e-05,
+    "statistic": 0.35670985845587566,
+    "one_sided_p": 0.3680163198368016,
+    "interval95": [
+     -0.00011435017366739556,
+     0.00015920641284924037
+    ],
+    "share_positive": 0.06538461538461539,
+    "lags": 20,
+    "relative": 0.0063756280523930495
+   },
+   "mean_factor": 1.1408207692307692,
+   "mean_announced_loss": 0.047085680769230774,
+   "periods": {
+    "1992-2000": {
+     "origins": 76,
+     "exceptions": 2,
+     "rate": 0.02631578947368421,
+     "exact95": [
+      0.00320300534473253,
+      0.09184952332316587
+     ],
+     "kupiec_p": 0.2993491293636181,
+     "excess_p": 0.8986172642320818,
+     "christoffersen_p": 0.7405968475422103
+    },
+    "2001-2010": {
+     "origins": 90,
+     "exceptions": 5,
+     "rate": 0.05555555555555555,
+     "exact95": [
+      0.018282545814883592,
+      0.12490266592901705
+     ],
+     "kupiec_p": 0.8120590365400193,
+     "excess_p": 0.47032203256963084,
+     "christoffersen_p": 0.18620446842771574
+    },
+    "2011-2021": {
+     "origins": 94,
+     "exceptions": 3,
+     "rate": 0.031914893617021274,
+     "exact95": [
+      0.006630604366727059,
+      0.09044553575203657
+     ],
+     "kupiec_p": 0.3901552610122998,
+     "excess_p": 0.854579360093137,
+     "christoffersen_p": 0.6546909391590593
+    }
+   }
+  },
+  "pooled_loss_gain_over_zero_mean_only": {
+   "months": 312,
+   "mean": 7.661572055760139e-05,
+   "monthly_sd": 0.0010671813504029208,
+   "standard_error": 5.4351103578015124e-05,
+   "statistic": 1.4096442484857419,
+   "one_sided_p": 0.09462905370946291,
+   "interval95": [
+    -4.046203391782064e-05,
+    0.00019369347503302343
+   ],
+   "share_positive": 0.10576923076923077,
+   "lags": 22,
+   "relative": 0.01283187424824411
+  }
+ },
+ "production_eligible": false,
+ "limits": "Regional indices in dollars at local closing prices, not the funds traded in the US. The three markets move together, so they are less than three independent samples. The files are current revisions. It tests a loss limit, not expected returns, and history does not certify the future."
+}

@@ -6,7 +6,7 @@ import numpy as np
 from scipy.stats import norm
 
 from scripts.fund_monthly_loss_inputs import on_sessions
-from scripts.fund_monthly_loss_verdict import DESIGN, LIMITS, ROOT, evaluate, verdicts
+from scripts.fund_monthly_loss_verdict import DESIGN, LIMITS, OUTPUT, ROOT, evaluate, verdicts
 from scripts.fund_risk_holdout_verdict import digest
 
 
@@ -67,6 +67,14 @@ class FundMonthlyLossTests(unittest.TestCase):
         del broken["records"][5]
         with self.assertRaises(ValueError):
             evaluate(broken, design)
+
+    def test_published_result_belongs_to_the_registration_and_the_fund_obeys_it(self):
+        report = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        self.assertEqual(report["design_sha256"], digest(DESIGN))
+        self.assertEqual(report["verdicts"], verdicts(report["A"], report["B"], self.design))
+        self.assertFalse(report["verdicts"]["figure_may_be_shown"])
+        fund = json.loads((ROOT / "dist/data/fund.json").read_text(encoding="utf-8"))
+        self.assertNotIn("monthly", json.dumps(fund.get("risk", {})))
 
     def test_registration_is_frozen(self):
         self.assertFalse(self.design["post_hoc_changes_permitted"])

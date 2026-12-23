@@ -218,7 +218,7 @@ export function engineRisk(market, target, budget = RISK_BUDGET) {
  * Loss that one month in twenty should exceed, holding the mix 21 sessions.
  * Same kernel and zero mean as the yearly figure, widened when the daily
  * returns of the mix follow one another: chained days add up to larger months.
- * Not shown by the fund until its registered test allows it
+ * The fund does not show it: its registered test was inconclusive
  * (docs/registro-perdida-mensual-v1.md).
  */
 export const MONTHLY_LOSS = { sessions: 21, lookback: 500, largestAutocorrelation: 0.5, paths: 10000, seed: RISK_BUDGET.seed };

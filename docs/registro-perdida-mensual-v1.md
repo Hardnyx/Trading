@@ -45,3 +45,23 @@ En los demás casos, *inconclusa*.
 **Qué se sabía antes de registrar.** Las grandes caídas de estas décadas son conocidas. Los años 1992–2018 ya se habían mirado en EE. UU.: los mercados son nuevos, el periodo no. En noviembre se usaron rendimientos mensuales de mercados desarrollados fuera de EE. UU. para describir la historia del fondo. De estos archivos solo se revisaron fechas, huecos, días sin cambio y cinco filas para comprobar el formato. El código se probó con series simuladas.
 
 **Límites.** Son índices al cierre local, no los fondos que cotizan en EE. UU. Es la revisión actual de los datos. Se prueba un límite de pérdida, no el rendimiento esperado. Es historia no usada, no confirmación en vivo: esa empieza con el cierre del 31 de diciembre de 2026. No se permite cambiar el diseño después de ver el resultado.
+
+## Resultado (23-dic-2026 UTC)
+
+Registro publicado en [`1eb8b4c`](https://github.com/Hardnyx/Trading/commit/1eb8b4c1c354619f612c9a1f54537e2c3c148921) antes de ejecutar. Se corrió una vez: `node scripts/fund_monthly_loss.mjs` y `python scripts/fund_monthly_loss_verdict.py`. Detalle: [auditorias/perdida-mensual-1992-2021.json](auditorias/perdida-mensual-1992-2021.json).
+
+| Meses peores que lo anunciado (se espera el 5 %) | Europa | Japón | Asia-Pacífico |
+|---|---|---|---|
+| Versión corregida | 14 de 312: 4,5 % (2,5–7,4 %) | 14 de 312: 4,5 % (2,5–7,4 %) | 21 de 312: 6,7 % (4,2–10,1 %) |
+| Versión que se reemplaza | 28 de 312: 9,0 % | 18 de 312: 5,8 % | 39 de 312: 12,5 % |
+
+| Afirmación | Veredicto |
+|---|---|
+| **A · La pérdida mensual se cumple** | **Inconclusa** |
+| **B · Mejora a la versión que reemplaza** (+6,0 % en promedio, p = 0,018) | **Respaldada** |
+
+**A quedó inconclusa por un solo mes.** Hubo 21 meses peores que lo anunciado en Asia-Pacífico y la regla admitía 20. No hay prueba de que la cifra falle (p = 0,10), pero no alcanza el límite registrado. Las dos pruebas de riesgo anteriores usaban un límite del 12 %, y con ese habría quedado respaldada. Lo bajé al 10 % antes de ejecutar, para que «respaldada» exigiera más, y la regla no se cambia después de ver el resultado.
+
+**La corrección sí es mejor que lo que había.** La versión anterior también se quedó corta en estos mercados, sobre todo en Asia-Pacífico. En la mezcla del fondo con su parte internacional, que es solo descriptiva, los meses peores que lo anunciado bajan de 27 de 260 (10,4 %) a 10 de 260 (3,8 %).
+
+**Qué corresponde hacer, según lo registrado:** el fondo no muestra ninguna cifra mensual. Sigue mostrando la anual, con la nota de que a un mes el modelo original se quedó corto. Nada más cambia.
