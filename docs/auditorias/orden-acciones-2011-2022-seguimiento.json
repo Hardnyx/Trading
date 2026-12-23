@@ -1,0 +1,51 @@
+{
+ "schema": "stock-ranking-holdout-followup-v1",
+ "role": "descriptive, after the result; not a test",
+ "score_sha256": "f0405ccfb5e1d14a8b97ee0b467bb308ba7961990925e50f748b5ba4d4011bd1",
+ "mean_monthly_rank_correlation": {
+  "alpha ~ earnings_yield": 0.836,
+  "anchor ~ beta": 0.692,
+  "anchor ~ earnings_yield": 0.605,
+  "alpha ~ beta": -0.002,
+  "alpha ~ composite": 0.197
+ },
+ "correlation_with_market_excess_return": {
+  "H1": 0.57,
+  "H2": 0.105,
+  "H3": -0.049
+ },
+ "power_at_the_useful_effect": {
+  "method": "independent Gaussian months, measured dispersion, registered statistic of each test",
+  "monthly_sd": {
+   "H1": 0.1887,
+   "H2": 0.1443,
+   "H3": 0.1141
+  },
+  "this_test": {
+   "H1": {
+    "first_holm_step": 0.338,
+    "last_holm_step": 0.551
+   },
+   "H2": {
+    "first_holm_step": 0.265,
+    "last_holm_step": 0.461
+   },
+   "H3": {
+    "first_holm_step": 0.406,
+    "last_holm_step": 0.621
+   }
+  },
+  "protocol_v3": {
+   "months_registered": 120,
+   "effect": 0.03,
+   "power_by_months": {
+    "120": 0.447,
+    "180": 0.562,
+    "240": 0.665,
+    "300": 0.739,
+    "360": 0.794,
+    "420": 0.842
+   }
+  }
+ }
+}

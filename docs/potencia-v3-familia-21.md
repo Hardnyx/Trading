@@ -30,3 +30,7 @@ Son **cotas inferiores optimistas**: un KVB calibrado necesita más.
 - **Propuesta para el registro v3:** `ranking_ic:21` como afirmación confirmatoria primaria con umbral +0,03 y KVB; `net_economic_value:21` como **vigilancia de daño** (prueba unilateral de que el motor no pierde frente a su referencia) en lugar de prueba de ventaja; `return_mse:21` descriptiva. Fijar meses, umbrales y reglas antes de abrir la cohorte.
 
 Este documento no cambia v2, no abre cohortes y no habilita inferencia.
+
+## Dispersión medida (23-dic-2026)
+
+La [prueba 2011–2022](registro-orden-acciones-2011-2022.md) midió por primera vez la dispersión mensual de `ranking_ic:21`: **0,19**, por encima de todos los supuestos de este documento (0,08–0,15). Con ella y con el KVB de v3, los 120 meses registrados detectan una mejora de 0,03 el **45 %** de las veces, y el 80 % pide unos **370 meses**. El cálculo usa solo la dispersión, no la media observada: `python scripts/holdout_ranking_followup.py`, [resultado](auditorias/orden-acciones-2011-2022-seguimiento.json).

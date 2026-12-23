@@ -10,8 +10,9 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.holdout_ranking_score import (DESIGN, ROOT, TRAITS, describe, ranks, reference, score, sector_spearman,
-                                           sha256, spearman, verdicts)
+from scripts.holdout_ranking_followup import OUTPUT as FOLLOWUP, power
+from scripts.holdout_ranking_score import (DESIGN, OUTPUT, ROOT, TRAITS, describe, ranks, reference, score,
+                                           sector_spearman, sha256, spearman, verdicts)
 
 COLUMNS = ("cut", "ticker", "sector", "index_weight", "binding", "status", "anchor", "alpha", "beta",
            "earnings_yield", "composite", *TRAITS)
@@ -113,6 +114,19 @@ class HoldoutRankingTests(unittest.TestCase):
         self.assertFalse(design["engine"]["parameters_changed"])
         for item in (*design["sealed_files"].values(), design["code"]["scorer"], design["code"]["signals"]):
             self.assertEqual(sha256(ROOT / item["path"]), item["sha256"], item["path"])
+
+    def test_published_result_belongs_to_the_registration(self):
+        design, report = (json.loads(p.read_text(encoding="utf-8")) for p in (DESIGN, OUTPUT))
+        self.assertEqual(report["design_sha256"], sha256(DESIGN))
+        self.assertFalse(report["permuted_returns"])
+        self.assertEqual(report["verdicts"], verdicts(report["primary"], report["descriptive"], design))
+        self.assertEqual(json.loads(FOLLOWUP.read_text(encoding="utf-8"))["score_sha256"], sha256(OUTPUT))
+
+    def test_power_starts_at_the_level_and_grows_with_months(self):
+        level, short, long = power(0, .1, 60, 59, (.05,), 4000)[0], power(.03, .1, 60, 59, (.05,), 4000)[0], power(.03, .1, 240, 239, (.05,), 4000)[0]
+        self.assertAlmostEqual(level, .05, delta=.02)
+        self.assertLess(level + .2, short)
+        self.assertLess(short + .1, long)
 
 
 if __name__ == "__main__":
