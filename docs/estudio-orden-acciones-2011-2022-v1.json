@@ -1,0 +1,46 @@
+{
+ "schema": "stock-ranking-holdout-registration-v1",
+ "registered_on_utc": "2026-12-23",
+ "registration_base_commit": "8c5ecbfb",
+ "role": "retrospective-out-of-sample-test-of-the-deployed-stock-ranking",
+ "question": "Did the stock ranking of the deployed engine predict the relative return of the following month among S&P 500 members in 2011-2022, a period never used to score it, and did it do better than earnings yield alone?",
+ "engine": {"engine_version": "0.35.0", "script": "scripts/holdout_ranking_signals.mjs", "functions": "constituentForecasts, buildReturnAnchors, marketExposure and fundamentalForecast of dist/assets/js, called with the reference settings", "asset_builder": "scripts/refresh_data.py build_asset on facts filed by each cut", "parameters_changed": false},
+ "published_model": {"source": "Lewellen (2015), The Cross-section of Expected Stock Returns, Critical Finance Review 4(1), Model 2, large stocks", "slopes_percent_per_month": {"log_size": -0.09, "log_bm": 0.29, "ret_12_2": 0.93, "log_issues": -0.59, "accruals": -1.27, "roa": 2.32, "log_ag": -0.35}, "transformations": "monthly winsorization at 1 and 99 percent; missing values at the mean of the month", "chosen": "before any return of the period was related to a characteristic", "sample_overlap": "the article uses returns up to December 2013"},
+ "period": {"first_cut": "2011-03-31", "last_cut": "2022-08-31", "months": 138, "origins": "last session of each month", "return_window": "close of the session after the cut to close of the session after the next cut, distributions included", "first_cut_after_article": "2013-12-31", "previously_examined_for_this_ranking": false, "development_period": "October 2022 onward"},
+ "instruments": {"universe": "S&P 500 members at each cut, one share class per registrant (the largest weight)", "primary_sample": "stocks for which the engine gives a forecast; H3 uses every member with daily prices", "excluded_in_the_139_month_ends_of_the_panel": {"without_daily_prices": 711, "second_share_class": 426, "without_return": "source ended or security acquired at the entry session"}},
+ "sealed_files": {
+  "panel": {"path": "data/historical/holdout-ranking-v1/panel.csv.gz", "sha256": "dfc41b19580e1bbace18d04f274b07b878138793c9106c71930aebd480fbdbcf"},
+  "outcomes": {"path": "data/historical/holdout-ranking-v1/outcomes.csv.gz", "sha256": "2cf679ea9d05eaa9356a6009c8d05ff865b63e93073a3ed4d362287bb0a41a62"},
+  "windows": {"path": "data/historical/holdout-ranking-v1/windows.json", "sha256": "a28788a6f70851c719f65d1fc3d81f07055156b4305367ebd521540f7c593871"}
+ },
+ "code": {"scorer": {"path": "scripts/holdout_ranking_score.py", "sha256": "fdc1dc63209e71bbf4a4be87cc0c43c2425f9d198c9717b75c7d5bb72c0f5749"}, "signals": {"path": "scripts/holdout_ranking_signals.mjs", "sha256": "0348e2088822844a1fca5b055334f16c00edb5c91a17aa248691e3ff71c2e7c8"}, "builder_commit": "7e055b45"},
+ "primary_claims": {
+  "H1": {"effect": "monthly Spearman IC of the engine's expected return minus that of filed EPS over price, both against total return, same stocks", "null": "mean <= 0", "useful_effect": 0.03, "same_as": "ranking_ic:21 of docs/protocolo-confirmacion-integral-v3.json"},
+  "H2": {"effect": "monthly Spearman IC of the engine's market-neutral alpha against the return in excess of beta times the market", "null": "mean <= 0", "useful_effect": 0.02},
+  "H3": {"effect": "monthly Spearman IC of the published model against the return in excess of beta times the market", "null": "mean <= 0", "useful_effect": 0.02}
+ },
+ "statistics": {"method": "one-sided Bartlett studentized mean with 15 lags, floor(1.3*sqrt(138)) as in Lazarus, Lewis, Stock and Watson (2018), against a Monte Carlo reference of independent Gaussian series of the same length", "lags": 15, "reference_draws": 100000, "reference_seed": 20261223, "alpha": 0.05, "multiplicity": "Holm over H1, H2 and H3", "minimum_sector_stocks": 8, "largest_stocks": 160, "cost_per_side": 0.001,
+  "calibration_without_data": {"size_at_5_percent_for_autocorrelation_0_01_02_03": [0.051, 0.051, 0.053, 0.058], "power_at_5_percent_for_effects_of_2_25_3_35_standard_errors": [0.6, 0.77, 0.89, 0.95], "power_at_1.67_percent_for_the_same_effects": [0.39, 0.57, 0.74, 0.86]},
+  "power_note": "with a monthly dispersion of 0.10 to 0.12 the standard error is about 0.009 to 0.010, so effects near 0.03 are detected about four times in five and smaller ones often are not"},
+ "verdict_rules": {
+  "supported": "rejected by Holm",
+  "not_supported": "not rejected and the upper end of the two-sided 95 percent interval is below the useful effect",
+  "inconclusive": "neither of the two",
+  "engine_stock_ranking": "supported only if H1 and H2 are both supported and both keep p < 0.05 when stocks are ranked inside their sector, because the sector growth rates and multiples of 2026 were written knowing which sectors had done well",
+  "published_model_is_candidate": "H3 supported with mean >= 0.02, positive mean after the sample of the article and mean IC above the engine's on the same stocks"
+ },
+ "consequences": {
+  "engine_supported": "keep the individual stock tilts and activate protocol v3 without changes",
+  "engine_not_supported_or_inconclusive": "propose to the owner that individual stock tilts stop driving published portfolios until prospective evidence exists; nothing changes automatically",
+  "published_model_is_candidate": "propose an engine version that uses it, with its own prospective protocol registered before its first origin"
+ },
+ "secondary_descriptive": ["ranking inside sectors", "largest 160 stocks by index weight", "months with undisputed prices only", "before and after the sample of the article", "full-bandwidth KVB statistic of protocol v3", "each characteristic on its own", "equal-weighted best fifth against all eligible stocks with 10 basis points per side"],
+ "declared_knowledge": [
+  "The engine and its sector tables were written in 2026, knowing in general terms how sectors did in 2011-2022.",
+  "The returns of the period were computed before this registration only to compare sources and correct spin-offs, special dividends and symbols reused by another company; no program related them to a forecast or characteristic.",
+  "Reports filed by index funds after a cut were used only as evidence of prices and weights that were public at the cut.",
+  "In 6044 stock-months production would open the original filing to reconcile earnings per share; here they count as not reconciled."
+ ],
+ "limits": "Prices are current revisions checked against prices printed in fund reports, not original vintages. It tests the monthly ranking of large US stocks, not the level of expected returns, the risk model, the optimizer or the ETF fund. A supported result would be historical evidence, not the prospective confirmation of protocol v3.",
+ "post_hoc_changes_permitted": false
+}

@@ -1,0 +1,972 @@
+{
+ "schema": "holdout-ranking-windows-v1",
+ "note": "Entry and exit are official closes of the session after each cut; market_return is the SPY total return; risk_free_return is DGS3MO of the cut compounded over the window.",
+ "windows": {
+  "2011-03-31": {
+   "entry": "2011-04-01",
+   "exit": "2011-05-02",
+   "sessions": 20,
+   "market_return": 0.02305653,
+   "risk_free_return": 7.14e-05
+  },
+  "2011-04-29": {
+   "entry": "2011-05-02",
+   "exit": "2011-06-01",
+   "sessions": 21,
+   "market_return": -0.03193384,
+   "risk_free_return": 3.333e-05
+  },
+  "2011-05-31": {
+   "entry": "2011-06-01",
+   "exit": "2011-07-01",
+   "sessions": 22,
+   "market_return": 0.02058076,
+   "risk_free_return": 5.237e-05
+  },
+  "2011-06-30": {
+   "entry": "2011-07-01",
+   "exit": "2011-08-01",
+   "sessions": 20,
+   "market_return": -0.03838124,
+   "risk_free_return": 2.381e-05
+  },
+  "2011-07-29": {
+   "entry": "2011-08-01",
+   "exit": "2011-09-01",
+   "sessions": 23,
+   "market_return": -0.06087872,
+   "risk_free_return": 9.123e-05
+  },
+  "2011-08-31": {
+   "entry": "2011-09-01",
+   "exit": "2011-10-03",
+   "sessions": 21,
+   "market_return": -0.08633452,
+   "risk_free_return": 1.667e-05
+  },
+  "2011-09-30": {
+   "entry": "2011-10-03",
+   "exit": "2011-11-01",
+   "sessions": 21,
+   "market_return": 0.10979748,
+   "risk_free_return": 1.667e-05
+  },
+  "2011-10-31": {
+   "entry": "2011-11-01",
+   "exit": "2011-12-01",
+   "sessions": 21,
+   "market_return": 0.02434395,
+   "risk_free_return": 8.33e-06
+  },
+  "2011-11-30": {
+   "entry": "2011-12-01",
+   "exit": "2012-01-03",
+   "sessions": 21,
+   "market_return": 0.02671559,
+   "risk_free_return": 8.33e-06
+  },
+  "2011-12-30": {
+   "entry": "2012-01-03",
+   "exit": "2012-02-01",
+   "sessions": 20,
+   "market_return": 0.03898042,
+   "risk_free_return": 1.587e-05
+  },
+  "2012-01-31": {
+   "entry": "2012-02-01",
+   "exit": "2012-03-01",
+   "sessions": 20,
+   "market_return": 0.0397071,
+   "risk_free_return": 4.761e-05
+  },
+  "2012-02-29": {
+   "entry": "2012-03-01",
+   "exit": "2012-04-02",
+   "sessions": 22,
+   "market_return": 0.03435384,
+   "risk_free_return": 6.982e-05
+  },
+  "2012-03-30": {
+   "entry": "2012-04-02",
+   "exit": "2012-05-01",
+   "sessions": 20,
+   "market_return": -0.00775502,
+   "risk_free_return": 5.554e-05
+  },
+  "2012-04-30": {
+   "entry": "2012-05-01",
+   "exit": "2012-06-01",
+   "sessions": 22,
+   "market_return": -0.08938464,
+   "risk_free_return": 8.726e-05
+  },
+  "2012-05-31": {
+   "entry": "2012-06-01",
+   "exit": "2012-07-02",
+   "sessions": 21,
+   "market_return": 0.07067206,
+   "risk_free_return": 5.831e-05
+  },
+  "2012-06-29": {
+   "entry": "2012-07-02",
+   "exit": "2012-08-01",
+   "sessions": 21,
+   "market_return": 0.00791121,
+   "risk_free_return": 7.497e-05
+  },
+  "2012-07-31": {
+   "entry": "2012-08-01",
+   "exit": "2012-09-04",
+   "sessions": 23,
+   "market_return": 0.02500194,
+   "risk_free_return": 0.00010035
+  },
+  "2012-08-31": {
+   "entry": "2012-09-04",
+   "exit": "2012-10-01",
+   "sessions": 19,
+   "market_return": 0.02900511,
+   "risk_free_return": 6.783e-05
+  },
+  "2012-09-28": {
+   "entry": "2012-10-01",
+   "exit": "2012-11-01",
+   "sessions": 21,
+   "market_return": -0.0105302,
+   "risk_free_return": 8.33e-05
+  },
+  "2012-10-31": {
+   "entry": "2012-11-01",
+   "exit": "2012-12-03",
+   "sessions": 21,
+   "market_return": -0.00966155,
+   "risk_free_return": 9.162e-05
+  },
+  "2012-11-30": {
+   "entry": "2012-12-03",
+   "exit": "2013-01-02",
+   "sessions": 20,
+   "market_return": 0.03991464,
+   "risk_free_return": 6.347e-05
+  },
+  "2012-12-31": {
+   "entry": "2013-01-02",
+   "exit": "2013-02-01",
+   "sessions": 21,
+   "market_return": 0.0354648,
+   "risk_free_return": 4.166e-05
+  },
+  "2013-01-31": {
+   "entry": "2013-02-01",
+   "exit": "2013-03-01",
+   "sessions": 19,
+   "market_return": 0.00575253,
+   "risk_free_return": 5.276e-05
+  },
+  "2013-02-28": {
+   "entry": "2013-03-01",
+   "exit": "2013-04-01",
+   "sessions": 20,
+   "market_return": 0.03046506,
+   "risk_free_return": 8.726e-05
+  },
+  "2013-03-28": {
+   "entry": "2013-04-01",
+   "exit": "2013-05-01",
+   "sessions": 22,
+   "market_return": 0.01428996,
+   "risk_free_return": 6.109e-05
+  },
+  "2013-04-30": {
+   "entry": "2013-05-01",
+   "exit": "2013-06-03",
+   "sessions": 22,
+   "market_return": 0.03835022,
+   "risk_free_return": 4.364e-05
+  },
+  "2013-05-31": {
+   "entry": "2013-06-03",
+   "exit": "2013-07-01",
+   "sessions": 20,
+   "market_return": -0.01299814,
+   "risk_free_return": 3.174e-05
+  },
+  "2013-06-28": {
+   "entry": "2013-07-01",
+   "exit": "2013-08-01",
+   "sessions": 22,
+   "market_return": 0.057635,
+   "risk_free_return": 3.491e-05
+  },
+  "2013-07-31": {
+   "entry": "2013-08-01",
+   "exit": "2013-09-03",
+   "sessions": 22,
+   "market_return": -0.03673969,
+   "risk_free_return": 3.491e-05
+  },
+  "2013-08-30": {
+   "entry": "2013-09-03",
+   "exit": "2013-10-01",
+   "sessions": 20,
+   "market_return": 0.03513242,
+   "risk_free_return": 2.381e-05
+  },
+  "2013-09-30": {
+   "entry": "2013-10-01",
+   "exit": "2013-11-01",
+   "sessions": 23,
+   "market_return": 0.04056965,
+   "risk_free_return": 1.825e-05
+  },
+  "2013-10-31": {
+   "entry": "2013-11-01",
+   "exit": "2013-12-02",
+   "sessions": 20,
+   "market_return": 0.02451611,
+   "risk_free_return": 3.174e-05
+  },
+  "2013-11-29": {
+   "entry": "2013-12-02",
+   "exit": "2014-01-02",
+   "sessions": 21,
+   "market_return": 0.01873975,
+   "risk_free_return": 4.999e-05
+  },
+  "2013-12-31": {
+   "entry": "2014-01-02",
+   "exit": "2014-02-03",
+   "sessions": 21,
+   "market_return": -0.04783544,
+   "risk_free_return": 5.831e-05
+  },
+  "2014-01-31": {
+   "entry": "2014-02-03",
+   "exit": "2014-03-03",
+   "sessions": 19,
+   "market_return": 0.06206622,
+   "risk_free_return": 1.508e-05
+  },
+  "2014-02-28": {
+   "entry": "2014-03-03",
+   "exit": "2014-04-01",
+   "sessions": 21,
+   "market_return": 0.02216906,
+   "risk_free_return": 4.166e-05
+  },
+  "2014-03-31": {
+   "entry": "2014-04-01",
+   "exit": "2014-05-01",
+   "sessions": 21,
+   "market_return": 0.00042496,
+   "risk_free_return": 4.166e-05
+  },
+  "2014-04-30": {
+   "entry": "2014-05-01",
+   "exit": "2014-06-02",
+   "sessions": 21,
+   "market_return": 0.02426579,
+   "risk_free_return": 2.5e-05
+  },
+  "2014-05-30": {
+   "entry": "2014-06-02",
+   "exit": "2014-07-01",
+   "sessions": 21,
+   "market_return": 0.02630446,
+   "risk_free_return": 3.333e-05
+  },
+  "2014-06-30": {
+   "entry": "2014-07-01",
+   "exit": "2014-08-01",
+   "sessions": 22,
+   "market_return": -0.0229913,
+   "risk_free_return": 3.491e-05
+  },
+  "2014-07-31": {
+   "entry": "2014-08-01",
+   "exit": "2014-09-02",
+   "sessions": 21,
+   "market_return": 0.04212967,
+   "risk_free_return": 2.5e-05
+  },
+  "2014-08-29": {
+   "entry": "2014-09-02",
+   "exit": "2014-10-01",
+   "sessions": 21,
+   "market_return": -0.0266762,
+   "risk_free_return": 2.5e-05
+  },
+  "2014-09-30": {
+   "entry": "2014-10-01",
+   "exit": "2014-11-03",
+   "sessions": 23,
+   "market_return": 0.03817844,
+   "risk_free_return": 1.825e-05
+  },
+  "2014-10-31": {
+   "entry": "2014-11-03",
+   "exit": "2014-12-01",
+   "sessions": 19,
+   "market_return": 0.01977471,
+   "risk_free_return": 7.54e-06
+  },
+  "2014-11-28": {
+   "entry": "2014-12-01",
+   "exit": "2015-01-02",
+   "sessions": 22,
+   "market_return": 0.00390711,
+   "risk_free_return": 1.746e-05
+  },
+  "2014-12-31": {
+   "entry": "2015-01-02",
+   "exit": "2015-02-02",
+   "sessions": 20,
+   "market_return": -0.01708608,
+   "risk_free_return": 3.174e-05
+  },
+  "2015-01-30": {
+   "entry": "2015-02-02",
+   "exit": "2015-03-02",
+   "sessions": 19,
+   "market_return": 0.04987069,
+   "risk_free_return": 1.508e-05
+  },
+  "2015-02-27": {
+   "entry": "2015-03-02",
+   "exit": "2015-04-01",
+   "sessions": 22,
+   "market_return": -0.02533963,
+   "risk_free_return": 1.746e-05
+  },
+  "2015-03-31": {
+   "entry": "2015-04-01",
+   "exit": "2015-05-01",
+   "sessions": 21,
+   "market_return": 0.02440451,
+   "risk_free_return": 2.5e-05
+  },
+  "2015-04-30": {
+   "entry": "2015-05-01",
+   "exit": "2015-06-01",
+   "sessions": 20,
+   "market_return": 0.00403391,
+   "risk_free_return": 7.94e-06
+  },
+  "2015-05-29": {
+   "entry": "2015-06-01",
+   "exit": "2015-07-01",
+   "sessions": 22,
+   "market_return": -0.01446639,
+   "risk_free_return": 8.73e-06
+  },
+  "2015-06-30": {
+   "entry": "2015-07-01",
+   "exit": "2015-08-03",
+   "sessions": 22,
+   "market_return": 0.01103584,
+   "risk_free_return": 8.73e-06
+  },
+  "2015-07-31": {
+   "entry": "2015-08-03",
+   "exit": "2015-09-01",
+   "sessions": 21,
+   "market_return": -0.08589516,
+   "risk_free_return": 6.664e-05
+  },
+  "2015-08-31": {
+   "entry": "2015-09-01",
+   "exit": "2015-10-01",
+   "sessions": 21,
+   "market_return": 0.00708587,
+   "risk_free_return": 6.664e-05
+  },
+  "2015-09-30": {
+   "entry": "2015-10-01",
+   "exit": "2015-11-02",
+   "sessions": 22,
+   "market_return": 0.09503961,
+   "risk_free_return": 0.0
+  },
+  "2015-10-30": {
+   "entry": "2015-11-02",
+   "exit": "2015-12-01",
+   "sessions": 20,
+   "market_return": 0.00137858,
+   "risk_free_return": 6.347e-05
+  },
+  "2015-11-30": {
+   "entry": "2015-12-01",
+   "exit": "2016-01-04",
+   "sessions": 22,
+   "market_return": -0.04017315,
+   "risk_free_return": 0.00019187
+  },
+  "2015-12-31": {
+   "entry": "2016-01-04",
+   "exit": "2016-02-01",
+   "sessions": 19,
+   "market_return": -0.03666295,
+   "risk_free_return": 0.00012055
+  },
+  "2016-01-29": {
+   "entry": "2016-02-01",
+   "exit": "2016-03-01",
+   "sessions": 20,
+   "market_return": 0.02303126,
+   "risk_free_return": 0.00026151
+  },
+  "2016-02-29": {
+   "entry": "2016-03-01",
+   "exit": "2016-04-01",
+   "sessions": 22,
+   "market_return": 0.04985705,
+   "risk_free_return": 0.00028766
+  },
+  "2016-03-31": {
+   "entry": "2016-04-01",
+   "exit": "2016-05-02",
+   "sessions": 21,
+   "market_return": 0.00507443,
+   "risk_free_return": 0.00017483
+  },
+  "2016-04-29": {
+   "entry": "2016-05-02",
+   "exit": "2016-06-01",
+   "sessions": 21,
+   "market_return": 0.01105951,
+   "risk_free_return": 0.00018315
+  },
+  "2016-05-31": {
+   "entry": "2016-06-01",
+   "exit": "2016-07-01",
+   "sessions": 22,
+   "market_return": 0.00352701,
+   "risk_free_return": 0.00029637
+  },
+  "2016-06-30": {
+   "entry": "2016-07-01",
+   "exit": "2016-08-01",
+   "sessions": 20,
+   "market_return": 0.03344128,
+   "risk_free_return": 0.0002061
+  },
+  "2016-07-29": {
+   "entry": "2016-08-01",
+   "exit": "2016-09-01",
+   "sessions": 23,
+   "market_return": 0.00207444,
+   "risk_free_return": 0.00025523
+  },
+  "2016-08-31": {
+   "entry": "2016-09-01",
+   "exit": "2016-10-03",
+   "sessions": 21,
+   "market_return": -0.00239221,
+   "risk_free_return": 0.00027458
+  },
+  "2016-09-30": {
+   "entry": "2016-10-03",
+   "exit": "2016-11-01",
+   "sessions": 21,
+   "market_return": -0.02210576,
+   "risk_free_return": 0.00024135
+  },
+  "2016-10-31": {
+   "entry": "2016-11-01",
+   "exit": "2016-12-01",
+   "sessions": 21,
+   "market_return": 0.0405671,
+   "risk_free_return": 0.00028289
+  },
+  "2016-11-30": {
+   "entry": "2016-12-01",
+   "exit": "2017-01-03",
+   "sessions": 21,
+   "market_return": 0.03186914,
+   "risk_free_return": 0.00039912
+  },
+  "2016-12-30": {
+   "entry": "2017-01-03",
+   "exit": "2017-02-01",
+   "sessions": 20,
+   "market_return": 0.01056673,
+   "risk_free_return": 0.00040381
+  },
+  "2017-01-31": {
+   "entry": "2017-02-01",
+   "exit": "2017-03-01",
+   "sessions": 19,
+   "market_return": 0.05342223,
+   "risk_free_return": 0.00039112
+  },
+  "2017-02-28": {
+   "entry": "2017-03-01",
+   "exit": "2017-04-03",
+   "sessions": 23,
+   "market_return": -0.0142893,
+   "risk_free_return": 0.00048257
+  },
+  "2017-03-31": {
+   "entry": "2017-04-03",
+   "exit": "2017-05-01",
+   "sessions": 19,
+   "market_return": 0.01423564,
+   "risk_free_return": 0.00057101
+  },
+  "2017-04-28": {
+   "entry": "2017-05-01",
+   "exit": "2017-06-01",
+   "sessions": 22,
+   "market_return": 0.01960779,
+   "risk_free_return": 0.00069588
+  },
+  "2017-05-31": {
+   "entry": "2017-06-01",
+   "exit": "2017-07-03",
+   "sessions": 22,
+   "market_return": 0.0001281,
+   "risk_free_return": 0.00085175
+  },
+  "2017-06-30": {
+   "entry": "2017-07-03",
+   "exit": "2017-08-01",
+   "sessions": 20,
+   "market_return": 0.02109744,
+   "risk_free_return": 0.00081361
+  },
+  "2017-07-31": {
+   "entry": "2017-08-01",
+   "exit": "2017-09-01",
+   "sessions": 23,
+   "market_return": 0.00210252,
+   "risk_free_return": 0.00097187
+  },
+  "2017-08-31": {
+   "entry": "2017-09-01",
+   "exit": "2017-10-02",
+   "sessions": 20,
+   "market_return": 0.02312859,
+   "risk_free_return": 0.00079788
+  },
+  "2017-09-29": {
+   "entry": "2017-10-02",
+   "exit": "2017-11-01",
+   "sessions": 22,
+   "market_return": 0.02048983,
+   "risk_free_return": 0.00092095
+  },
+  "2017-10-31": {
+   "entry": "2017-11-01",
+   "exit": "2017-12-01",
+   "sessions": 21,
+   "market_return": 0.02706886,
+   "risk_free_return": 0.00095332
+  },
+  "2017-11-30": {
+   "entry": "2017-12-01",
+   "exit": "2018-01-02",
+   "sessions": 20,
+   "market_return": 0.0214923,
+   "risk_free_return": 0.00100209
+  },
+  "2017-12-29": {
+   "entry": "2018-01-02",
+   "exit": "2018-02-01",
+   "sessions": 21,
+   "market_return": 0.04766157,
+   "risk_free_return": 0.00115102
+  },
+  "2018-01-31": {
+   "entry": "2018-02-01",
+   "exit": "2018-03-01",
+   "sessions": 19,
+   "market_return": -0.04929317,
+   "risk_free_return": 0.00109343
+  },
+  "2018-02-28": {
+   "entry": "2018-03-01",
+   "exit": "2018-04-02",
+   "sessions": 21,
+   "market_return": -0.03436246,
+   "risk_free_return": 0.00136471
+  },
+  "2018-03-29": {
+   "entry": "2018-04-02",
+   "exit": "2018-05-01",
+   "sessions": 21,
+   "market_return": 0.02916855,
+   "risk_free_return": 0.00143036
+  },
+  "2018-04-30": {
+   "entry": "2018-05-01",
+   "exit": "2018-06-01",
+   "sessions": 22,
+   "market_return": 0.03253058,
+   "risk_free_return": 0.00161877
+  },
+  "2018-05-31": {
+   "entry": "2018-06-01",
+   "exit": "2018-07-02",
+   "sessions": 21,
+   "market_return": -0.00189766,
+   "risk_free_return": 0.00159428
+  },
+  "2018-06-29": {
+   "entry": "2018-07-02",
+   "exit": "2018-08-01",
+   "sessions": 21,
+   "market_return": 0.03310503,
+   "risk_free_return": 0.00159428
+  },
+  "2018-07-31": {
+   "entry": "2018-08-01",
+   "exit": "2018-09-04",
+   "sessions": 23,
+   "market_return": 0.03186665,
+   "risk_free_return": 0.00183591
+  },
+  "2018-08-31": {
+   "entry": "2018-09-04",
+   "exit": "2018-10-01",
+   "sessions": 19,
+   "market_return": 0.01118159,
+   "risk_free_return": 0.00157556
+  },
+  "2018-09-28": {
+   "entry": "2018-10-01",
+   "exit": "2018-11-01",
+   "sessions": 23,
+   "market_return": -0.0624547,
+   "risk_free_return": 0.00197919
+  },
+  "2018-10-31": {
+   "entry": "2018-11-01",
+   "exit": "2018-12-03",
+   "sessions": 21,
+   "market_return": 0.0211692,
+   "risk_free_return": 0.00192939
+  },
+  "2018-11-30": {
+   "entry": "2018-12-03",
+   "exit": "2019-01-02",
+   "sessions": 19,
+   "market_return": -0.09902993,
+   "risk_free_return": 0.00176762
+  },
+  "2018-12-31": {
+   "entry": "2019-01-02",
+   "exit": "2019-02-01",
+   "sessions": 21,
+   "market_return": 0.07946264,
+   "risk_free_return": 0.00201909
+  },
+  "2019-01-31": {
+   "entry": "2019-02-01",
+   "exit": "2019-03-01",
+   "sessions": 19,
+   "market_return": 0.03836197,
+   "risk_free_return": 0.00179713
+  },
+  "2019-02-28": {
+   "entry": "2019-03-01",
+   "exit": "2019-04-01",
+   "sessions": 21,
+   "market_return": 0.02378202,
+   "risk_free_return": 0.00201909
+  },
+  "2019-03-29": {
+   "entry": "2019-04-01",
+   "exit": "2019-05-01",
+   "sessions": 21,
+   "market_return": 0.02092141,
+   "risk_free_return": 0.00197833
+  },
+  "2019-04-30": {
+   "entry": "2019-05-01",
+   "exit": "2019-06-03",
+   "sessions": 22,
+   "market_return": -0.05907914,
+   "risk_free_return": 0.00209826
+  },
+  "2019-05-31": {
+   "entry": "2019-06-03",
+   "exit": "2019-07-01",
+   "sessions": 20,
+   "market_return": 0.08204788,
+   "risk_free_return": 0.0018452
+  },
+  "2019-06-28": {
+   "entry": "2019-07-01",
+   "exit": "2019-08-01",
+   "sessions": 22,
+   "market_return": -0.00277349,
+   "risk_free_return": 0.00183313
+  },
+  "2019-07-31": {
+   "entry": "2019-08-01",
+   "exit": "2019-09-03",
+   "sessions": 22,
+   "market_return": -0.01390544,
+   "risk_free_return": 0.00179886
+  },
+  "2019-08-30": {
+   "entry": "2019-09-03",
+   "exit": "2019-10-01",
+   "sessions": 20,
+   "market_return": 0.01325618,
+   "risk_free_return": 0.00156508
+  },
+  "2019-09-30": {
+   "entry": "2019-10-01",
+   "exit": "2019-11-01",
+   "sessions": 23,
+   "market_return": 0.04399139,
+   "risk_free_return": 0.00170139
+  },
+  "2019-10-31": {
+   "entry": "2019-11-01",
+   "exit": "2019-12-02",
+   "sessions": 20,
+   "market_return": 0.01796541,
+   "risk_free_return": 0.00121364
+  },
+  "2019-11-29": {
+   "entry": "2019-12-02",
+   "exit": "2020-01-02",
+   "sessions": 21,
+   "market_return": 0.04757823,
+   "risk_free_return": 0.00131544
+  },
+  "2019-12-31": {
+   "entry": "2020-01-02",
+   "exit": "2020-02-03",
+   "sessions": 21,
+   "market_return": -0.00230847,
+   "risk_free_return": 0.00128258
+  },
+  "2020-01-31": {
+   "entry": "2020-02-03",
+   "exit": "2020-03-02",
+   "sessions": 19,
+   "market_return": -0.04637184,
+   "risk_free_return": 0.00116036
+  },
+  "2020-02-28": {
+   "entry": "2020-03-02",
+   "exit": "2020-04-01",
+   "sessions": 22,
+   "market_return": -0.19894709,
+   "risk_free_return": 0.00110236
+  },
+  "2020-03-31": {
+   "entry": "2020-04-01",
+   "exit": "2020-05-01",
+   "sessions": 21,
+   "market_return": 0.14885233,
+   "risk_free_return": 9.162e-05
+  },
+  "2020-04-30": {
+   "entry": "2020-05-01",
+   "exit": "2020-06-01",
+   "sessions": 20,
+   "market_return": 0.08048377,
+   "risk_free_return": 7.14e-05
+  },
+  "2020-05-29": {
+   "entry": "2020-06-01",
+   "exit": "2020-07-01",
+   "sessions": 22,
+   "market_return": 0.02073768,
+   "risk_free_return": 0.00012214
+  },
+  "2020-06-30": {
+   "entry": "2020-07-01",
+   "exit": "2020-08-03",
+   "sessions": 22,
+   "market_return": 0.05883712,
+   "risk_free_return": 0.00013958
+  },
+  "2020-07-31": {
+   "entry": "2020-08-03",
+   "exit": "2020-09-01",
+   "sessions": 21,
+   "market_return": 0.07241674,
+   "risk_free_return": 7.497e-05
+  },
+  "2020-08-31": {
+   "entry": "2020-09-01",
+   "exit": "2020-10-01",
+   "sessions": 21,
+   "market_return": -0.0403028,
+   "risk_free_return": 9.162e-05
+  },
+  "2020-09-30": {
+   "entry": "2020-10-01",
+   "exit": "2020-11-02",
+   "sessions": 22,
+   "market_return": -0.02029428,
+   "risk_free_return": 8.726e-05
+  },
+  "2020-10-30": {
+   "entry": "2020-11-02",
+   "exit": "2020-12-01",
+   "sessions": 20,
+   "market_return": 0.10847965,
+   "risk_free_return": 7.14e-05
+  },
+  "2020-11-30": {
+   "entry": "2020-12-01",
+   "exit": "2021-01-04",
+   "sessions": 22,
+   "market_return": 0.01186277,
+   "risk_free_return": 6.982e-05
+  },
+  "2020-12-31": {
+   "entry": "2021-01-04",
+   "exit": "2021-02-01",
+   "sessions": 19,
+   "market_return": 0.02017406,
+   "risk_free_return": 6.783e-05
+  },
+  "2021-01-29": {
+   "entry": "2021-02-01",
+   "exit": "2021-03-01",
+   "sessions": 19,
+   "market_return": 0.0354835,
+   "risk_free_return": 4.523e-05
+  },
+  "2021-02-26": {
+   "entry": "2021-03-01",
+   "exit": "2021-04-01",
+   "sessions": 23,
+   "market_return": 0.03168054,
+   "risk_free_return": 3.65e-05
+  },
+  "2021-03-31": {
+   "entry": "2021-04-01",
+   "exit": "2021-05-03",
+   "sessions": 21,
+   "market_return": 0.04390832,
+   "risk_free_return": 2.5e-05
+  },
+  "2021-04-30": {
+   "entry": "2021-05-03",
+   "exit": "2021-06-01",
+   "sessions": 20,
+   "market_return": 0.00351492,
+   "risk_free_return": 7.94e-06
+  },
+  "2021-05-28": {
+   "entry": "2021-06-01",
+   "exit": "2021-07-01",
+   "sessions": 22,
+   "market_return": 0.02899464,
+   "risk_free_return": 8.73e-06
+  },
+  "2021-06-30": {
+   "entry": "2021-07-01",
+   "exit": "2021-08-02",
+   "sessions": 21,
+   "market_return": 0.01663453,
+   "risk_free_return": 4.166e-05
+  },
+  "2021-07-30": {
+   "entry": "2021-08-02",
+   "exit": "2021-09-01",
+   "sessions": 22,
+   "market_return": 0.03247329,
+   "risk_free_return": 5.237e-05
+  },
+  "2021-08-31": {
+   "entry": "2021-09-01",
+   "exit": "2021-10-01",
+   "sessions": 21,
+   "market_return": -0.03578777,
+   "risk_free_return": 3.333e-05
+  },
+  "2021-09-30": {
+   "entry": "2021-10-01",
+   "exit": "2021-11-01",
+   "sessions": 21,
+   "market_return": 0.05941442,
+   "risk_free_return": 3.333e-05
+  },
+  "2021-10-29": {
+   "entry": "2021-11-01",
+   "exit": "2021-12-01",
+   "sessions": 21,
+   "market_return": -0.02073742,
+   "risk_free_return": 4.166e-05
+  },
+  "2021-11-30": {
+   "entry": "2021-12-01",
+   "exit": "2022-01-03",
+   "sessions": 22,
+   "market_return": 0.06412503,
+   "risk_free_return": 4.364e-05
+  },
+  "2021-12-31": {
+   "entry": "2022-01-03",
+   "exit": "2022-02-01",
+   "sessions": 20,
+   "market_return": -0.05183064,
+   "risk_free_return": 4.761e-05
+  },
+  "2022-01-31": {
+   "entry": "2022-02-01",
+   "exit": "2022-03-01",
+   "sessions": 19,
+   "market_return": -0.05071208,
+   "risk_free_return": 0.0001657
+  },
+  "2022-02-28": {
+   "entry": "2022-03-01",
+   "exit": "2022-04-01",
+   "sessions": 23,
+   "market_return": 0.05662389,
+   "risk_free_return": 0.00031894
+  },
+  "2022-03-31": {
+   "entry": "2022-04-01",
+   "exit": "2022-05-02",
+   "sessions": 20,
+   "market_return": -0.08487152,
+   "risk_free_return": 0.00041171
+  },
+  "2022-04-29": {
+   "entry": "2022-05-02",
+   "exit": "2022-06-01",
+   "sessions": 21,
+   "market_return": -0.01179798,
+   "risk_free_return": 0.00070559
+  },
+  "2022-05-31": {
+   "entry": "2022-06-01",
+   "exit": "2022-07-01",
+   "sessions": 21,
+   "market_return": -0.0651948,
+   "risk_free_return": 0.00096156
+  },
+  "2022-06-30": {
+   "entry": "2022-07-01",
+   "exit": "2022-08-01",
+   "sessions": 20,
+   "market_return": 0.07745774,
+   "risk_free_return": 0.00135439
+  },
+  "2022-07-29": {
+   "entry": "2022-08-01",
+   "exit": "2022-09-01",
+   "sessions": 23,
+   "market_return": -0.03493444,
+   "risk_free_return": 0.00217588
+  },
+  "2022-08-31": {
+   "entry": "2022-09-01",
+   "exit": "2022-10-03",
+   "sessions": 21,
+   "market_return": -0.07139921,
+   "risk_free_return": 0.00243382
+  }
+ }
+}

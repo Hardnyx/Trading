@@ -50,6 +50,21 @@
       "new_independent_holdout_required": true,
       "reuses_inspected_period": false,
       "claim_predictive_validation": false
+    },
+    {
+      "trial_id": "published-stock-ranking-lewellen-2015-20261223",
+      "reason": "Compare the deployed stock ranking with one published model whose coefficients were fixed by another author (Lewellen 2015, Model 2, large stocks) on 2011-2022, a period never used to score the ranking. It was the only alternative considered and it was chosen before relating any characteristic to a return. Evaluation only: production does not change.",
+      "recorded_at": "2026-12-23T18:42:06Z",
+      "result_data_used": "none",
+      "model_affecting": false,
+      "old_cohort": "full-engine-prospective-registration-v3/0.35.0",
+      "new_cohort": "stock-ranking-holdout-v1/evaluation-only",
+      "search_attempts": 1,
+      "all_search_attempts_logged": true,
+      "evidence_role": "research",
+      "new_independent_holdout_required": true,
+      "reuses_inspected_period": false,
+      "claim_predictive_validation": false
     }
   ]
 }
