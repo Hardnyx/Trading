@@ -13,7 +13,7 @@ El [libro de efectivo](libro-efectivo-motor-integral.md) registra el derecho al 
 | Fuente | Fondos | Recolección | ¿Entra al motor? |
 | --- | --- | --- | --- |
 | iShares, ficha de producto | 12 ETF de renta fija: AGG, EMB, HYG, IEF, IEI, IGSB, LQD, SGOV, SHV, SHY, TIP, TLT | `scripts/distributions.py` en cada refresco; un archivo por versión de la página | Sí, como `issuer_distributions` de `market.json` (sin cambios) |
-| State Street, [`spdr-etf-historical-distributions.xlsx`](https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx) | 21 ETF SPDR: BIL, DIA, JNK, KRE, SPDW, SPEM, SPSM, SPTM, SPY, XBI, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY | `scripts/ssga_distributions.py`, después de todos los sellados del refresco | No; solo auditoría |
+| State Street, [`spdr-etf-historical-distributions.xlsx`](https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx) | 21 ETF SPDR: BIL, DIA, JNK, KRE, SPDW, SPEM, SPSM, SPTM, SPY, XBI, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY | `scripts/ssga_distributions.py`, después de todos los sellados del refresco | Las historias guardadas, no. Desde el 23-dic-2026 el refresco lee también el libro para completar los cierres ajustados ([detalle](ci-ejecucion-selectiva.md#dividendos-que-llegan-tarde-23-dic-2026)) |
 | SEC EDGAR, 8-K del emisor con punto 2.02, 7.01 u 8.01 y anexos EX-99 | Acciones de capturas y de propuestas de los últimos 45 días, con CIK | `scripts/sec_dividend_declarations.py collect`, después de State Street; reglas fijadas por hash en la enmienda | No; solo auditoría |
 
 ## Cómo se guarda la observación de State Street

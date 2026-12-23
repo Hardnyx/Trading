@@ -128,11 +128,12 @@ class SsgaDistributionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ssga.verify(tmp)
 
-    def test_audit_only_funds_never_reach_market_assets_or_the_engine(self):
+    def test_archived_records_never_reach_market_assets_or_the_engine(self):
+        """Only the adjusted closes use the workbook, read by distributions.apply_issued since 23-dec-2026."""
         from scripts.distributions import DISTRIBUTION_URLS
         self.assertFalse(set(ssga.FUNDS) & set(DISTRIBUTION_URLS))
         root = Path(ssga.__file__).resolve().parents[1]
-        for name in ("scripts/refresh_data.py", "scripts/distributions.py", "scripts/seal_forecast.mjs"):
+        for name in ("scripts/refresh_data.py", "scripts/seal_forecast.mjs"):
             self.assertNotIn("ssga", (root / name).read_text(encoding="utf-8"))
         for path in (root / "dist/assets").rglob("*"):
             if path.is_file() and path.suffix in (".js", ".mjs", ".html"):

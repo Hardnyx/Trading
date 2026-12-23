@@ -6,8 +6,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts.distributions import (DISTRIBUTION_URLS, enrich_distributions,
+from scripts.distributions import (DISTRIBUTION_URLS, apply_issued, discount_pending, enrich_distributions,
     parse_issuer_history, parse_monthly_schedule, price_distribution_index)
+from scripts import ssga_distributions as ssga
 
 
 def issuer_page(pay=20261105, amount="0.24", symbol="SHY", currency="USD"):
@@ -147,6 +148,72 @@ class DistributionFacts(unittest.TestCase):
             price_distribution_index(response,[{'date':'2026-10-23'},{'date':'2026-12-01'}],'SHY','2026-12-02T20:00:00Z')
 
 
+
+
+class LateDistributionTests(unittest.TestCase):
+    """A fund at 100 goes ex 0.8 on 18-dec and the quotes do not list it yet."""
+    DAYS = ["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22"]
+    LISTED = [{"ex_date": "2026-09-18", "amount_per_share": 0.5}]
+    ISSUED = [{"ex_date": "2026-09-18", "amount_per_share": 0.5004}, {"ex_date": "2026-12-18", "amount_per_share": 0.8}]
+
+    def history(self, factor=1):
+        return [{"date": d, "close": 100 if d < "2026-12-18" else 99.2,
+                 "adj_close": 100 * factor if d < "2026-12-18" else 99.2} for d in self.DAYS]
+
+    def test_a_missing_distribution_is_taken_out_of_the_earlier_closes(self):
+        rows = self.history()
+        self.assertEqual(discount_pending(rows, self.ISSUED, self.LISTED), [self.ISSUED[1]])
+        self.assertEqual([r["adj_close"] for r in rows], [99.2] * 6)
+        self.assertEqual([r["close"] for r in rows], [100] * 3 + [99.2] * 3)
+
+    def test_one_already_listed_or_already_discounted_is_left_alone(self):
+        rows = self.history()
+        self.assertEqual(discount_pending(rows, self.ISSUED, self.LISTED + [
+            {"ex_date": "2026-12-21", "amount_per_share": 0.3}]), [])
+        kept = self.history(0.992)
+        self.assertEqual(discount_pending(kept, self.ISSUED, self.LISTED), [])
+        self.assertEqual((rows, kept), (self.history(), self.history(0.992)))
+
+    def test_a_future_or_old_distribution_is_not_applied(self):
+        rows = self.history()[:3]
+        self.assertEqual(discount_pending(rows, self.ISSUED, self.LISTED), [])
+        self.assertEqual(discount_pending(self.history(), self.ISSUED, self.LISTED, sessions=3), [])
+
+    def test_another_share_basis_or_no_shared_distribution_is_refused(self):
+        rows = self.history()
+        for listed in ([], [{"ex_date": "2026-09-18", "amount_per_share": 0.0834}]):
+            self.assertEqual(discount_pending(rows, self.ISSUED, listed), [])
+        self.assertEqual(rows, self.history())
+
+    def asset(self, symbol, **more):
+        return {"symbol": symbol, "type": "etf", "history": self.history(), "dividend_per_share": 1.5,
+                "distribution_index": {"records": list(self.LISTED)}, **more}
+
+    def test_each_issuer_completes_its_funds_only_once(self):
+        workbook = [("SPDR", symbol, cusip, day, day, day, amount, None, None, "Quarterly")
+                    for symbol, cusip in ssga.FUNDS.items()
+                    for day, amount in (("2026-12-18", "0.8"), ("2026-09-18", "0.5004"))]
+        self.assertEqual(len(ssga.HEADER), len(workbook[0]))
+        assets = [self.asset("SPY"), self.asset("AGG", issuer_distributions={"records": self.ISSUED}),
+                  self.asset("VTI"), self.asset("NVDA")]
+        with patch.object(ssga, "read_rows", return_value=workbook):
+            result = apply_issued(assets, lambda url, key: b"")
+            self.assertEqual(apply_issued(assets, lambda url, key: b"")["applied"], {})
+        self.assertEqual(result, {"applied": {"SPY": [self.ISSUED[1]], "AGG": [self.ISSUED[1]]}, "errors": []})
+        for asset in assets:
+            done = asset["symbol"] in result["applied"]
+            self.assertEqual(asset["history"], self.history(0.992) if done else self.history())
+            self.assertEqual(asset["dividend_per_share"], 2.3 if done else 1.5)
+            self.assertEqual(asset["distribution_index"].get("pending_from_issuer"), [self.ISSUED[1]] if done else None)
+
+    def test_a_failed_source_changes_nothing(self):
+        def down(url, key):
+            raise OSError("down")
+        assets = [self.asset("SPY"), self.asset("AGG", issuer_distributions={"records": [{"ex_date": "2026-09-18"}]})]
+        result = apply_issued(assets, down)
+        self.assertEqual((result["applied"], len(result["errors"])), ({}, 2))
+        self.assertEqual(assets[0], self.asset("SPY"))
+        self.assertEqual(assets[1]["history"], self.history())
 
 
 class CreditProfileFunds(unittest.TestCase):

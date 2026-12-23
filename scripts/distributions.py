@@ -9,8 +9,10 @@ import re
 
 if __package__:
     from .bond_profiles import ISSUER_URLS, _Components, parse_profile
+    from . import ssga_distributions as ssga
 else:
     from bond_profiles import ISSUER_URLS, _Components, parse_profile
+    import ssga_distributions as ssga
 
 SCHEDULE_URL = "https://www.ishares.com/us/literature/shareholder-letters/isharesandblackrocketfsdistributionschedule.pdf"
 UTC = dt.timezone.utc
@@ -157,6 +159,66 @@ def price_distribution_index(response, history, symbol, observed_at):
             "observed_at": observed_at, "coverage_start": history[0]["date"],
             "coverage_end": history[-1]["date"], "complete_ex_date_index": True,
             "currency": response.get("meta", {}).get("currency"), "records": records}
+
+
+def discount_pending(history, issued, quoted, sessions=15):
+    """Discount from the earlier adjusted closes the distributions the quotes still miss.
+
+    Yahoo lists some distributions up to 7 sessions after they go ex, and until
+    then each one looks like a loss. The issuer has published the amount by
+    then. Returns the records applied.
+    """
+    days, applied = [r["date"] for r in history], []
+    near = lambda a, b: abs((dt.date.fromisoformat(a["ex_date"]) - dt.date.fromisoformat(b["ex_date"])).days) <= 4
+    # The last distribution both list must match: same fund and same share basis.
+    both = [(r["amount_per_share"], q["amount_per_share"]) for r in issued for q in quoted if near(r, q)]
+    if not both or abs(both[-1][0] - both[-1][1]) > 0.1 * both[-1][1]:
+        return applied
+    for record in issued:
+        day = record["ex_date"]
+        if not days[-min(sessions, len(days))] < day <= days[-1] or any(near(record, q) for q in quoted):
+            continue
+        i = next(k for k, d in enumerate(days) if d >= day)
+        before, after = history[i - 1], history[i]
+        factor = 1 - record["amount_per_share"] / before["close"]
+        # A history kept from an earlier capture already has it discounted.
+        done = before["adj_close"] / before["close"] < after["adj_close"] / after["close"] * (1 + factor) / 2
+        if done or not 0.5 < factor < 1:
+            continue
+        for row in history[:i]:
+            row["adj_close"] = round(row["adj_close"] * factor, 6)
+        applied.append({"ex_date": day, "amount_per_share": record["amount_per_share"]})
+    return applied
+
+
+def apply_issued(assets, fetch):
+    """Complete each fund's adjusted closes with the distributions iShares and State Street publish.
+
+    Run after enrich_distributions. A source that fails leaves the provider's
+    series as it is, and so do the funds without a source we may read.
+    """
+    applied, errors, rows = {}, [], []
+    try:
+        rows = ssga.read_rows(fetch(ssga.URL, "ssga-distributions.xlsx"))
+    except Exception as exc:
+        errors.append("State Street: " + str(exc)[:160])
+    for asset in assets:
+        symbol, index = asset["symbol"], asset.get("distribution_index")
+        try:
+            if symbol in ssga.FUNDS and rows:
+                issued = ssga.fund_records(rows, symbol, ssga.FUNDS[symbol])[0]
+            else:
+                issued = (asset.get("issuer_distributions") or {}).get("records", [])
+            records = discount_pending(asset["history"], issued, index["records"]) if index else []
+        except Exception as exc:
+            errors.append(symbol + ": " + str(exc)[:160])
+            continue
+        if records:
+            applied[symbol] = index["pending_from_issuer"] = records
+            if asset.get("dividend_per_share") is not None:
+                asset["dividend_per_share"] = round(
+                    asset["dividend_per_share"] + sum(r["amount_per_share"] for r in records), 6)
+    return {"applied": applied, "errors": errors}
 
 
 def enrich_distributions(assets, old_assets, cutoff, observed_at, fetch, archive_dir=None, clock=None):

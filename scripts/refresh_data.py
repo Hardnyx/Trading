@@ -28,7 +28,7 @@ if __package__:
     from .universe import AUTO_CIK, expanded_universe
     from .filing_facts import extract_filing_facts
     from .etf_holdings import enrich_holdings
-    from .distributions import price_distribution_index, enrich_distributions
+    from .distributions import apply_issued, price_distribution_index, enrich_distributions
     from .equity_valuation import enrich_equity_valuations
     from .earnings_history import annual_eps_history, growth_replay, replay_metrics
     from .exchange_calendar import sessions
@@ -37,7 +37,7 @@ else:
     from universe import AUTO_CIK, expanded_universe
     from filing_facts import extract_filing_facts
     from etf_holdings import enrich_holdings
-    from distributions import price_distribution_index, enrich_distributions
+    from distributions import apply_issued, price_distribution_index, enrich_distributions
     from equity_valuation import enrich_equity_valuations
     from earnings_history import annual_eps_history, growth_replay, replay_metrics
     from exchange_calendar import sessions
@@ -48,7 +48,7 @@ OUTPUT = ROOT / "dist/data/market.json"
 RESEARCH_OUTPUT = ROOT / "data/research/latest.json"
 ARCHIVE = ROOT / "data/snapshots"
 UTC = dt.timezone.utc
-UA = "TradingResearch/0.3 (https://github.com/Hardnyx/Trading)"
+UA = "Mozilla/5.0 (compatible; research-client)"
 SEC_UA = os.environ.get("SEC_USER_AGENT") or UA
 LOCK = threading.Lock()
 LAST_SEC = 0.0
@@ -1190,6 +1190,9 @@ def main():
             "detail":f'{distributions["calendar_funds"]} calendarios mensuales; {distributions["histories"]}/{distributions["requested_histories"]} historiales con importes y pagos; {distributions["profiles"]} perfiles de renta fija',
             "checked_at":dt.datetime.now(UTC).isoformat()})
         errors.extend("Distribuciones: "+message for message in distributions["errors"])
+        issued = apply_issued(assets, lambda url, key: download(url, key, max_age=3600))
+        errors.extend("Repartos del emisor: "+message for message in issued["errors"])
+        print(f"Repartos que faltaban en los precios: {json.dumps(issued['applied'])}", flush=True)
         valuations = enrich_equity_valuations(assets, old_assets, args.as_of, dt.datetime.now(UTC).isoformat(),
             lambda url, key: download(url, key, max_age=3600))
         providers.append({"id":"equity_valuation", "name":"Emisores · valoración de índices",

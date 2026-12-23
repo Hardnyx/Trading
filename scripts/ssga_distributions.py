@@ -28,7 +28,7 @@ URL = "https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-
 PUBLISHER = "State Street Global Advisors"
 HISTORIES = "data/distributions/histories"
 RECEIPTS = "data/distributions/receipts/ssga"
-USER_AGENT = "TradingResearch/0.3 (https://github.com/Hardnyx/Trading)"
+USER_AGENT = "Mozilla/5.0 (compatible; research-client)"
 MAX_BYTES = 5_000_000
 HEADER = ("FUND NAME", "TICKER", "CUSIP", "EX-DATE", "RECORD DATE", "PAYABLE DATE",
           "DIVIDEND ($)", "SHORT TERM CAPITAL GAIN ($)", "LONG TERM CAPITAL GAIN ($)", "FREQUENCY")
