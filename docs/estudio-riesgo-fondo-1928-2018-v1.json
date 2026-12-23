@@ -1,0 +1,31 @@
+{
+ "schema": "fund-risk-holdout-registration-v1",
+ "registered_on_utc": "2026-12-23",
+ "registration_base_commit": "ab9f6bc2",
+ "role": "retrospective-out-of-sample-test-of-the-risk-figures-of-the-fund",
+ "question": "Do the losses announced by the deployed price kernel hold, and does it anticipate when risk is higher, in decades never used to score it?",
+ "engine": {"monthly": "scripts/price_risk_replay.mjs, model targeted_ewma", "yearly": "engineRisk of scripts/fund_review.mjs, the figure shown by the fund", "price_kernel_version": "1.0.0", "protocol_id": "price-only-fallback-risk-v1", "models": ["targeted_ewma", "flat_ewma"], "horizons": [1, 5, 21], "lookback": 500, "year_sessions": 252, "paths": 10000, "monthly_seed": 605664559, "yearly_seed": 1592598566, "parameters_changed": false, "paths_note": "production uses 2000 paths; 10000 only reduce simulation noise"},
+ "data": {"path": "data/historical/fund-risk-holdout-v1/returns.csv.gz", "sha256": "f28598c018e478cd77da2fbe37455d874f53d8576e8fd08108069cd6e16f3ee2", "market": "Mkt-RF + RF of the daily three-factor file, Kenneth R. French data library, CRSP database of October 2026", "treasury": "10-year par bond approximated from FRED DGS10, the construction already registered in docs/estudio-momento-riesgo-v1.json", "original_vintages": false},
+ "targets": [
+  {"id": "us_market", "weights": {"SPY": 1}, "monthly": {"first_cut": "1928-06-01", "last_cut": "2008-04-30"}, "yearly": {"first_cut": "1928-12-01", "last_cut": "2018-12-31"}},
+  {"id": "fund_mix", "weights": {"SPY": 0.7, "IEF": 0.25, "CASH": 0.05}, "monthly": {"first_cut": "1964-01-01", "last_cut": "2008-04-30"}, "yearly": {"first_cut": "1964-12-01", "last_cut": "2018-12-31"}}
+ ],
+ "previously_examined": {"monthly": "never for this kernel; the earlier test begins with the cut of 2008-06-30", "yearly": "never; 2008-2019 was examined at horizons up to 21 sessions", "development_of_the_kernel": "November 2021 onward"},
+ "statistics": {"horizon": 21, "sample": "nonoverlapping origins", "origins_given_by_the_calendar": {"us_market": 763, "fund_mix": 383}, "alpha": 0.05, "largest_rate": 0.12, "lag_factor": 1.3, "reference_draws": 100000, "reference_seed": 20261224, "method": "one-sided Bartlett studentized mean with floor(1.3*sqrt(n)) lags against independent Gaussian series of the same length"},
+ "primary_claims": {
+  "A_monthly_calibration": {"effect": "share of months with a loss beyond the announced 95 percent value at risk", "supported": "no Kupiec rejection after Holm over the two targets and both exact 95 percent upper bounds <= 0.12, the limit of the 2008-2019 test", "not_supported": "any Kupiec p < 0.05 after Holm", "inconclusive": "otherwise"},
+  "B_anticipates_risk": {"effect": "CRPS of a constant-risk forecast minus CRPS of the kernel; the constant forecast has the same mean and the average daily variance of all earlier days", "supported": "p < 0.05 in both targets", "not_supported": "mean gain <= 0 in any target", "inconclusive": "otherwise"},
+  "C_yearly_loss_figure": {"effect": "share of years, from the last session of each December, with a result over 252 sessions below the announced yearly 95 percent value at risk", "supported": "no exact one-sided rejection of a rate <= 0.05 after Holm over the two targets and exact 95 percent upper bound <= 0.12 in us_market, the longer sample", "not_supported": "any exact one-sided p < 0.05 after Holm", "inconclusive": "otherwise"}
+ },
+ "consequences": {
+  "A_or_C_not_supported_by_excess_losses": "say so next to the figure of the fund and propose a corrected risk model with its own registration",
+  "A_and_C_supported": "the fund may state that its loss figure held in this period",
+  "B_supported": "the risk component is recorded as predictive in independent history; the live record goes on",
+  "always": "no weight, order or parameter of the fund changes because of this test"
+ },
+ "periods": [[1928, 1945], [1946, 1963], [1964, 1986], [1987, 2008]],
+ "secondary_descriptive": ["horizons of 1 and 5 sessions", "coverage by period", "loss of the 5 percent quantile", "flat EWMA", "years worse than announced and the shortfall announced for them"],
+ "declared_knowledge": ["The researcher knows the great market losses of the century, and that volatility clusters is an old finding on this same series.", "The decay of 0.94 was published by RiskMetrics in the 1990s, inside the period.", "The volatility timing of the fund was tested on 1964-2018 returns; it measured portfolio results, never this kernel or its loss figures.", "The inputs were compared with the archived series before registration; no forecast was run on them."],
+ "limits": "US market and Treasury proxies: the fund also holds foreign equity and an aggregate bond fund. The market series is a current revision. The yearly figure has few independent years. It tests risk, not expected returns, selection or net value, and history does not certify the future.",
+ "post_hoc_changes_permitted": false
+}
