@@ -197,7 +197,8 @@ function writeImmutable(p,value){if(existsSync(p))return false;mkdirSync(dirname
 export function updateKernelLedger({root=ROOT,issuedAt=null,skipIneligible=false}={}) {
   const marketBytes=readFileSync(resolve(root,'dist/data/market.json')),
     volBytes=readFileSync(resolve(root,'dist/data/volatility.json')),snapshot=JSON.parse(marketBytes),volatility=JSON.parse(volBytes),
-    base=resolve(root,'data/simulator-validation'),forecastDir=resolve(base,'forecasts'),scoreDir=resolve(base,'scores');
+    base=resolve(root,'data/simulator-validation'),forecastDir=resolve(base,'forecasts'),scoreDir=resolve(base,'scores'),
+    settledDir=resolve(base,'settled');
   mkdirSync(forecastDir,{recursive:true});mkdirSync(scoreDir,{recursive:true});
   const forecastPath=resolve(forecastDir,snapshot.price_as_of+'.json.gz');
   if(!existsSync(forecastPath)){
@@ -222,11 +223,19 @@ export function updateKernelLedger({root=ROOT,issuedAt=null,skipIneligible=false
   }
   const origins=readdirSync(forecastDir).filter(p=>p.endsWith('.json.gz')).map(p=>readGzip(resolve(forecastDir,p)));
   for(const origin of origins)for(const h of origin.horizons){
-    const p=resolve(scoreDir,origin.input_price_as_of+'.h'+h+'.json.gz');if(existsSync(p))continue;
+    // The scores written before 23-dic-2026 did not wait for the distributions listed late.
+    // Each one gets a settled version, used from then on; the first stays on file.
+    const name=origin.input_price_as_of+'.h'+h+'.json.gz',p=resolve(scoreDir,name),first=existsSync(p)?readGzip(p):null;
+    if(first&&(first.status!=='scored'||first.settle_sessions||existsSync(resolve(settledDir,name))))continue;
     const score=scoreKernelForecast(origin,snapshot,h);if(!score)continue;
-    writeImmutable(p,{...score,scored_at:issuedAt||new Date().toISOString(),realized_market_sha256:sha(marketBytes)});
+    const kept=new Map(first?.rows.filter(r=>r.status==='scored').map(r=>[r.symbol,r]));
+    writeImmutable(first?resolve(settledDir,name):p,{...score,
+      ...(score.rows&&{rows:score.rows.map(r=>r.status==='scored'?r:kept.get(r.symbol)??r)}),settle_sessions:SETTLE,
+      ...(first&&{replaces_sha256:sha(readFileSync(p))}),
+      scored_at:issuedAt||new Date().toISOString(),realized_market_sha256:sha(marketBytes)});
   }
-  const scores=readdirSync(scoreDir).filter(p=>p.endsWith('.json.gz')).map(p=>readGzip(resolve(scoreDir,p))),
+  const scores=readdirSync(scoreDir).filter(p=>p.endsWith('.json.gz'))
+      .map(p=>readGzip(existsSync(resolve(settledDir,p))?resolve(settledDir,p):resolve(scoreDir,p))),
     summary=summarizeKernelValidation(origins,scores,issuedAt||new Date().toISOString());
   writeFileSync(resolve(root,'dist/data/simulator-validation.json'),JSON.stringify(summary,null,1)+'\n');
   return summary;

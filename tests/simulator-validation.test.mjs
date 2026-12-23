@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {resolve} from 'node:path';
+import {gunzipSync,gzipSync} from 'node:zlib';
 import {buildKernelForecast,scoreKernelForecast,scoreDistribution,distributionSummary,
   summarizeKernelValidation,updateKernelLedger,SETTLE} from '../scripts/simulator_validation.mjs';
 import {PRICE_KERNEL_VERSION} from '../dist/assets/js/path-model.mjs?v=0.35.0';
@@ -88,6 +89,42 @@ test('the forecast is built from the production prefix and cannot be backdated',
   assert.equal(f.price_kernel_version,PRICE_KERNEL_VERSION);
   assert.equal(JSON.stringify(snapshot),before);
   assert.throws(()=>buildKernelForecast(snapshot,volatility,'2026-10-23T22:00:00Z',{paths:100}),/predate/);
+});
+test('a score written before the late distributions gets one settled version and stays on file',()=>{
+  const root=mkdtempSync(resolve(tmpdir(),'trading-kernel-settled-'));
+  try{
+    const {snapshot,volatility}=fixture();mkdirSync(resolve(root,'dist/data'),{recursive:true});
+    const save=()=>{writeFileSync(resolve(root,'dist/data/market.json'),JSON.stringify(snapshot));
+      writeFileSync(resolve(root,'dist/data/volatility.json'),JSON.stringify(volatility));};save();
+    updateKernelLedger({root,issuedAt:'2026-10-23T23:30:00Z'});
+    const base=resolve(root,'data/simulator-validation'),gz=p=>JSON.parse(gunzipSync(readFileSync(p))),
+      sealed=gz(resolve(base,'forecasts/2026-10-23.json.gz')),name='2026-10-23.h1.json.gz';
+    // Flat prices afterwards; AAA goes ex 1% on the outcome session, 27-oct.
+    const days=['26','27','28','29','30'].map(d=>'2026-10-'+d).concat(['02','03','04','05','06','09','10','11'].map(d=>'2026-11-'+d));
+    snapshot.assets=snapshot.assets.map(a=>({...a,history:[...a.history,...days.map(date=>({date,volume:1e6,
+      close:a.symbol==='AAA'&&date>='2026-10-28'?99:100,adj_close:a.symbol==='AAA'&&date>='2026-10-28'?99:100}))]}));
+    snapshot.price_as_of=snapshot.requested_as_of=days.at(-1);snapshot.generated_at=days.at(-1)+'T23:00:00Z';
+    volatility.as_of=days.at(-1);volatility.source_market_generated_at=snapshot.generated_at;
+    const early=scoreKernelForecast(sealed,snapshot,1);early.rows.push({symbol:'GONE',status:'scored',kernel:early.rows[0].kernel,
+      ewma_zero_mean:early.rows[0].ewma_zero_mean});sealed.records.push({...sealed.records.find(r=>r.horizon_sessions===1),symbol:'GONE'});
+    mkdirSync(resolve(base,'scores'),{recursive:true});
+    writeFileSync(resolve(base,'scores',name),gzipSync(JSON.stringify(early)));
+    writeFileSync(resolve(base,'forecasts/2026-10-23.json.gz'),gzipSync(JSON.stringify(sealed)));
+    const before=readFileSync(resolve(base,'scores',name)),aaa=s=>s.rows.find(r=>r.symbol==='AAA').kernel.realized;
+    assert.ok(Math.abs(aaa(early)+.01)<1e-9);
+    // The distribution is listed: the closes before the ex-date are discounted.
+    for(const r of snapshot.assets[0].history)if(r.date<'2026-10-28')r.adj_close*=.99;save();
+    const summary=updateKernelLedger({root,issuedAt:days.at(-1)+'T23:30:00Z'}),settled=gz(resolve(base,'settled',name));
+    assert.ok(Math.abs(aaa(settled))<1e-9);assert.equal(settled.settle_sessions,SETTLE);
+    assert.equal(settled.rows.find(r=>r.symbol==='GONE').status,'scored');
+    assert.deepEqual(readFileSync(resolve(base,'scores',name)),before);
+    assert.equal(summary.horizons[1].scored_origins,1);
+    const used=settled.rows.filter(r=>!r.symbol.startsWith('PORTFOLIO:'));
+    assert.ok(Math.abs(summary.horizons[1].kernel.crps-used.reduce((t,r)=>t+r.kernel.crps,0)/used.length)<1e-12);
+    for(const r of snapshot.assets[0].history)if(r.date<'2026-10-28')r.adj_close*=.9;save();
+    updateKernelLedger({root,issuedAt:days.at(-1)+'T23:40:00Z'});
+    assert.deepEqual(gz(resolve(base,'settled',name)),settled);
+  }finally{rmSync(root,{recursive:true,force:true});}
 });
 test('a source refresh cannot overwrite the first sealed forecast for a cut',()=>{
   const root=mkdtempSync(resolve(tmpdir(),'trading-kernel-ledger-'));

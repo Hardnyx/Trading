@@ -205,16 +205,20 @@ def update_watch(root=ROOT, now=None, persist=True, upstream="not-requested"):
     for p in sorted((root/"data/simulator-validation/forecasts").glob("*.json.gz")):
         raw = p.read_bytes();r = json.loads(gzip.decompress(raw))
         r["publication"] = publication(root, p, raw);forecasts.append(r);hashes[p.relative_to(root).as_posix()] = digest(raw)
-    for p in sorted((root/"data/simulator-validation/scores").glob("*.json.gz")):
-        raw = p.read_bytes();r = json.loads(gzip.decompress(raw))
-        key = (r["input_price_as_of"], r["horizon_sessions"])
-        if key in scores:
-            raise ValueError("Duplicate score identity")
-        if publication(root, p, raw):
-            scores[key] = r
-        else:
-            score_issues.append({"area": "kernel", "code": "unverified-score-publication", "origin": key[0]})
-        hashes[p.relative_to(root).as_posix()] = digest(raw)
+    # A settled version replaces the score written before the late distributions were listed.
+    for folder in ("scores", "settled"):
+        seen = set()
+        for p in sorted((root/"data/simulator-validation"/folder).glob("*.json.gz")):
+            raw = p.read_bytes();r = json.loads(gzip.decompress(raw))
+            key = (r["input_price_as_of"], r["horizon_sessions"])
+            if key in seen:
+                raise ValueError("Duplicate score identity")
+            seen.add(key)
+            if publication(root, p, raw):
+                scores[key] = r
+            else:
+                score_issues.append({"area": "kernel", "code": "unverified-score-publication", "origin": key[0]})
+            hashes[p.relative_to(root).as_posix()] = digest(raw)
     diagnostics = build_diagnostics(snapshot, forecasts, scores, kernel)
     issues = diagnostics["issues"]
     issues.extend(score_issues)

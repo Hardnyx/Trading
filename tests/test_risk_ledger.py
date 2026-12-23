@@ -144,16 +144,20 @@ class RiskLedgerTests(unittest.TestCase):
             seal_file.write_text(json.dumps(seal))
             original_seal = seal_file.read_bytes()
             market = Path(temp) / "market.json"
-            def run(history):
-                market.write_text(json.dumps({"price_as_of": "2026-10-26", "assets": [
-                    {"symbol": "AAA", "history": history}]}))
+            def run(history, later=10):
+                days = [{"date": f"2026-11-{k + 2:02d}", "adj_close": 100} for k in range(later)]
+                market.write_text(json.dumps({"price_as_of": "2026-11-11", "assets": [
+                    {"symbol": "AAA", "history": history}, {"symbol": "SPY", "history": [
+                        {"date": "2026-10-26", "adj_close": 100}] + days}]}))
                 with patch.object(ledger_module, "LEDGER", root), \
                      patch("sys.argv", ["risk_ledger.py", "score", "--snapshot", str(market)]), \
                      contextlib.redirect_stdout(io.StringIO()):
                     ledger_module.main()
             start = [{"date": "2026-10-23", "adj_close": 100}]
-            run(start)
+            run(start, later=9)
             base = root / "scores/2026-10-23.json"
+            self.assertFalse(base.exists())  # its distributions may not be listed yet
+            run(start)
             original_score = base.read_bytes()
             before = ledger_module.read_scores(root / "scores")
             pending = summarize({"2026-10-23": seal}, before, "now")["versions"]["1.0.0"]
@@ -172,6 +176,41 @@ class RiskLedgerTests(unittest.TestCase):
             done = summarize({"2026-10-23": seal}, after, "now")["versions"]["1.0.0"]
             self.assertEqual(done["fully_scored_sessions"], 1)
             self.assertEqual(done["pending_instruments"], 0)
+            self.assertFalse((root / "scores/settled").exists())  # it already waited
+
+    def test_a_score_written_before_the_late_distributions_gets_one_settled_version(self):
+        block = tail_block(0, 1, None)
+        instruments = {s: {"production": "ewma", "ewma": block} for s in ("BIL", "GONE")}
+        seal = {"original_price_as_of": "2026-10-30", "risk_model_version": "1.0.0", "instruments": instruments}
+        with TemporaryDirectory() as temp:
+            root, market = Path(temp) / "ledger", Path(temp) / "market.json"
+            (root / "scores").mkdir(parents=True)
+            (root / "2026-10-30.json").write_text(json.dumps(seal))
+            rows = lambda first, later: [{"date": "2026-10-30", "adj_close": first}] + [
+                {"date": f"2026-11-{k + 2:02d}", "adj_close": 100} for k in range(later + 1)]
+            early = score_seal(seal, {"price_as_of": "2026-11-02", "assets": [
+                {"symbol": s, "history": rows(100.3, 0)} for s in instruments]})
+            base = root / "scores/2026-10-30.json"
+            base.write_text(json.dumps(early))
+            original = base.read_bytes()
+            def run(first, later):
+                market.write_text(json.dumps({"price_as_of": "2026-11-12", "assets": [
+                    {"symbol": "BIL", "history": rows(first, later)}]}))
+                with patch.object(ledger_module, "LEDGER", root), \
+                     patch("sys.argv", ["risk_ledger.py", "score", "--snapshot", str(market)]), \
+                     contextlib.redirect_stdout(io.StringIO()):
+                    ledger_module.main()
+                return ledger_module.read_scores(root / "scores")["2026-10-30"]["instruments"]
+            loss = 100 * math.log(100 / 100.3)
+            self.assertAlmostEqual(run(100, 9)["BIL"]["return_pct"], loss)  # nine later sessions: it waits
+            settled = run(100, 10)
+            self.assertAlmostEqual(settled["BIL"]["return_pct"], 0)
+            self.assertAlmostEqual(settled["GONE"]["return_pct"], loss)  # no longer in the market: kept
+            self.assertAlmostEqual(run(90, 10)["BIL"]["return_pct"], 0)  # written once
+            self.assertEqual(base.read_bytes(), original)
+            base.write_text(json.dumps({**early, "scored_at": "edited"}))
+            with self.assertRaises(ValueError):
+                ledger_module.read_scores(root / "scores")
 
 
 if __name__ == "__main__":

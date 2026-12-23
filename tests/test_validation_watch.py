@@ -119,6 +119,13 @@ class ValidationWatch(unittest.TestCase):
                 self.assertEqual(path.read_bytes(), raw)
                 self.assertEqual(first["monthly_review"], second["monthly_review"])
                 self.assertEqual(second["health"], "complete")
+                # The settled version of a score replaces the first one.
+                hole = {**score, "rows": [{"symbol": r["symbol"], "status": "missing-original-outcome"} for r in score["rows"]]}
+                (scores/"2026-01-01.h1.json.gz").write_bytes(gzip.compress(json.dumps(hole).encode()))
+                self.assertEqual(update_watch(root, "2026-01-08T23:10:00Z")["health"], "incomplete")
+                settled = root/"data/simulator-validation/settled";settled.mkdir()
+                (settled/"2026-01-01.h1.json.gz").write_bytes(gzip.compress(json.dumps(score).encode()))
+                self.assertEqual(update_watch(root, "2026-01-08T23:20:00Z")["health"], "complete")
 
     def test_failed_refresh_stays_visible_until_success_and_does_not_consume_a_monthly_review(self):
         with tempfile.TemporaryDirectory() as temp:

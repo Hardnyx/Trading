@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  nextSessionStart,prospectiveEligibility,maturityCheck
+  nextSessionStart,prospectiveEligibility,maturityCheck,outcomeSettled
 } from "../scripts/seal_forecast.mjs";
 
 test("only genuinely prospective issue windows may enter a permanent forecast journal",()=>{
@@ -77,4 +77,11 @@ test("a comparable gross reinvestment outcome deducts the original execution cos
  assert.ok(result.realized_buy_and_hold_gross>0);
  assert.ok(result.realized_after_initial_cost<0);
  assert.ok(Math.abs(result.brier_loss_probability-.64)<1e-12);
+});
+
+test("an outcome waits for the distributions listed after its session",()=>{
+ const days=Array.from({length:11},(_,k)=>({date:`2027-11-${String(k+1).padStart(2,"0")}`})),
+   market={price_as_of:"2027-11-10",assets:[{history:days},{history:days.slice(0,3)},{}]};
+ assert.equal(outcomeSettled(market,"2027-10-25"),true);
+ assert.equal(outcomeSettled(market,"2027-11-01"),false);
 });

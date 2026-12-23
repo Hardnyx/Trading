@@ -1,9 +1,10 @@
 """Registro diario sellado de pronósticos de riesgo a una sesión por activo.
 
 Sella h_{t+1|t}, VaR95 y ES95 de GJR-GARCH-t y de la referencia EWMA antes de
-la siguiente apertura, los puntúa en un archivo separado cuando existe la
-primera sesión posterior y resume cobertura, agrupamiento de excepciones y
-QLIKE por versión del modelo de riesgo (sección 8 del documento técnico).
+la siguiente apertura, puntúa la primera sesión posterior en un archivo
+separado y resume cobertura, agrupamiento de excepciones y QLIKE por versión
+del modelo de riesgo (sección 8 del documento técnico). Puntúa diez sesiones
+después, cuando ya figuran los dividendos que la fuente publica tarde.
 
 No decide operaciones ni atribuye causas a noticias. Un pronóstico sellado
 nunca se reescribe; un resultado ausente queda sin puntuar, no se vuelve cero.
@@ -38,6 +39,8 @@ TAIL = 0.05
 # a power analysis; below them the summary reports "accumulating".
 MINIMUM_SESSIONS = 20
 MINIMUM_OBSERVATIONS = 500
+# Later sessions to wait for: some distributions are listed up to 7 sessions late.
+SETTLE = 10
 NEW_YORK = ZoneInfo("America/New_York")
 
 
@@ -356,8 +359,10 @@ def _write_once(path: Path, payload: dict) -> None:
 def read_scores(directory: Path) -> dict[str, dict]:
     """Merge immutable late observations into incomplete legacy score files.
 
-    A completed outcome and the original seal are never replaced. Each late
-    instrument has one content-linked completion record, written exactly once.
+    No file is ever rewritten. Each late instrument has one content-linked
+    completion record, written exactly once. The scores written before
+    23-dic-2026 did not wait for late distributions: each has a settled
+    version, whose outcomes are the ones used.
     """
     scores = _read_directory(directory)
     for path in sorted((directory / "completions").glob("*/*.json")):
@@ -374,6 +379,11 @@ def read_scores(directory: Path) -> dict[str, dict]:
             raise ValueError("A risk completion cannot replace a scored outcome")
         base["instruments"][symbol] = record["outcome"]
         base.setdefault("completion_records", {})[symbol] = str(path.relative_to(directory))
+    for cut, record in _read_directory(directory / "settled").items():
+        if record["replaces_sha256"] != _sha256((directory / f"{cut}.json").read_bytes()):
+            raise ValueError("Invalid settled score provenance")
+        scores[cut]["instruments"].update(
+            {s: row for s, row in record["instruments"].items() if row["status"] == "scored"})
     return scores
 
 
@@ -403,21 +413,28 @@ def main():
         print(f"Sealed one-session risk for {len(seal['instruments'])} instruments:", location)
     elif args.action == "score":
         existing = read_scores(LEDGER / "scores")
+        sessions = {row["date"] for a in snapshot.get("assets", []) for row in a.get("history", [])}
         for cut, seal in _read_directory(LEDGER).items():
             location = LEDGER / "scores" / f"{cut}.json"
+            settled = LEDGER / "scores/settled" / f"{cut}.json"
             prior = existing.get(cut)
-            if prior and all(prior["instruments"].get(s, {}).get("status") == "scored"
-                             for s in seal["instruments"]):
+            early = prior and "settle_sessions" not in prior and not settled.exists()
+            if prior and not early and all(prior["instruments"].get(s, {}).get("status") == "scored"
+                                           for s in seal["instruments"]):
+                continue
+            if sum(day > cut for day in sessions) <= SETTLE:
+                print("Awaiting settled sessions for risk seal", cut)
                 continue
             score = score_seal(seal, snapshot)
-            if score is None:
-                print("Awaiting next session for risk seal", cut)
-                continue
+            score["settle_sessions"] = SETTLE
             score["scored_at"] = now
             score["seal_sha256"] = _sha256((LEDGER / f"{cut}.json").read_bytes())
             if not prior:
                 _write_once(location, score)
                 print("Scored risk seal", cut)
+            elif early:
+                _write_once(settled, {**score, "replaces_sha256": _sha256(location.read_bytes())})
+                print("Settled risk score", cut)
             else:
                 for symbol, outcome in score["instruments"].items():
                     if (outcome["status"] != "scored" or

@@ -154,6 +154,11 @@ export function maturityCheck(origin,market){
     warning:"Ex-post adjusted close and cash flows approximated; this does not establish net trading skill, delisted membership or original vintages.",
   };
 }
+/** Some distributions are listed up to 7 sessions late: an outcome waits for 10 more closes. */
+export function outcomeSettled(market,session,settle=10){
+  return new Set(market.assets.flatMap(a=>(a.history||[]).map(row=>row.date))
+    .filter(day=>day>session&&day<=market.price_as_of)).size>=settle;
+}
 function main(){
   const args=new Set(process.argv.slice(2));
   const base=resolve("data/forecasts");
@@ -177,6 +182,10 @@ function main(){
       const result=maturityCheck(record,market);
       if(!["eligible_outcome_approximation","mature_without_risky_positions"].includes(result.status)){
         console.log("Pending outcome",name,result.status);
+        continue;
+      }
+      if(result.actual_maturity_session&&!outcomeSettled(market,result.actual_maturity_session)){
+        console.log("Pending outcome",name,"awaiting_late_distributions");
         continue;
       }
       writeFileSync(path,JSON.stringify({

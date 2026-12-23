@@ -244,7 +244,16 @@ Fuera del repositorio, se ejecutaron los pasos bash del workflow con un `gh` y u
 **Efectos y cambios:**
 
 - **Valor del fondo.** La cuenta avanzaba de un cierre al siguiente y perdía para siempre lo que llegaba tarde. El 21-dic publicaba 97.310,86 $ cuando eran 98.017,17 $: −2,7 % en lugar de −2,0 %. `replayFund` recalcula ahora la cuenta desde las compras registradas con los precios ajustados vigentes. Las revisiones guardadas no se reescriben; la página muestra la serie corregida y lo dice.
-- **Resultados del núcleo de riesgo.** `simulator_validation.mjs` espera 10 sesiones después del vencimiento antes de escribir una puntuación. Las anteriores se conservan y pueden contener dividendos omitidos.
+- **Resultados puntuados.** El núcleo de riesgo (`simulator_validation.mjs`), el riesgo a una sesión (`risk_ledger.py`) y las propuestas a 12 meses (`seal_forecast.mjs`) esperan 10 sesiones después del vencimiento antes de escribir una puntuación. Las escritas antes no se borran: cada una recibe, pasado ese plazo, una versión asentada en `settled/` con el hash de la original, y los resúmenes usan esa. Con los datos del 22-dic:
+
+  | Medida | Escrita al vencer | Asentada |
+  | --- | ---: | ---: |
+  | Núcleo, 1 sesión: excepciones del VaR 95 % (objetivo 5 %) | 10,0 % | 9,3 % |
+  | Núcleo, 5 sesiones: excepciones del VaR 95 % | 13,5 % | 11,0 % |
+  | Núcleo, 21 sesiones: excepciones del VaR 95 % | 10,5 % | 8,4 % |
+  | Riesgo a una sesión: QLIKE medio | 2,83 | 2,40 |
+
+  Las conclusiones no cambian: el núcleo no supera a la referencia EWMA en ningún horizonte y los dos modelos de riesgo a una sesión quedan cortos en las colas.
 - **Prueba en vivo del riesgo.** Aplica la misma espera ([registro](registro-riesgo-diario-en-vivo.md)).
 
 - **Precios publicados.** El dividendo que falta también entra en la volatilidad del activo y la infla, sobre todo en los fondos de letras. Desde hoy, `apply_issued` (`scripts/distributions.py`) descuenta de los cierres ajustados los repartos que iShares o State Street ya publican y Yahoo aún no lista. Cubre 12 fondos de renta fija de iShares y 21 SPDR. En el corte del 22-dic corrige TIP, BIL y JNK: BIL pasa de −0,33 % a +0,02 % ese día. El último reparto que figura en las dos fuentes debe coincidir; si no, no se toca la serie. Aplicada a los mercados publicados desde noviembre, la regla habría descontado en su primer día los 14 fondos mensuales que cubre.
