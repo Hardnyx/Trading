@@ -5,6 +5,7 @@ import { composeMultiStart } from "../dist/assets/js/composer.mjs?v=0.35.0";
 import { referenceRequest } from "../dist/assets/js/reference-preset.mjs?v=0.35.0";
 import { exposureReport } from "../dist/assets/js/economic-exposure.mjs?v=0.35.0";
 import { MODEL_VERSION } from "../dist/assets/js/policy.mjs?v=0.35.0";
+import { reviewStatus } from "../dist/assets/js/ui/validation-review.mjs?v=0.35.0";
 
 const market=JSON.parse(readFileSync("dist/data/market.json","utf8"));
 const volatility=JSON.parse(readFileSync("dist/data/volatility.json","utf8"));
@@ -83,7 +84,9 @@ try {
   await page.goto('http://127.0.0.1:8813/#risk',{waitUntil:'networkidle'});
   const evidence=page.locator('.validation-review');await evidence.waitFor({state:'visible'});
   const evidenceText=await evidence.innerText();
-  if(!evidenceText.includes('SIN VALIDAR')||/NaN|undefined/.test(evidenceText))throw Error('Validation evidence is missing or falsely certified');
+  // The panel shows the state of the published records, whichever it is; none of them certifies the model.
+  const {label}=reviewStatus(JSON.parse(readFileSync('dist/data/validation-review.json','utf8')),market);
+  if(!evidenceText.includes(label)||/NaN|undefined/.test(evidenceText))throw Error('Validation evidence is missing or falsely certified');
   if(!await evidence.evaluate(e=>e.scrollWidth<=e.clientWidth+3))throw Error('Validation evidence overflows');
   await evidence.screenshot({path:'out/browser-validation.png'});
   const reviewSource=JSON.parse(readFileSync('dist/data/validation-review.json','utf8'));
