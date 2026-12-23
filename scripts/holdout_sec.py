@@ -7,6 +7,7 @@ here reads or computes a return.
 import gzip
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -21,17 +22,19 @@ class Edgar:
         if not self.agent:
             raise RuntimeError("SEC_USER_AGENT is required")
         self.cache = Path(cache) if cache else None
-        self.pause, self.last = pause, 0.0
+        self.pause, self.last, self.lock = pause, 0.0, threading.Lock()
+
+    def pace(self):
+        with self.lock:
+            time.sleep(max(0.0, self.pause - (time.monotonic() - self.last)))
+            self.last = time.monotonic()
 
     def get(self, url, attempts=5, timeout=120, headers=None):
         path = self.cache / url.split("//", 1)[1].replace("/", "_").replace("?", "_")[:200] if self.cache else None
         if path and path.exists() and not headers:
             return path.read_bytes()
         for attempt in range(attempts):
-            wait = self.pause - (time.monotonic() - self.last)
-            if wait > 0:
-                time.sleep(wait)
-            self.last = time.monotonic()
+            self.pace()
             try:
                 request = urllib.request.Request(url, headers={
                     "User-Agent": self.agent, "Accept-Encoding": "gzip", **(headers or {})})
