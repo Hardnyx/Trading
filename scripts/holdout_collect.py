@@ -1,12 +1,14 @@
 """Collect official inputs for the independent historical ranking study.
 
-Three collectors, one artifact each; none of them reads or computes a return:
+Four collectors, one artifact each; none of them reads or computes a return:
 
   funds TICKER...  schedules of investments that S&P 500 index funds filed with
                    the SEC (N-Q, N-CSR, N-CSRS, N-PORT-P), raw and compressed
   fsds             the registrant index of the SEC financial statement data
                    sets: CIK, filer name and instance ticker of every filing
   wiki             the S&P 500 list revision in force at each month-end
+  facts N/M        accounting facts as filed (companyfacts, periodic reports) and
+                   the periodic filing index of every registrant, shard N of M
 
 Every S&P 500 index fund publishes its full portfolio at its fiscal quarter
 ends. Funds whose quarters end in different months cover, together, every
@@ -40,6 +42,28 @@ FUNDS = {  # registrant and series of each S&P 500 index fund
 FORMS = ("N-Q", "N-CSR", "N-CSRS", "NPORT-P")
 FIRST, LAST = "2011-02-28", "2022-10-31"
 FSDS = "https://www.sec.gov/files/dera/financial-statement-data-sets/"
+CIKS = Path(__file__).resolve().parents[1] / "data/historical/holdout-ranking-v1/ciks.json"
+FACTS_UNTIL = "2022-12-31"
+PERIODIC = {"10-K", "10-Q", "20-F", "40-F", "10-KT", "10-QT"}
+TAGS = set("""
+EarningsPerShareDiluted EarningsPerShareBasic EarningsPerShareBasicAndDiluted IncomeLossFromContinuingOperationsPerDilutedShare
+IncomeLossFromDiscontinuedOperationsNetOfTaxPerDilutedShare DiscontinuedOperationIncomeLossFromDiscontinuedOperationNetOfTaxPerDilutedShare
+RevenueFromContractWithCustomerExcludingAssessedTax RevenueFromContractWithCustomerIncludingAssessedTax Revenues SalesRevenueNet
+SalesRevenueGoodsNet RevenuesNetOfInterestExpense OperatingIncomeLoss NetIncomeLoss ProfitLoss IncomeLossFromContinuingOperations
+NetIncomeLossAvailableToCommonStockholdersBasic NetCashProvidedByUsedInOperatingActivities
+NetCashProvidedByUsedInOperatingActivitiesContinuingOperations PaymentsToAcquirePropertyPlantAndEquipment
+PaymentsToAcquireProductiveAssets ShareBasedCompensation PaymentsForRepurchaseOfCommonStock CashAndCashEquivalentsAtCarryingValue
+CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents StockholdersEquity PreferredStockValue
+StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest Assets AssetsCurrent LiabilitiesCurrent Liabilities
+LongTermDebtNoncurrent LongTermDebt LongTermDebtCurrent LongTermDebtAndCapitalLeaseObligationsCurrent DebtCurrent
+ShortTermBorrowings CommercialPaper DepreciationDepletionAndAmortization DepreciationAmortizationAndAccretionNet
+DepreciationAndAmortization Depreciation AmortizationOfIntangibleAssets TaxesPayableCurrent AccruedIncomeTaxesCurrent GrossProfit
+CostOfRevenue CostOfGoodsAndServicesSold CostOfGoodsSold SellingGeneralAndAdministrativeExpense InterestExpense
+CommonStockDividendsPerShareDeclared CommonStockDividendsPerShareCashPaid PaymentsOfDividendsCommonStock PaymentsOfDividends
+WeightedAverageNumberOfDilutedSharesOutstanding WeightedAverageNumberOfSharesOutstandingBasic CommonStockSharesOutstanding
+CommonStockSharesIssued StockholdersEquityNoteStockSplitConversionRatio1
+""".split()) | {"LongTermDebtMaturitiesRepaymentsOfPrincipalIn" + s for s in (
+    "NextTwelveMonths", "YearTwo", "YearThree", "YearFour", "YearFive", "AfterYearFive")}
 WIKI_API = "https://en.wikipedia.org/w/api.php"
 WIKI_PAGE = "List of S&P 500 companies"
 WIKI_AGENT = "TradingResearch/0.3 (https://github.com/Hardnyx/Trading)"
@@ -123,6 +147,47 @@ def collect_fsds(out, first="2009q2", last="2022q4"):
         print(quarter, len(raw) // 10**6, "MB,", len(rows) - 1, "reports", flush=True)
 
 
+def filed_facts(body, until=FACTS_UNTIL):
+    """Selected facts of periodic reports filed by `until`, in the companyfacts layout."""
+    out = {}
+    for taxonomy, names in (("us-gaap", TAGS), ("dei", {"EntityCommonStockSharesOutstanding"})):
+        for tag, content in (body.get("facts", {}).get(taxonomy) or {}).items():
+            if tag not in names:
+                continue
+            units = {unit: kept for unit, rows in content.get("units", {}).items()
+                     if (kept := [{k: r[k] for k in ("start", "end", "val", "accn", "form", "filed") if k in r} for r in rows
+                                  if r.get("filed", "9") <= until and (r.get("form") or "").removesuffix("/A") in PERIODIC])}
+            if units:
+                out.setdefault(taxonomy, {})[tag] = {"units": units}
+    return out
+
+
+def collect_facts(shard, out):
+    part, of = map(int, shard.split("/"))
+    edgar, ciks = Edgar(), [c for i, c in enumerate(json.loads(CIKS.read_text())) if i % of == part - 1]
+
+    def one(cik):
+        record = {"cik": cik}
+        try:
+            body = edgar.json(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
+            record.update(entity=body.get("entityName"), facts=filed_facts(body))
+        except Exception as error:
+            record["facts_error"] = f"{type(error).__name__}: {error}"
+        try:
+            name, rows = edgar.submissions(cik)
+            record.update(name=name, filings=[[r["form"], r["filingDate"], r.get("reportDate", ""), r["accessionNumber"]] for r in rows
+                          if r["form"].removesuffix("/A") in PERIODIC and "2008-06" <= r["filingDate"] <= FACTS_UNTIL])
+        except Exception as error:
+            record["filings_error"] = f"{type(error).__name__}: {error}"
+        return record
+    with concurrent.futures.ThreadPoolExecutor(6) as pool, gzip.open(out / f"facts-{part}-of-{of}.jsonl.gz", "wt") as handle:
+        failed = 0
+        for record in pool.map(one, ciks):
+            failed += "facts_error" in record or "filings_error" in record
+            handle.write(json.dumps(record, separators=(",", ":")) + "\n")
+    print(len(ciks), "registrants,", failed, "with a missing source", flush=True)
+
+
 def wiki_get(url, attempts=6):
     for attempt in range(attempts):
         try:
@@ -156,8 +221,8 @@ def collect_wiki(out):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("collector", choices=("funds", "fsds", "wiki"))
-    parser.add_argument("tickers", nargs="*")
+    parser.add_argument("collector", choices=("funds", "fsds", "wiki", "facts"))
+    parser.add_argument("tickers", nargs="*", help="fund tickers, or the shard N/M of the facts collector")
     args = parser.parse_args()
     out = Path("out")
     out.mkdir(exist_ok=True)
@@ -166,6 +231,8 @@ def main():
         collect_funds(args.tickers or list(FUNDS), out)
     elif args.collector == "fsds":
         collect_fsds(out)
+    elif args.collector == "facts":
+        collect_facts(args.tickers[0], out)
     else:
         collect_wiki(out)
     print("seconds", round((dt.datetime.now(dt.timezone.utc) - started).total_seconds()))
