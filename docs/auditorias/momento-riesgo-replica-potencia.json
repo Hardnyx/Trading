@@ -1,0 +1,41 @@
+{
+ "schema": "risk-timing-replication-power-v1",
+ "uses": "US months 1964-2018 already examined; no foreign return",
+ "us_gain": 0.0433,
+ "months": 318,
+ "histories": 600,
+ "draws": 600,
+ "seed": 20261223,
+ "verdicts": {
+  "none/same_months": {
+   "supported": 0.057,
+   "inconclusive": 0.42,
+   "not-supported": 0.523
+  },
+  "none/independent": {
+   "supported": 0.073,
+   "inconclusive": 0.38,
+   "not-supported": 0.547
+  },
+  "half_of_us/same_months": {
+   "supported": 0.187,
+   "inconclusive": 0.563,
+   "not-supported": 0.25
+  },
+  "half_of_us/independent": {
+   "supported": 0.323,
+   "inconclusive": 0.523,
+   "not-supported": 0.153
+  },
+  "as_us/same_months": {
+   "supported": 0.418,
+   "inconclusive": 0.512,
+   "not-supported": 0.07
+  },
+  "as_us/independent": {
+   "supported": 0.763,
+   "inconclusive": 0.215,
+   "not-supported": 0.022
+  }
+ }
+}

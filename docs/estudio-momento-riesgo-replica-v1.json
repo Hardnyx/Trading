@@ -1,0 +1,61 @@
+{
+ "schema": "risk-timing-replication-registration-v1",
+ "registered_on_utc": "2026-12-23",
+ "question": "Does the volatility-timing rule of fondo-v3 improve the risk-adjusted return of 70/25/5 in three stock markets this project never used for it?",
+ "rule": "scripts/risk_timing_gate.py simulate(), unchanged: equity share = clip(0.70 * mean of earlier month-end volatilities / EWMA volatility of that market, 0.60, 0.90); bonds = 0.95 - equity; cash = 0.05; 7 bp of traded value; fixed 70/25/5 as the comparison",
+ "gate_script_sha256": "0158f402485577c57088233172681b1b948c98e65eb2c9de2a38860124a30fe2",
+ "markets": [
+  "europe",
+  "japan",
+  "asia_pacific"
+ ],
+ "data": {
+  "path": "data/historical/fund-monthly-loss-v1/returns.csv.gz",
+  "sha256": "e7db3cbb72474ac6df8d202abe3bcd03a1e576d6d12add8b70d77ded7e71bfdb",
+  "equity": "regional daily market returns in dollars with dividends, Kenneth R. French data library, October 2026 revision",
+  "bonds": "10-year US Treasury return approximated from DGS10, column treasury of the same file",
+  "cash": "daily RF of data/history/factors/ff5-daily"
+ },
+ "period": {
+  "first_month": "1995-07",
+  "last_month": "2021-12",
+  "months": 318,
+  "volatility_from": "1990-07",
+  "warm_up": "60 month ends"
+ },
+ "primary_metric": "Sharpe ratio of the timed mix minus the fixed mix, monthly returns over bills, averaged over the three markets",
+ "test": {
+  "method": "one-sided stationary block bootstrap, 12-month mean block, same months drawn in the three markets",
+  "draws": 10000,
+  "seed": 20261223
+ },
+ "verdict_rule": {
+  "supported": "average gain above 0, p < 0.05, and the average maximum drawdown of the timed mix not worse than the fixed one by more than 2 percentage points",
+  "not_supported": "average gain of 0 or less",
+  "inconclusive": "otherwise"
+ },
+ "descriptive_only": [
+  "each market",
+  "months at the 60% and 90% limits",
+  "gain by period"
+ ],
+ "descriptive_periods": [
+  [
+   "1995-07",
+   "2008-12"
+  ],
+  [
+   "2009-01",
+   "2021-12"
+  ]
+ ],
+ "consequences": {
+  "supported": "fondo-v3 stays the candidate with two registered tests; its promotion rule (12 monthly targets and a new registration) does not change",
+  "inconclusive": "fondo-v3 stays in shadow and the page says the rule was only supported in US data",
+  "not_supported": "fondo-v3 can no longer replace fondo-v2; the page says so and the shadow record continues",
+  "always": "weights, orders and parameters of fondo-v2 do not change"
+ },
+ "known_before_registration": "Moreira and Muir (NBER 22208) report that volatility timing works on the stock indices of 20 OECD countries, so the test is not independent of the literature; later studies find weaker results. The gain in the US from 1990 to 2018, the same years, was 0.083. The extreme months of these series were counted for the monthly loss test; no portfolio return or volatility-timed series was computed on them.",
+ "limits": "The markets are new for the rule, the years are not: these stock markets move partly with the US, so the replication is not fully independent. Indices at local close, not the funds. Each market is timed by its own volatility, while fondo-v3 uses US volatility for all its equity. US bonds and bills in the three mixes. Current data revision.",
+ "post_hoc_changes_permitted": false
+}
