@@ -19,6 +19,8 @@ on:
       - 'docs/protocolo-cuenta-historica-0.35-v2.md'
       - 'docs/auditorias/ttm-signal-inputs-2026-10-29.json.gz'
       - 'dist/assets/js/**'
+      - '!dist/assets/js/ui/**'
+      - '!dist/assets/js/app.mjs'
       - '.github/workflows/ttm-account-backtest.yml'
 permissions:
   contents: read

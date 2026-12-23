@@ -12,6 +12,8 @@ on:
       - 'scripts/validation_watch.py'
       - 'tests/test_validation_watch.py'
       - 'dist/assets/js/**'
+      - '!dist/assets/js/ui/**'
+      - '!dist/assets/js/app.mjs'
       - '.github/workflows/signal-validation.yml'
 permissions:
   contents: read

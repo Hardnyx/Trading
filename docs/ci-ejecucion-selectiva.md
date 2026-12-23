@@ -222,3 +222,29 @@ Fuera del repositorio, se ejecutaron los pasos bash del workflow con un `gh` y u
 **Cron del refresh.** Pasa de `30 23 * * 1-5` a `30 23 26-31 * *`. Los demás días el vigilante es el único que lanza el refresh, y los reintentos de arriba sustituyen al rescate que hacía el cron duplicado. En los días que pueden contener un corte de fin de mes sigue como vía independiente del código del vigilante. Del 15 al 23-dic los siete cierres hábiles tuvieron dos refresh, con la cadena completa repetida, unos 16 minutos por día; quedan unos 17 duplicados menos al mes.
 
 **Pendiente de medir el 30 y el 31-dic.** La espera del vigilante mantiene un runner ocupado desde 27 horas antes del cierre de fin de mes hasta que la captura tiene sus sellos, en ejecuciones encadenadas de hasta 50 minutos: unas 30 horas de runner al mes, más que todos los refresh del mes. Es gratis en un repositorio público y protege la captura mensual, así que no se toca antes del 31-dic. Después se medirá su duración real y se valorará una espera sin runner, por ejemplo un entorno con temporizador.
+
+## Cambios solo de interfaz (23-dic-2026)
+
+**Observado.** Dos envíos del 23-dic (`ae1edf1` y `ef66b11`) cambiaron un texto del panel del fondo, en `dist/assets/js/ui/`. Los dos lanzaron cuatro investigaciones que no usan la interfaz: evidencia de investigación, incertidumbre del conjunto finito, cuentas TTM y señal de acciones. Son unos 9 minutos de runner por envío.
+
+**Cambio.** Esas cuatro siguen arrancando con cualquier cambio del motor (`dist/assets/js/**`), pero ya no con `dist/assets/js/ui/**` ni con `dist/assets/js/app.mjs`. Ningún script de investigación importa esos archivos. La validación rápida y la composición en navegador real sí siguen cubriendo la interfaz.
+
+## Sesión vacía entre dos cierres (23-dic-2026)
+
+**Observado.** A las 19:44 UTC del 23-dic Yahoo seguía listando el 22-dic sin cierre, más de 22 horas después de la sesión. Con el arreglo de `finished_close`, el refresh de esa noche habría publicado el 23-dic pegado al 21. Los evaluadores cuentan sesiones por barras y guardan cada resultado una sola vez: habrían anotado para siempre movimientos de dos días como si fueran de uno.
+
+**Cambio.** `fill_blank_sessions` recupera las sesiones vacías de los últimos diez días que el calendario NYSE da por abiertas. Usa primero el cierre ya publicado en `market.json`, con el factor de un posible split. Si no lo hay, usa `chartPreviousClose` del gráfico de un día de la sesión siguiente, y solo si ese gráfico es de esa sesión. En 16 fondos y acciones coincidió con la última operación de las 15:55 del 22-dic. `recovered_sessions` anota en cada activo las fechas recuperadas. Cuando Yahoo rellena la barra, vuelve a mandar la barra.
+
+**Si no se puede recuperar**, el activo conserva su última historia completa y el vigilante repite el refresh. Es preferible perder un sello a publicar un hueco.
+
+## Dividendos que llegan tarde (23-dic-2026)
+
+**Observado.** De los 221 dividendos con fecha entre el 20-oct y el 21-dic, 102 no estaban descontados en el primer mercado publicado que incluía su fecha. Los mensuales de los fondos de bonos tardaron hasta 7 sesiones. Mientras faltan, el dividendo parece una pérdida.
+
+**Efectos y cambios:**
+
+- **Valor del fondo.** La cuenta avanzaba de un cierre al siguiente y perdía para siempre lo que llegaba tarde. El 21-dic publicaba 97.310,86 $ cuando eran 98.017,17 $: −2,7 % en lugar de −2,0 %. `replayFund` recalcula ahora la cuenta desde las compras registradas con los precios ajustados vigentes. Las revisiones guardadas no se reescriben; la página muestra la serie corregida y lo dice.
+- **Resultados del núcleo de riesgo.** `simulator_validation.mjs` espera 10 sesiones después del vencimiento antes de escribir una puntuación. Las anteriores se conservan y pueden contener dividendos omitidos.
+- **Prueba en vivo del riesgo.** Aplica la misma espera ([registro](registro-riesgo-diario-en-vivo.md)).
+
+**Pendiente.** Durante esos días el dividendo que falta también entra en la volatilidad del activo y la infla, sobre todo en los fondos de letras (BIL, SGOV, SHV). Corregirlo pide leer los importes del emisor antes de publicar el mercado.

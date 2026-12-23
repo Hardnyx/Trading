@@ -20,6 +20,8 @@ on:
       - 'dist/data/market.json'
       - 'dist/data/volatility.json'
       - 'dist/assets/js/**'
+      - '!dist/assets/js/ui/**'
+      - '!dist/assets/js/app.mjs'
       - '.github/workflows/pool-opportunity.yml'
 permissions:
   contents: read

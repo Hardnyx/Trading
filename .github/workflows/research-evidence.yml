@@ -23,6 +23,8 @@ on:
       - 'dist/data/market.json'
       - 'dist/data/volatility.json'
       - 'dist/assets/js/**'
+      - '!dist/assets/js/ui/**'
+      - '!dist/assets/js/app.mjs'
       - 'tests/test_research_gate.py'
       - 'tests/test_earnings_history.py'
       - 'tests/test_multifactor_research.py'
