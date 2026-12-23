@@ -1,0 +1,11 @@
+{
+ "schema": "fund-daily-risk-v1",
+ "cut": "2026-12-22",
+ "issued_at": "2026-12-23T20:10:03.118Z",
+ "policy": "fondo-v2",
+ "price_kernel_version": "1.0.0",
+ "market_sha256": "6fbd8250883303cdb546d43d3ac15ffa6773de2acbd305163ad54d566cab5e43",
+ "forecast": null,
+ "outcomes": [],
+ "reason": "El cierre se capturó después de la apertura siguiente."
+}
