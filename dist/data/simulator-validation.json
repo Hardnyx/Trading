@@ -1,13 +1,13 @@
 {
  "schema_version": 1,
  "price_kernel_version": "1.0.0",
- "updated_at": "2026-12-23T17:07:23.231Z",
- "sealed": 38,
- "historical_sealed": 38,
+ "updated_at": "2026-12-23T20:08:27.107Z",
+ "sealed": 39,
+ "historical_sealed": 39,
  "excluded_nonprospective": 0,
  "horizons": {
   "1": {
-   "sealed": 38,
+   "sealed": 39,
    "scored_origins": 35,
    "nonoverlapping_origins": 35,
    "asset_observations": 1356,
@@ -71,7 +71,7 @@
    "status": "ready-for-diagnostic-review"
   },
   "5": {
-   "sealed": 38,
+   "sealed": 39,
    "scored_origins": 31,
    "nonoverlapping_origins": 7,
    "asset_observations": 1200,
@@ -132,7 +132,7 @@
    "status": "accumulating"
   },
   "21": {
-   "sealed": 38,
+   "sealed": 39,
    "scored_origins": 16,
    "nonoverlapping_origins": 1,
    "asset_observations": 620,
