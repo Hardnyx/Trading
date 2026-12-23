@@ -65,6 +65,22 @@
       "new_independent_holdout_required": true,
       "reuses_inspected_period": false,
       "claim_predictive_validation": false
+    },
+    {
+      "trial_id": "fund-monthly-loss-v1-20261223",
+      "reason": "The monthly loss announced by the price kernel was exceeded in 10.2 percent of the months of 1928-2008 instead of 5. Keep the simulated kernel, remove its mean as the yearly figure already does, and widen it by sqrt((1+r)/(1-r)) when the last 500 daily returns of the mix follow one another. Zero mean alone was the only other version computed. It is a displayed risk figure: no weight, order, kernel or engine forecast changes. Its registered test uses regional markets never examined at daily frequency; prospective evidence starts at the first month end after this entry.",
+      "recorded_at": "2026-12-23T19:14:50Z",
+      "result_data_used": "confirmatory-inspected",
+      "model_affecting": true,
+      "old_cohort": "fund-risk-holdout-v1/price-kernel-1.0.0",
+      "new_cohort": "fund-monthly-loss-v1/price-kernel-1.0.0",
+      "first_eligible_new_origin": "2026-12-31",
+      "search_attempts": 2,
+      "all_search_attempts_logged": true,
+      "evidence_role": "exploratory",
+      "new_independent_holdout_required": true,
+      "reuses_inspected_period": false,
+      "claim_predictive_validation": false
     }
   ]
 }

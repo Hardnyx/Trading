@@ -180,23 +180,31 @@ export function publicFund(state, reviews, snapshot, policy = FUND_POLICY) {
  * target mix. It informs a review flag only; it never creates orders.
  */
 export const RISK_BUDGET = { cvar95: 0.30, paths: 2000, seed: 0x5eed2026 };
-export function engineRisk(market, target, budget = RISK_BUDGET) {
-  const invested = target.filter(t => t.symbol !== "CASH" && t.weight > 0);
+/** Simulated returns of the mix, sorted and without each asset's mean: the
+ * recent drift used by the replay setup cannot hide the loss tail. */
+function centeredReturns(market, invested, { paths, seed }, stepsPerYear, maxSteps = null) {
   const x = replayInputs(market.assets, market.price_as_of, { ...REPLAY_PROTOCOL, symbols: invested.map(t => t.symbol) });
-  const sample = generatePaths(x, budget.paths, budget.seed, 52);
-  const steps = sample.steps, returns = new Array(budget.paths).fill(0);
-  // Risk only: each asset's simulated mean is removed, so the recent
-  // historical drift used by the replay setup cannot hide the loss tail.
+  const sample = generatePaths(x, paths, seed, stepsPerYear, { maxSteps });
+  const steps = sample.steps, returns = new Array(paths).fill(0);
+  let drift = 0;
   for (const t of invested) {
     const i = x.assets.findIndex(a => a.symbol === t.symbol), own = [];
-    for (let p = 0; p < budget.paths; p++) {
+    for (let p = 0; p < paths; p++) {
       const offset = p * (steps + 1);
       own.push(sample.gross[i][offset + steps] / sample.gross[i][offset] - 1);
     }
     const mean = own.reduce((a, b) => a + b, 0) / own.length;
+    drift += t.weight * mean;
     own.forEach((r, p) => { returns[p] += t.weight * (r - mean); });
   }
   returns.sort((a, b) => a - b);
+  return { returns, drift };
+}
+
+const investedIn = target => target.filter(t => t.symbol !== "CASH" && t.weight > 0);
+
+export function engineRisk(market, target, budget = RISK_BUDGET) {
+  const { returns } = centeredReturns(market, investedIn(target), budget, 52);
   const tail = returns.slice(0, Math.max(1, Math.floor(returns.length * 0.05)));
   const mean = returns.reduce((s, r) => s + r, 0) / returns.length;
   const cvar = -tail.reduce((s, r) => s + r, 0) / tail.length;
@@ -204,6 +212,30 @@ export function engineRisk(market, target, budget = RISK_BUDGET) {
     var95: round(-returns[Math.floor(returns.length * 0.05)]), cvar95: round(cvar),
     volatility: round(Math.sqrt(returns.reduce((s, r) => s + (r - mean) ** 2, 0) / (returns.length - 1))),
     budget: budget.cvar95, within_budget: cvar <= budget.cvar95 };
+}
+
+/**
+ * Loss that one month in twenty should exceed, holding the mix 21 sessions.
+ * Same kernel and zero mean as the yearly figure, widened when the daily
+ * returns of the mix follow one another: chained days add up to larger months.
+ * Not shown by the fund until its registered test allows it
+ * (docs/registro-perdida-mensual-v1.md).
+ */
+export const MONTHLY_LOSS = { sessions: 21, lookback: 500, largestAutocorrelation: 0.5, paths: 10000, seed: RISK_BUDGET.seed };
+export function monthlyLoss(market, target, settings = MONTHLY_LOSS) {
+  const invested = investedIn(target), { returns, drift } = centeredReturns(market, invested, settings, 252, settings.sessions);
+  const prices = invested.map(t => new Map(market.assets.find(a => a.symbol === t.symbol).history
+    .filter(r => r.date <= market.price_as_of).map(r => [r.date, r.adj_close])));
+  const dates = [...prices[0].keys()].filter(d => prices.every(p => p.get(d) > 0)).slice(-settings.lookback - 1);
+  const daily = dates.slice(1).map((d, k) => invested.reduce((sum, t, i) =>
+    sum + t.weight * (prices[i].get(d) / prices[i].get(dates[k]) - 1), 0));
+  const mean = daily.reduce((a, b) => a + b, 0) / daily.length, x = daily.map(r => r - mean);
+  const chained = x.slice(1).reduce((sum, r, k) => sum + r * x[k], 0) / x.reduce((sum, r) => sum + r * r, 0);
+  const used = Math.min(settings.largestAutocorrelation, Math.max(0, chained)), factor = Math.sqrt((1 + used) / (1 - used));
+  const unadjusted = -returns[Math.floor(returns.length * 0.05)];
+  return { method: "engine EWMA price kernel, 21 sessions, zero mean, widened by first-order autocorrelation",
+    sessions: settings.sessions, paths: settings.paths, var95: round(factor * unadjusted), unadjusted: round(unadjusted),
+    drift: round(drift), autocorrelation: round(chained), factor: round(factor) };
 }
 
 const V2_DIR = "data/fund/fondo-v2", V1_DIR = "data/fund/fondo-v1", V3_DIR = "data/fund/fondo-v3";

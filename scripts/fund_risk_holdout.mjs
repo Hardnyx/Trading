@@ -81,6 +81,18 @@ export function tasks(design, years = 4) {
   return out;
 }
 
+/** Runs a module of this kind once per job, four jobs at a time, and joins the records. */
+export async function inThreads(module, jobs) {
+  const queue = [...jobs], records = [];
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (queue.length) {
+      const job = queue.shift();
+      records.push(...await new Promise((done, fail) => new Worker(module, { workerData: { module, ...job } }).on("message", done).on("error", fail)));
+    }
+  }));
+  return records;
+}
+
 export const execute = ({ run, target, window }, rows, engine) => (run === "monthly" ? monthly : yearly)(
   marketFrom(rows, Object.keys(target.weights).filter(s => s !== "CASH")), target, window, engine);
 
@@ -90,14 +102,7 @@ async function main(output = "out/fund-risk-holdout.json", registration = "docs/
   if (engine.price_kernel_version !== PRICE_KERNEL_VERSION || engine.protocol_id !== REPLAY_PROTOCOL.id ||
     engine.lookback !== REPLAY_PROTOCOL.lookback || engine.monthly_seed !== REPLAY_PROTOCOL.seed || engine.yearly_seed !== RISK_BUDGET.seed)
     throw Error("The deployed kernel differs from the registration");
-  const queue = tasks(design), records = [];
-  await Promise.all(Array.from({ length: 4 }, async () => {
-    while (queue.length) {
-      const task = queue.shift();
-      records.push(...await new Promise((done, fail) => new Worker(fileURLToPath(import.meta.url), { workerData: { task, engine, path: design.data.path } })
-        .on("message", done).on("error", fail)));
-    }
-  }));
+  const records = await inThreads(fileURLToPath(import.meta.url), tasks(design).map(task => ({ task, engine, path: design.data.path })));
   const key = r => [r.kind, r.target, r.model, String(r.horizon).padStart(3, "0"), r.cut].join("|");
   records.sort((a, b) => key(a) < key(b) ? -1 : 1);
   mkdirSync(dirname(output), { recursive: true });
@@ -105,6 +110,6 @@ async function main(output = "out/fund-risk-holdout.json", registration = "docs/
   console.log(JSON.stringify({ records: records.length, yearly: records.filter(r => r.kind === "yearly").length }));
 }
 
-if (!isMainThread && workerData?.task)
+if (!isMainThread && workerData?.module === fileURLToPath(import.meta.url))
   parentPort.postMessage(execute(workerData.task, readReturns(readFileSync(workerData.path)), workerData.engine));
 else if (isMainThread && process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main(...process.argv.slice(2));

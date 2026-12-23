@@ -1,0 +1,34 @@
+{
+ "schema": "fund-monthly-loss-registration-v1",
+ "registered_on_utc": "2026-12-23",
+ "registration_base_commit": "ae1edf1b",
+ "role": "test-of-a-corrected-monthly-loss-figure-in-markets-never-examined",
+ "question": "Does the corrected monthly loss of the fund hold in Europe, Japan and Asia-Pacific, three markets never used in this project at daily frequency?",
+ "why": "docs/registro-riesgo-fondo-1928-2018.md: the monthly loss announced by the price kernel was exceeded in 10.2 percent of the months instead of 5",
+ "engine": {"function": "monthlyLoss of scripts/fund_review.mjs, the one the fund would use", "price_kernel_version": "1.0.0", "settings": {"sessions": 21, "lookback": 500, "largestAutocorrelation": 0.5, "paths": 10000, "seed": 1592598566},
+  "correction": "the same simulated kernel with zero mean, as in the yearly figure, times sqrt((1+r)/(1-r)), where r is the first autocorrelation of the last 500 daily returns of the mix, between 0 and 0.5"},
+ "development": {"data": "US market and 70/25/5 mix, 1928-2008, already examined", "candidates": 2, "months_worse_than_announced": {"us_market": {"replaced": "87 of 768", "zero_mean_only": "58 of 768", "proposed": "40 of 768"}, "fund_mix": {"replaced": "39 of 389", "zero_mean_only": "28 of 389", "proposed": "18 of 389"}}, "note": "zero mean alone and zero mean with widening were computed; the second was kept because daily returns that follow one another are known to add up to larger monthly moves. No parameter was searched"},
+ "data": {"path": "data/historical/fund-monthly-loss-v1/returns.csv.gz", "sha256": "e7db3cbb72474ac6df8d202abe3bcd03a1e576d6d12add8b70d77ded7e71bfdb", "source": "regional daily market returns in dollars with dividends, Kenneth R. French data library, October 2026; US market from the same library and 10-year Treasury from FRED DGS10 for the mix", "original_vintages": false},
+ "targets": [
+  {"id": "europe", "role": "primary", "parts": [{"symbol": "SPY", "series": "europe", "sector": "Índice amplio", "weight": 1}]},
+  {"id": "japan", "role": "primary", "parts": [{"symbol": "SPY", "series": "japan", "sector": "Índice amplio", "weight": 1}]},
+  {"id": "asia_pacific", "role": "primary", "parts": [{"symbol": "SPY", "series": "asia_pacific", "sector": "Índice amplio", "weight": 1}]},
+  {"id": "fund_mix", "role": "descriptive", "parts": [{"symbol": "VTI", "series": "us", "sector": "Índice amplio", "weight": 0.42}, {"symbol": "VXUS", "series": "developed", "sector": "Internacional", "weight": 0.28}, {"symbol": "AGG", "series": "treasury", "sector": "Bonos agregados", "weight": 0.25}]}
+ ],
+ "period": {"first_cut": "1992-06-01", "last_cut": "2021-09-30", "origins": "last session of each month with 500 earlier returns", "end": "before November 2021, the start of the data used to develop the kernel"},
+ "periods": [[1992, 2000], [2001, 2010], [2011, 2021]],
+ "statistics": {"sample": "nonoverlapping origins", "alpha": 0.05, "largest_rate": 0.10, "lag_factor": 1.3, "reference_draws": 100000, "reference_seed": 20261225},
+ "primary_claims": {
+  "A_monthly_loss_holds": {"effect": "share of months with a loss beyond the announced one", "supported": "no exact one-sided rejection of a rate <= 0.05 after Holm over the three markets and every exact 95 percent upper bound <= 0.10, twice the announced rate", "not_supported": "any exact one-sided p < 0.05 after Holm", "inconclusive": "otherwise"},
+  "B_better_than_the_replaced_forecast": {"effect": "loss of the 5 percent quantile under the replaced forecast, centered on the mean of the last 500 days and not widened, minus that of the proposed one; mean of the three markets each month", "supported": "one-sided p < 0.05", "not_supported": "mean <= 0", "inconclusive": "otherwise"}
+ },
+ "consequences": {
+  "A_supported_and_B_not_contrary": "the panel of the fund shows the monthly loss next to the yearly one, with this evidence",
+  "otherwise": "no monthly figure is shown",
+  "always": "weights, orders and parameters of the fund do not change"
+ },
+ "secondary_descriptive": ["the fund mix with its foreign part", "each market by period", "the correction split into zero mean and widening", "two-sided calibration: a rate clearly below 5 percent is reported as overcautious"],
+ "declared_knowledge": ["The correction was designed after seeing where the US figure failed.", "The researcher knows the great market falls of these decades.", "Monthly returns of developed markets outside the US were used in November to describe the history of the fund.", "Of these files only dates, missing values, days without change and five rows of the assembled file were inspected before registration."],
+ "limits": "Regional indices in dollars at local closing prices, not the funds traded in the US. The three markets move together, so they are less than three independent samples. The files are current revisions. It tests a loss limit, not expected returns, and history does not certify the future.",
+ "post_hoc_changes_permitted": false
+}
