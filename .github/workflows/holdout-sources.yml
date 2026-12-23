@@ -1,0 +1,42 @@
+name: Historical ranking sources (manual)
+# Collects official inputs for the independent historical ranking study. It
+# never computes a return; outputs are artifacts, reviewed before any commit.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: Collector under scripts/ (holdout_*.py)
+        required: true
+        default: holdout_probe.py
+      args:
+        description: Arguments for the collector
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run one collector
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+          COLLECTOR: ${{ inputs.script }}
+          COLLECTOR_ARGS: ${{ inputs.args }}
+        run: |
+          set -euo pipefail
+          test -n "$SEC_USER_AGENT"
+          case "$COLLECTOR" in holdout_*.py) ;; *) echo "only holdout_*.py collectors run here" >&2; exit 1;; esac
+          read -r -a arguments <<< "$COLLECTOR_ARGS"
+          python "scripts/$COLLECTOR" "${arguments[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: holdout-${{ github.run_id }}
+          path: out
+          retention-days: 30
