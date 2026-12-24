@@ -1,0 +1,89 @@
+{
+ "schema": "full-engine-registration-amendment-v1",
+ "amends": {
+  "path": "docs/protocolo-confirmacion-integral-v3.json",
+  "sha256": "6ee1533b27c8d990fdf64b0b328b8aae19287dfea328797a4b3f9301203d092e"
+ },
+ "registration_day_utc": "2026-12-24",
+ "decided_by": "the repository owner delegated pending decisions on 2026-12-24; this is option A of docs/puente-conciliacion-prospectiva.md, recommended there on 2026-12-13",
+ "owner_override_until_utc": "2026-12-31T21:00:00Z",
+ "owner_override": "the owner may replace this rule with another dated commit until the close of the first possible cut, 2026-12-31, before any account executes a trade or any price after a cut is observed; afterwards it never changes",
+ "state_at_registration": {
+  "monthly_origins_captured": 0,
+  "eligible_origins": 0,
+  "confirmatory_outcomes_read": 0,
+  "confirmatory_collection_open": false
+ },
+ "scope": "how the monthly series of the harm monitor net_economic_value:21 is formed from decisions that are each computed for an empty account; the v1 candidate 'sequential monthly full-engine account net of base costs', inherited by v2 and v3, does not say it",
+ "inherited_candidate": {
+  "path": "docs/protocolo-replay-integral-v1.json",
+  "field": "primary_tests[2].candidate",
+  "text": "sequential monthly full-engine account net of base costs"
+ },
+ "inherited_reference": {
+  "path": "docs/protocolo-replay-integral-v1.json",
+  "field": "primary_tests[2].reference",
+  "text": "SPY plus cash with risky weight clip(candidate ex-ante portfolio beta,0,1); beta fitted to trailing 252 sessions available at origin, minimum 126 aligned returns; same execution and cash accrual rules"
+ },
+ "inherited_missing_data": {
+  "path": "docs/protocolo-replay-integral-v1.json",
+  "field": "missing_data.no_eligible_only_full_period_account",
+  "text": "gaps cannot silently become cash or skipped decisions; report blocked timeline, origin and instrument selection and reference coverage on the same sample"
+ },
+ "unchanged": [
+  "confirmatory_test",
+  "harm_monitor.id",
+  "harm_monitor.effect",
+  "harm_monitor.null_hypothesis",
+  "harm_monitor.method",
+  "harm_monitor.schedule",
+  "harm_monitor.alpha_per_look",
+  "harm_monitor.action_if_rejected",
+  "sampling",
+  "descriptive_only",
+  "economic_effect_thresholds",
+  "inherited_from_v2_unchanged",
+  "activation",
+  "post_hoc_changes_permitted",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-flujos.json"
+ ],
+ "account_formation": {
+  "rule": "independent monthly accounts",
+  "origins": "each eligible origin of the v3 cohort has its own account; a month without an eligible origin has none and is retained as absent, never filled or carried over",
+  "window": "the verified NYSE sessions s0, s1, ..., s21 of the origin: s0 is its cut and s21 the 21st session after it (docs/calendario-sesiones-nyse.md)",
+  "capital": "the sealed policy settings.capital, in cash at the close of s0 with no position",
+  "candidate": "at the first-published close of s1 it trades from cash to the target weights of the sealed proposal, with the sealed base costs (policy settings.execution); a hold decision trades nothing and stays in cash; no other trade until s21",
+  "reference": "at the first-published close of s1 it buys SPY for clip(beta, 0, 1) of the account and keeps the rest in cash, with the same costs; no other trade until s21",
+  "beta": "for a proposed decision, the ordinary least-squares slope, with intercept, of the daily simple return of the sealed target portfolio on the daily simple return of SPY, from adj_close in the origin's archived market input. The candidate returns are the 252 between consecutive SPY sessions among the last 253 that the archive holds up to the cut; a return counts when SPY and every non-cash target instrument have adj_close on both sessions. The portfolio return is the target-weighted sum of instrument returns, cash contributing 0. With fewer than 126 such returns the origin has no harm-monitor value and is retained as absent. A hold decision stays in cash, so its beta is 0",
+  "valuation": "net asset value at the first-published close of s21: cash, units at that close, and dividends not yet paid; a dividend is owed on the units held before its ex-date, at its issuer-verified gross amount, for ex-dates up to s21, as scripts/full_engine_cash_ledger.mjs books it, so an ex-date on s1 pays nothing",
+  "cash": "no interest in either account: the sealed mandate has cashYield 0 and the ledger posts only observed interest",
+  "dividends": "only the issuer-verified events of the origin's window under docs/protocolo-confirmacion-integral-v3-enmienda-flujos.json; an instrument without them leaves the origin without verified cash flows, so it is not eligible",
+  "monthly_value": "d = ln(NAV_candidate(s21) / capital) - ln(NAV_reference(s21) / capital)",
+  "effect": "12 times the mean of d over the eligible months, the registered annualized monthly paired log return",
+  "consecutive_windows": "a window can overlap the next origin's by a few sessions, or end before it, when a month has fewer or more than 21 sessions; each origin keeps its own window, and the registered KVB test is robust to the serial dependence this can create",
+  "missing_data": "an origin whose two accounts cannot be reconciled from the first-published closes of SPY and of every held instrument on s1..s21 has no monthly value: it is reported as blocked with its reason, never imputed, filled from a later publication or turned into cash, and months with a value and blocked months are reported on the same sample, as the inherited v1 missing-data rule requires"
+ },
+ "alternatives_not_chosen": [
+  {
+   "rule": "one chained account rebalanced to each new decision",
+   "reason": "it would execute orders the engine did not compute, since each decision is computed for an empty account, and it needs further rules for absent months and for windows other than 21 sessions"
+  }
+ ],
+ "records": {
+  "cash_flows": "data/confirmatory/full-engine-v2/cashflow-evidence/<cut>/<SYMBOL>.json",
+  "sessions": "data/confirmatory/full-engine-v2/exchange-sessions/<cut>.json",
+  "rule": "one immutable set per origin, so the records of a later origin never overwrite an earlier one"
+ },
+ "implementation": [
+  "scripts/forward_account_bridge.mjs",
+  "scripts/v3_cashflow_evidence.py"
+ ],
+ "known_limits": [
+  "every month each account pays entry costs on what it invests: the candidate on its target weights, the reference only on its SPY weight. The ledger charges half the sealed 5 bp spread plus the 2 bp slippage, 4.5 bp of each trade's notional, so the monthly differential leans against the account that invests more, usually the candidate, by 4.5 bp times the difference between the two invested fractions: at most 4.5 bp a month, 54 bp a year once annualized. Neither account pays an exit cost at s21",
+  "the accounts are hypothetical: no broker, taxes or whole-share rounding; units are fractional, as in the ledger",
+  "a first-published close is the close the daily archive published first, not a broker execution price"
+ ],
+ "implementation_errors": "code that departs from this text is corrected to match it by a dated commit that cites this amendment; every monthly value already reported is kept beside the corrected one",
+ "post_hoc_changes_permitted": false,
+ "corrections": []
+}

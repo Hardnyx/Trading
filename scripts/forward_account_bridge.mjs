@@ -1,5 +1,9 @@
 /** Connect immutable monthly decisions to first-published closes and cash accounting.
  * The result remains a shadow research account, never a broker or skill record.
+ * Since the account amendment of 24-dic-2026
+ * (docs/protocolo-confirmacion-integral-v3-enmienda-cuenta.json) every origin has
+ * its own account over its sessions s0..s21, beside a beta-matched SPY plus cash
+ * reference; accounts of different months are never spliced together.
  */
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {resolve,join,relative,dirname} from 'node:path';
@@ -11,6 +15,7 @@ import {replayCashAccount} from './full_engine_cash_ledger.mjs';
 
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const BASE='data/confirmatory/full-engine-v2';
+const HORIZON=21,TRAILING=252,MIN_ALIGNED=126;
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const requireEvidence=(ok,why)=>{if(!ok)throw Error(why);};
 const date=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&
@@ -236,6 +241,76 @@ export function runForwardAccount(inputs){
   exchange_calendar_authenticated_by_code:false,
   formal_validation:false,predictive_validation:'not-established'};
 }
+/** Ex-ante beta of the sealed target portfolio on SPY, as the account amendment
+ * fixes it: ordinary least-squares slope, with intercept, of daily simple
+ * returns from adj_close in the origin's archived market, over the last 252 SPY
+ * sessions ending at the cut. A day counts only when SPY and every non-cash
+ * target have adj_close on it and on the previous SPY session; the portfolio
+ * return is the target-weighted sum, cash contributing 0. With fewer than 126
+ * such days there is no value. A hold decision stays in cash: beta 0.
+ */
+export function exAnteBeta(originalMarket,decision){
+ if(decision.model_status==='hold')return {beta:0,aligned_returns:null};
+ const rows=symbol=>originalMarket.assets?.find(a=>a.symbol===symbol)?.history||[];
+ const adjusted=symbol=>new Map(rows(symbol).filter(r=>date(r.date)&&r.date<=decision.cut&&
+   Number.isFinite(r.adj_close)&&r.adj_close>0).map(r=>[r.date,r.adj_close]));
+ const days=[...new Set(rows('SPY').map(r=>r.date).filter(d=>date(d)&&d<=decision.cut))]
+   .sort().slice(-(TRAILING+1));
+ const spy=adjusted('SPY');
+ const targets=decision.positions.filter(p=>p.symbol!=='CASH'&&p.weight>0)
+   .map(p=>({weight:p.weight,prices:adjusted(p.symbol)}));
+ const x=[],y=[];
+ for(let i=1;i<days.length;i++){
+  const [a,b]=[days[i-1],days[i]];
+  if(![spy,...targets.map(t=>t.prices)].every(m=>m.has(a)&&m.has(b)))continue;
+  x.push(spy.get(b)/spy.get(a)-1);
+  y.push(targets.reduce((sum,t)=>sum+t.weight*(t.prices.get(b)/t.prices.get(a)-1),0));
+ }
+ if(x.length<MIN_ALIGNED)return {beta:null,aligned_returns:x.length};
+ const mx=x.reduce((a,b)=>a+b,0)/x.length,my=y.reduce((a,b)=>a+b,0)/y.length;
+ let sxy=0,sxx=0;
+ for(let i=0;i<x.length;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)**2;}
+ return {beta:sxx>0?sxy/sxx:null,aligned_returns:x.length};
+}
+/** One origin's independent account over s0..s21 and its reference account. */
+export function buildMonthlyAccount(inputs){
+ const sessions=inputs.sessionEvidence?.sessions;
+ requireEvidence(Array.isArray(sessions)&&sessions.length===HORIZON+1,
+  'A monthly account needs exactly the sessions s0..s21 of its origin');
+ const candidate=buildForwardAccount(inputs);
+ const {decision,originalMarket}=decodeOriginalDecision(inputs.capture);
+ const {beta,aligned_returns}=exAnteBeta(originalMarket,decision);
+ const weight=beta===null?null:Math.min(1,Math.max(0,beta));
+ const spy=candidate.prepared.assets.find(a=>a.symbol==='SPY');
+ const reference=weight===null?null:{sourceManifest:candidate.sourceManifest,
+  prepared:{...candidate.prepared,id:'beta-matched-spy-cash-reference',assets:[spy],
+   decisions:candidate.prepared.decisions.map(d=>({...d,model_status:'proposed',
+    positions:[{symbol:'SPY',weight},{symbol:'CASH',weight:1-weight}]}))}};
+ return {cut:decision.cut,beta,aligned_returns,reference_spy_weight:weight,candidate,reference};
+}
+/** NAV of both accounts at s21 and the monthly value d of the harm monitor. */
+export function runMonthlyAccount(built){
+ const capital=built.candidate.prepared.initialCapital;
+ const candidate=runForwardAccount(built.candidate);
+ const reference=built.reference?runForwardAccount(built.reference):null;
+ const last=r=>r&&r.status==='complete'&&r.nav.length===HORIZON+1?r.nav.at(-1).nav:null;
+ const c=last(candidate),f=last(reference);
+ const logReturn=nav=>nav===null?null:Math.log(nav/capital);
+ const value=c!==null&&f!==null?logReturn(c)-logReturn(f):null;
+ const trades=r=>r?r.journal.filter(x=>x.type==='shadow-trade'):[];
+ const cost=r=>trades(r).reduce((total,x)=>total+x.cost,0);
+ return {cut:built.cut,rule:'independent-monthly-accounts',capital,
+  beta:built.beta,aligned_returns:built.aligned_returns,
+  reference_spy_weight:built.reference_spy_weight,
+  candidate_nav_s21:c,reference_nav_s21:f,
+  candidate_log_return:logReturn(c),reference_log_return:logReturn(f),
+  monthly_value:value,
+  status:value!==null?'complete':built.beta===null?'absent-short-beta-history':'blocked-account-reconciliation',
+  issues:[...candidate.issues,...(reference?.issues||[])],
+  candidate_trades:trades(candidate).length,reference_trades:trades(reference).length,
+  candidate_trading_cost:cost(candidate),reference_trading_cost:cost(reference),
+  formal_validation:false,predictive_validation:'not-established'};
+}
 
 function gitFirstAdd(root,path,original){
  const rel=relative(root,path).replaceAll('\\','/');
@@ -258,12 +333,75 @@ function archiveFiles(root,folder,suffix){
  return readdirSync(dir).filter(x=>x.endsWith(suffix)).sort()
   .map(x=>join(dir,x));
 }
+/** One origin's account from its own archived record set and daily archives. */
+export function auditMonthlyAccount(root,capture){
+ const cut=capture.origin.cut,row={cut,status:null,blockers:[]};
+ const sessionFile=resolve(root,BASE,'exchange-sessions',cut+'.json');
+ if(!existsSync(sessionFile)){
+  row.status='pending-exchange-calendar-source';
+  row.blockers.push('No verified NYSE sessions s0..s21 archived for '+cut);
+  return row;
+ }
+ const sessionBytes=readFileSync(sessionFile);
+ gitFirstAdd(root,sessionFile,sessionBytes);
+ const sessions=JSON.parse(sessionBytes);
+ const cashflow={},symbols=new Set(['SPY']);
+ const proposal=JSON.parse(capture.origin.proposal_json);
+ if(proposal.status!=='hold')for(const p of proposal.positions)
+  if(p.weight>0&&p.symbol!=='CASH')symbols.add(p.symbol);
+ for(const symbol of [...symbols].sort()){
+  const path=resolve(root,BASE,'cashflow-evidence',cut,symbol+'.json');
+  if(!existsSync(path)){
+   row.status='pending-issuer-cashflow-source';
+   row.blockers.push('Missing verified issuer cash-flow record for '+symbol+' at '+cut);
+   continue;
+  }
+  const bytes=readFileSync(path);
+  gitFirstAdd(root,path,bytes);
+  cashflow[symbol]=JSON.parse(bytes);
+ }
+ if(row.blockers.length)return row;
+ const files=[];
+ for(const month of [...new Set(sessions.sessions.map(d=>d.slice(0,7)))])
+  files.push(...archiveFiles(root,'data/snapshots/'+month,'.json'));
+ const candidateSnapshots=files.flatMap(path=>{
+  const bytes=readFileSync(path),snapshot=JSON.parse(bytes);
+  if(!(snapshot.price_as_of>cut&&sessions.sessions.includes(snapshot.price_as_of)))return [];
+  return [{snapshot,bytes,source_sha256:sha(bytes),
+    path:relative(root,path).replaceAll('\\','/')}];
+ });
+ const selectedArchives=partitionDailyArchives(candidateSnapshots);
+ row.excluded_snapshot_count=selectedArchives.excluded.length;
+ row.excluded_snapshot_reasons=selectedArchives.reasons;
+ // Do not admit stale/repeated quotes even if their collection_mode was
+ // mislabeled 'current' by an older collector version.
+ const daily=selectedArchives.accepted.map(item=>({
+  ...item,publication:gitFirstAdd(root,resolve(root,item.path),item.bytes)}));
+ row.observed_sessions=daily.length;
+ let result;
+ try{
+  result=runMonthlyAccount(buildMonthlyAccount({capture,daily,
+   sessionEvidence:sessions,issuerEvidence:cashflow}));
+ }catch(error){
+  // A gap in this origin's evidence leaves it unscored and reported, as the v1
+  // missing-data rule requires; the other origins are still audited. Evidence
+  // checks throw a plain Error, so a programming error still stops the audit.
+  if(error?.constructor!==Error)throw error;
+  row.status='blocked-account-reconciliation';
+  row.monthly_value=null;
+  row.blockers.push(error.message);
+  return row;
+ }
+ row.blockers.push(...result.issues.map(i=>i.date+': '+i.reason));
+ return {...row,...result,blockers:row.blockers};
+}
 export function auditForwardAccount(root=ROOT){
- const answer={schema:'forward-full-engine-account-audit-v1',
+ const answer={schema:'forward-full-engine-account-audit-v2',
+  rule:'independent-monthly-accounts',
   status:'blocked-no-original-full-engine-capture',original_months:0,
-  observed_sessions:0,causally_certified_origins:0,
+  complete_accounts:0,causally_certified_origins:0,
   original_vintages_verified:false,formal_validation:false,
-  predictive_validation:'not-established',blockers:[]};
+  predictive_validation:'not-established',accounts:[],blockers:[]};
  const origins=archiveFiles(root,BASE+'/origins','.json.gz');
  answer.original_months=origins.length;
  if(!origins.length){
@@ -275,83 +413,17 @@ export function auditForwardAccount(root=ROOT){
  execFileSync(process.env.PYTHON||'python',
   ['scripts/prospective_study_registry.py','--verify'],
   {cwd:root,stdio:['ignore','pipe','pipe']});
- const captures=origins.map(path=>{
+ for(const path of origins){
   const bytes=readFileSync(path),origin=JSON.parse(gunzipSync(bytes));
   const input=resolve(root,BASE,origin.input_market_archive);
   requireEvidence(input.startsWith(resolve(root,BASE)+'/'),
     'Monthly source archive path escapes its study folder');
-  return {origin,marketBytes:gunzipSync(readFileSync(input)),
-   firstPublication:gitFirstAdd(root,path,bytes)};
- });
- // The canonical engine currently resets the account on every monthly run.
- // Even with daily outcomes, only a single-origin account can be safely
- // reconstructed until a continuous-account decision source is implemented.
- if(captures.length>1){
-  answer.status='blocked-reset-account-between-months';
-  answer.blockers.push('Multiple canonical zero-holdings decisions cannot form a continuous account');
-  return answer;
+  answer.accounts.push(auditMonthlyAccount(root,{origin,
+   marketBytes:gunzipSync(readFileSync(input)),firstPublication:gitFirstAdd(root,path,bytes)}));
  }
- const sessionFile=resolve(root,BASE,'exchange-sessions.json');
- if(!existsSync(sessionFile)){
-  answer.status='blocked-exchange-calendar-source';
-  answer.blockers.push('No independently sourced NYSE session calendar has been archived');
-  return answer;
- }
- const sessionBytes=readFileSync(sessionFile);
- gitFirstAdd(root,sessionFile,sessionBytes);
- const sessions=JSON.parse(sessionBytes);
- const cashflow={},symbols=new Set(['SPY']);
- const orig=JSON.parse(captures[0].origin.proposal_json);
- if(orig.status!=='hold')for(const p of orig.positions)
-  if(p.weight>0&&p.symbol!=='CASH')symbols.add(p.symbol);
- for(const symbol of symbols){
-  const path=resolve(root,BASE,'cashflow-evidence',symbol+'.json');
-  if(!existsSync(path)){
-   answer.status='blocked-issuer-cashflow-source';
-   answer.blockers.push('Missing independently verified issuer cashflow settlement index for '+symbol);
-   continue;
-  }
-  const bytes=readFileSync(path);
-  gitFirstAdd(root,path,bytes);
-  cashflow[symbol]=JSON.parse(bytes);
- }
- if(answer.blockers.length)return answer;
- const month=captures[0].origin.month;
- // Future sessions require explicit month-by-month input archives.
- let cursor=month.slice(0,4)*12+Number(month.slice(5,7));
- const terminal=sessions.sessions.at(-1).slice(0,4)*12+
-  Number(sessions.sessions.at(-1).slice(5,7));
- const files=[];
- while(cursor<=terminal){
-  const y=Math.floor((cursor-1)/12),m=(cursor-1)%12+1;
-  files.push(...archiveFiles(root,'data/snapshots/'+y+'-'+String(m).padStart(2,'0'),'.json'));
-  cursor++;
- }
- const candidateSnapshots=files.flatMap(path=>{
-  const bytes=readFileSync(path),snapshot=JSON.parse(bytes);
-  if(!(snapshot.price_as_of>captures[0].origin.cut&&
-       sessions.sessions.includes(snapshot.price_as_of)))return [];
-  return [{snapshot,bytes,source_sha256:sha(bytes),
-    path:relative(root,path).replaceAll('\\','/')}];
- });
- const selectedArchives=partitionDailyArchives(candidateSnapshots);
- answer.excluded_snapshot_count=selectedArchives.excluded.length;
- answer.excluded_snapshot_reasons=selectedArchives.reasons;
- // Do not admit stale/repeated quotes even if their collection_mode was
- // mislabeled 'current' by an older collector version.
- const daily=selectedArchives.accepted.map(row=>({
-  ...row,publication:gitFirstAdd(root,
-    resolve(root,row.path),row.bytes)}));
- answer.observed_sessions=daily.length;
- const input=buildForwardAccount({capture:captures[0],daily,
-  sessionEvidence:sessions,issuerEvidence:cashflow});
- const result=runForwardAccount(input);
- answer.status=result.status==='complete'?'research-account-unconfirmed':'blocked-account-reconciliation';
- answer.accounted_sessions=result.accounted_sessions;
- answer.identity_max_residual=result.nav.length?
-  Math.max(...result.nav.map(n=>Math.abs(n.identity_residual))):null;
- answer.blockers.push(...result.issues.map(i=>i.date+': '+i.reason));
- answer.shadow_trade_count=result.journal.filter(x=>x.type==='shadow-trade').length;
+ answer.complete_accounts=answer.accounts.filter(a=>a.status==='complete').length;
+ answer.status=answer.complete_accounts?'research-monthly-accounts-unconfirmed':
+  'pending-monthly-account-evidence';
  return answer;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))

@@ -1,6 +1,6 @@
 # Calendario verificado de sesiones de la NYSE
 
-**Hito:** H0.3 v3, bloqueo «verificar flujos». El [puente de cuenta](puente-conciliacion-prospectiva.md) exige un calendario de sesiones verificado por separado y no admite deducir feriados de los precios. **Criterio de aceptación:** un calendario derivado de una fuente oficial, guardada con su hash, que reproduzca los feriados que publica la bolsa y todas las sesiones observadas. **Estado (13-dic-2026):** listo. `exchange-sessions.json` se generará cuando exista la primera captura, porque el puente lo pide desde el corte de esa captura.
+**Hito:** H0.3 v3, bloqueo «verificar flujos». El [puente de cuenta](puente-conciliacion-prospectiva.md) exige un calendario de sesiones verificado por separado y no admite deducir feriados de los precios. **Criterio de aceptación:** un calendario derivado de una fuente oficial, guardada con su hash, que reproduzca los feriados que publica la bolsa y todas las sesiones observadas. **Estado (13-dic-2026):** listo. `exchange-sessions/<corte>.json` se generará para cada captura, porque el puente lo pide desde el corte de esa captura; desde el 24-dic-2026 hay uno por corte y nunca se reescribe.
 
 ## Fuente
 

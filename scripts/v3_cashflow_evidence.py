@@ -2,12 +2,14 @@
 
 For one origin that stage 1 admitted and whose stage 2 is ready, write
 
-- data/confirmatory/full-engine-v2/cashflow-evidence/<SYMBOL>.json for every
-  held instrument and SPY (schema issuer-cash-settlement-v1), and
-- data/confirmatory/full-engine-v2/exchange-sessions.json from the verified
-  NYSE calendar,
+- data/confirmatory/full-engine-v2/cashflow-evidence/<cut>/<SYMBOL>.json for
+  every held instrument and SPY (schema issuer-cash-settlement-v1), and
+- data/confirmatory/full-engine-v2/exchange-sessions/<cut>.json, the sessions
+  s0..s21 of the origin from the verified NYSE calendar,
 
-the inputs `forward_account_bridge.mjs` refuses to run without.
+the inputs `forward_account_bridge.mjs` refuses to run without. Each origin
+has its own immutable set (account amendment of 24-dic-2026): a set is never
+rewritten, so a later origin cannot overwrite an earlier one.
 
 A record lists the distributions with an ex-date in (cut, observe_after(cut)]
 as stage 2 accepted them: for an ETF, the rows of the issuer history it found;
@@ -34,8 +36,8 @@ except ImportError:  # run as a script
     import v3_admission as va
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = f"{va.CAPTURES}/cashflow-evidence"
-SESSIONS = f"{va.CAPTURES}/exchange-sessions.json"
+OUTPUT = f"{va.CAPTURES}/cashflow-evidence"  # <cut>/<SYMBOL>.json
+SESSIONS = f"{va.CAPTURES}/exchange-sessions"  # <cut>.json
 HORIZON_SESSIONS = 21
 
 
@@ -138,20 +140,26 @@ def build(root, cut, stamps=None, today=None):
     sessions = exchange_calendar.session_evidence(cut, HORIZON_SESSIONS, root)
     if sessions["sessions"][-1] > after.isoformat():
         return {"ready": False, "reasons": [f"session {HORIZON_SESSIONS} falls after the observed window"]}
-    return {"ready": True, "records": records, "sessions": sessions}
+    return {"ready": True, "cut": cut, "records": records, "sessions": sessions}
 
 
 def write(root, result):
+    """Write the origin's set once; an existing file must already hold the same bytes."""
     root = Path(root)
-    written = []
-    for symbol, record in sorted(result["records"].items()):
-        path = root / OUTPUT / f"{symbol}.json"
+    cut = result["cut"]
+    files = {f"{OUTPUT}/{cut}/{symbol}.json": json.dumps(record, indent=1, ensure_ascii=False) + "\n"
+             for symbol, record in sorted(result["records"].items())}
+    files[f"{SESSIONS}/{cut}.json"] = json.dumps(result["sessions"], indent=1) + "\n"
+    for name, text in files.items():
+        path = root / name
+        if path.exists() and path.read_bytes() != text.encode("utf-8"):
+            raise ValueError(f"{name} already exists with other content and is never rewritten")
+    for name, text in files.items():
+        path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        written.append(path.relative_to(root).as_posix())
-    path = root / SESSIONS
-    path.write_text(json.dumps(result["sessions"], indent=1) + "\n", encoding="utf-8")
-    return written + [SESSIONS]
+        if not path.exists():
+            path.write_text(text, encoding="utf-8")
+    return list(files)
 
 
 def main():
@@ -166,7 +174,11 @@ def main():
     if options.dry_run:
         print(json.dumps({s: len(r["events"]) for s, r in result["records"].items()}, indent=1))
         return 0
-    print(json.dumps(write(ROOT, result), indent=1))
+    try:
+        print(json.dumps(write(ROOT, result), indent=1))
+    except ValueError as error:
+        print(f"v3 cash-flow evidence: {error}", file=sys.stderr)
+        return 1
     return 0
 
 

@@ -1,8 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,dirname} from 'node:path';
 import {decodeOriginalDecision,selectFirstPublishedCloses,buildForwardAccount,runForwardAccount,
-  auditForwardAccount,classifyDailySnapshot,partitionDailyArchives}
+  auditForwardAccount,classifyDailySnapshot,partitionDailyArchives,
+  exAnteBeta,buildMonthlyAccount,runMonthlyAccount,auditMonthlyAccount}
   from '../scripts/forward_account_bridge.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const days=['2026-11-30','2026-12-01','2026-12-02','2026-12-03'];
@@ -147,3 +152,185 @@ test('current repo has zero original monthly full-engine origins, not fabricated
  assert.equal(status.causally_certified_origins,0);
  assert.equal(status.formal_validation,false);
 });
+
+// Account amendment of 24-dic-2026: one independent account per origin over
+// its sessions s0..s21, beside a beta-matched SPY plus cash reference.
+const monthCut=days[0];
+const past=[],window=[monthCut];
+for(const d=new Date(monthCut+'T12:00:00Z');past.length<300;d.setUTCDate(d.getUTCDate()-1))
+ if(d.getUTCDay()%6)past.unshift(d.toISOString().slice(0,10));
+for(const d=new Date('2026-12-01T12:00:00Z');window.length<22;d.setUTCDate(d.getUTCDate()+1)){
+ const day=d.toISOString().slice(0,10);
+ if(d.getUTCDay()%6&&day!=='2026-12-25')window.push(day);
+}
+function trailing(scale,drift=0){
+ let spy=400,aaa=50;
+ return past.map((date,k)=>{
+  if(k){const r=.01*Math.sin(.7*k);spy*=1+r;aaa*=1+scale*r+drift;}
+  return {date,spy,aaa};
+ });
+}
+function monthlyOrigin({scale=.5,drift=0,status='proposed',rows=past.length,execution}={}){
+ const path=trailing(scale,drift).slice(-rows);
+ const market={price_as_of:monthCut,generated_at:'2026-11-30T22:00:00Z',assets:['spy','aaa'].map(key=>({
+  symbol:key.toUpperCase(),price_date:monthCut,
+  history:path.map(r=>({date:r.date,close:r[key],adj_close:r[key]}))}))};
+ const raw=Buffer.from(JSON.stringify(market));
+ const sealed=execution?{...policy,settings:{...policy.settings,execution}}:policy;
+ const files={policy_json:JSON.stringify(sealed),proposal_json:JSON.stringify({...proposal,status}),
+  source_hashes_json:'{}',input_manifest_json:'{}'};
+ return {marketBytes:raw,firstPublication,origin:{...origin,status,...files,
+  evidence:{market_sha256:sha(raw),policy_sha256:sha(files.policy_json),
+   forecast_sha256:sha(files.proposal_json),model_sha256:sha(files.source_hashes_json),
+   inputs_sha256:sha(files.input_manifest_json)}}};
+}
+const lastPast=trailing(.5).at(-1);
+const future=(symbol,i)=>symbol==='SPY'?lastPast.spy*(1+.001*i):lastPast.aaa*(1+.003*i);
+function monthlyDaily(){
+ return window.slice(1).map((day,i)=>{
+  const snapshot={schema_version:1,requested_as_of:day,price_as_of:day,
+   collection_mode:'current',collected_at:day+'T22:00:00Z',
+   assets:['SPY','AAA'].map(symbol=>({symbol,currency:'USD',price_date:day,
+    quote:{date:day,close:future(symbol,i+1)}}))};
+  const bytes=Buffer.from(JSON.stringify(snapshot));
+  return {snapshot,bytes,source_sha256:sha(bytes),path:day,
+   publication:{verified:true,first_commit:String(i%9+1).repeat(40),committed_at:day+'T23:00:00Z'}};
+ });
+}
+const monthlySessions={...sessions,sessions:window};
+// AAA goes ex-dividend at s5 and pays after s21: the receivable counts at s21.
+const monthlyIssuer={SPY:{...issuer('SPY'),coverage_end:window.at(-1)},
+ AAA:{...issuer('AAA'),coverage_end:window.at(-1),events:[{kind:'dividend',
+  ex_date:window[5],pay_date:'2027-01-15',amount_per_share:.1}]}};
+const month=(capture,extra={})=>({capture,daily:monthlyDaily(),
+ sessionEvidence:monthlySessions,issuerEvidence:monthlyIssuer,...extra});
+
+test('the ex-ante beta follows the registered rule',()=>{
+ const {decision,originalMarket}=decodeOriginalDecision(monthlyOrigin());
+ const beta=exAnteBeta(originalMarket,decision);
+ assert.equal(beta.aligned_returns,252);
+ assert.ok(Math.abs(beta.beta-.25)<1e-9,String(beta.beta));
+ const gap=structuredClone(originalMarket);
+ gap.assets[1].history.splice(-10,1);
+ assert.equal(exAnteBeta(gap,decision).aligned_returns,250);
+ const short=decodeOriginalDecision(monthlyOrigin({rows:126}));
+ assert.deepEqual(exAnteBeta(short.originalMarket,short.decision),{beta:null,aligned_returns:125});
+ const least=decodeOriginalDecision(monthlyOrigin({rows:127}));
+ assert.equal(exAnteBeta(least.originalMarket,least.decision).aligned_returns,126);
+ assert.ok(Math.abs(exAnteBeta(least.originalMarket,least.decision).beta-.25)<1e-9);
+ // A constant excess return moves the intercept, never the slope.
+ const drift=decodeOriginalDecision(monthlyOrigin({drift:.001}));
+ assert.ok(Math.abs(exAnteBeta(drift.originalMarket,drift.decision).beta-.25)<1e-9);
+ const hold=decodeOriginalDecision(monthlyOrigin({status:'hold'}));
+ assert.deepEqual(exAnteBeta(hold.originalMarket,hold.decision),{beta:0,aligned_returns:null});
+});
+test('each origin has its own account beside a beta-matched SPY and cash reference',()=>{
+ const result=runMonthlyAccount(buildMonthlyAccount(month(monthlyOrigin())));
+ assert.equal(result.status,'complete',JSON.stringify(result.issues));
+ const units=500/future('AAA',1),candidate=units*future('AAA',21)+500+units*.1;
+ const reference=250/future('SPY',1)*future('SPY',21)+750;
+ assert.ok(Math.abs(result.candidate_nav_s21-candidate)<1e-6,result.candidate_nav_s21+' '+candidate);
+ assert.ok(Math.abs(result.reference_nav_s21-reference)<1e-6,result.reference_nav_s21+' '+reference);
+ assert.ok(Math.abs(result.monthly_value-(Math.log(candidate/1000)-Math.log(reference/1000)))<1e-12);
+ assert.equal(result.reference_spy_weight,result.beta);
+ assert.equal(result.formal_validation,false);
+ // Units bought at the s1 close are not owed a dividend that goes ex on s1.
+ const exAtEntry={...monthlyIssuer,AAA:{...monthlyIssuer.AAA,
+  events:[{...monthlyIssuer.AAA.events[0],ex_date:window[1]}]}};
+ const entry=runMonthlyAccount(buildMonthlyAccount(month(monthlyOrigin(),{issuerEvidence:exAtEntry})));
+ assert.ok(Math.abs(entry.candidate_nav_s21-(candidate-units*.1))<1e-6);
+});
+test('both accounts pay the sealed base costs on what they buy at s1',()=>{
+ const base={commissionFixed:0,commissionBps:0,spreadBps:5,slippageBps:2,
+  capitalGainsTax:0,maxTurnover:1,minTrade:0};
+ const result=runMonthlyAccount(buildMonthlyAccount(month(monthlyOrigin({execution:base}))));
+ assert.equal(result.status,'complete',JSON.stringify(result.issues));
+ // Half the 5 bp spread plus 2 bp slippage: 4.5 bp of each trade's notional.
+ const rate=4.5e-4;
+ // Costs come out of the capital before it is invested: notional = w*C/(1+w*rate).
+ const candidateNotional=500/(1+.5*rate),referenceNotional=250/(1+.25*rate);
+ assert.ok(Math.abs(result.candidate_trading_cost-rate*candidateNotional)<1e-6,
+  String(result.candidate_trading_cost));
+ assert.ok(Math.abs(result.reference_trading_cost-rate*referenceNotional)<1e-6,
+  String(result.reference_trading_cost));
+ assert.ok(result.monthly_value<runMonthlyAccount(buildMonthlyAccount(month(monthlyOrigin())))
+  .monthly_value);
+});
+test('the reference weight is the beta clipped to [0, 1]',()=>{
+ const high=buildMonthlyAccount(month(monthlyOrigin({scale:3})));
+ assert.ok(Math.abs(high.beta-1.5)<1e-9);
+ assert.equal(high.reference_spy_weight,1);
+ const low=buildMonthlyAccount(month(monthlyOrigin({scale:-1})));
+ assert.ok(low.beta<0);
+ assert.equal(low.reference_spy_weight,0);
+ assert.ok(Math.abs(runMonthlyAccount(low).reference_nav_s21-1000)<1e-9);
+});
+test('a monthly account takes only its own 21 sessions; short histories and holds',()=>{
+ assert.throws(()=>buildMonthlyAccount(month(monthlyOrigin(),
+  {sessionEvidence:{...monthlySessions,sessions:window.slice(0,21)}})),/s0\.\.s21/);
+ const short=runMonthlyAccount(buildMonthlyAccount(month(monthlyOrigin({rows:126}))));
+ assert.equal(short.status,'absent-short-beta-history');
+ assert.equal(short.monthly_value,null);
+ assert.equal(short.reference_nav_s21,null);
+ const hold=runMonthlyAccount(buildMonthlyAccount(month(monthlyOrigin({status:'hold'}))));
+ assert.equal(hold.status,'complete',JSON.stringify(hold.issues));
+ assert.equal(hold.reference_spy_weight,0);
+ assert.equal(hold.candidate_trades,0);
+ assert.ok(Math.abs(hold.monthly_value)<1e-12);
+});
+function withRepo(body){
+ const root=mkdtempSync(join(tmpdir(),'trading-bridge-'));
+ const git=(args,at)=>execFileSync('git',['-c','user.name=test','-c','user.email=test@example.invalid',
+  '-c','commit.gpgsign=false',...args],{cwd:root,stdio:['ignore','pipe','pipe'],
+  env:{...process.env,...(at?{GIT_COMMITTER_DATE:at,GIT_AUTHOR_DATE:at}:{})}});
+ const put=(path,bytes)=>{mkdirSync(dirname(join(root,path)),{recursive:true});writeFileSync(join(root,path),bytes);};
+ const commit=at=>{git(['add','-A']);git(['commit','-q','-m','archive'],at);};
+ const archiveDays=skip=>{
+  for(const row of monthlyDaily()){
+   if(row.path===skip)continue;
+   put('data/snapshots/'+row.path.slice(0,7)+'/'+row.path+'.json',row.bytes);
+   commit(row.path+'T23:00:00Z');
+  }
+ };
+ try{
+  git(['init','-q']);
+  body({root,put,commit,archiveDays});
+ }finally{
+  rmSync(root,{recursive:true,force:true});
+ }
+}
+test('the audit reads one immutable record set per origin',()=>withRepo(({root,put,commit,archiveDays})=>{
+ const base='data/confirmatory/full-engine-v2',capture=monthlyOrigin();
+ {
+  archiveDays();
+  assert.equal(auditMonthlyAccount(root,capture).status,'pending-exchange-calendar-source');
+  put(base+'/exchange-sessions/'+monthCut+'.json',JSON.stringify(monthlySessions));
+  put(base+'/cashflow-evidence/'+monthCut+'/SPY.json',JSON.stringify(monthlyIssuer.SPY));
+  commit();
+  const pending=auditMonthlyAccount(root,capture);
+  assert.equal(pending.status,'pending-issuer-cashflow-source');
+  assert.match(pending.blockers.join(' '),/AAA at 2026-11-30/);
+  put(base+'/cashflow-evidence/'+monthCut+'/AAA.json',JSON.stringify(monthlyIssuer.AAA));
+  commit();
+  const row=auditMonthlyAccount(root,capture);
+  assert.equal(row.status,'complete',JSON.stringify(row.blockers));
+  assert.equal(row.observed_sessions,21);
+  assert.equal(row.monthly_value,runMonthlyAccount(buildMonthlyAccount(month(capture))).monthly_value);
+  put(base+'/cashflow-evidence/'+monthCut+'/AAA.json',JSON.stringify({...monthlyIssuer.AAA,events:[]}));
+  commit();
+  assert.throws(()=>auditMonthlyAccount(root,capture),/overwritten after its first published commit/);
+ }
+}));
+test('a missing first-published close leaves only its origin unscored',()=>withRepo(({root,put,commit,archiveDays})=>{
+ const base='data/confirmatory/full-engine-v2';
+ archiveDays(window[7]);
+ put(base+'/exchange-sessions/'+monthCut+'.json',JSON.stringify(monthlySessions));
+ for(const symbol of ['AAA','SPY'])
+  put(base+'/cashflow-evidence/'+monthCut+'/'+symbol+'.json',JSON.stringify(monthlyIssuer[symbol]));
+ commit();
+ const row=auditMonthlyAccount(root,monthlyOrigin());
+ assert.equal(row.status,'blocked-account-reconciliation');
+ assert.equal(row.monthly_value,null);
+ assert.equal(row.observed_sessions,20);
+ assert.match(row.blockers.join(' '),/first-published close/);
+}));

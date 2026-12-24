@@ -240,7 +240,7 @@ def main():
     parser.add_argument("command", choices=("fetch", "verify", "sessions"))
     parser.add_argument("--cut")
     parser.add_argument("--count", type=int, default=21)
-    parser.add_argument("--output", help="write the session evidence here (e.g. the bridge's exchange-sessions.json)")
+    parser.add_argument("--output", help="write the session evidence here (e.g. the bridge's exchange-sessions/<cut>.json)")
     options = parser.parse_args()
     if options.command == "fetch":
         print(json.dumps(fetch(), indent=1))

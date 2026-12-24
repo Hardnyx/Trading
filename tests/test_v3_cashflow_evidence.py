@@ -109,17 +109,32 @@ class SettlementTests(unittest.TestCase):
         sessions = result["sessions"]["sessions"]
         self.assertEqual((sessions[0], sessions[-1], len(sessions)), (CUT, "2027-02-02", 22))
         written = builder.write(self.root, result)
-        self.assertEqual(written, [f"{builder.OUTPUT}/CMCSA.json", f"{builder.OUTPUT}/SPY.json", builder.SESSIONS])
+        self.assertEqual(written, [f"{builder.OUTPUT}/{CUT}/CMCSA.json", f"{builder.OUTPUT}/{CUT}/SPY.json",
+                                   f"{builder.SESSIONS}/{CUT}.json"])
+
+    def test_each_origin_keeps_its_own_set_and_none_is_rewritten(self):
+        result = self.build()
+        written = builder.write(self.root, result)
+        before = {name: (self.root / name).read_bytes() for name in written}
+        self.assertEqual(builder.write(self.root, result), written)
+        changed = json.loads(json.dumps(result))
+        changed["records"]["SPY"]["events"] = []
+        with self.assertRaisesRegex(ValueError, "never rewritten"):
+            builder.write(self.root, changed)
+        later = json.loads(json.dumps(result))
+        later["cut"] = "2027-01-29"
+        self.assertEqual(builder.write(self.root, later)[-1], f"{builder.SESSIONS}/2027-01-29.json")
+        self.assertEqual({name: (self.root / name).read_bytes() for name in written}, before)
 
     def test_bridge_accepts_the_records(self):
         result = self.build()
         builder.write(self.root, result)
         script = ("import {readFileSync} from 'node:fs';"
-                  "const base=process.argv[1];"
+                  "const [base,cut]=process.argv.slice(1);"
                   "const read=p=>JSON.parse(readFileSync(base+'/'+p,'utf8'));"
-                  "const s=read('exchange-sessions.json');"
+                  "const s=read('exchange-sessions/'+cut+'.json');"
                   "const hex=v=>/^[0-9a-f]{64}$/.test(v);"
-                  "const ok=['CMCSA','SPY'].every(sym=>{const c=read('cashflow-evidence/'+sym+'.json');"
+                  "const ok=['CMCSA','SPY'].every(sym=>{const c=read('cashflow-evidence/'+cut+'/'+sym+'.json');"
                   "return c.schema==='issuer-cash-settlement-v1'&&c.symbol===sym&&c.currency==='USD'&&"
                   "c.complete===true&&c.original_source_verified===true&&hex(c.source_sha256)&&"
                   "c.coverage_start<=s.sessions[0]&&c.coverage_end>=s.sessions.at(-1)&&"
@@ -127,7 +142,7 @@ class SettlementTests(unittest.TestCase):
                   "const cal=s.schema==='verified-us-exchange-sessions-v1'&&s.original_source_verified===true&&"
                   "hex(s.source_sha256)&&s.sessions.every((d,i)=>!i||s.sessions[i-1]<d);"
                   "process.exit(ok&&cal?0:1);")
-        run = subprocess.run(["node", "--input-type=module", "-e", script, str(self.root / va.CAPTURES)],
+        run = subprocess.run(["node", "--input-type=module", "-e", script, str(self.root / va.CAPTURES), CUT],
                              capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr)
 
