@@ -55,7 +55,11 @@ BLOCKERS = {
         "stamped before the next possible open at stage 1; account cash flows from issuer sources observed and "
         "stamped after the 21-session horizon at stage 2, where an origin without them stays without verified "
         "cash flows; for ranking_ic:21, the dividends of its realized return from the stamped ex-date index "
-        "observed after the same margin (docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json)",
+        "observed after the same margin (docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json); "
+        "every close of the account and the s21 close of ranking_ic:21 from the first-published daily snapshot, "
+        "or where none exists from the history archived by the admitted month-end capture of that session's month "
+        "(docs/protocolo-confirmacion-integral-v3-enmienda-cierre.json, "
+        "docs/protocolo-confirmacion-integral-v3-enmienda-cierre-cuenta.json)",
 }
 
 

@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {gzipSync} from 'node:zlib';
 import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {decodeOriginalDecision,selectFirstPublishedCloses,buildForwardAccount,runForwardAccount,
   auditForwardAccount,classifyDailySnapshot,partitionDailyArchives,
-  exAnteBeta,buildMonthlyAccount,runMonthlyAccount,auditMonthlyAccount,harmMonitorEligibility,snapshotMonths}
+  exAnteBeta,buildMonthlyAccount,runMonthlyAccount,auditMonthlyAccount,harmMonitorEligibility,snapshotMonths,
+  verifySecondSourceCloses}
   from '../scripts/forward_account_bridge.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const days=['2026-11-30','2026-12-01','2026-12-02','2026-12-03'];
@@ -382,4 +384,108 @@ test('only origins of the activated cohort from the first eligible cut enter the
  for(const cut of ['2027-01-29','2027-02-26'])
   assert.deepEqual(harmMonitorEligibility(activation,at(cut)),
    {harm_monitor_eligible:true,eligibility_blockers:[]});
+});
+
+// Close amendment of the account, 24-dic-2026: a session or an instrument without a
+// first-published close takes the close of the stamped month-end history.
+const second=entries=>new Map(entries.map(([day,symbol,close])=>
+ [day+'|'+symbol,{close,capture_cut:'2026-12-31',market_sha256:'c'.repeat(64)}]));
+test('a session without a snapshot takes the second source and keeps the account value',()=>{
+ const full=runMonthlyAccount(buildMonthlyAccount(month(monthlyOrigin())));
+ const gap=monthlyDaily().filter(row=>row.path!==window[7]);
+ const filled=runMonthlyAccount(buildMonthlyAccount(month(monthlyOrigin(),{daily:gap,
+  secondSource:second([[window[7],'SPY',future('SPY',7)],[window[7],'AAA',future('AAA',7)]])})));
+ assert.equal(filled.status,'complete',JSON.stringify(filled.issues));
+ assert.equal(filled.monthly_value,full.monthly_value);
+ const built=buildMonthlyAccount(month(monthlyOrigin(),{daily:gap,
+  secondSource:second([[window[7],'SPY',future('SPY',7)],[window[7],'AAA',future('AAA',7)]])}));
+ assert.deepEqual(built.candidate.sourceManifest.second_source_closes.map(x=>x.date+'|'+x.symbol),
+  [window[7]+'|SPY',window[7]+'|AAA']);
+ assert.equal(built.candidate.sourceManifest.daily_first_publications.length,20);
+ // Without the close of every instrument the session still blocks the account.
+ assert.throws(()=>buildMonthlyAccount(month(monthlyOrigin(),{daily:gap,
+  secondSource:second([[window[7],'SPY',future('SPY',7)]])})),/lacks its original first-published close/);
+ // An eligible snapshot of that evening published after the next open still blocks it.
+ const late=monthlyDaily().map(row=>row.path!==window[7]?row:
+  {...row,publication:{...row.publication,committed_at:window[8]+'T15:00:00Z'}});
+ assert.throws(()=>buildMonthlyAccount(month(monthlyOrigin(),{daily:late,
+  secondSource:second([[window[7],'SPY',future('SPY',7)],[window[7],'AAA',future('AAA',7)]])})),
+  /not verified before the conservative next opening/);
+});
+test('a stale quote takes the second source, which never replaces a first-published close',()=>{
+ const stale=monthlyDaily().map(row=>{
+  if(row.path!==window[9])return row;
+  const snapshot=JSON.parse(row.bytes);
+  const aaa=snapshot.assets.find(a=>a.symbol==='AAA');
+  aaa.price_date=aaa.quote.date=window[8];
+  const bytes=Buffer.from(JSON.stringify(snapshot));
+  return {...row,snapshot,bytes,source_sha256:sha(bytes)};
+ });
+ assert.throws(()=>buildMonthlyAccount(month(monthlyOrigin(),{daily:stale})),
+  /first-published close is missing for AAA/);
+ const full=runMonthlyAccount(buildMonthlyAccount(month(monthlyOrigin())));
+ const filled=runMonthlyAccount(buildMonthlyAccount(month(monthlyOrigin(),{daily:stale,
+  secondSource:second([[window[9],'AAA',future('AAA',9)]])})));
+ assert.equal(filled.monthly_value,full.monthly_value);
+ assert.throws(()=>buildMonthlyAccount(month(monthlyOrigin(),{secondSource:second([[window[9],'SPY',1]])})),
+  /second-source close was recorded where a first-published close exists for SPY/);
+});
+function putSecondCapture(put,{history,splits={},generated='2026-12-31T22:10:00Z',tamper=false}){
+ const base='data/confirmatory/full-engine-v2';
+ const market={generated_at:generated,price_as_of:'2026-12-31',assets:Object.entries(history).map(([symbol,rows])=>
+  ({symbol,currency:'USD',splits:splits[symbol]||[],history:Object.entries(rows).map(([date,close])=>({date,close}))}))};
+ const raw=Buffer.from(JSON.stringify(market));
+ put(base+'/inputs/2026-12-31.market.json.gz',gzipSync(raw));
+ put(base+'/origins/2026-12-31.json.gz',gzipSync(Buffer.from(JSON.stringify({cut:'2026-12-31',
+  input_market_archive:'inputs/2026-12-31.market.json.gz',
+  evidence:{market_sha256:tamper?'0'.repeat(64):sha(raw)}}))));
+ return sha(raw);
+}
+function secondRecord(rows,marketSha){
+ return JSON.stringify({schema:'account-second-source-closes-v1',cut:monthCut,missing:[],
+  closes:rows.map(([date,symbol,close])=>({date,symbol,close,capture_cut:'2026-12-31',market_sha256:marketSha}))});
+}
+function secondSourceRepo(body){
+ return withRepo(({root,put,commit,archiveDays})=>{
+  const base='data/confirmatory/full-engine-v2';
+  archiveDays(window[7]);
+  put(base+'/exchange-sessions/'+monthCut+'.json',JSON.stringify(monthlySessions));
+  for(const symbol of ['AAA','SPY'])
+   put(base+'/cashflow-evidence/'+monthCut+'/'+symbol+'.json',JSON.stringify(monthlyIssuer[symbol]));
+  body({root,put,commit,base});
+ });
+}
+test('the audit recomputes each second-source close from the archived month-end history',()=>secondSourceRepo(
+ ({root,put,commit,base})=>{
+  // AAA split 2-for-1 after the session: the history states it per later share.
+  const marketSha=putSecondCapture(put,{history:{SPY:{[window[7]]:future('SPY',7)},AAA:{[window[7]]:future('AAA',7)/2}},
+   splits:{AAA:[{date:'2026-12-30',ratio:2}]}});
+  put(base+'/close-evidence/'+monthCut+'.json',
+   secondRecord([[window[7],'SPY',future('SPY',7)],[window[7],'AAA',(future('AAA',7)/2)*2]],marketSha));
+  commit();
+  const row=auditMonthlyAccount(root,monthlyOrigin());
+  assert.equal(row.status,'complete',JSON.stringify(row.blockers));
+  assert.equal((row.observed_sessions),20);
+  assert.equal(row.second_source_closes,2);
+  assert.equal(row.monthly_value,runMonthlyAccount(buildMonthlyAccount(month(monthlyOrigin()))).monthly_value);
+ }));
+test('a second-source close the archive does not reproduce blocks only its origin',()=>{
+ for(const variant of ['close','hash','split-after-collection']){
+  secondSourceRepo(({root,put,commit,base})=>{
+   const history={SPY:{[window[7]]:future('SPY',7)},AAA:{[window[7]]:future('AAA',7)}};
+   const marketSha=putSecondCapture(put,{history,tamper:variant==='hash',
+    splits:variant==='split-after-collection'?{AAA:[{date:'2027-01-04',ratio:2}]}:{}});
+   const aaa=variant==='close'?future('AAA',7)+1:variant==='split-after-collection'?future('AAA',7)*2:future('AAA',7);
+   put(base+'/close-evidence/'+monthCut+'.json',
+    secondRecord([[window[7],'SPY',future('SPY',7)],[window[7],'AAA',aaa]],marketSha));
+   commit();
+   const row=auditMonthlyAccount(root,monthlyOrigin());
+   assert.equal(row.status,'blocked-account-reconciliation',variant);
+   assert.match(row.blockers.join(' '),variant==='hash'?/does not reproduce its capture/:/not in the history archived/,variant);
+  });
+ }
+ assert.throws(()=>verifySecondSourceCloses('.',{schema:'other',cut:monthCut,closes:[],missing:[]},monthCut),
+  /Invalid second-source close record/);
+ assert.throws(()=>verifySecondSourceCloses('.',JSON.parse(secondRecord([['2026-12-07','SPY',1]],'c'.repeat(64)).replace(
+  '"capture_cut":"2026-12-31"','"capture_cut":"2027-01-29"')),monthCut),/Invalid second-source close for SPY/);
 });

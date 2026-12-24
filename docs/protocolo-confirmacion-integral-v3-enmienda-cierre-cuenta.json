@@ -1,0 +1,146 @@
+{
+ "schema": "full-engine-registration-amendment-v1",
+ "amends": {
+  "path": "docs/protocolo-confirmacion-integral-v3.json",
+  "sha256": "6ee1533b27c8d990fdf64b0b328b8aae19287dfea328797a4b3f9301203d092e"
+ },
+ "supersedes": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-cuenta.json",
+  "sha256": "b185ea80b3ec5cfa51c9f3508957ad963d37a6052e59fa4636c514a2127dd646",
+  "fields": [
+   "account_formation.candidate",
+   "account_formation.reference",
+   "account_formation.valuation",
+   "account_formation.missing_data"
+  ]
+ },
+ "applies": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-cierre.json",
+  "sha256": "eadafc8f782fd18e12e733751b16846cda48d5d1697156aac94ae8d6e9334147",
+  "field": "rule.P21",
+  "reading": "the second source registered for the s21 close of ranking_ic:21, applied to every close of the account"
+ },
+ "registration_day_utc": "2026-12-24",
+ "decided_by": "the repository owner delegated pending decisions on 2026-12-24",
+ "owner_override_until_utc": "2026-12-31T21:00:00Z",
+ "owner_override": "the owner may replace this rule with another dated commit until the close of the first possible cut, 2026-12-31, before the activation record is written; afterwards it never changes",
+ "state_at_registration": {
+  "monthly_origins_captured": 0,
+  "eligible_origins": 0,
+  "confirmatory_outcomes_read": 0,
+  "confirmatory_collection_open": false
+ },
+ "scope": "the closes from which the two accounts of the harm monitor net_economic_value:21 are reconciled. Under the account amendment every session s1..s21 needs a first-published close of SPY and of every held instrument, and no close may be filled from a later publication",
+ "inherited_candidate": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-cuenta.json",
+  "field": "account_formation.candidate",
+  "text": "at the first-published close of s1 it trades from cash to the target weights of the sealed proposal, with the sealed base costs (policy settings.execution); a hold decision trades nothing and stays in cash; no other trade until s21"
+ },
+ "inherited_reference": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-cuenta.json",
+  "field": "account_formation.reference",
+  "text": "at the first-published close of s1 it buys SPY for clip(beta, 0, 1) of the account and keeps the rest in cash, with the same costs; no other trade until s21"
+ },
+ "inherited_valuation": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-cuenta.json",
+  "field": "account_formation.valuation",
+  "text": "net asset value at the first-published close of s21: cash, units at that close, and dividends not yet paid; a dividend is owed on the units held before its ex-date, at its issuer-verified gross amount, for ex-dates up to s21, as scripts/full_engine_cash_ledger.mjs books it, so an ex-date on s1 pays nothing"
+ },
+ "inherited_missing_data": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-cuenta.json",
+  "field": "account_formation.missing_data",
+  "text": "an origin whose two accounts cannot be reconciled from the first-published closes of SPY and of every held instrument on s1..s21 has no monthly value: it is reported as blocked with its reason, never imputed, filled from a later publication or turned into cash, and months with a value and blocked months are reported on the same sample, as the inherited v1 missing-data rule requires"
+ },
+ "unchanged": [
+  "confirmatory_test",
+  "harm_monitor.id",
+  "harm_monitor.effect",
+  "harm_monitor.null_hypothesis",
+  "harm_monitor.method",
+  "harm_monitor.schedule",
+  "harm_monitor.alpha_per_look",
+  "harm_monitor.action_if_rejected",
+  "sampling",
+  "descriptive_only",
+  "economic_effect_thresholds",
+  "inherited_from_v2_unchanged",
+  "activation",
+  "post_hoc_changes_permitted",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-flujos.json",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-orden.json",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-serie.json"
+ ],
+ "unchanged_in_superseded": [
+  "account_formation.rule",
+  "account_formation.origins",
+  "account_formation.window",
+  "account_formation.capital",
+  "account_formation.beta",
+  "account_formation.cash",
+  "account_formation.dividends",
+  "account_formation.monthly_value",
+  "account_formation.effect",
+  "account_formation.consecutive_windows",
+  "records.cash_flows",
+  "records.sessions",
+  "records.rule"
+ ],
+ "rule": {
+  "close": "the close of an instrument on a session s1..s21 is its first-published close, chosen as before. An instrument without one on a session takes the close dated that session in the history of the market archived by the capture at the month-end cut of that session's month, if that capture is admitted at stage 1, the asset is in USD and the close is positive, with the ratios of the splits the archived asset lists after the session and on or before the New York day of the market's generated_at multiplied back: the second source of docs/protocolo-confirmacion-integral-v3-enmienda-cierre.json. A first-published close is never replaced",
+  "candidate": "at the close of s1 under that rule it trades from cash to the target weights of the sealed proposal, with the sealed base costs (policy settings.execution); a hold decision trades nothing and stays in cash; no other trade until s21",
+  "reference": "at the close of s1 under that rule it buys SPY for clip(beta, 0, 1) of the account and keeps the rest in cash, with the same costs; no other trade until s21",
+  "valuation": "net asset value at the close of s21 under that rule: cash, units at that close, and dividends not yet paid; a dividend is owed on the units held before its ex-date, at its issuer-verified gross amount, for ex-dates up to s21, as scripts/full_engine_cash_ledger.mjs books it, so an ex-date on s1 pays nothing",
+  "missing_data": "an origin whose two accounts cannot be reconciled from those closes of SPY and of every held instrument on s1..s21 has no monthly value: it is reported as blocked with its reason, never imputed, carried forward or turned into cash, and months with a value and blocked months are reported on the same sample, as the inherited v1 missing-data rule requires. An eligible snapshot of a session's evening that fails the publication rule still blocks the origin",
+  "timing": "the record set of an origin is written once, when stage 2 is ready and every capture it takes a second-source close from has passed its stamp deadline, so the closes it lists never change"
+ },
+ "records": {
+  "closes": "data/confirmatory/full-engine-v2/close-evidence/<cut>.json",
+  "schema": "account-second-source-closes-v1",
+  "content": "every session and instrument that takes a second-source close, with the close, the cut of its capture and the sha256 of that capture's market, and every one that has neither close, with its reason",
+  "verification": "scripts/v3_cashflow_evidence.py writes it with the origin's set only from admitted captures; scripts/forward_account_bridge.mjs recomputes each listed close from the market that capture archived and refuses one that does not reproduce, or one listed where a first-published close exists"
+ },
+ "why": "a monthly account needs a close of every held instrument and of SPY on 21 consecutive sessions, so one missing evening blocks it. In the archive, no 21-session window had a first-published close on every session; the closes that are missing come from run times, a blank provider bar and stale quotes, not from outcomes, so the loss would not bias the monitor, but it would leave it without months. The month-end captures archive the full daily history of every instrument and are stamped before the next open",
+ "not_the_rejected_text": "the account amendment forbade filling a close from a later publication, for the reason the realized-return amendment gives: a later file could replace a close after it was seen. This source never replaces a first-published close, it is one file per month fixed in advance by the calendar, not a choice among collections, and it counts only if its capture carries an independent timestamp before the next possible open after its own cut",
+ "measured_before_registration": {
+  "inputs": "the daily snapshots archived in data/snapshots from 2026-10-24 and the history of dist/data/market.json collected at 2026-12-24T02:04:29Z, as measured for docs/protocolo-confirmacion-integral-v3-enmienda-cierre.json; prices only: no capture exists, no forecast was compared and no account was run",
+  "sessions": 42,
+  "sessions_with_a_first_published_spy_close": 29,
+  "windows_s1_to_s21_inside_the_archive": 22,
+  "windows_with_a_first_published_snapshot_on_every_session": 0,
+  "longest_run_of_sessions_with_a_first_published_snapshot": 20,
+  "stale_quotes_in_eligible_snapshots": "the same 14 stocks and 10 funds on 2026-11-19 and on 2026-12-17, quoted at the previous session",
+  "since_2026_12_15": "1 of 7 sessions without an eligible snapshot (2026-12-22); if sessions failed independently at that rate, a 21-session window would have every session about 4 times in 100",
+  "history_closes": "a positive USD close for each of the 100 funds, SPY among them, and each of the 160 stocks at each of the 42 sessions",
+  "agreement": "where both closes exist for a stock, 4550 of 4552 are identical and the other two differ by under one basis point"
+ },
+ "alternatives_not_chosen": [
+  {
+   "rule": "keep the rule",
+   "reason": "no window of the archive would have had a value"
+  },
+  {
+   "rule": "require only the closes of s1 and s21",
+   "reason": "the ledger reconciles both accounts session by session, and s1 and s21 are themselves missing at the measured rate"
+  },
+  {
+   "rule": "carry the last close forward on a missing session",
+   "reason": "it imputes a price, which the inherited missing-data rule forbids"
+  }
+ ],
+ "consequence": "the record set of an origin can wait for the stamp deadline of the month-end capture of the month of s21, about four weeks after s21 when s21 falls early in a month; the harm monitor is computed only at its scheduled looks, so no look loses a month for that wait",
+ "implementation": [
+  "scripts/v3_cashflow_evidence.py",
+  "scripts/forward_account_bridge.mjs",
+  "scripts/v3_ranking_ic.py"
+ ],
+ "known_limits": [
+  "the second source is observed after the session and can carry a provider revision that the first publication would not; the measured revisions were under one basis point",
+  "if the month-end capture of a session's month is missing or not admitted, an instrument without a first-published close on that session blocks the origin",
+  "a split that the archived asset does not list, or lists without restating its history, leaves the close off by the ratio; the account refuses a split in the window in any case, since no issuer source here states one",
+  "the stamp admission of the capture that holds the second source is checked by the writer, as stage 1 of the origin itself; the bridge recomputes each close from that capture's archived market but not its timestamp"
+ ],
+ "implementation_errors": "code that departs from this text is corrected to match it by a dated commit that cites this amendment; every monthly value already reported is kept beside the corrected one",
+ "post_hoc_changes_permitted": false,
+ "corrections": []
+}

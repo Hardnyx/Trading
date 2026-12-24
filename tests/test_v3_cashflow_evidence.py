@@ -91,7 +91,8 @@ class SettlementTests(unittest.TestCase):
                 (datetime(2027, 2, 17, 1, 0, tzinfo=timezone.utc), later)]
 
     def build(self):
-        return builder.build(self.root, CUT, self.stamps(), today=date(2027, 2, 18))
+        # After the stamp deadline of the 26-feb capture, the second source of s20 and s21.
+        return builder.build(self.root, CUT, self.stamps(), today=date(2027, 3, 2))
 
     def test_records_hold_issuer_amounts_payment_dates_and_their_sources(self):
         result = self.build()
@@ -111,9 +112,14 @@ class SettlementTests(unittest.TestCase):
         self.assertEqual(stock["stage2_rules_version"], "sec-dividend-declaration-v2")
         sessions = result["sessions"]["sessions"]
         self.assertEqual((sessions[0], sessions[-1], len(sessions)), (CUT, "2027-02-02", 22))
+        # No daily snapshot and no later capture: every close of the window is missing, and the
+        # set still says so, for the bridge to block the account with that reason.
+        closes = result["closes"]
+        self.assertEqual((closes["schema"], closes["cut"], closes["closes"]), ("account-second-source-closes-v1", CUT, []))
+        self.assertEqual(len(closes["missing"]), 21 * 2)
         written = builder.write(self.root, result)
         self.assertEqual(written, [f"{builder.OUTPUT}/{CUT}/CMCSA.json", f"{builder.OUTPUT}/{CUT}/SPY.json",
-                                   f"{builder.SESSIONS}/{CUT}.json"])
+                                   f"{builder.SESSIONS}/{CUT}.json", f"{builder.CLOSES}/{CUT}.json"])
 
     def test_each_origin_keeps_its_own_set_and_none_is_rewritten(self):
         result = self.build()
@@ -126,7 +132,8 @@ class SettlementTests(unittest.TestCase):
             builder.write(self.root, changed)
         later = json.loads(json.dumps(result))
         later["cut"] = "2027-01-29"
-        self.assertEqual(builder.write(self.root, later)[-1], f"{builder.SESSIONS}/2027-01-29.json")
+        self.assertEqual(builder.write(self.root, later)[-2:], [f"{builder.SESSIONS}/2027-01-29.json",
+                                                                f"{builder.CLOSES}/2027-01-29.json"])
         self.assertEqual({name: (self.root / name).read_bytes() for name in written}, before)
 
     def test_bridge_accepts_the_records(self):
@@ -149,6 +156,12 @@ class SettlementTests(unittest.TestCase):
                              capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr)
 
+    def test_nothing_is_written_before_the_second_source_is_final(self):
+        result = builder.build(self.root, CUT, self.stamps(), today=date(2027, 3, 1))
+        self.assertFalse(result["ready"])
+        self.assertEqual(result["reasons"], ["waiting for the stamp deadline of the capture at 2027-02-26, the "
+                                             "second source of a missing close"])
+
     def test_a_split_missing_stage_two_or_a_late_capture_writes_nothing(self):
         # Yahoo restates the January amount by the later split; stage 2 pairs it, the bridge cannot use it.
         self.snapshot(splits=[{"date": "2027-01-20", "ratio": 2.0}], cmcsa_amount=0.165)
@@ -161,6 +174,103 @@ class SettlementTests(unittest.TestCase):
         late = [(datetime(2027, 1, 2, tzinfo=timezone.utc), stamp[1]) for stamp in self.stamps()]
         self.assertIn("stage 1", " ".join(builder.build(self.root, CUT, late, today=date(2027, 2, 18))["reasons"]))
         self.assertIn("no capture", " ".join(builder.build(self.root, "2027-01-29", [])["reasons"]))
+
+
+class SecondSourceTests(unittest.TestCase):
+    """Second-source closes of an account from the stamped month-end histories, in a temporary git repository."""
+    DAYS = ["2027-01-04", "2027-01-05", "2027-02-01"]
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.git("init", "-q")
+        self.stamps = []
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def git(self, *args, when=None):
+        env = {"GIT_AUTHOR_NAME": "test", "GIT_AUTHOR_EMAIL": "test@example.invalid",
+               "GIT_COMMITTER_NAME": "test", "GIT_COMMITTER_EMAIL": "test@example.invalid", "PATH": "/usr/bin:/bin"}
+        if when:
+            env.update(GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when)
+        subprocess.run(["git", *args], cwd=self.root, env=env, check=True, capture_output=True)
+
+    def daily(self, day, closes, committed=None):
+        assets = [{"symbol": s, "currency": "USD", "price_date": d, "quote": {"date": d, "close": c}}
+                  for s, (d, c) in closes.items()]
+        snapshot = {"schema_version": 1, "price_as_of": day, "requested_as_of": day,
+                    "collected_at": f"{day}T22:00:00+00:00", "collection_mode": "current", "assets": assets}
+        path = self.root / va.SNAPSHOTS / day[:7] / f"{day}T220000000000Z.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(snapshot))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "daily " + day, when=committed or f"{day}T22:30:00+00:00")
+
+    def capture(self, cut2, history, splits=None, stamped=None):
+        """An admissible month-end capture whose market archives each symbol's history."""
+        base = self.root / va.CAPTURES
+        (base / "inputs").mkdir(parents=True, exist_ok=True)
+        (base / "origins").mkdir(exist_ok=True)
+        market = json.dumps({"generated_at": f"{cut2}T22:10:00+00:00", "price_as_of": cut2, "assets": [
+            {"symbol": s, "currency": "USD", "splits": (splits or {}).get(s, []),
+             "history": [{"date": d, "close": c} for d, c in rows.items()]} for s, rows in history.items()]}).encode()
+        vol = b'{"v":1}'
+        (base / f"inputs/{cut2}.market.json.gz").write_bytes(gzip.compress(market, mtime=0))
+        (base / f"inputs/{cut2}.volatility.json.gz").write_bytes(gzip.compress(vol, mtime=0))
+        proposal = json.dumps({"positions": [{"symbol": "CASH", "weight": 1}], "trade_plan": {"total": 0}})
+        policy, sources = json.dumps({"seed": 1}), json.dumps({"a.mjs": "0" * 64})
+        signals = json.dumps({"schema": "full-engine-stock-signals-v1", "status": "sealed", "cut": cut2, "rows": []})
+        capture = {"cut": cut2, "input_market_archive": f"inputs/{cut2}.market.json.gz",
+                   "input_volatility_archive": f"inputs/{cut2}.volatility.json.gz",
+                   "proposal_json": proposal, "policy_json": policy, "source_hashes_json": sources,
+                   "stock_signals_json": signals,
+                   "evidence": {"market_sha256": sha(market), "risk_calibration_sha256": sha(vol), "inputs_sha256": "x",
+                                "model_sha256": sha(sources.encode()), "policy_sha256": sha(policy.encode()),
+                                "forecast_sha256": sha(proposal.encode()), "signals_sha256": sha(signals.encode())}}
+        (base / f"origins/{cut2}.json.gz").write_bytes(gzip.compress(json.dumps(capture).encode(), mtime=0))
+        files = {p.relative_to(self.root).as_posix(): sha(p.read_bytes()) for p in base.rglob(f"{cut2}.*.gz")}
+        self.stamps = [s for s in self.stamps if not any(k in files for k in s[1])]
+        self.stamps.append((stamped or datetime.fromisoformat(f"{cut2}T23:50:00+00:00"), files))
+        return sha(market)
+
+    def closes(self, today=date(2027, 3, 2), symbols=("AAA", "SPY")):
+        return builder.second_source_closes(self.root, self.DAYS, list(symbols), self.stamps, today)
+
+    def test_only_closes_without_a_first_publication_come_from_the_month_end_history(self):
+        self.daily("2027-01-04", {"SPY": ("2027-01-04", 500.0), "AAA": ("2027-01-04", 40.0)})
+        # On 5-jan AAA still carries the quote of 4-jan; 1-feb has no snapshot at all.
+        self.daily("2027-01-05", {"SPY": ("2027-01-05", 501.0), "AAA": ("2027-01-04", 40.0)})
+        january = self.capture("2027-01-29", {"SPY": {"2027-01-05": 777.0}, "AAA": {"2027-01-05": 41.0}})
+        # AAA split 2-for-1 on 10-feb: its history states 1-feb per later share.
+        february = self.capture("2027-02-26", {"SPY": {"2027-02-01": 510.0}, "AAA": {"2027-02-01": 21.0}},
+                                {"AAA": [{"date": "2027-02-10", "ratio": 2.0}]})
+        result = self.closes()
+        self.assertEqual((result["missing"], result["waiting_for"]), ([], []))
+        self.assertEqual(result["closes"], [
+            {"date": "2027-01-05", "symbol": "AAA", "close": 41.0, "capture_cut": "2027-01-29", "market_sha256": january},
+            {"date": "2027-02-01", "symbol": "AAA", "close": 42.0, "capture_cut": "2027-02-26", "market_sha256": february},
+            {"date": "2027-02-01", "symbol": "SPY", "close": 510.0, "capture_cut": "2027-02-26",
+             "market_sha256": february}])
+
+    def test_the_set_waits_for_the_stamp_deadline_and_lists_what_no_admitted_capture_holds(self):
+        self.daily("2027-01-04", {"SPY": ("2027-01-04", 500.0), "AAA": ("2027-01-04", 40.0)})
+        self.daily("2027-01-05", {"SPY": ("2027-01-05", 501.0), "AAA": ("2027-01-05", 40.5)})
+        self.assertEqual(self.closes(today=date(2027, 3, 1))["waiting_for"], ["2027-02-26"])
+        # Stamped after its deadline, the next possible open after 26-feb: not admitted.
+        self.capture("2027-02-26", {"SPY": {"2027-02-01": 510.0}, "AAA": {"2027-02-01": 21.0}},
+                     stamped=datetime(2027, 3, 1, 14, 0, tzinfo=timezone.utc))
+        result = self.closes()
+        self.assertEqual(result["closes"], [])
+        self.assertEqual([(m["date"], m["symbol"]) for m in result["missing"]],
+                         [("2027-02-01", "AAA"), ("2027-02-01", "SPY")])
+        self.assertIn("admitted capture of 2027-02-26", result["missing"][0]["reason"])
+
+    def test_a_late_publication_is_left_to_the_bridge(self):
+        self.daily("2027-01-04", {"SPY": ("2027-01-04", 500.0)}, committed="2027-01-05T15:00:00+00:00")
+        self.daily("2027-01-05", {"SPY": ("2027-01-05", 501.0)})
+        self.daily("2027-02-01", {"SPY": ("2027-02-01", 510.0)})
+        self.assertEqual(self.closes(symbols=("SPY",)), {"closes": [], "missing": [], "waiting_for": []})
 
 
 if __name__ == "__main__":

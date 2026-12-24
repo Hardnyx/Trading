@@ -201,6 +201,16 @@ def series_eligibility(activation, capture):
     return {"confirmatory_series_eligible": not blockers, "eligibility_blockers": blockers}
 
 
+def first_close(asset, day):
+    """quote.close of an asset in the first-published snapshot of `day`, as the account
+    bridge reads it: USD, price_date and quote.date on `day`, a positive close; or None."""
+    quote = asset.get("quote") if isinstance(asset, dict) else None
+    if (isinstance(quote, dict) and asset.get("currency") == "USD" and asset.get("price_date") == day
+            and quote.get("date") == day and _finite(quote.get("close")) and quote["close"] > 0):
+        return quote["close"]
+    return None
+
+
 def fallback_cut(s21):
     """The month-end cut of s21's month: the first month-end capture on or after s21."""
     return va.month_end_cut(int(s21[:4]), int(s21[5:7])).isoformat()
@@ -296,11 +306,9 @@ def origin_ranking(root, cut, stamps, today=None, activation=None):
     outcomes, missing, cache = [], [], {}
     for stock in stocks:
         symbol = stock["symbol"]
-        asset = assets.get(symbol) or {}
-        quote = asset.get("quote") or {}
-        if (asset.get("currency") == "USD" and asset.get("price_date") == s21 and quote.get("date") == s21
-                and _finite(quote.get("close")) and quote["close"] > 0):
-            p21, p21_source = quote["close"], "first-published-s21-snapshot"
+        p21 = first_close(assets.get(symbol), s21)
+        if p21 is not None:
+            p21_source = "first-published-s21-snapshot"
         else:
             p21 = history_close(fallback[1].get(symbol), s21, fallback[0]) if fallback else None
             p21_source = f"history-of-capture-{cut2}"

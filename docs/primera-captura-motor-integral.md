@@ -111,6 +111,9 @@ Changes made in response:
   the admitted month-end capture of the month of s21, so that capture also
   holds the closes of an earlier origin
   ([second source](protocolo-confirmacion-integral-v3.md#segunda-fuente-del-cierre-de-s21-24-dic-2026)).
+  The harm-monitor accounts use the same source for any session s1..s21
+  without a first-published close of SPY or of a held instrument
+  ([account closes](protocolo-confirmacion-integral-v3.md#segunda-fuente-de-los-cierres-de-la-cuenta-24-dic-2026)).
 
 A second local what-if used the same inputs with the clocks moved to 23:50
 New York on the cut day. The engine, the capture and the archive passed every

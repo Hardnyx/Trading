@@ -165,8 +165,50 @@ export function selectFirstPublishedCloses(rows){
  return {first:eligible,revisions};
 }
 
+/** Second-source closes of an account (docs/protocolo-confirmacion-integral-v3-enmienda-cierre-cuenta.json).
+ * v3_cashflow_evidence.py writes them only from month-end captures admitted at stage 1; each
+ * is recomputed here from the market that capture archived: the close dated that session,
+ * times the ratios of the splits listed after it and up to the New York day of collection.
+ * Keyed by date|symbol. A record that does not reproduce throws a plain Error.
+ */
+export function verifySecondSourceCloses(root,record,cut){
+ requireEvidence(record?.schema==='account-second-source-closes-v1'&&record.cut===cut&&
+  Array.isArray(record.closes)&&Array.isArray(record.missing),
+  'Invalid second-source close record for '+cut);
+ const markets=new Map(),closes=new Map();
+ for(const row of record.closes){
+  const key=row?.date+'|'+row?.symbol;
+  requireEvidence(date(row?.date)&&date(row.capture_cut)&&typeof row.symbol==='string'&&
+   row.capture_cut.slice(0,7)===row.date.slice(0,7)&&row.capture_cut>=row.date&&
+   Number.isFinite(row.close)&&row.close>0&&!closes.has(key),
+   'Invalid second-source close for '+row?.symbol+' on '+row?.date);
+  if(!markets.has(row.capture_cut)){
+   const path=resolve(root,BASE,'origins',row.capture_cut+'.json.gz');
+   requireEvidence(existsSync(path),'No capture at '+row.capture_cut+' for a second-source close');
+   const capture=JSON.parse(gunzipSync(readFileSync(path)));
+   const input=resolve(root,BASE,String(capture.input_market_archive));
+   requireEvidence(input.startsWith(resolve(root,BASE)+'/')&&existsSync(input),
+    'The capture at '+row.capture_cut+' has no archived market');
+   const raw=gunzipSync(readFileSync(input)),market=JSON.parse(raw);
+   requireEvidence(sha(raw)===capture.evidence?.market_sha256&&instant(market.generated_at),
+    'The market archived at '+row.capture_cut+' does not reproduce its capture');
+   const local=ny(market.generated_at);
+   markets.set(row.capture_cut,{sha256:sha(raw),observed:local.year+'-'+local.month+'-'+local.day,
+    assets:new Map((market.assets||[]).map(a=>[a?.symbol,a]))});
+  }
+  const m=markets.get(row.capture_cut),asset=m.assets.get(row.symbol);
+  const bar=asset?.currency==='USD'?(asset.history||[]).find(r=>r?.date===row.date):null;
+  const ratios=(asset?.splits||[]).filter(x=>row.date<x?.date&&x.date<=m.observed).map(x=>x.ratio);
+  requireEvidence(row.market_sha256===m.sha256&&Number.isFinite(bar?.close)&&bar.close>0&&
+   ratios.every(r=>Number.isFinite(r)&&r>0)&&bar.close*ratios.reduce((a,b)=>a*b,1)===row.close,
+   'Second-source close of '+row.symbol+' on '+row.date+' is not in the history archived at '+row.capture_cut);
+  closes.set(key,{close:row.close,capture_cut:row.capture_cut,market_sha256:m.sha256});
+ }
+ return closes;
+}
+
 /** Prepared calendar must be externally verified; observed SPY records alone do not certify holidays. */
-export function buildForwardAccount({capture,daily,sessionEvidence,issuerEvidence}){
+export function buildForwardAccount({capture,daily,sessionEvidence,issuerEvidence,secondSource=new Map()}){
  const {decision,originalMarket,execution,mandate,capital,initialAccount}=
   decodeOriginalDecision(capture);
  requireEvidence(sessionEvidence?.schema==='verified-us-exchange-sessions-v1'&&
@@ -178,14 +220,16 @@ export function buildForwardAccount({capture,daily,sessionEvidence,issuerEvidenc
   calendar.every((day,i)=>date(day)&&(!i||calendar[i-1]<day)),
   'Exchange sessions are duplicated, unsorted or omit first decision cut');
  const selected=selectFirstPublishedCloses(daily);
- // The first published source for every session is mandatory; no skipping holidays
- // by inferring a weekday-only calendar from Yahoo prices.
- requireEvidence(calendar.slice(1).every(d=>selected.first.has(d))&&
-  [...selected.first.keys()].every(d=>d<=decision.cut||calendar.includes(d)),
-  'At least one registered trading session lacks its original first-published close');
  const symbols=new Set(['SPY']);
  if(decision.model_status!=='hold')for(const pos of decision.positions)
   if(pos.weight>0&&pos.symbol!=='CASH')symbols.add(pos.symbol);
+ // Every session needs a close of every instrument: its first-published snapshot, or the
+ // second source of the close amendment; no skipping holidays by inferring a weekday-only
+ // calendar from Yahoo prices.
+ requireEvidence(calendar.slice(1).every(d=>selected.first.has(d)||
+   [...symbols].every(symbol=>secondSource.has(d+'|'+symbol)))&&
+  [...selected.first.keys()].every(d=>d<=decision.cut||calendar.includes(d)),
+  'At least one registered trading session lacks its original first-published close');
  const assets=[];
  for(const symbol of [...symbols].sort()){
   const c=issuerEvidence?.[symbol];
@@ -203,12 +247,16 @@ export function buildForwardAccount({capture,daily,sessionEvidence,issuerEvidenc
     'Original decision has no unadjusted cut close for '+symbol);
   const history=[{date:decision.cut,close:originRow.close}];
   for(const day of calendar.slice(1)){
-   const s=selected.first.get(day).snapshot;
-   const a=s.assets?.find(a=>a.symbol===symbol),q=a?.quote;
-   requireEvidence(a?.currency==='USD'&&a.price_date===day&&
-    q?.date===day&&Number.isFinite(q?.close)&&q.close>0,
-    'Original first-published close is missing for '+symbol+' on '+day);
-   history.push({date:day,close:q.close});
+   const s=selected.first.get(day)?.snapshot;
+   const a=s?.assets?.find(a=>a.symbol===symbol),q=a?.quote;
+   const first=a?.currency==='USD'&&a.price_date===day&&
+    q?.date===day&&Number.isFinite(q?.close)&&q.close>0;
+   const second=secondSource.get(day+'|'+symbol);
+   // A first-published close is never replaced by the second source.
+   requireEvidence(!(first&&second),
+    'A second-source close was recorded where a first-published close exists for '+symbol+' on '+day);
+   requireEvidence(first||second,'Original first-published close is missing for '+symbol+' on '+day);
+   history.push({date:day,close:first?q.close:second.close});
   }
   assets.push({symbol,currency:'USD',history,
     distributions:{complete:true,currency:'USD',coverage_start:c.coverage_start,
@@ -226,9 +274,12 @@ export function buildForwardAccount({capture,daily,sessionEvidence,issuerEvidenc
    original_forecast_sha256:decision.forecast_sha256,
    first_publication:decision.publication.first_commit,
    calendar_source_sha256:sessionEvidence.source_sha256,
-   daily_first_publications:calendar.slice(1).map(day=>({
+   daily_first_publications:calendar.slice(1).filter(day=>selected.first.has(day)).map(day=>({
     date:day,commit:selected.first.get(day).publication.first_commit,
     archive_sha256:selected.first.get(day).source_sha256})),
+   second_source_closes:[...secondSource].filter(([key])=>calendar.includes(key.split('|')[0])&&
+     symbols.has(key.split('|')[1])).map(([key,v])=>({date:key.split('|')[0],symbol:key.split('|')[1],
+     capture_cut:v.capture_cut,market_sha256:v.market_sha256})),
    ignored_later_revisions:selected.revisions,
    issuer_source_sha256:Object.fromEntries([...symbols].sort().map(symbol=>
     [symbol,issuerEvidence[symbol].source_sha256]))}};
@@ -391,6 +442,15 @@ export function auditMonthlyAccount(root,capture){
   cashflow[symbol]=JSON.parse(bytes);
  }
  if(row.blockers.length)return row;
+ // Second-source closes of the account, written with the origin's set; without the
+ // record every close must be first-published.
+ const closesPath=resolve(root,BASE,'close-evidence',cut+'.json');
+ let closeRecord=null;
+ if(existsSync(closesPath)){
+  const bytes=readFileSync(closesPath);
+  gitFirstAdd(root,closesPath,bytes);
+  closeRecord=JSON.parse(bytes);
+ }
  const files=[];
  for(const month of snapshotMonths(sessions.sessions))
   files.push(...archiveFiles(root,'data/snapshots/'+month,'.json'));
@@ -410,8 +470,10 @@ export function auditMonthlyAccount(root,capture){
  row.observed_sessions=daily.length;
  let result;
  try{
+  const secondSource=closeRecord?verifySecondSourceCloses(root,closeRecord,cut):new Map();
+  row.second_source_closes=secondSource.size;
   result=runMonthlyAccount(buildMonthlyAccount({capture,daily,
-   sessionEvidence:sessions,issuerEvidence:cashflow}));
+   sessionEvidence:sessions,issuerEvidence:cashflow,secondSource}));
  }catch(error){
   // A gap in this origin's evidence leaves it unscored and reported, as the v1
   // missing-data rule requires; the other origins are still audited. Evidence
