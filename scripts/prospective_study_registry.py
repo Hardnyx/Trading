@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 import gzip
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -188,7 +189,8 @@ def candidate_preflight(origin, reg):
     hashes = origin.get("evidence", {})
     require(isinstance(hashes, dict) and all(HEX.fullmatch(hashes.get(k, ""))
             for k in ("market_sha256", "inputs_sha256", "model_sha256",
-                      "policy_sha256", "risk_calibration_sha256", "forecast_sha256")),
+                      "policy_sha256", "risk_calibration_sha256", "forecast_sha256",
+                      "signals_sha256")),
             "Incomplete frozen input or model hashes")
     require(iso_day(origin.get("calibration_end"), "calibration end") <= cut,
             "Future risk calibration in historical forecast")
@@ -208,6 +210,69 @@ def candidate_preflight(origin, reg):
             "metadata_verified": True,
             "causal_source_certification": False,
             "confirmatory_eligible": False}
+
+
+STOCK_SIGNALS_SCHEMA = "full-engine-stock-signals-v1"
+STOCK_SIGNAL_FIELDS = {"symbol", "sector", "eligible", "exclusion", "fundamental", "expected_return",
+                       "filed_eps", "price", "price_date", "earnings_yield", "scored"}
+
+
+def finite(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def validate_stock_signals(origin, proposal):
+    """Both ranking_ic:21 scores of every stock, sealed with the proposal (v3 amendment, 24-dic-2026).
+
+    A sealed set must agree with the proposal: the same exclusions, and every simulated
+    stock keeps the expected return it was simulated with. An unavailable set states its
+    reason; that month of ranking_ic:21 is then blocked, never recomputed.
+    """
+    signals = json.loads(origin["stock_signals_json"])
+    require(isinstance(signals, dict) and signals.get("schema") == STOCK_SIGNALS_SCHEMA and
+            signals.get("cut") == origin["cut"] and isinstance(signals.get("rows"), list),
+            "Stock signals are missing or belong to another cut")
+    if signals.get("status") == "unavailable":
+        require(signals["rows"] == [] and isinstance(signals.get("reason"), str) and
+                signals["reason"] != "",
+                "Unavailable stock signals must state their reason and carry no rows")
+        return {"status": "unavailable", "reason": signals["reason"]}
+    require(signals.get("status") == "sealed" and signals.get("information_as_of") == origin["cut"],
+            "Unknown stock signals status or information date")
+    rows = signals["rows"]
+    require(all(isinstance(r, dict) and set(r) == STOCK_SIGNAL_FIELDS for r in rows),
+            "Malformed stock signal row")
+    symbols = [r["symbol"] for r in rows]
+    require(all(isinstance(x, str) and x for x in symbols) and symbols == sorted(set(symbols)),
+            "Stock signal rows are not unique and sorted by symbol")
+    for r in rows:
+        require(all(isinstance(r[k], bool) for k in ("eligible", "fundamental", "scored")) and
+                (r["exclusion"] is None) == r["eligible"],
+                "Eligibility and exclusion reason disagree")
+        ey = r["earnings_yield"]
+        require(ey is None or (finite(r["filed_eps"]) and finite(r["price"]) and r["price"] > 0 and
+                               ey == r["filed_eps"] / r["price"]),
+                "Earnings yield is not filed EPS over the cut price")
+        require((r["expected_return"] is not None) == r["fundamental"] and
+                (r["expected_return"] is None or finite(r["expected_return"])),
+                "Expected return recorded without a fundamental anchor")
+        require(r["scored"] == (r["eligible"] and r["fundamental"] and finite(ey)) and
+                (not r["eligible"] or r["price_date"] == origin["cut"]),
+                "Scored flag or price date disagrees with the row")
+    by = {r["symbol"]: r for r in rows}
+    excluded = {e.get("symbol") for e in proposal.get("excluded", [])} & set(by)
+    require(all(r["eligible"] != (r["symbol"] in excluded) for r in rows),
+            "Eligible stocks differ from the exclusions recorded in the proposal")
+    simulated = [a for a in proposal.get("model_inputs", {}).get("anchors", []) if a.get("kind") == "stock"]
+    require(simulated != [] and all(a.get("symbol") in by and by[a["symbol"]]["eligible"] and
+                                    by[a["symbol"]]["expected_return"] == a.get("annual")
+                                    for a in simulated),
+            "Sealed stock signals differ from the anchors the proposal simulated")
+    counts = {"stocks": len(rows), "eligible": sum(r["eligible"] for r in rows),
+              "scored": sum(r["scored"] for r in rows), "simulated": len(simulated)}
+    require(all(signals.get(k) == v for k, v in counts.items()),
+            "Stock signal counts disagree with the rows")
+    return {"status": "sealed", **counts}
 
 
 def validate_capture_archives(root, origin):
@@ -250,6 +315,7 @@ def validate_capture_archives(root, origin):
         ("model_sha256", "source_hashes_json"),
         ("policy_sha256", "policy_json"),
         ("forecast_sha256", "proposal_json"),
+        ("signals_sha256", "stock_signals_json"),
     )
     for digest_field, key in serialized:
         value = origin.get(key)
@@ -281,6 +347,7 @@ def validate_capture_archives(root, origin):
             isinstance(proposal.get("positions"), list) and
             isinstance(proposal.get("trade_plan"), dict),
             "Original full-engine proposal is incomplete or from a different cut")
+    validate_stock_signals(origin, proposal)
     sources = json.loads(origin["source_hashes_json"])
     # Since 24-dic-2026 the source map lists the modules the capture loads
     # (capture_cohort.py); verify_published_sources checks it is exactly those.
@@ -448,7 +515,8 @@ def inspect(root=ROOT):
         require(utc(published["at"], "publication").date() >=
                 iso_day(reg["sampling"]["first_possible_cut"], "first possible cut"),
                 "Original forecast was not first published within study")
-        rows.append({**current, "first_publication": published})
+        rows.append({**current, "first_publication": published,
+                     "stock_signals": validate_stock_signals(record, json.loads(record["proposal_json"]))})
     blocked_attempts = inspect_blocked_attempt_archives(root)
     for attempt in blocked_attempts:
         raw = attempt["path"].read_bytes()

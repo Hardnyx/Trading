@@ -11,6 +11,9 @@ import {fileURLToPath} from 'node:url';
 import {MODEL_VERSION} from '../dist/assets/js/policy.mjs?v=0.35.0';
 import {PRICE_KERNEL_VERSION} from '../dist/assets/js/path-model.mjs?v=0.35.0';
 import {REFERENCE_ID} from '../dist/assets/js/reference-preset.mjs?v=0.35.0';
+import {prepareComposition} from '../dist/assets/js/composer.mjs?v=0.35.0';
+import {buildReturnAnchors} from '../dist/assets/js/return-model.mjs?v=0.35.0';
+import {assetAt} from '../dist/assets/js/research-model.mjs?v=0.35.0';
 
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const BASE='data/confirmatory/full-engine-v2';
@@ -164,6 +167,56 @@ export function sourceHashMap(root=ROOT) {
   return Object.fromEntries(captureModules(path=>readFileSync(resolve(root,path),'utf8'))
     .map(path=>[path,sha(readFileSync(resolve(root,path)))]));
 }
+export const SIGNALS_SCHEMA='full-engine-stock-signals-v1';
+const finite=Number.isFinite;
+/** Both scores of ranking_ic:21 for every stock of the snapshot, sealed with
+ * the proposal (v3 amendment of 24-dic-2026). The engine score is the expected
+ * annual return the engine assigns to the stock; the benchmark is the filed EPS
+ * it uses as base over the cut price. Both come from the composition the engine
+ * prepares, so a simulated stock keeps the anchor it was simulated with. */
+export function engineStockSignals(market,request,proposal){
+  const x=prepareComposition(market,request.settings,request.overrides,request.rules);
+  // Anchors are built with the path settings; the market loadings are added later.
+  const {marketLoadings,...settings}=x.options,info=settings.informationAsOf||settings.asOf;
+  const excluded=new Map(x.excluded.map(r=>[r.symbol,r.reason]));
+  const stocks=x.anchorUniverse.filter(a=>a.type==='stock').map(a=>assetAt(a,settings.asOf,info))
+    .sort((a,b)=>a.symbol<b.symbol?-1:a.symbol>b.symbol?1:0);
+  const anchors=buildReturnAnchors(stocks,settings,x.valuationOverrides,x.anchorUniverse);
+  const rows=stocks.map((asset,i)=>{
+    const a=anchors[i],eps=a.forecast?.valid?a.forecast.effectiveBaseEPS:null,
+      price=asset.price,eligible=!excluded.has(asset.symbol);
+    const earningsYield=finite(eps)&&finite(price)&&price>0?eps/price:null;
+    return {symbol:asset.symbol,sector:asset.sector??null,eligible,
+      exclusion:excluded.get(asset.symbol)??null,fundamental:a.fundamental,
+      expected_return:a.fundamental?a.annual:null,filed_eps:finite(eps)?eps:null,
+      price:finite(price)?price:null,price_date:asset.price_date??null,
+      earnings_yield:earningsYield,
+      scored:eligible&&a.fundamental&&finite(a.annual)&&finite(earningsYield)};
+  });
+  const bySymbol=new Map(rows.map((r,i)=>[r.symbol,[r,anchors[i]]]));
+  const simulated=(proposal?.model_inputs?.anchors||[]).filter(a=>a.kind==='stock');
+  check(simulated.length>0,'The proposal records no simulated stock anchor');
+  for(const sealed of simulated){
+    const [row,anchor]=bySymbol.get(sealed.symbol)||[];
+    check(row&&row.eligible,'Simulated stock '+sealed.symbol+' is not an eligible stock of the snapshot');
+    check(json(anchor)===json(sealed),'Anchor of '+sealed.symbol+' differs from the one the proposal simulated');
+  }
+  const proposalExcluded=new Set((proposal?.excluded||[]).map(r=>r.symbol).filter(s=>bySymbol.has(s)));
+  check(rows.every(r=>r.eligible!==proposalExcluded.has(r.symbol)),
+    'Eligible stocks differ from the exclusions recorded in the proposal');
+  return {schema:SIGNALS_SCHEMA,status:'sealed',cut:settings.asOf,information_as_of:info,
+    engine_score:'expected_return: annual expected arithmetic return of the engine anchor (fundamental forecast plus cross-sectional refinement)',
+    benchmark_score:'earnings_yield: filed EPS the engine uses as base (effectiveBaseEPS) over the cut price',
+    stocks:rows.length,eligible:rows.filter(r=>r.eligible).length,scored:rows.filter(r=>r.scored).length,
+    simulated:simulated.length,rows};
+}
+function sealStockSignals(market,request,proposal){
+  // A failure here must not lose the proposal: the origin keeps it and its
+  // ranking_ic:21 month is reported as blocked with this reason.
+  try{return engineStockSignals(market,request,proposal);}
+  catch(error){return {schema:SIGNALS_SCHEMA,status:'unavailable',cut:market.price_as_of,
+    reason:String(error?.message||error).slice(0,500),rows:[]};}
+}
 function requireNoFuture(source,issued,depth=0){
   check(depth<=30,'Nested source metadata exceeded audit limit');
   if(!source||typeof source!=='object')return;
@@ -231,7 +284,8 @@ export function buildFullEngineCapture({market,volatility,marketBytes,volatility
       volatility_sha256:rawVolatilitySha,
       market_collected_at:market.generated_at,original_capture_only:true}),
     policyJson=json(request),proposalJson=json(proposal),
-    sourceHashesJson=json(sourceHashes);
+    sourceHashesJson=json(sourceHashes),
+    signalsJson=json(sealStockSignals(market,request,proposal));
   const candidate={
     schema:'full-engine-first-capture-v2',
     study:registration.schema,
@@ -246,7 +300,7 @@ export function buildFullEngineCapture({market,volatility,marketBytes,volatility
     calibration_end:proposal.calibration_end,
     optimizer_executed:true,
     orders_recorded:true,
-    forecast_scope:'full-engine optimization result and captured proposal; full-instrument distribution and account outcomes not certified',
+    forecast_scope:'full-engine optimization result, captured proposal and the expected return and filed EPS/price of every stock of the snapshot; full-instrument distribution and account outcomes not certified',
     initial_account_scope:'canonical hypothetical account without broker connectivity',
     status:proposal.status,
     input_market_archive:marketArchive,
@@ -255,6 +309,7 @@ export function buildFullEngineCapture({market,volatility,marketBytes,volatility
     policy_json:policyJson,
     proposal_json:proposalJson,
     source_hashes_json:sourceHashesJson,
+    stock_signals_json:signalsJson,
     evidence:{
       market_sha256:rawMarketSha,
       inputs_sha256:sha(Buffer.from(inputsManifest)),
@@ -262,6 +317,7 @@ export function buildFullEngineCapture({market,volatility,marketBytes,volatility
       policy_sha256:sha(Buffer.from(policyJson)),
       risk_calibration_sha256:rawVolatilitySha,
       forecast_sha256:sha(Buffer.from(proposalJson)),
+      signals_sha256:sha(Buffer.from(signalsJson)),
     },
     original_price_vintages_certified:false,
     source_publication_certified:false,

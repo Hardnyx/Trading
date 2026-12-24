@@ -35,14 +35,16 @@ def capture(root, cut, source_map=SOURCES):
     proposal = json.dumps({"positions": [{"symbol": "SPY", "weight": .95}, {"symbol": "CASH", "weight": .05}],
                            "trade_plan": {"total": 1}})
     policy, sources = json.dumps({"seed": 1}), json.dumps(source_map)
+    signals = json.dumps({"schema": "full-engine-stock-signals-v1", "status": "sealed", "cut": cut, "rows": []})
     record = {"cut": cut, "engine_version": "0.35.0", "price_kernel_version": "1.0.0",
               "reference_id": "default-20261024-4-regimes-v2",
               "input_market_archive": f"inputs/{cut}.market.json.gz",
               "input_volatility_archive": f"inputs/{cut}.volatility.json.gz",
               "proposal_json": proposal, "policy_json": policy, "source_hashes_json": sources,
+              "stock_signals_json": signals,
               "evidence": {"market_sha256": sha(market), "risk_calibration_sha256": sha(vol), "inputs_sha256": "x",
                            "model_sha256": sha(sources.encode()), "policy_sha256": sha(policy.encode()),
-                           "forecast_sha256": sha(proposal.encode())}}
+                           "forecast_sha256": sha(proposal.encode()), "signals_sha256": sha(signals.encode())}}
     origin = base / f"origins/{cut}.json.gz"
     origin.write_bytes(gzip.compress(json.dumps(record).encode(), mtime=0))
     return {p.relative_to(root).as_posix(): sha(p.read_bytes()) for p in base.rglob(f"{cut}*.gz")}

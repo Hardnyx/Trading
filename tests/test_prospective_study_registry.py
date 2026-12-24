@@ -12,6 +12,7 @@ from scripts.prospective_study_registry import (
     read_contract, check_contract, inspect, candidate_preflight, utc,
     validate_capture_archives, assert_published_before_next_open,
     inspect_blocked_attempt_archives, within_post_close_window, on_cut_evening, iso_day,
+    validate_stock_signals,
 )
 
 WINDOW_CASES = json.loads((Path(__file__).resolve().parent /
@@ -29,7 +30,8 @@ def candidate():
         "horizons_sessions":[21,63,252],"calibration_end":"2026-11-30",
         "optimizer_executed":True,"orders_recorded":True,
         "evidence":{k:"a"*64 for k in ("market_sha256","inputs_sha256",
-            "model_sha256","policy_sha256","risk_calibration_sha256","forecast_sha256")},
+            "model_sha256","policy_sha256","risk_calibration_sha256","forecast_sha256",
+            "signals_sha256")},
         "realized_returns":None,"scoring":None,"future_outcomes":None}
 
 
@@ -83,6 +85,8 @@ class ProspectiveStudyRegistryTests(unittest.TestCase):
                         "status":"hold","settings":{"informationAsOf":cut},
                         "positions":[{"symbol":"CASH","weight":1}],
                         "trade_plan":{"orders":[]}}
+            signals = {"schema":"full-engine-stock-signals-v1","status":"unavailable","cut":cut,
+                       "reason":"No stock in the snapshot","rows":[]}
             original_market = serialized(market).encode()
             original_vol = serialized(volatility).encode()
             meta = {"cut":cut,"market_archive":"inputs/"+cut+".market.json.gz",
@@ -98,12 +102,14 @@ class ProspectiveStudyRegistryTests(unittest.TestCase):
                 "input_manifest_json":serialized(meta),
                 "source_hashes_json":serialized(sources),
                 "policy_json":serialized(request),"proposal_json":serialized(proposal),
+                "stock_signals_json":serialized(signals),
                 "evidence":{"market_sha256":digest(original_market),
                     "risk_calibration_sha256":digest(original_vol),
                     "inputs_sha256":digest(serialized(meta).encode()),
                     "model_sha256":digest(serialized(sources).encode()),
                     "policy_sha256":digest(serialized(request).encode()),
-                    "forecast_sha256":digest(serialized(proposal).encode())},
+                    "forecast_sha256":digest(serialized(proposal).encode()),
+                    "signals_sha256":digest(serialized(signals).encode())},
                 "original_price_vintages_certified":False,
                 "source_publication_certified":False,
                 "account_cashflows_certified":False,
@@ -163,6 +169,61 @@ class ProspectiveStudyRegistryTests(unittest.TestCase):
             self.assertEqual(validate_capture_archives(
                 root, with_sources({**sources, "dist/assets/js/ui/format.mjs": "d"*64}))
                 ["dist/assets/js/ui/format.mjs"], "d"*64)
+
+    def test_sealed_stock_signals_must_match_the_proposal_and_their_own_rows(self):
+        cut = "2026-12-31"
+
+        def row(symbol, eligible=True, ret=.08, eps=5.0, price=100.0, exclusion=None):
+            fundamental = ret is not None
+            ey = eps / price if eps is not None else None
+            return {"symbol": symbol, "sector": "Tech", "eligible": eligible,
+                    "exclusion": exclusion, "fundamental": fundamental, "expected_return": ret,
+                    "filed_eps": eps, "price": price, "price_date": cut, "earnings_yield": ey,
+                    "scored": eligible and fundamental and ey is not None}
+
+        rows = [row("AAA", ret=.1), row("BBB", ret=.07), row("CCC", ret=.05),
+                row("DDD", eligible=False, ret=None, eps=None, exclusion="Sin BPA")]
+        proposal = {"excluded": [{"symbol": "DDD", "reason": "Sin BPA"}, {"symbol": "IWM", "reason": "ETF"}],
+                    "model_inputs": {"anchors": [{"symbol": "AAA", "kind": "stock", "annual": .1},
+                                                 {"symbol": "SPY", "kind": "etf", "annual": .06},
+                                                 {"symbol": "CCC", "kind": "stock", "annual": .05}]}}
+
+        def origin(signal_rows, **extra):
+            signals = {"schema": "full-engine-stock-signals-v1", "status": "sealed", "cut": cut,
+                       "information_as_of": cut, "stocks": len(signal_rows),
+                       "eligible": sum(r["eligible"] for r in signal_rows),
+                       "scored": sum(r["scored"] for r in signal_rows), "simulated": 2,
+                       "rows": signal_rows, **extra}
+            return {"cut": cut, "stock_signals_json": json.dumps(signals)}
+
+        self.assertEqual(validate_stock_signals(origin(rows), proposal),
+                         {"status": "sealed", "stocks": 4, "eligible": 3, "scored": 3, "simulated": 2})
+        cases = {
+            "differ from the anchors": [row("AAA", ret=.11)] + rows[1:],
+            "exclusions recorded": rows[:3] + [row("DDD", ret=.02)],
+            "filed EPS over the cut price": rows[:1] + [{**rows[1], "earnings_yield": .06}] + rows[2:],
+            "sorted by symbol": [rows[1], rows[0]] + rows[2:],
+            "Scored flag": rows[:2] + [{**rows[2], "scored": False}] + rows[3:],
+            "without a fundamental anchor": rows[:2] + [{**rows[2], "fundamental": False}] + rows[3:],
+            "Eligibility and exclusion": rows[:2] + [{**rows[2], "exclusion": "x"}] + rows[3:],
+            "Malformed": rows[:3] + [{**rows[3], "extra": 1}],
+        }
+        for message, changed in cases.items():
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+                validate_stock_signals(origin(changed), proposal)
+        late = rows[:2] + [{**rows[2], "price_date": "2026-12-30"}] + rows[3:]
+        with self.assertRaisesRegex(ValueError, "price date"):
+            validate_stock_signals(origin(late), proposal)
+        with self.assertRaisesRegex(ValueError, "counts disagree"):
+            validate_stock_signals(origin(rows, scored=4), proposal)
+        with self.assertRaisesRegex(ValueError, "another cut"):
+            validate_stock_signals({**origin(rows), "cut": "2026-11-30"}, proposal)
+        unavailable = {"schema": "full-engine-stock-signals-v1", "status": "unavailable", "cut": cut, "rows": []}
+        with self.assertRaisesRegex(ValueError, "state their reason"):
+            validate_stock_signals({"cut": cut, "stock_signals_json": json.dumps(unavailable)}, proposal)
+        unavailable["reason"] = "Historia insuficiente"
+        self.assertEqual(validate_stock_signals({"cut": cut, "stock_signals_json": json.dumps(unavailable)},
+                                                proposal)["status"], "unavailable")
 
     def test_exact_original_tests_and_family_preserved(self):
         self.assertTrue(check_contract(self.reg,self.old))

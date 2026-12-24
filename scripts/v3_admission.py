@@ -46,7 +46,7 @@ BENCHMARKS = ("SPY",)  # net_economic_value:21 compares the account with SPY plu
 CLOSURE_MARGIN_WEEKDAYS = 10
 CONTRACT = "docs/protocolo-confirmacion-integral-v2.json"
 REQUIRED_EVIDENCE = ("market_sha256", "inputs_sha256", "model_sha256", "policy_sha256",
-                     "risk_calibration_sha256", "forecast_sha256")
+                     "risk_calibration_sha256", "forecast_sha256", "signals_sha256")
 
 
 def sha(data):
@@ -115,6 +115,17 @@ def admit_origin(root, origin_path, stamps):
         reasons.append("policy hash not reproduced")
     if capture.get("source_hashes_json") and sha(capture["source_hashes_json"].encode()) != evidence.get("model_sha256"):
         reasons.append("model hash not reproduced")
+    # Scores of ranking_ic:21 for every stock (amendment of 24-dic-2026). An
+    # unavailable set does not block admission; it blocks that month of the test.
+    signals = capture.get("stock_signals_json")
+    if not isinstance(signals, str):
+        reasons.append("stock signals not sealed")
+    elif sha(signals.encode()) != evidence.get("signals_sha256"):
+        reasons.append("stock signals hash not reproduced")
+    try:
+        signals_status = json.loads(signals).get("status") if isinstance(signals, str) else None
+    except (ValueError, AttributeError):
+        signals_status = None
     archives = {}
     for key, field in (("input_market_archive", "market_sha256"), ("input_volatility_archive", "risk_calibration_sha256")):
         rel = f"{CAPTURES}/{capture.get(key)}"
@@ -144,6 +155,7 @@ def admit_origin(root, origin_path, stamps):
     sources = {s: registry.get(s) or ("sec-issuer-declarations" if held_assets[s]["type"] == "stock"
                                        and held_assets[s]["cik"] else None) for s in needed}
     return {"origin": origin_path, "cut": cut, "admitted": not reasons, "reasons": reasons,
+            "stock_signals_status": signals_status,
             "deadline_utc": deadline.isoformat() if deadline else None, "stamped_utc": stamped,
             "held_symbols": held, "held_assets": held_assets, "distribution_sources": sources,
             "unregistered_distribution_sources": [s for s in needed if not sources[s]]}

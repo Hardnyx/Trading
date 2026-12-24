@@ -9,8 +9,10 @@ import {gunzipSync} from 'node:zlib';
 import {
   monthEndSession,buildFullEngineCapture,preserveFullEngineCapture,
   recordBlockedMonthlyCapture,withinPostCloseWindow,onCutEvening,
-  sourceHashMap,captureModules,cohortPath,CAPTURE_ENTRIES,
+  sourceHashMap,captureModules,cohortPath,CAPTURE_ENTRIES,engineStockSignals,SIGNALS_SCHEMA,
 } from '../scripts/capture_full_engine_origin.mjs';
+import {prepareComposition} from '../dist/assets/js/composer.mjs?v=0.35.0';
+import {createHash} from 'node:crypto';
 import {prospectiveEligibility} from '../scripts/seal_forecast.mjs';
 import {referenceRequest} from '../dist/assets/js/reference-preset.mjs?v=0.35.0';
 
@@ -65,6 +67,49 @@ test('first original archive binds the proposal to model, policy and raw inputs'
   // A replay reproduces the proposal bytes only on the recorded runtime.
   assert.deepEqual(r.runtime,{node:process.version,v8:process.versions.v8,
     platform:process.platform,arch:process.arch});
+  // With no stock to rank the signals cannot be computed; the proposal is kept anyway.
+  const signals=JSON.parse(r.stock_signals_json);
+  assert.equal(signals.schema,SIGNALS_SCHEMA);
+  assert.equal(signals.status,'unavailable');
+  assert.equal(signals.cut,cut);
+  assert.ok(signals.reason.length>0);
+  assert.deepEqual(signals.rows,[]);
+  assert.equal(r.evidence.signals_sha256,createHash('sha256').update(r.stock_signals_json).digest('hex'));
+});
+test('the capture seals both ranking scores for every stock, equal to what the engine simulated',()=>{
+  const live=JSON.parse(readFileSync(new URL('../dist/data/market.json',import.meta.url))),
+    vol=JSON.parse(readFileSync(new URL('../dist/data/volatility.json',import.meta.url))),
+    preset=referenceRequest({...live,volatility:vol});
+  // An independent preparation stands for the one inside the optimizer.
+  const x=prepareComposition(live,preset.settings,preset.overrides,preset.rules),
+    proposal={model_inputs:{anchors:x.anchors},excluded:x.excluded};
+  const s=engineStockSignals(live,preset,proposal),stocks=live.assets.filter(a=>a.type==='stock');
+  assert.equal(s.status,'sealed');
+  assert.equal(s.cut,x.options.asOf);
+  assert.equal(s.rows.length,stocks.length);
+  assert.deepEqual(s.rows.map(r=>r.symbol),stocks.map(a=>a.symbol).sort());
+  const excluded=new Set(x.excluded.map(r=>r.symbol)),by=new Map(s.rows.map(r=>[r.symbol,r]));
+  for(const r of s.rows){
+    assert.equal(r.eligible,!excluded.has(r.symbol),r.symbol);
+    assert.equal(r.expected_return===null,!r.fundamental,r.symbol);
+    if(r.earnings_yield!==null)assert.equal(r.earnings_yield,r.filed_eps/r.price,r.symbol);
+    assert.equal(r.scored,r.eligible&&r.fundamental&&r.earnings_yield!==null,r.symbol);
+    if(r.eligible)assert.equal(r.price_date,s.cut,r.symbol);
+  }
+  const simulated=x.anchors.filter(a=>a.kind==='stock');
+  assert.ok(simulated.length>0);
+  for(const a of simulated)assert.equal(by.get(a.symbol).expected_return,a.annual,a.symbol);
+  assert.equal(s.simulated,simulated.length);
+  assert.equal(s.scored,s.rows.filter(r=>r.scored).length);
+  assert.ok(s.scored>simulated.length,'the ranking covers stocks outside the simulated sample');
+  // A proposal whose anchor or exclusions differ from the sealed ones is refused.
+  const shifted={...proposal,model_inputs:{anchors:x.anchors.map(a=>a===simulated[0]?{...a,annual:a.annual+.01}:a)}};
+  assert.throws(()=>engineStockSignals(live,preset,shifted),/differs from the one the proposal simulated/);
+  const eligibleStock=s.rows.find(r=>r.eligible);
+  assert.throws(()=>engineStockSignals(live,preset,
+    {...proposal,excluded:[...x.excluded,{symbol:eligibleStock.symbol,reason:'test'}]}),
+    /not an eligible stock|exclusions recorded/);
+  assert.throws(()=>engineStockSignals(live,preset,{excluded:x.excluded}),/no simulated stock anchor/);
 });
 test('future inputs and backdated or mismatched proposals are rejected before archive',()=>{
   const laterMarket={...market,generated_at:'2026-12-01T01:00:00Z'};

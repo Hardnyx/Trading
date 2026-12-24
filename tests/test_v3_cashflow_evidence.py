@@ -59,12 +59,15 @@ class SettlementTests(unittest.TestCase):
         proposal = json.dumps({"positions": [{"symbol": "CMCSA", "weight": .4}, {"symbol": "SPY", "weight": .55},
                                              {"symbol": "CASH", "weight": .05}], "trade_plan": {"total": 1}})
         policy, sources = json.dumps({"seed": 1}), json.dumps({"a.mjs": "0" * 64})
+        signals = json.dumps({"schema": "full-engine-stock-signals-v1", "status": "sealed", "cut": CUT, "rows": []})
         capture = {"cut": CUT, "input_market_archive": f"inputs/{CUT}.market.json.gz",
                    "input_volatility_archive": f"inputs/{CUT}.volatility.json.gz",
                    "proposal_json": proposal, "policy_json": policy, "source_hashes_json": sources,
+                   "stock_signals_json": signals,
                    "evidence": {"market_sha256": sha(market), "risk_calibration_sha256": sha(vol), "inputs_sha256": "x",
                                 "model_sha256": sha(sources.encode()), "policy_sha256": sha(policy.encode()),
-                                "forecast_sha256": sha(proposal.encode())}}
+                                "forecast_sha256": sha(proposal.encode()),
+                                "signals_sha256": sha(signals.encode())}}
         (base / f"origins/{CUT}.json.gz").write_bytes(gzip.compress(json.dumps(capture).encode()))
 
     def snapshot(self, splits=(), cmcsa_amount=0.33):

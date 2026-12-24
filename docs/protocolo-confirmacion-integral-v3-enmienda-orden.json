@@ -1,0 +1,96 @@
+{
+  "schema": "full-engine-registration-amendment-v1",
+  "amends": {
+    "path": "docs/protocolo-confirmacion-integral-v3.json",
+    "sha256": "6ee1533b27c8d990fdf64b0b328b8aae19287dfea328797a4b3f9301203d092e"
+  },
+  "registration_day_utc": "2026-12-24",
+  "decided_by": "the repository owner delegated pending decisions on 2026-12-24; the cross-section and the engine score are those of H1 in docs/estudio-orden-acciones-2011-2022-v1.json, registered on 2026-12-23 as the same effect as ranking_ic:21",
+  "owner_override_until_utc": "2026-12-31T21:00:00Z",
+  "owner_override": "the owner may replace this rule with another dated commit until the close of the first possible cut, 2026-12-31, before any capture seals stock signals; afterwards it never changes",
+  "state_at_registration": {
+    "monthly_origins_captured": 0,
+    "eligible_origins": 0,
+    "confirmatory_outcomes_read": 0,
+    "confirmatory_collection_open": false
+  },
+  "scope": "which stocks enter ranking_ic:21 at each origin and which two numbers are ranked. The registered effect ranks the same eligible instruments per origin, but the captured proposal records an expected return only for the instruments of its simulated sample, 23 of 149 eligible stocks at the rehearsed cut",
+  "inherited_effect": {
+    "path": "docs/protocolo-confirmacion-integral-v3.json",
+    "field": "confirmatory_test.effect",
+    "text": "monthly Spearman IC of the full engine minus the filed EPS/price benchmark, same eligible instruments per origin"
+  },
+  "inherited_candidate": {
+    "path": "docs/protocolo-replay-integral-v1.json",
+    "field": "primary_tests[1].candidate",
+    "text": "Spearman rank correlation of predicted and realized arithmetic total returns within each origin"
+  },
+  "inherited_reference": {
+    "path": "docs/protocolo-replay-integral-v1.json",
+    "field": "primary_tests[1].reference",
+    "text": "same-origin trailing filed EPS divided by same-basis origin price"
+  },
+  "inherited_intersection": {
+    "path": "docs/protocolo-replay-integral-v1.json",
+    "field": "primary_tests[1].effect",
+    "text": "candidate_IC-minus-reference_IC on identical instrument intersection; ties use midranks; fewer than 10 instruments or constant scores unscored"
+  },
+  "unchanged": [
+    "confirmatory_test.id",
+    "confirmatory_test.null_hypothesis",
+    "confirmatory_test.method",
+    "confirmatory_test.alpha",
+    "confirmatory_test.material_threshold",
+    "confirmatory_test.claim_rule",
+    "confirmatory_test.power_note",
+    "harm_monitor",
+    "sampling",
+    "descriptive_only",
+    "economic_effect_thresholds",
+    "inherited_from_v2_unchanged",
+    "activation",
+    "post_hoc_changes_permitted",
+    "docs/protocolo-confirmacion-integral-v3-enmienda-flujos.json",
+    "docs/protocolo-confirmacion-integral-v3-enmienda-cuenta.json"
+  ],
+  "measured_before_registration": {
+    "inputs": "archived market and volatility of the 2026-11-30 cut, with the clocks of a cut-evening collection; that month was never captured and no price after it was read",
+    "stocks_in_snapshot": 160,
+    "eligible_stocks": 149,
+    "with_both_scores": 149,
+    "simulated_stocks": 23,
+    "simulated_anchors_reproduced": "23 of 23, byte for byte",
+    "proposal": "identical to the one computed without signals, except generated_at",
+    "capture_seconds": 216,
+    "signals_bytes": 40691
+  },
+  "cross_section": {
+    "rule": "the stocks of the origin's archived market that the engine deems eligible at the cut, that is, absent from the excluded list of the sealed proposal, with a fundamental anchor and a finite filed EPS over the cut price; the same stocks for both scores",
+    "why": "they are the stocks the engine may buy and forecasts at that cut. The simulated sample is chosen by the engine's own priority, so ranking only it would test a sample selected on the candidate score, about a sixth of the 100 to 160 stocks assumed by docs/potencia-v3-familia-21.md"
+  },
+  "engine_score": "expected_return: the annual expected arithmetic return the engine assigns to the stock at the cut, the annual field of buildReturnAnchors (fundamental forecast plus cross-sectional refinement, bounded). For a simulated stock it is model_inputs.anchors[].annual, the mean from which the simulator draws its drift",
+  "benchmark_score": "earnings_yield: the filed EPS the engine uses as its base (effectiveBaseEPS, from financials.eps.value) divided by the cut price of the archived market",
+  "sealing": "the capture computes both scores for every stock of the archived market from the same prepared composition as the proposal, writes them to stock_signals_json and records their hash as evidence.signals_sha256, so they are stamped with the capture record before the next possible open. It checks that the anchor of every simulated stock equals the proposal's and that the eligible stocks agree with the proposal's exclusions",
+  "missing_data": "if that computation or one of its checks fails, the capture keeps the proposal and records the signals as unavailable with the reason; that month of ranking_ic:21 is reported as blocked and is never recomputed afterwards, imputed or replaced",
+  "not_fixed_here": {
+    "what": "the realized 21-session total return of each stock and the source of its distributions",
+    "deadline_utc": "2027-01-04T21:00:00Z",
+    "rule": "fixed by another dated amendment before the close of the first session after the first possible cut, so no price after a captured cut can inform it"
+  },
+  "records": {
+    "signals": "stock_signals_json in data/confirmatory/full-engine-v2/origins/<cut>.json.gz"
+  },
+  "implementation": [
+    "scripts/capture_full_engine_origin.mjs",
+    "scripts/prospective_study_registry.py",
+    "scripts/v3_admission.py"
+  ],
+  "known_limits": [
+    "the scores are what the cohort's code computed on the archived inputs; filed EPS and prices carry the vintage limits of those inputs, which remain a separate blocker",
+    "excluded stocks are not ranked; the excluded list and its reasons are sealed with the proposal and reported for every origin",
+    "the universe is the stocks of the engine's snapshot, not an index membership file"
+  ],
+  "implementation_errors": "code that departs from this text is corrected to match it by a dated commit that cites this amendment; values already sealed are kept and the month is reported with the correction",
+  "post_hoc_changes_permitted": false,
+  "corrections": []
+}

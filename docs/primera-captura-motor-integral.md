@@ -93,6 +93,15 @@ Changes made in response:
   is part of the cohort, so this is changed before the first capture, not
   after. `scripts/v3_activation.py` writes the dated activation record once a
   capture is admitted ([v3 protocol](protocolo-confirmacion-integral-v3.md#preparación-de-la-activación-15-dic-2026)).
+- 24 December 2026: the proposal records an expected return only for its
+  simulated sample (23 of 149 eligible stocks in the 30-November rehearsal).
+  Each capture now also seals, in `stock_signals_json`, the engine's expected
+  return and the filed EPS/price of every stock of the snapshot, computed from
+  the same preparation as the proposal. The capture checks that every
+  simulated anchor is identical to the proposal's; if the computation fails,
+  the proposal is kept and that month of `ranking_ic:21` is blocked
+  ([amendment](protocolo-confirmacion-integral-v3.md#orden-de-acciones-qué-acciones-y-qué-dos-números-se-comparan-24-dic-2026)).
+  Distributions of the unsimulated instruments are still not forecast.
 
 A second local what-if used the same inputs with the clocks moved to 23:50
 New York on the cut day. The engine, the capture and the archive passed every

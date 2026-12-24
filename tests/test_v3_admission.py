@@ -23,12 +23,14 @@ def bundle(root, cut="2026-11-30"):
     (base / f"inputs/{cut}.volatility.json.gz").write_bytes(gzip.compress(vol))
     proposal = json.dumps({"positions": [{"symbol": "SPY", "weight": .95}, {"symbol": "CASH", "weight": .05}], "trade_plan": {"total": 1}})
     policy, sources = json.dumps({"seed": 1}), json.dumps({"a.mjs": "0" * 64})
+    signals = json.dumps({"schema": "full-engine-stock-signals-v1", "status": "sealed", "cut": cut, "rows": []})
     capture = {"cut": cut, "input_market_archive": f"inputs/{cut}.market.json.gz",
                "input_volatility_archive": f"inputs/{cut}.volatility.json.gz",
                "proposal_json": proposal, "policy_json": policy, "source_hashes_json": sources,
+               "stock_signals_json": signals,
                "evidence": {"market_sha256": sha(market), "risk_calibration_sha256": sha(vol), "inputs_sha256": "x",
                             "model_sha256": sha(sources.encode()), "policy_sha256": sha(policy.encode()),
-                            "forecast_sha256": sha(proposal.encode())}}
+                            "forecast_sha256": sha(proposal.encode()), "signals_sha256": sha(signals.encode())}}
     origin = base / f"origins/{cut}.json.gz"
     origin.write_bytes(gzip.compress(json.dumps(capture).encode()))
     files = {p.relative_to(root).as_posix(): sha(p.read_bytes()) for p in base.rglob("*.gz")}
@@ -87,6 +89,43 @@ class V3AdmissionTests(unittest.TestCase):
             market = root / va.CAPTURES / "inputs/2026-11-30.market.json.gz"
             market.write_bytes(gzip.compress(b'{"m":2}'))
             self.assertIn("do not reproduce", " ".join(va.admit_origin(root, origin, on_time)["reasons"]))
+
+    def test_stock_signals_must_be_sealed_with_their_hash_and_report_their_status(self):
+        def rewrite(root, origin, change):
+            path = root / origin
+            capture = json.loads(gzip.decompress(path.read_bytes()))
+            change(capture)
+            path.write_bytes(gzip.compress(json.dumps(capture).encode()))
+            return {origin: sha(path.read_bytes())}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            origin, files = bundle(root)
+            when = datetime(2026, 11, 30, 23, 50, tzinfo=timezone.utc)
+            self.assertEqual(va.admit_origin(root, origin, [(when, files)])["stock_signals_status"], "sealed")
+
+            def unavailable(capture):
+                text = json.dumps({"schema": "full-engine-stock-signals-v1", "status": "unavailable",
+                                   "cut": capture["cut"], "reason": "no stock", "rows": []})
+                capture["stock_signals_json"] = text
+                capture["evidence"]["signals_sha256"] = sha(text.encode())
+            row = va.admit_origin(root, origin, [(when, {**files, **rewrite(root, origin, unavailable)})])
+            # An unavailable set blocks that month of ranking_ic:21, not the origin.
+            self.assertTrue(row["admitted"], row["reasons"])
+            self.assertEqual(row["stock_signals_status"], "unavailable")
+
+            def tampered(capture):
+                capture["stock_signals_json"] = capture["stock_signals_json"].replace("no stock", "other")
+            row = va.admit_origin(root, origin, [(when, {**files, **rewrite(root, origin, tampered)})])
+            self.assertIn("stock signals hash not reproduced", row["reasons"])
+
+            def removed(capture):
+                del capture["stock_signals_json"], capture["evidence"]["signals_sha256"]
+            row = va.admit_origin(root, origin, [(when, {**files, **rewrite(root, origin, removed)})])
+            self.assertFalse(row["admitted"])
+            self.assertIn("stock signals not sealed", row["reasons"])
+            self.assertIn("missing evidence hashes", row["reasons"])
+            self.assertIsNone(row["stock_signals_status"])
 
     def test_cashflows_need_issuer_history_observed_after_horizon_and_stamped(self):
         with tempfile.TemporaryDirectory() as tmp:
