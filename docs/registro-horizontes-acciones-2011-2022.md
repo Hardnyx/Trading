@@ -39,3 +39,26 @@ Nada cambia de forma automática.
 **Inferencia.** La referencia se simula con el mismo solapamiento de meses; en datos inventados da un 5 % de falsos positivos, como debe. El remuestreo por bloques de v1 se publica como comprobación.
 
 **Límites.** Precios en revisión actual, no originales. No evalúa el riesgo, el optimizador ni el fondo de ETF. Un resultado favorable sería evidencia histórica, no la confirmación prospectiva. No se permite cambiar el diseño después de ver el resultado.
+
+## Resultado (24-dic-2026 UTC)
+
+Registro publicado en [`34f45cb`](https://github.com/Hardnyx/Trading/commit/34f45cb509df81b08a6df23af76394668a639b1d) antes de puntuar. El cálculo se hizo una sola vez con `python scripts/holdout_horizon_score.py`. Detalle: [auditorias/horizontes-acciones-2011-2022.json](auditorias/horizontes-acciones-2011-2022.json).
+
+**Las seis pruebas quedan inconclusas. Lo que el motor espera de cada acción no tiene respaldo, tampoco a un año.**
+
+| Plazo | Error frente a la media de cada acción | p | Error frente a un número único | Orden frente a beneficio/precio (IC) | p |
+|---|---|---:|---|---|---:|
+| 1 mes | 1,2 % menos (−1,0 a +3,3) | 0,13 | 0,3 % menos | +0,003 (−0,035 a +0,041) | 0,44 |
+| 3 meses | 3,4 % menos (−2,9 a +9,7) | 0,13 | 0,4 % menos | +0,009 (−0,052 a +0,070) | 0,37 |
+| 12 meses | 10,1 % menos (−3,1 a +23,3) | 0,054 | 2,7 % más | +0,015 (−0,095 a +0,125) | 0,37 |
+
+**Descriptivo:**
+
+- **La ventaja en el nivel es prudencia, no información.** Una misma cifra para todas las acciones se equivoca casi lo mismo que el motor, y a un año algo menos.
+- **Se quedó corto.** A un año esperaba un 5,8 % de media y las acciones rindieron un 14,4 %. La media histórica apuntaba a un 18,2 %.
+- **El orden no acertó por sí solo.** La correlación del motor con lo que pasó fue de 0,000 a 1 mes, −0,005 a 3 y −0,003 a 12. Dentro de cada sector tampoco ganó a beneficio/precio.
+- El remuestreo por bloques de v1 llega a lo mismo: p entre 0,05 y 0,14 en el nivel y entre 0,35 y 0,46 en el orden.
+
+**La potencia era la esperada.** A un año, el error estándar del orden fue de 0,033: haría falta una ventaja cercana a 0,09 para detectarla. No haberla visto no demuestra que sea cero.
+
+**Consecuencias fijadas antes del resultado:** las acciones siguen apagadas por defecto, este orden no se vuelve a probar en 2011–2022 y se propone que la web avise de que el rendimiento esperado de una acción suelta no tiene respaldo histórico.
