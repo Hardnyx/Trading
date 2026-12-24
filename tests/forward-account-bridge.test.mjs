@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {decodeOriginalDecision,selectFirstPublishedCloses,buildForwardAccount,runForwardAccount,
   auditForwardAccount,classifyDailySnapshot,partitionDailyArchives,
-  exAnteBeta,buildMonthlyAccount,runMonthlyAccount,auditMonthlyAccount}
+  exAnteBeta,buildMonthlyAccount,runMonthlyAccount,auditMonthlyAccount,harmMonitorEligibility}
   from '../scripts/forward_account_bridge.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const days=['2026-11-30','2026-12-01','2026-12-02','2026-12-03'];
@@ -334,3 +334,22 @@ test('a missing first-published close leaves only its origin unscored',()=>withR
  assert.equal(row.observed_sessions,20);
  assert.match(row.blockers.join(' '),/first-published close/);
 }));
+test('only origins of the activated cohort from the first eligible cut enter the harm series',()=>{
+ const model='c'.repeat(64);
+ const activation={first_eligible_cut:'2027-01-29',code_cohort:{model_sha256:model}};
+ const at=(cut,sha=model)=>({cut,evidence:{model_sha256:sha}});
+ assert.deepEqual(harmMonitorEligibility(null,at('2027-01-29')),
+  {harm_monitor_eligible:false,eligibility_blockers:['activation-not-recorded']});
+ // The capture that verifies the blocker on 31-dic is never pooled.
+ assert.deepEqual(harmMonitorEligibility(activation,at('2026-12-31')).eligibility_blockers,
+  ['before-first-eligible-cut']);
+ assert.deepEqual(harmMonitorEligibility(activation,at('2027-02-26','d'.repeat(64))).eligibility_blockers,
+  ['different-code-cohort']);
+ assert.deepEqual(harmMonitorEligibility(activation,at('2027-01-29',null)).eligibility_blockers,
+  ['different-code-cohort']);
+ assert.deepEqual(harmMonitorEligibility({...activation,first_eligible_cut:null},at('2027-01-29'))
+  .eligibility_blockers,['before-first-eligible-cut']);
+ for(const cut of ['2027-01-29','2027-02-26'])
+  assert.deepEqual(harmMonitorEligibility(activation,at(cut)),
+   {harm_monitor_eligible:true,eligibility_blockers:[]});
+});

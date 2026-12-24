@@ -333,6 +333,24 @@ function archiveFiles(root,folder,suffix){
  return readdirSync(dir).filter(x=>x.endsWith(suffix)).sort()
   .map(x=>join(dir,x));
 }
+/** Whether an origin's account can enter the harm-monitor series. The cohort
+ * conditions are checked here; stage-1 admission and stage-2 cash flows are
+ * implied by the record set, which v3_cashflow_evidence.py writes only for an
+ * admitted origin whose stage 2 is ready. The series itself is computed only
+ * at the scheduled looks, never here.
+ */
+export function harmMonitorEligibility(activation,origin){
+ const blockers=[];
+ if(!activation)blockers.push('activation-not-recorded');
+ else{
+  if(!(date(activation.first_eligible_cut)&&origin.cut>=activation.first_eligible_cut))
+   blockers.push('before-first-eligible-cut');
+  if(!hex(origin.evidence?.model_sha256)||
+     origin.evidence.model_sha256!==activation.code_cohort?.model_sha256)
+   blockers.push('different-code-cohort');
+ }
+ return {harm_monitor_eligible:!blockers.length,eligibility_blockers:blockers};
+}
 /** One origin's account from its own archived record set and daily archives. */
 export function auditMonthlyAccount(root,capture){
  const cut=capture.origin.cut,row={cut,status:null,blockers:[]};
@@ -399,7 +417,7 @@ export function auditForwardAccount(root=ROOT){
  const answer={schema:'forward-full-engine-account-audit-v2',
   rule:'independent-monthly-accounts',
   status:'blocked-no-original-full-engine-capture',original_months:0,
-  complete_accounts:0,causally_certified_origins:0,
+  complete_accounts:0,eligible_complete_accounts:0,causally_certified_origins:0,
   original_vintages_verified:false,formal_validation:false,
   predictive_validation:'not-established',accounts:[],blockers:[]};
  const origins=archiveFiles(root,BASE+'/origins','.json.gz');
@@ -413,15 +431,25 @@ export function auditForwardAccount(root=ROOT){
  execFileSync(process.env.PYTHON||'python',
   ['scripts/prospective_study_registry.py','--verify'],
   {cwd:root,stdio:['ignore','pipe','pipe']});
+ const activationPath=resolve(root,'data/confirmatory/v3-activation.json');
+ let activation=null;
+ if(existsSync(activationPath)){
+  const bytes=readFileSync(activationPath);
+  gitFirstAdd(root,activationPath,bytes);
+  activation=JSON.parse(bytes);
+ }
  for(const path of origins){
   const bytes=readFileSync(path),origin=JSON.parse(gunzipSync(bytes));
   const input=resolve(root,BASE,origin.input_market_archive);
   requireEvidence(input.startsWith(resolve(root,BASE)+'/'),
     'Monthly source archive path escapes its study folder');
-  answer.accounts.push(auditMonthlyAccount(root,{origin,
-   marketBytes:gunzipSync(readFileSync(input)),firstPublication:gitFirstAdd(root,path,bytes)}));
+  answer.accounts.push({...auditMonthlyAccount(root,{origin,
+   marketBytes:gunzipSync(readFileSync(input)),firstPublication:gitFirstAdd(root,path,bytes)}),
+   ...harmMonitorEligibility(activation,origin)});
  }
  answer.complete_accounts=answer.accounts.filter(a=>a.status==='complete').length;
+ answer.eligible_complete_accounts=answer.accounts.filter(a=>
+  a.status==='complete'&&a.harm_monitor_eligible).length;
  answer.status=answer.complete_accounts?'research-monthly-accounts-unconfirmed':
   'pending-monthly-account-evidence';
  return answer;
