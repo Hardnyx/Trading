@@ -54,7 +54,8 @@ BLOCKERS = {
         "verified per origin as registered on 15-nov-2026: inputs captured by the engine after the close and "
         "stamped before the next possible open at stage 1; account cash flows from issuer sources observed and "
         "stamped after the 21-session horizon at stage 2, where an origin without them stays without verified "
-        "cash flows",
+        "cash flows; for ranking_ic:21, the dividends of its realized return from the stamped ex-date index "
+        "observed after the same margin (docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json)",
 }
 
 
@@ -126,9 +127,12 @@ def build(root, recorded_day, stamps):
                         "reference_id": capture.get("reference_id")},
         "first_eligible_cut": eligible.isoformat(),
         "first_eligible_close_utc": close_utc(eligible).isoformat(),
-        "eligibility_rule": "an origin is eligible when its cut is the month-end cut of a month on or after "
-                            "first_eligible_cut, it is admitted at stage 1, its code cohort is model_sha256, and "
-                            "its cash flows pass stage 2; months without one are retained as absent",
+        "eligibility_rule": "an origin enters ranking_ic:21 when its cut is the month-end cut of a month on or "
+                            "after first_eligible_cut, it is admitted at stage 1, its code cohort is model_sha256 "
+                            "and its stock signals are sealed; its account enters net_economic_value:21 when, in "
+                            "addition, its cash flows pass stage 2 "
+                            "(docs/protocolo-confirmacion-integral-v3-enmienda-serie.json); months without one "
+                            "are retained as absent",
         "confirmatory_collection_open": True,
         "formal_inference_enabled": False,
         "outcomes_read": 0,

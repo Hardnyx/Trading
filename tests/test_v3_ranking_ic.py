@@ -204,9 +204,9 @@ class OriginTests(unittest.TestCase):
         self.assertAlmostEqual(row["ic_difference"], row["engine_ic"] - row["benchmark_ic"])
         self.assertGreater(row["ic_difference"], 0)
         self.assertFalse(row["formal_inference"])
-        # Without an activation record and verified account cash flows it stays outside the series.
+        # Without an activation record it stays outside the series.
         self.assertFalse(row["confirmatory_series_eligible"])
-        self.assertEqual(row["eligibility_blockers"], ["activation-not-recorded", "stage-2-cash-flows-not-verified"])
+        self.assertEqual(row["eligibility_blockers"], ["activation-not-recorded"])
         self.assertEqual(row["close_source"], f"{va.SNAPSHOTS}/2027-02/2027-02-02T220000000000Z.json")
 
     def test_nothing_is_scored_before_the_margin_or_without_original_closes(self):
@@ -289,18 +289,29 @@ class OriginTests(unittest.TestCase):
         model = "a" * 64
         activation = {"first_eligible_cut": "2027-01-29", "code_cohort": {"model_sha256": model}}
         at = lambda cut, sha=model: {"cut": cut, "evidence": {"model_sha256": sha}}
-        blockers = lambda act, capture, ready=True: ic.series_eligibility(
-            act, capture, {"ready": ready})["eligibility_blockers"]
+        blockers = lambda act, capture: ic.series_eligibility(act, capture)["eligibility_blockers"]
         self.assertEqual(blockers(None, at("2027-01-29")), ["activation-not-recorded"])
         self.assertEqual(blockers(activation, at(CUT)), ["before-first-eligible-cut"])
-        self.assertEqual(blockers(activation, at("2027-02-26", "b" * 64), False),
-                         ["different-code-cohort", "stage-2-cash-flows-not-verified"])
+        self.assertEqual(blockers(activation, at("2027-02-26", "b" * 64)), ["different-code-cohort"])
         self.assertEqual(blockers(activation, at("2027-01-29", None)), ["different-code-cohort"])
         self.assertEqual(blockers({**activation, "first_eligible_cut": None}, at("2027-01-29")),
                          ["before-first-eligible-cut"])
         self.assertEqual(blockers(activation, at("2027-02-25")), ["not-a-month-end-cut"])
         for cut in ("2027-01-29", "2027-02-26"):
-            self.assertTrue(ic.series_eligibility(activation, at(cut), {"ready": True})["confirmatory_series_eligible"])
+            self.assertTrue(ic.series_eligibility(activation, at(cut))["confirmatory_series_eligible"])
+
+    def test_a_month_enters_the_series_without_the_account_cash_flows(self):
+        self.write_daily(self.closes())
+        self.write_index()
+        rel = f"{va.CAPTURES}/origins/{CUT}.json.gz"
+        capture = json.loads(gzip.decompress((self.root / rel).read_bytes()))
+        # The synthetic repository has no issuer history or SEC declaration: the account fails stage 2.
+        admission = va.admit_origin(self.root, rel, self.stamps)
+        self.assertFalse(va.cashflows_ready(self.root, admission, self.stamps, date(2027, 2, 27))["ready"])
+        activation = {"first_eligible_cut": CUT, "code_cohort": {"model_sha256": capture["evidence"]["model_sha256"]}}
+        row = self.score(activation=activation)
+        self.assertEqual(row["status"], "scored", row.get("reasons"))
+        self.assertEqual((row["confirmatory_series_eligible"], row["eligibility_blockers"]), (True, []))
 
     def test_repository_audit_reports_every_origin_without_inference(self):
         report = ic.audit(ROOT)

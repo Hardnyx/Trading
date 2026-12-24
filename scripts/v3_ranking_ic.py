@@ -1,4 +1,4 @@
-"""Monthly ranking_ic:21 of each v3 origin, as fixed by two amendments of 24-dic-2026.
+"""Monthly ranking_ic:21 of each v3 origin, as fixed by three amendments of 24-dic-2026.
 
 docs/protocolo-confirmacion-integral-v3-enmienda-orden.json fixes the stocks
 and the two scores, sealed by the capture in stock_signals_json.
@@ -7,6 +7,9 @@ realized return: one share bought at the sealed cut price and held to the
 first-published close of the 21st NYSE session, plus the dividends with an
 ex-date in (s0, s21] of the stamped Yahoo index that stage 2 reads, with its
 splits applied and nothing reinvested.
+docs/protocolo-confirmacion-integral-v3-enmienda-serie.json fixes which
+months enter the series: the stage-2 cash flows of the account are not
+required, since the test reads none of them.
 
 An origin is computed only after its decision day, observe_after plus 14
 days, and only from index observations stamped by then, so its value never
@@ -172,10 +175,12 @@ def first_published_snapshot(root, day):
     return None if chosen is None else chosen[1:]
 
 
-def series_eligibility(activation, capture, cashflows):
-    """The registered activation rule, as harmMonitorEligibility of the account bridge
-    applies it, plus the two conditions that rule adds: the cut is its month's
-    month-end cut and the stage-2 cash flows of the account are verified."""
+def series_eligibility(activation, capture):
+    """Whether the origin enters the series of ranking_ic:21: the activation rule as
+    harmMonitorEligibility of the account bridge applies it, plus the month-end cut.
+    The stage-2 cash flows of the account are not required: the series amendment
+    (docs/protocolo-confirmacion-integral-v3-enmienda-serie.json) keeps them for
+    the harm monitor, and this test needs only the dividends of its own outcomes."""
     cut, blockers = capture["cut"], []
     model = (capture.get("evidence") or {}).get("model_sha256")
     if activation is None:
@@ -189,8 +194,6 @@ def series_eligibility(activation, capture, cashflows):
             blockers.append("different-code-cohort")
     if va.month_end_cut(int(cut[:4]), int(cut[5:7])).isoformat() != cut:
         blockers.append("not-a-month-end-cut")
-    if not (cashflows or {}).get("ready"):
-        blockers.append("stage-2-cash-flows-not-verified")
     return {"confirmatory_series_eligible": not blockers, "eligibility_blockers": blockers}
 
 
@@ -221,8 +224,7 @@ def origin_ranking(root, cut, stamps, today=None, activation=None):
     # The index observations stamped by the end of the decision day fix the month for good.
     cap = datetime.combine(decided + timedelta(days=1), time(0), timezone.utc)
     decisive = [(signed, files) for signed, files in stamps if signed < cap]
-    cashflows = va.cashflows_ready(root, admission, stamps, today)
-    row.update(series_eligibility(activation, capture, cashflows))
+    row.update(series_eligibility(activation, capture))
     s21 = exchange_calendar.session_after(cut, HORIZON_SESSIONS)
     row["s21"] = s21
     try:

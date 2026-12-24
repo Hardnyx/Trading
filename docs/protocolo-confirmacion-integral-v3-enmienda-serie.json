@@ -1,0 +1,73 @@
+{
+ "schema": "full-engine-registration-amendment-v1",
+ "amends": {
+  "path": "docs/protocolo-confirmacion-integral-v3.json",
+  "sha256": "6ee1533b27c8d990fdf64b0b328b8aae19287dfea328797a4b3f9301203d092e"
+ },
+ "supersedes": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json",
+  "sha256": "0b8433d29805674bbb4781b142c92849f2112f878b0c9d8e7876a27261b99054",
+  "field": "series_eligibility"
+ },
+ "registration_day_utc": "2026-12-24",
+ "decided_by": "the repository owner delegated pending decisions on 2026-12-24",
+ "owner_override_until_utc": "2026-12-31T21:00:00Z",
+ "owner_override": "the owner may replace this rule with another dated commit until the close of the first possible cut, 2026-12-31, before the activation record is written; afterwards it never changes",
+ "state_at_registration": {
+  "monthly_origins_captured": 0,
+  "eligible_origins": 0,
+  "confirmatory_outcomes_read": 0,
+  "confirmatory_collection_open": false
+ },
+ "scope": "which origins enter the monthly series of each registered test. The activation tooling required of every origin the stage-2 cash flows of its account, and the realized-return amendment applied that rule to ranking_ic:21, which reads none of those records",
+ "inherited_blocker": {
+  "path": "docs/protocolo-confirmacion-integral-v3.json",
+  "field": "activation.remaining_blockers[1]",
+  "text": "verify all required original source vintages, model fits, holdings and cash flows"
+ },
+ "inherited_first_eligible_origin": {
+  "path": "docs/protocolo-confirmacion-integral-v3.json",
+  "field": "activation.first_eligible_origin",
+  "text": "first monthly cut after both remaining blockers are verified and recorded by a dated commit"
+ },
+ "unchanged": [
+  "confirmatory_test",
+  "harm_monitor",
+  "sampling",
+  "descriptive_only",
+  "economic_effect_thresholds",
+  "inherited_from_v2_unchanged",
+  "activation",
+  "post_hoc_changes_permitted",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-flujos.json",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-cuenta.json",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-orden.json"
+ ],
+ "rule": {
+  "ranking_ic:21": "an origin enters when the activation record exists, its cut is the month-end cut of its month and not before first_eligible_cut, model_sha256 is the activated code cohort, it is admitted at stage 1 and its stock signals are sealed. The cash flows it requires are the dividends of its realized return, read from the stamped index as docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json fixes; a stock without them has no outcome, and the month is unscored only with fewer than 10 outcomes",
+  "net_economic_value:21": "unchanged: an origin's account also needs the stage-2 cash flows of its account, which it pays, so the harm monitor keeps that condition"
+ },
+ "why": "the 15-nov-2026 reading of the cash-flow blocker concerns the cash flows of the account: issuer histories for every held fund and SPY, and SEC declarations paired with the index for every held stock. ranking_ic:21 reads none of those records, so requiring them would drop months for data the test does not use. The drop does not depend on outcomes and would not bias the test, but it would delay its 120 mature months, and every month while no issuer source covers a held fund",
+ "measured_before_registration": {
+  "inputs": "the 40 daily proposals sealed from 2026-10-23 to 2026-12-23, the issuer sources registered by distribution_sources of scripts/v3_admission.py, and the probes logged in docs/protocolo-confirmacion-integral-v3-enmienda-flujos.json; no capture and no outcome",
+  "proposals": 40,
+  "holding_a_fund_whose_only_source_is_the_ishares_reader": 40,
+  "holding_a_fund_without_a_registered_issuer_source": 3,
+  "holding_a_stock_without_a_dated_declaration_on_any_probed_route": 10,
+  "stocks_without_a_dated_declaration_on_any_probed_route": ["C", "CMCSA", "HON", "NKE", "TFC", "USB"],
+  "payers_incomplete_under_the_registered_rules": "104 of 133 in the version-2 probe",
+  "reading": "a month holding one of those six stocks fails stage 2 whenever its ex-date falls in the window, and every month would fail it if the iShares reader stopped, which is the owner's decision"
+ },
+ "consequence": "the two tests can have different months; each reports its own blocked or absent months with their reasons, and their series are never pooled",
+ "implementation": [
+  "scripts/v3_ranking_ic.py",
+  "scripts/v3_activation.py"
+ ],
+ "known_limits": [
+  "a month can enter ranking_ic:21 while its account is blocked; the harm monitor then has no value for that month",
+  "the dividends of the ranking keep the limits of the realized-return amendment: the Yahoo index without the SEC cross-check that stage 2 applies to held stocks"
+ ],
+ "implementation_errors": "code that departs from this text is corrected to match it by a dated commit that cites this amendment; every monthly value already reported is kept beside the corrected one",
+ "post_hoc_changes_permitted": false,
+ "corrections": []
+}
