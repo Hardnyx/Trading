@@ -1,0 +1,545 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\usepackage[hidelinks]{hyperref}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\captionsetup{font=small,labelfont=bf}
+
+\definecolor{dato}{HTML}{257DE0}
+\definecolor{tinta}{HTML}{191919}
+\definecolor{tenue}{HTML}{666666}
+\definecolor{rejilla}{HTML}{E7E7E7}
+\definecolor{eje}{HTML}{C2C2C2}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\repo}[1]{\href{https://github.com/Hardnyx/Trading/blob/main/#1}{\nolinkurl{#1}}}
+\newcommand{\registro}[1]{\href{https://github.com/Hardnyx/Trading/commit/#1}{\texttt{#1}}}
+
+\pgfplotsset{
+  paper/.style={
+    width=0.66\textwidth, scale only axis,
+    axis line style={eje}, axis y line=left, axis x line=bottom, axis line style={-},
+    y axis line style={draw=none}, ytick style={draw=none}, xtick style={draw=none},
+    xmajorgrids, grid style={rejilla, line width=0.4pt},
+    tick label style={font=\small, text=tenue}, yticklabel style={text=tinta, align=right},
+    label style={font=\small, text=tenue},
+    /pgf/number format/use comma,
+  }
+}
+
+\title{\textbf{Trading: un motor de carteras que se pone a prueba}\\[4pt]
+\large Cómo estima, cómo decide y qué afirmaciones resisten la evidencia histórica}
+\author{Proyecto Trading\\\small\url{https://github.com/Hardnyx/Trading}}
+\date{Evidencia al 24 de diciembre de 2026 \quad Motor 0.35.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Trading es una aplicación que estima el rendimiento y el riesgo de acciones y fondos cotizados de Estados Unidos, propone carteras y mantiene un fondo simulado. Este documento explica cómo funciona y evalúa si sus afirmaciones se sostienen. Cada prueba fijó la pregunta, los datos y la regla de veredicto antes de calcular el resultado. De 24 afirmaciones evaluadas con datos históricos, seis quedan respaldadas, tres no respaldadas y quince inconclusas. El rendimiento al vencimiento anticipa el resultado de los bonos a un año ($R^2$ fuera de muestra de 27,9\,\%) y los beneficios anticipan el de las acciones a diez años (37,2\,\%), pero no a uno ni a cinco. La pérdida anual que anuncia el modelo se superó en 4 de 91 años, cerca del 5\,\% esperado. El orden que el motor asigna a las acciones individuales no se distingue del azar a uno, tres ni doce meses. No hay evidencia de que el motor completo gane a una cartera simple. Por eso el fondo de referencia usa pesos fijos y la aplicación ya no propone acciones individuales salvo que el usuario las active.
+\end{abstract}
+
+\section{Introducción}
+
+Un programa que propone carteras puede equivocarse de tres maneras. Puede predecir mal los rendimientos, puede describir mal las pérdidas y puede decidir mal aunque sus estimaciones sean razonables. Las tres se confunden con facilidad, porque un buen resultado en un periodo concreto no dice cuál de ellas funcionó, ni si fue suerte.
+
+La literatura invita a la cautela. Muchas variables que parecen anticipar la bolsa no superan a la media histórica cuando se evalúan fuera de la muestra en que se descubrieron \cite{welch2008}. Buscar entre cientos de estrategias produce hallazgos aparentes por azar \cite{harvey2016}. Optimizar una cartera con estimaciones ruidosas tiende a concentrarla en los activos cuyo rendimiento se sobrestimó \cite{michaud1989}, hasta el punto de que repartir a partes iguales es difícil de superar \cite{demiguel2009}.
+
+Este documento responde a dos preguntas:
+
+\begin{enumerate}
+  \item ¿Cómo pasa el motor de los datos a una cartera?
+  \item ¿Qué partes de ese proceso tienen respaldo empírico y cuáles no?
+\end{enumerate}
+
+La respuesta corta a la segunda es que algunas piezas funcionan y el conjunto no está demostrado. El valor del proyecto está menos en su capacidad de predecir que en saber, afirmación por afirmación, qué se puede usar y qué no.
+
+La sección~\ref{sec:motor} describe el motor. La~\ref{sec:metodo} explica cómo se prueba. La~\ref{sec:resultados} presenta los resultados y la~\ref{sec:decisiones}, los cambios que provocaron. Las secciones~\ref{sec:limites} y~\ref{sec:vivo} tratan los límites y lo que se está midiendo en vivo.
+
+\section{Cómo funciona el motor}\label{sec:motor}
+
+El motor recorre cuatro pasos (figura~\ref{fig:motor}): estima cuánto podría rendir cada activo, simula muchos futuros posibles, elige una cartera que resista varios supuestos y la compara con no hacer nada.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw=eje, rounded corners=2pt, align=center, font=\small, text width=2.9cm, minimum height=1.55cm, text=tinta},
+  flecha/.style={-{Stealth[length=2mm]}, draw=tenue, line width=0.6pt}]
+  \node[caja] (datos) {\textbf{Datos}\\precios, balances\\y tasas};
+  \node[caja, right=0.45cm of datos] (anclas) {\textbf{1. Anclas}\\rendimiento esperado};
+  \node[caja, right=0.45cm of anclas] (sim) {\textbf{2. Simulación}\\futuros posibles};
+  \node[caja, right=0.45cm of sim] (sel) {\textbf{3. Selección}\\el peor de cinco modelos};
+  \node[caja, below=0.9cm of sel] (conf) {\textbf{4. Confirmación}\\escenarios nuevos};
+  \node[caja, left=0.45cm of conf] (cambio) {\textbf{Propuesta}\\si supera el umbral};
+  \node[caja, left=0.45cm of cambio] (mantener) {\textbf{Mantener}\\en otro caso};
+  \draw[flecha] (datos) -- (anclas);
+  \draw[flecha] (anclas) -- (sim);
+  \draw[flecha] (sim) -- (sel);
+  \draw[flecha] (sel) -- (conf);
+  \draw[flecha] (conf) -- (cambio);
+  \draw[flecha] (conf.south) -- ++(0,-0.35) -| (mantener.south);
+\end{tikzpicture}
+\caption{Del dato a la decisión. Mantener la cartera actual es el resultado por defecto.}
+\label{fig:motor}
+\end{figure}
+
+\subsection{Anclas: cuánto podría rendir cada activo}
+
+El motor no extrapola el rendimiento pasado de un activo. Construye un \emph{ancla}, un rendimiento anual esperado que se apoya en lo que el activo produce.
+
+\paragraph{Bonos.} El ancla es el rendimiento al vencimiento $y$, menos los gastos del fondo $c$ y la pérdida esperada por impagos $\ell$:
+\begin{equation}
+  \mu_{\text{bono}} = y - c - \ell .
+\end{equation}
+Los fondos de bonos ligados a la inflación suman al rendimiento real la inflación implícita a diez años.
+
+\paragraph{Acciones.} Sean $P$ el precio, $E$ el beneficio por acción, $g$ su crecimiento supuesto, $M_T$ la relación precio/beneficio al final de $T$ años y $D$ el dividendo anual. El rendimiento del modelo es
+\begin{equation}
+  m = \left(\frac{E(1+g)^T M_T + T D}{P}\right)^{1/T} - 1 .
+\end{equation}
+La relación precio/beneficio no salta a la referencia de su sector. Se acerca a ella cerrando la mitad de la brecha logarítmica cada diez años. Después, la estimación se acerca a un valor previo del 6\,\% según la confianza $\kappa$, que parte de 0,6 y baja si los datos son incompletos o antiguos:
+\begin{equation}\label{eq:prior}
+  \mu = 0{,}06 + \kappa\,(m - 0{,}06) .
+\end{equation}
+
+Esas cifras son más útiles para comparar acciones que como pronóstico literal. Por eso el motor las reescala alrededor del equilibrio del CAPM \cite{sharpe1964} con la regla de Grinold y Kahn \cite{grinold2000}:
+\begin{equation}
+  \alpha_i = \mathrm{IC}\cdot\frac{\kappa_i}{0{,}6}\cdot\omega_i\, s_i ,
+  \qquad
+  \mu_i = r_f + \beta_i\,(\mu_M - r_f) + \alpha_i^{\perp} ,
+\end{equation}
+donde $\omega_i$ es la volatilidad propia de la acción, $s_i$ su puntuación estandarizada limitada a $\pm3$ y $\alpha_i^{\perp}$ el alfa sin la parte que corresponde al índice. La beta estimada se contrae hacia uno, con pesos de dos tercios y un tercio \cite{blume1975}. El coeficiente $\mathrm{IC}=0{,}05$ mide la habilidad supuesta para ordenar acciones. Es una convención, no una medición, y la sección~\ref{sec:orden} la pone a prueba.
+
+\paragraph{Índices.} Para los fondos cuyas acciones no se analizan una a una, $m$ en la ecuación~\eqref{eq:prior} es el rendimiento de beneficios $E/P$ más la inflación implícita, y al resultado se le restan los gastos.
+
+\subsection{Simulación: el riesgo alrededor del ancla}
+
+Cada activo sigue una trayectoria diaria. Si $h_t$ es la varianza del día y $z_t$ un choque normal correlacionado con el de los demás activos,
+\begin{align}
+  S_{t+1} &= S_t \exp\!\left(\frac{\tilde\mu}{252} - \frac{h_t}{2} + \sqrt{h_t}\,z_t\right), \label{eq:precio}\\
+  h_{t+1} &= (1-\rho)\,\bar h + a\,h_t z_t^2 + (\rho - a)\,h_t, \label{eq:varianza}
+\end{align}
+con $a=0{,}06$ y $\rho=0{,}99$. La deriva $\tilde\mu$ es el ancla en logaritmos más el ajuste de un escenario económico (continuidad, recesión, inflación persistente o expansión). El término $-h_t/2$ hace que añadir riesgo no cambie el rendimiento medio.
+
+La ecuación~\eqref{eq:varianza} dice que el riesgo viene por rachas y vuelve poco a poco a su nivel de largo plazo $\bar h$, medido en las últimas 500 sesiones. La reacción $a$ y la covarianza entre activos usan el factor 0,94 de RiskMetrics \cite{riskmetrics1996}. Cuando un activo supera un filtro fuera de muestra, su varianza sigue un modelo GJR-GARCH, que reacciona más a las caídas que a las subidas \cite{gjr1993}. Los choques de precio son normales. Unas colas más gruesas, de Student, se usan solo como prueba de estrés del riesgo.
+
+De las trayectorias salen dos medidas que aparecen en todo el documento:
+
+\begin{itemize}
+  \item \textbf{VaR 95\,\%:} la pérdida que solo debería superarse el 5\,\% de las veces.
+  \item \textbf{CVaR 95\,\%:} la pérdida media dentro de ese peor 5\,\% \cite{rockafellar2000}.
+\end{itemize}
+
+\subsection{Selección: la mejor cartera en el peor modelo}
+
+El motor no sabe si sus supuestos son correctos, así que evalúa cada cartera con cinco modelos: el base, uno sin mejora de las valoraciones, uno con márgenes empresariales y crédito deteriorados, la combinación de ambos y uno de baja convicción, sin prima bursátil ni habilidad para elegir acciones. Con un mandato de crecimiento busca
+\begin{equation}\label{eq:maximin}
+  \max_{w \in \mathcal{W}}\; \min_{k=1,\dots,5}\; \mathbb{E}_k\!\left[\log W_T(w)\right],
+\end{equation}
+donde $W_T$ es el patrimonio final y $\mathcal{W}$ el conjunto de carteras que cumplen los límites de concentración, liquidez y riesgo. Es el criterio de elegir pensando en el peor supuesto \cite{gilboa1989}. La búsqueda es aproximada: explora un número finito de carteras y no garantiza el óptimo global.
+
+Este criterio tiene una consecuencia fácil de malinterpretar. En el modelo de baja convicción la bolsa rinde lo mismo que las letras del Tesoro, de modo que la solución se inclina hacia los bonos. Eso refleja el supuesto, no una predicción de que las acciones vayan a caer.
+
+\subsection{Confirmación: cambiar solo con motivo}
+
+La cartera elegida se compara con la actual en escenarios que no se usaron para elegirla. Sea $\bar d_k$ la diferencia media de utilidad en el modelo $k$ y $\mathrm{ee}_k$ su error estándar. El cambio exige que la cota inferior
+\begin{equation}
+  \bar d_k - \sqrt{2\ln\!\left(\tfrac{5}{0{,}025}\right)}\;\mathrm{ee}_k
+\end{equation}
+convertida a dólares supere un umbral en los cinco modelos. El umbral por defecto es el mayor entre 100 dólares y el doble del costo de operar. Si falla en uno, se mantiene la cartera.
+
+Esa cota cubre el azar de la simulación, no el error de los supuestos. Una cartera puede pasar todos los controles y aun así estar basada en un pronóstico equivocado. Para saberlo hay que comparar con la realidad.
+
+\section{Cómo se pone a prueba}\label{sec:metodo}
+
+\subsection{Registrar antes de calcular}
+
+Cada estudio se publica en el repositorio antes de ejecutarse, con la pregunta, los datos, la medida, la regla de veredicto y las consecuencias de cada resultado. Después se ejecuta una vez y el diseño no se modifica. Este prerregistro evita ajustar la pregunta a la respuesta \cite{nosek2018}. El anexo~\ref{sec:anexo} enlaza cada registro.
+
+Hay tres veredictos:
+
+\begin{itemize}
+  \item \textbf{Respaldada:} cumple la regla fijada de antemano, normalmente una mejora positiva con $p<0{,}05$.
+  \item \textbf{No respaldada:} el resultado va en contra o descarta un efecto útil.
+  \item \textbf{Inconclusa:} los datos no permiten decidir. No equivale a demostrar que el efecto sea cero.
+\end{itemize}
+
+\subsection{Con qué se compara y cómo se mide}
+
+Acertar no basta: hay que hacerlo mejor que una alternativa sencilla.
+
+\paragraph{Rendimientos.} La referencia es la media histórica conocida en cada fecha. Con pronósticos $\hat r_t$, resultados $r_t$ y media $\bar r_t$,
+\begin{equation}
+  R^2_{\text{fm}} = 1 - \frac{\sum_t (r_t - \hat r_t)^2}{\sum_t (r_t - \bar r_t)^2} .
+\end{equation}
+Un valor positivo indica menos error que la media; uno negativo, más \cite{campbell2008}. La significación a un año se mide con el contraste de Clark y West \cite{clark2007}.
+
+\paragraph{Orden de las acciones.} Se usa el coeficiente de información (IC), la correlación de rangos entre lo previsto y lo ocurrido en cada fecha. La referencia es ordenar por beneficio entre precio. Los errores estándar tienen en cuenta la dependencia entre meses \cite{kiefer2000}.
+
+\paragraph{Pérdidas.} Se cuenta cuántas veces se superó el VaR, con intervalos binomiales exactos \cite{clopper1934} y el contraste de Kupiec \cite{kupiec1995}. La distribución completa se evalúa con el CRPS, una puntuación que premia ser preciso sin exagerar la seguridad \cite{gneiting2007}.
+
+\paragraph{Decisiones.} Se compara el ratio de Sharpe después de costos con el de una cartera fija, sorteando bloques de meses consecutivos \cite{politis1994}.
+
+Cuando un estudio incluye varias pruebas, se corrige con el método de Holm \cite{holm1979}. La sección~\ref{sec:multiples} aplica además una corrección al conjunto.
+
+\section{Resultados}\label{sec:resultados}
+
+La tabla~\ref{tab:resumen} resume las 24 afirmaciones. El resto de la sección las explica.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Afirmaciones evaluadas con datos históricos.}
+\label{tab:resumen}
+\begin{tabularx}{\textwidth}{@{}L l l@{}}
+\toprule
+Afirmación & Muestra & Veredicto \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Rendimientos}}\\
+El rendimiento al vencimiento anticipa los bonos a un año & EE.\,UU., 1900--2018 & \textbf{Respaldada} \\
+El diferencial de plazos anticipa los bonos largos & EE.\,UU., 1937--2018 & \textbf{Respaldada} \\
+Los beneficios anticipan las acciones a diez años & EE.\,UU., 1900--2018 & \textbf{Respaldada} \\
+Los beneficios anticipan las acciones a un año & EE.\,UU., 1900--2018 & No respaldada \\
+Los beneficios anticipan las acciones a cinco años & EE.\,UU., 1900--2018 & No respaldada \\
+El orden de las acciones acierta a un mes (tres pruebas) & S\&P 500, 2011--2022 & Inconclusas \\
+El orden y el nivel aciertan a 1, 3 y 12 meses (seis pruebas) & S\&P 500, 2011--2022 & Inconclusas \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Pérdidas}}\\
+La pérdida anual se cumple & EE.\,UU., 1928--2018 & \textbf{Respaldada} \\
+La corrección mensual mejora a la versión original & Tres regiones, 1992--2021 & \textbf{Respaldada} \\
+La pérdida mensual original se cumple & EE.\,UU., 1928--2008 & No respaldada \\
+La pérdida mensual corregida se cumple & Tres regiones, 1992--2021 & Inconclusa \\
+La pérdida mensual se cumple en SPY y tres cestas & EE.\,UU., 2008--2019 & Inconclusa \\
+El modelo mejora a un EWMA sencillo & EE.\,UU., 2008--2019 & Inconclusa \\
+El modelo anticipa el riesgo del mes siguiente & EE.\,UU., 1928--2008 & Inconclusa \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Decisiones}}\\
+Ajustar las acciones por volatilidad mejora la mezcla & EE.\,UU., 1964--2018 & \textbf{Respaldada} \\
+La misma regla mejora fuera de EE.\,UU. & Tres regiones, 1995--2021 & Inconclusa \\
+Elegir la duración de los bonos según la curva mejora & EE.\,UU., 1937--2018 & Inconclusa \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\parbox{\textwidth}{\footnotesize Tres regiones: Europa, Japón y Asia-Pacífico sin Japón. La prueba de orden a un mes frente a beneficio/precio figura en los dos estudios de acciones con los mismos datos, así que las 24 afirmaciones no son independientes. La cartera completa del motor frente a una simple no se ha podido evaluar.}
+\end{table}
+
+\subsection{Rendimientos: los bonos sí, las acciones según el plazo}
+
+La figura~\ref{fig:r2} muestra el resultado más claro del proyecto. En los bonos, el rendimiento al vencimiento reduce el error cuadrático un 27,9\,\% frente a la media histórica ($p=0{,}006$), con un sesgo casi nulo. Tiene sentido: a un año, buena parte de lo que paga un bono ya está escrita en su precio. La diferencia entre la tasa a diez años y la de tres meses también anticipa cuánto ganan los bonos largos sobre las letras (14,6\,\%, $p=0{,}0005$), en línea con la literatura \cite{famabliss1987}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[paper, height=4.6cm, xbar, bar width=11pt, bar shift=0pt,
+  xmin=-8, xmax=43, ymin=0.4, ymax=5.6,
+  xlabel={Reducción del error cuadrático frente a la media histórica (\%)},
+  ytick={1,2,3,4,5},
+  yticklabels={Acciones a 1 año, Acciones a 5 años, Acciones a 10 años, Bonos: diferencial de plazos, Bonos a 1 año},
+  y dir=normal]
+\addplot[draw=none, fill=dato] table[x=r2, y expr=\coordindex+1] {datos/r2.dat};
+\draw[tenue, line width=0.6pt] (axis cs:0,0.4) -- (axis cs:0,5.6);
+\node[font=\small, anchor=west, text=tinta] at (axis cs:0.3,1) {$-3{,}9$};
+\node[font=\small, anchor=west, text=tinta] at (axis cs:0.3,2) {$-3{,}1$};
+\node[font=\small, anchor=west, text=tinta] at (axis cs:37.4,3) {$37{,}2$};
+\node[font=\small, anchor=west, text=tinta] at (axis cs:14.9,4) {$14{,}6$};
+\node[font=\small, anchor=west, text=tinta] at (axis cs:28.2,5) {$27{,}9$};
+\end{axis}
+\end{tikzpicture}
+\caption{$R^2$ fuera de muestra de las anclas. Un valor negativo significa que la media histórica habría acertado más.}
+\label{fig:r2}
+\end{figure}
+
+En las acciones el plazo lo cambia todo. A uno y a cinco años, el rendimiento de beneficios predice peor que la media. A diez años reduce el error un 37,2\,\% y mejora en 9 de 10 submuestras sin solapamiento. Que las valoraciones informen sobre todo a plazos largos es un patrón conocido \cite{campbellshiller1988}, aunque los resultados a horizontes largos tienden a exagerarse \cite{boudoukh2008}: aquí hay unas once observaciones independientes por submuestra.
+
+Esto pone un límite al motor, porque su mandato es a un año. La parte de bonos de sus anclas descansa en algo que funcionó; la de acciones usa, a un año, una señal que solo mostró valor a diez. Además, ese ancla se quedó corta en 2,6 puntos anuales de media.
+
+\subsection{Elegir acciones: sin evidencia de habilidad}\label{sec:orden}
+
+La prueba reconstruyó, para 138 cierres de mes entre 2011 y 2022, lo que el motor habría previsto para entre 363 y 436 acciones del S\&P 500, e incluyó las empresas compradas o retiradas del índice. Se contrastaron tres hipótesis a un mes:
+
+\begin{itemize}
+  \item \textbf{H1:} el motor ordena mejor que el simple beneficio entre precio.
+  \item \textbf{H2:} su alfa ordena el rendimiento que queda al descontar el mercado.
+  \item \textbf{H3:} un modelo publicado \cite{lewellen2015}, con coeficientes ajenos, lo hace.
+\end{itemize}
+
+Un segundo estudio repitió H1 a tres y doce meses. La figura~\ref{fig:orden} muestra que todos los intervalos incluyen el cero.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[paper, height=4.7cm, xmin=-0.11, xmax=0.14, ymin=0.5, ymax=5.5, y dir=reverse,
+  xlabel={Coeficiente de información (IC) medio e intervalo del 95\,\%},
+  xtick={-0.10,-0.05,0,0.05,0.10}, xticklabels={$-0{,}10$,$-0{,}05$,$0$,$0{,}05$,$0{,}10$}, scaled x ticks=false,
+  ytick={1,2,3,4,5},
+  yticklabels={H1: motor{,} 1 mes, H2: alfa del motor{,} 1 mes, H3: modelo publicado{,} 1 mes, H1: motor{,} 3 meses, H1: motor{,} 12 meses}]
+\draw[tenue, line width=0.6pt] (axis cs:0,0.5) -- (axis cs:0,5.5);
+\addplot[only marks, mark=*, mark size=2.8pt, color=dato,
+  error bars/.cd, x dir=both, x explicit, error bar style={line width=1.4pt}, error mark=none]
+  table[x=media, y expr=\coordindex+1, x error plus=mas, x error minus=menos] {datos/orden.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Orden de las acciones, 2011--2022. H1 mide la ventaja sobre beneficio/precio; H2 y H3, el acierto sobre el rendimiento sin el mercado.}
+\label{fig:orden}
+\end{figure}
+
+El detalle descriptivo apunta en la misma dirección:
+
+\begin{itemize}
+  \item La quinta parte de acciones con mejor alfa rindió 0,5 puntos anuales menos que el promedio después de costos, con un error estándar de 1,9 puntos.
+  \item El alfa del motor es casi beneficio entre precio: sus órdenes tienen una correlación de 0,84.
+  \item La ventaja inicial no duró. El IC del alfa fue de 0,047 antes de 2014 y de $-0{,}003$ después.
+\end{itemize}
+
+El nivel de los rendimientos tampoco queda respaldado (tabla~\ref{tab:nivel}). A doce meses el motor se equivoca un 10,1\,\% menos que la media histórica de cada acción, pero un único número igual para todas lo hace algo mejor que el motor. Su ventaja es la prudencia, no la información sobre cada empresa.
+
+\begin{table}[ht]
+\centering\small
+\caption{Nivel de los rendimientos previstos por acción, 2011--2022.}
+\label{tab:nivel}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Error del motor frente a} & & \multicolumn{2}{c}{Rendimiento medio} \\
+\cmidrule(lr){2-3}\cmidrule(l){5-6}
+Plazo & media de cada acción & número único & $p$ & previsto & ocurrido \\
+\midrule
+1 mes & $-1{,}2$\,\% & $-0{,}3$\,\% & 0,13 & 0,5\,\% & 1,0\,\% \\
+3 meses & $-3{,}4$\,\% & $-0{,}4$\,\% & 0,13 & 1,4\,\% & 3,0\,\% \\
+12 meses & $-10{,}1$\,\% & $+2{,}7$\,\% & 0,054 & 5,8\,\% & 14,4\,\% \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.92\textwidth}{\footnotesize Un signo negativo indica que el motor se equivoca menos. El valor $p$ corresponde a la comparación con la media de cada acción.}
+\end{table}
+
+Estas pruebas tenían poca potencia. H1 habría detectado una ventaja útil de 0,03 entre el 34 y el 55\,\% de las veces. No demuestran que la habilidad sea nula, pero hacen poco creíble que sea grande: a un mes, el intervalo de H1 deja fuera ventajas superiores a 0,04.
+
+\subsection{Pérdidas: el año se cumple, el mes no}
+
+La figura~\ref{fig:perdidas} compara la frecuencia con que se superó el VaR con el 5\,\% anunciado.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[paper, height=6.0cm, xmin=0, xmax=16.5, ymin=0.5, ymax=7.5, y dir=reverse,
+  xlabel={Periodos peores que lo anunciado (\%) e intervalo exacto del 95\,\%},
+  xtick={0,5,10,15}, ytick={1,...,7},
+  yticklabels={Anual: mercado de EE.\,UU., Anual: mezcla 70/25/5, Mensual original: mercado, Mensual original: mezcla, Mensual corregida: Europa, Mensual corregida: Japón, Mensual corregida: Asia-Pacífico}]
+\draw[tenue, dashed, line width=0.7pt] (axis cs:5,0.5) -- (axis cs:5,7.5);
+\addplot[only marks, mark=*, mark size=2.8pt, color=dato,
+  error bars/.cd, x dir=both, x explicit, error bar style={line width=1.4pt}, error mark=none]
+  table[x=media, y expr=\coordindex+1, x error plus=mas, x error minus=menos] {datos/perdidas.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Frecuencia de pérdidas mayores que el VaR 95\,\%. La línea discontinua marca el 5\,\% que se debería observar.}
+\label{fig:perdidas}
+\end{figure}
+
+\paragraph{A un año, la cifra se cumple.} El mercado perdió más de lo anunciado en 4 de 91 años y la mezcla 70/25/5, en 3 de 55. El promedio esconde fallos: en 2008 el mercado cayó un 37,5\,\%, cuando el VaR anunciado era del 26,2\,\% y el CVaR, del 32,4\,\%. Es una buena medida del orden de magnitud, no un límite.
+
+\paragraph{A un mes, la versión original se quedó corta.} El 10,2\,\% de 763 meses fue peor que lo anunciado, el doble de lo debido. El análisis posterior encontró dos causas: el pronóstico suponía que seguiría el rendimiento reciente, y durante décadas las subidas y bajadas diarias tendieron a encadenarse.
+
+\paragraph{La corrección mejora, pero no alcanza la regla.} Con media cero y un ajuste por ese encadenamiento, la nueva versión se probó en tres mercados nunca usados para esto. Mejoró a la original ($p=0{,}018$), pero en Asia-Pacífico hubo 21 meses malos y la regla admitía 20. Quedó inconclusa por un mes, y el fondo no muestra ninguna cifra mensual.
+
+En cuanto a saber \emph{cuándo} hay más riesgo, el modelo mejora el CRPS a un mes frente a suponer un riesgo constante, un 1,7\,\% en el mercado ($p=0{,}040$) y un 1,1\,\% en la mezcla ($p=0{,}11$). La regla exigía significación en ambos.
+
+\subsection{Decisiones: una regla prometedora que no viaja bien}
+
+La regla de volatilidad reduce las acciones cuando el mercado está más agitado de lo normal y las aumenta cuando está tranquilo:
+\begin{equation}\label{eq:vol}
+  w_t = \min\!\left\{0{,}90,\ \max\!\left\{0{,}60,\ 0{,}70\,\frac{\bar\sigma_t}{\sigma_t}\right\}\right\}.
+\end{equation}
+La idea procede de Moreira y Muir \cite{moreira2017}; trabajos posteriores encuentran que no mejora de forma sistemática \cite{cederburg2020}. La tabla~\ref{tab:vol} reproduce esa tensión: funciona en Estados Unidos y en Europa, no en Japón, y la media de las tres regiones cabe en el azar.
+
+\begin{table}[ht]
+\centering\small
+\caption{Mejora del ratio de Sharpe con la regla de volatilidad, después de costos.}
+\label{tab:vol}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Muestra & Diferencia de Sharpe & $p$ \\
+\midrule
+Estados Unidos, 1964--2018 & $+0{,}040$ & 0,033 \\
+\addlinespace
+Europa, 1995--2021 & $+0{,}059$ & \\
+Japón, 1995--2021 & $-0{,}018$ & \\
+Asia-Pacífico, 1995--2021 & $+0{,}002$ & \\
+\textbf{Media de las tres regiones} & $\mathbf{+0{,}015}$ & 0,30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Elegir entre bonos largos y letras según la curva de tasas sumó 0,31 puntos anuales entre 1937 y 2018, sin llegar a ser concluyente ($p=0{,}12$). Es un caso instructivo: el diferencial de plazos predice, pero convertir esa predicción en una decisión rentable es otra pregunta.
+
+\subsection{El efecto de hacer muchas pruebas}\label{sec:multiples}
+
+Con muchas pruebas, alguna sale bien por azar. Sobre los once valores $p$ de los estudios anteriores al de horizontes, la corrección de Holm deja solo el diferencial de plazos como significativo ($p<0{,}01$). El rendimiento de los bonos queda en 0,064 y la regla de volatilidad en 0,26. Al añadir los seis valores del estudio de horizontes, el de los bonos pasa a 0,10 y el diferencial de plazos sigue por debajo de 0,01.
+
+Este cálculo se hizo después de ver los resultados y no cambia los veredictos registrados. Tampoco incluye las afirmaciones que se decidieron sin valor $p$, como la de diez años. Sí indica en cuáles conviene confiar menos.
+
+\section{Qué cambió a raíz de los resultados}\label{sec:decisiones}
+
+\subsection{Un fondo que no depende de los pronósticos}
+
+La primera versión del fondo simulado hacía apuestas regionales apoyadas en el ancla de acciones a un año. Cuando esa ancla no superó a la media histórica, se reemplazó por \texttt{fondo-v2}, con pesos fijos: 42\,\% en acciones de Estados Unidos (VTI), 28\,\% en acciones del resto del mundo (VXUS), 25\,\% en bonos (AGG) y 5\,\% en efectivo. Solo opera si un componente se aparta más de cinco puntos de su peso.
+
+Con datos de Estados Unidos entre 1900 y 2018, una mezcla 70/25/5 habría rendido un 8,3\,\% nominal al año, con una caída máxima del 67,1\,\% entre 1929 y 1932. Con la parte internacional incluida, la crisis de 2008 habría costado un 42,4\,\%. El fondo no promete ganar al mercado: ofrece diversificación con un riesgo conocido.
+
+La regla de volatilidad se sigue en paralelo como \texttt{fondo-v3}, sin que nadie opere con ella. Solo podrá reemplazar a \texttt{fondo-v2} con un registro nuevo y al menos doce objetivos mensuales en vivo.
+
+\subsection{Sin acciones individuales por defecto}
+
+El registro del estudio de acciones había fijado la consecuencia de un resultado inconcluso: proponer que las acciones dejaran de mover las carteras publicadas. Desde el 24 de diciembre de 2026, la propuesta de la aplicación usa solo fondos. El usuario puede volver a activar las acciones.
+
+\subsection{Descontar la suerte del simulador}
+
+Al revisar la propuesta apareció un problema distinto, interno al cálculo. El motor elegía entre las finalistas con 1.000 escenarios, y el valor estimado de una misma cartera variaba hasta 1.541 dólares por cada 100.000 según la muestra, más que la diferencia entre carteras. Ganaba la que había tenido suerte. Es la \emph{maldición del optimizador}: al elegir el máximo entre estimaciones ruidosas, se tiende a elegir la más sobrestimada \cite{smith2006}.
+
+Dentro del simulador el rendimiento medio de cada activo se conoce con exactitud, así que esa suerte se puede medir y restar, con la técnica de variables de control \cite{glasserman2003}. Si $u_p$ es la utilidad de la trayectoria $p$, $R_{i,p}$ el rendimiento bruto simulado del activo $i$ y $b$ la pendiente de regresión,
+\begin{equation}
+  u_p^{*} = u_p - b \sum_i w_i\left(R_{i,p} - \mathbb{E}[R_i]\right).
+\end{equation}
+La variación máxima baja de 1.541 a 64 dólares. En catorce comparaciones con datos congelados, la regla nueva eligió siempre la misma cartera, mientras que la anterior cambiaba con la semilla. Su valor en el peor modelo mejora entre 363 y 904 dólares por cada 100.000.
+
+Esto demuestra que el motor ahora optimiza mejor su propio criterio, no que ese criterio acierte sobre el futuro. La cartera resultante es de bonos y efectivo por la razón explicada en la ecuación~\eqref{eq:maximin}.
+
+\subsection{Qué uso permite la evidencia}
+
+\begin{table}[ht]
+\centering\small
+\caption{Usos y respaldo.}
+\label{tab:usos}
+\begin{tabularx}{\textwidth}{@{}L l@{}}
+\toprule
+Uso & ¿Hay respaldo? \\
+\midrule
+Seguir una mezcla fija y diversificada & Sí; no depende de pronósticos \\
+Leer la pérdida anual como orden de magnitud & Sí \\
+Estimar bonos a un año y acciones a diez & Sí, con datos de EE.\,UU. \\
+Ajustar las acciones por volatilidad & Solo en EE.\,UU. \\
+Mover la cartera por valoración a uno o cinco años & No \\
+Elegir acciones con el orden del motor & No \\
+Anunciar una pérdida mensual & No \\
+Esperar que el motor completo gane a una cartera simple & Sin evaluar \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Límites}\label{sec:limites}
+
+\begin{itemize}
+  \item \textbf{Registrar no borra lo que ya se sabía.} Las grandes crisis y varios de estos patrones eran conocidos. Las pruebas históricas no equivalen a una muestra verdaderamente nueva.
+  \item \textbf{El registro lo guarda el propio proyecto.} El historial público de Git muestra el orden de publicación, pero ningún tercero supervisó los estudios históricos.
+  \item \textbf{Datos revisados.} Se usan fuentes gratuitas en su versión actual, que puede diferir de lo que se veía en cada fecha.
+  \item \textbf{Casi todo es Estados Unidos.} Es un mercado que tuvo un siglo excepcional. Los índices y los bonos aproximados sustituyen a los fondos reales, que no existían.
+  \item \textbf{Poca potencia.} Quince afirmaciones inconclusas reflejan en parte muestras cortas. La regla de volatilidad fuera de Estados Unidos habría salido respaldada entre el 42 y el 76\,\% de las veces aunque funcionara igual que allí.
+  \item \textbf{Parámetros por convención.} El valor previo del 6\,\%, el IC de 0,05, los escenarios económicos y las pérdidas de crédito son supuestos declarados, no estimaciones.
+  \item \textbf{La cartera completa no está evaluada.} De 48 cierres mensuales, ninguno reúne todos los datos tal como se conocían entonces.
+  \item \textbf{Sin impuestos.} Las cifras de las carteras son nominales y no los descuentan.
+\end{itemize}
+
+\section{Lo que se está midiendo en vivo}\label{sec:vivo}
+
+La prueba más fuerte es la que se hace sobre un futuro que nadie conoce. El proyecto sella pronósticos antes de la apertura siguiente, con marcas de tiempo firmadas por autoridades independientes. La tabla~\ref{tab:vivo} resume lo que está en marcha.
+
+\begin{table}[ht]
+\centering\small
+\caption{Mediciones en vivo.}
+\label{tab:vivo}
+\begin{tabularx}{\textwidth}{@{}L L@{}}
+\toprule
+Medición & Cuándo se sabrá \\
+\midrule
+Riesgo del día siguiente de los tres fondos de \texttt{fondo-v2} & Lecturas en abril y julio de 2027 y en febrero de 2028 \\
+\texttt{fondo-v3} frente a \texttt{fondo-v2} & Finales de 2027; por sí solo dirá poco \\
+Pronósticos a doce meses & Desde octubre de 2027 \\
+Orden de acciones del motor (registrado, sin activar) & Tras 120 meses, con un 45\,\% de probabilidad de detectar una ventaja de 0,03 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La última fila explica por qué el proyecto prioriza el riesgo. Detectar una habilidad pequeña para elegir acciones con un 80\,\% de probabilidad exigiría unos 370 meses, cerca de treinta años. El riesgo cambia despacio, se observa cada día y puede dar una respuesta en meses.
+
+\section{Conclusión}
+
+Trading combina ideas conocidas: valorar por lo que un activo produce, simular el riesgo, decidir pensando en el peor supuesto y no operar sin motivo. Al contrastarlas por separado, unas resisten y otras no. Se puede estimar razonablemente lo que rendirá un bono a un año, lo que podría dar la bolsa a diez y cuánto se puede perder en un mal año. No hay base para mover la cartera por la valoración de este año ni para confiar en la selección de acciones del motor.
+
+Lo que hoy se puede recomendar es, por tanto, modesto: una mezcla fija y diversificada, con un riesgo que se conoce. El motor completo podría añadir valor, pero esa afirmación aún no se ha podido evaluar. Las mediciones en vivo dirán si alguna de estas conclusiones debe cambiar.
+
+\bigskip
+\noindent{\small\textit{Este documento describe una investigación. No es una recomendación de inversión.}}
+
+\appendix
+\section{Registros y reproducción}\label{sec:anexo}
+
+Cada registro se publicó antes de calcular. El documento enlazado contiene el diseño, el resultado y los comandos para reproducirlo; el \href{https://github.com/Hardnyx/Trading/blob/main/docs/conclusion-validacion-predictiva.md}{dictamen vigente} reúne los veredictos.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Estudios y registros previos.}
+\begin{tabularx}{\textwidth}{@{}L l l@{}}
+\toprule
+Estudio & Documento (en \texttt{docs/}) & Registro \\
+\midrule
+Anclas a un año & \href{https://github.com/Hardnyx/Trading/blob/main/docs/registro-anclas-valoracion.md}{\texttt{registro-anclas-valoracion}} & \registro{6e643d8} \\
+Acciones a 5 y 10 años; diferencial de plazos & \href{https://github.com/Hardnyx/Trading/blob/main/docs/registro-laboratorio-fondo.md}{\texttt{registro-laboratorio-fondo}} & \registro{f3bcca3} \\
+Duración según la curva & \href{https://github.com/Hardnyx/Trading/blob/main/docs/registro-laboratorio-fondo.md}{\texttt{registro-laboratorio-fondo}} & \registro{87b3e0a} \\
+Orden de acciones a un mes & \href{https://github.com/Hardnyx/Trading/blob/main/docs/registro-orden-acciones-2011-2022.md}{\texttt{registro-orden-acciones-2011-2022}} & \registro{b77e23a} \\
+Acciones a 1, 3 y 12 meses & \href{https://github.com/Hardnyx/Trading/blob/main/docs/registro-horizontes-acciones-2011-2022.md}{\texttt{registro-horizontes-acciones-2011-2022}} & \registro{34f45cb} \\
+Riesgo, 2008--2019 & \href{https://github.com/Hardnyx/Trading/blob/main/docs/registro-riesgo-precios-2008-2019.md}{\texttt{registro-riesgo-precios-2008-2019}} & \registro{329796e} \\
+Riesgo, 1928--2018 & \href{https://github.com/Hardnyx/Trading/blob/main/docs/registro-riesgo-fondo-1928-2018.md}{\texttt{registro-riesgo-fondo-1928-2018}} & \registro{5e0ceb7} \\
+Pérdida mensual corregida & \href{https://github.com/Hardnyx/Trading/blob/main/docs/registro-perdida-mensual-v1.md}{\texttt{registro-perdida-mensual-v1}} & \registro{1eb8b4c} \\
+Regla de volatilidad en EE.\,UU. & \href{https://github.com/Hardnyx/Trading/blob/main/docs/registro-momento-riesgo.md}{\texttt{registro-momento-riesgo}} & \registro{6a744fa} \\
+Regla de volatilidad en otras regiones & \href{https://github.com/Hardnyx/Trading/blob/main/docs/registro-momento-riesgo-replica.md}{\texttt{registro-momento-riesgo-replica}} & \registro{b72763b} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Datos.} Bolsa, beneficios, inflación y tasas desde 1871: serie de Shiller. Rendimientos diarios por mercado: biblioteca de datos de Kenneth French. Tasas: FRED y Tesoro de Estados Unidos. Estados financieros y composición de fondos: SEC. Precios recientes: Yahoo.
+
+\paragraph{Corrección de costos.} La primera versión de la prueba de volatilidad descontaba los costos del valor de la cartera, pero no de los rendimientos con que se calcula el Sharpe. Este documento usa las cifras corregidas; ningún veredicto cambió.
+
+\paragraph{Figuras.} Los datos de las figuras se extraen de los archivos de auditoría con \repo{scripts/paper_data.py}.
+
+\begin{thebibliography}{99}\small
+\bibitem{blume1975} Blume, M. E. (1975). Betas and their regression tendencies. \emph{Journal of Finance}, 30(3), 785--795.
+\bibitem{boudoukh2008} Boudoukh, J., Richardson, M. y Whitelaw, R. F. (2008). The myth of long-horizon predictability. \emph{Review of Financial Studies}, 21(4), 1577--1605.
+\bibitem{campbellshiller1988} Campbell, J. Y. y Shiller, R. J. (1988). Stock prices, earnings, and expected dividends. \emph{Journal of Finance}, 43(3), 661--676.
+\bibitem{campbell2008} Campbell, J. Y. y Thompson, S. B. (2008). Predicting excess stock returns out of sample: Can anything beat the historical average? \emph{Review of Financial Studies}, 21(4), 1509--1531.
+\bibitem{cederburg2020} Cederburg, S., O'Doherty, M. S., Wang, F. y Yan, X. S. (2020). On the performance of volatility-managed portfolios. \emph{Journal of Financial Economics}, 138(1), 95--117.
+\bibitem{clark2007} Clark, T. E. y West, K. D. (2007). Approximately normal tests for equal predictive accuracy in nested models. \emph{Journal of Econometrics}, 138(1), 291--311.
+\bibitem{clopper1934} Clopper, C. J. y Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. \emph{Biometrika}, 26(4), 404--413.
+\bibitem{demiguel2009} DeMiguel, V., Garlappi, L. y Uppal, R. (2009). Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy? \emph{Review of Financial Studies}, 22(5), 1915--1953.
+\bibitem{famabliss1987} Fama, E. F. y Bliss, R. R. (1987). The information in long-maturity forward rates. \emph{American Economic Review}, 77(4), 680--692.
+\bibitem{gilboa1989} Gilboa, I. y Schmeidler, D. (1989). Maxmin expected utility with non-unique prior. \emph{Journal of Mathematical Economics}, 18(2), 141--153.
+\bibitem{glasserman2003} Glasserman, P. (2003). \emph{Monte Carlo Methods in Financial Engineering}. Springer.
+\bibitem{gjr1993} Glosten, L. R., Jagannathan, R. y Runkle, D. E. (1993). On the relation between the expected value and the volatility of the nominal excess return on stocks. \emph{Journal of Finance}, 48(5), 1779--1801.
+\bibitem{gneiting2007} Gneiting, T. y Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association}, 102(477), 359--378.
+\bibitem{grinold2000} Grinold, R. C. y Kahn, R. N. (2000). \emph{Active Portfolio Management} (2.ª ed.). McGraw-Hill.
+\bibitem{harvey2016} Harvey, C. R., Liu, Y. y Zhu, H. (2016). \ldots and the cross-section of expected returns. \emph{Review of Financial Studies}, 29(1), 5--68.
+\bibitem{holm1979} Holm, S. (1979). A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics}, 6(2), 65--70.
+\bibitem{riskmetrics1996} J.P. Morgan y Reuters (1996). \emph{RiskMetrics Technical Document} (4.ª ed.).
+\bibitem{kiefer2000} Kiefer, N. M., Vogelsang, T. J. y Bunzel, H. (2000). Simple robust testing of regression hypotheses. \emph{Econometrica}, 68(3), 695--714.
+\bibitem{kupiec1995} Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk measurement models. \emph{Journal of Derivatives}, 3(2), 73--84.
+\bibitem{lewellen2015} Lewellen, J. (2015). The cross-section of expected stock returns. \emph{Critical Finance Review}, 4(1), 1--44.
+\bibitem{michaud1989} Michaud, R. O. (1989). The Markowitz optimization enigma: Is `optimized' optimal? \emph{Financial Analysts Journal}, 45(1), 31--42.
+\bibitem{moreira2017} Moreira, A. y Muir, T. (2017). Volatility-managed portfolios. \emph{Journal of Finance}, 72(4), 1611--1644.
+\bibitem{nosek2018} Nosek, B. A., Ebersole, C. R., DeHaven, A. C. y Mellor, D. T. (2018). The preregistration revolution. \emph{Proceedings of the National Academy of Sciences}, 115(11), 2600--2606.
+\bibitem{politis1994} Politis, D. N. y Romano, J. P. (1994). The stationary bootstrap. \emph{Journal of the American Statistical Association}, 89(428), 1303--1313.
+\bibitem{rockafellar2000} Rockafellar, R. T. y Uryasev, S. (2000). Optimization of conditional value-at-risk. \emph{Journal of Risk}, 2(3), 21--41.
+\bibitem{sharpe1964} Sharpe, W. F. (1964). Capital asset prices: A theory of market equilibrium under conditions of risk. \emph{Journal of Finance}, 19(3), 425--442.
+\bibitem{smith2006} Smith, J. E. y Winkler, R. L. (2006). The optimizer's curse: Skepticism and postdecision surprise in decision analysis. \emph{Management Science}, 52(3), 311--322.
+\bibitem{welch2008} Welch, I. y Goyal, A. (2008). A comprehensive look at the empirical performance of equity premium prediction. \emph{Review of Financial Studies}, 21(4), 1455--1508.
+\end{thebibliography}
+\end{document}

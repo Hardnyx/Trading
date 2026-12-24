@@ -26,6 +26,8 @@ El modelo de producción y sus pronósticos **siguen siendo experimentales**. La
 
 [**Dictamen: qué está respaldado y qué no**](docs/conclusion-validacion-predictiva.md)
 
+[Paper: cómo funciona el motor y qué resiste la evidencia](docs/paper/trading.pdf)
+
 [**Estado de validación, resultados, límites y comandos reproducibles**](docs/estado-validacion.md)
 
 [Pendientes priorizados y criterios de cierre](docs/pendientes.md)
