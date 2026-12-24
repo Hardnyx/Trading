@@ -11,6 +11,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import web_proposal_history_amended as amended
 import web_proposal_history_inputs as inputs
 import web_proposal_history_score as scorer
 
@@ -77,6 +78,16 @@ class Rules(unittest.TestCase):
     def test_an_advantage_must_survive_the_other_tests(self):
         weak = {k: {"one_sided_p": .02, "interval95": [.001, .03]} for k in DESIGN["primary_claims"]}
         self.assertEqual(set(scorer.verdicts([weak], DESIGN)[0].values()), {"inconclusive"})
+
+    def test_after_the_amendment_a_claim_needs_both_readings(self):
+        def reading(p, low, high, loss):
+            cell = {c: {"one_sided_p": p, "interval95": [low, high]} for c in DESIGN["primary_claims"]}
+            return {"primary": cell, "with_the_credit_loss_of_the_engine": cell, "verdicts": {"shown_loss": loss}}
+        good, bad, wide = (reading(.001, .01, .03, "supported"), reading(.9, -.04, .001, "not-supported"),
+                           reading(.3, -.02, .04, "inconclusive"))
+        for pair, expected in (((good, good), "supported"), ((bad, bad), "not-supported"), ((good, wide), "inconclusive"),
+                               ((good, bad), "inconclusive"), ((bad, wide), "inconclusive")):
+            self.assertEqual(set(amended.combine(*pair, DESIGN)[0].values()), {expected})
 
     def test_the_whole_score_runs_on_invented_data(self):
         dates, returns, ends = invented(12)

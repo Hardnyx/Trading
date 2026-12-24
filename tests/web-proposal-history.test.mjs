@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FUNDS, RULES, historicalSnapshot } from '../scripts/web_proposal_history.mjs';
-import { prepareComposition } from '../dist/assets/js/composer.mjs';
+import { prepareComposition, validWeights } from '../dist/assets/js/composer.mjs';
 import { compositionSettings } from '../dist/assets/js/stock-selection.mjs';
 import { referenceRequest } from '../dist/assets/js/reference-preset.mjs';
 import { FUND_POLICY } from '../dist/assets/js/fund-policy.mjs';
@@ -45,6 +45,18 @@ test('The engine prices the eight funds from what was known, and cannot buy stoc
   assert.equal(x.riskFree, .05);
   const costly = prepare({ ...known, price_earnings: 139 });
   assert.equal(costly.buyAllowed[costly.assets.findIndex(a => a.symbol === 'SPY')], false);
+});
+
+test('Amendment 1 gives the stock fund the limit of the page, and nothing else', () => {
+  const rows = days(), date = rows[640].date, prepare = options => {
+    const snapshot = historicalSnapshot(rows, known, date, options), { settings, overrides, rules } = referenceRequest(snapshot);
+    return prepareComposition(snapshot, compositionSettings(settings), overrides, rules);
+  }, registered = prepare(), amended = prepare({ pageStockLimit: true }),
+    allowed = (x, stocks) => validWeights(x.assets.map(a => ({ SPY: stocks, SHY: .3, CASH: .7 - stocks })[a.symbol] ?? 0), x);
+  assert.deepEqual([.2, .25].map(w => allowed(registered, w)), [true, false]);
+  assert.deepEqual([.35, .4].map(w => allowed(amended, w)), [true, false]);
+  assert.deepEqual(amended.anchors, registered.anchors);
+  assert.deepEqual(amended.covariance, registered.covariance);
 });
 
 test('The variant is the rule the fund already declares', () => {

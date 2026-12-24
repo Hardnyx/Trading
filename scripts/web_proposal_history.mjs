@@ -1,7 +1,7 @@
 /**
  * Default proposal of the web on past dates, with what was known on each one.
  *
- *   node scripts/web_proposal_history.mjs --output=<folder> [--cuts=1966,1967] [--prices=etf.csv.gz]
+ *   node scripts/web_proposal_history.mjs --output=<folder> [--cuts=1966,1967] [--prices=etf.csv.gz] [--stock-limit=page]
  *
  * Every cut runs the page's own code: three searches and the session's final
  * choice, from cash and with the default settings. The same searches are also
@@ -27,6 +27,11 @@ export const FUNDS = {
   IGSB: ['iShares 1–5 Year Investment Grade Corporate Bond', 'Crédito grado de inversión'],
 };
 export const RULES = { deployed: {}, risk_only: { riskOnlyModels: ['low_conviction'] } };
+/** Amendment 1. Without its companies the engine takes the stock fund for one
+ * unknown company and limits it to 20 percent; the page knows them and allows
+ * 35. The list of each date is not free: equal unnamed companies state that the
+ * fund is broad, and no plausible list would make another limit bind. */
+const COMPANIES = Array.from({ length: 100 }, (_, i) => ({ symbol: `US${i}`, weight: .01 }));
 
 export function readFunds(path) {
   const [head, ...lines] = gunzipSync(readFileSync(path)).toString().trim().split('\n').map(l => l.split(','));
@@ -34,7 +39,7 @@ export function readFunds(path) {
 }
 
 /** What the page would have downloaded at the close of `date`. */
-export function historicalSnapshot(rows, known, date) {
+export function historicalSnapshot(rows, known, date, { pageStockLimit = false } = {}) {
   const end = rows.findIndex(r => r.date === date) + 1;
   if (!end) throw Error(`No hay cierre el ${date}`);
   const seen = rows.slice(0, end), observed = `${date}T21:30:00Z`, close = 100,
@@ -49,7 +54,8 @@ export function historicalSnapshot(rows, known, date) {
       return { symbol, name, sector, type: 'etf', currency: 'USD', price: close, price_date: date, price_observed_at: observed,
         history, splits: [], change: 0, dividend_per_share: Math.max(0, distributed) * close, financials: null,
         ...(bond ? { bond_profile: { ...bond, date, observed_at: observed } }
-          : { equity_valuation: { issuer: 'iShares', priceEarnings: known.price_earnings, expenseRatio: .0003, date, observed_at: observed } }) };
+          : { equity_valuation: { issuer: 'iShares', priceEarnings: known.price_earnings, expenseRatio: .0003, date, observed_at: observed },
+            ...(pageStockLimit && { holdings: { as_of: date, observed_at: observed, positions: COMPANIES } }) }) };
     }),
     series = (id, column) => {
       const history = seen.filter(r => r[column] !== null).slice(-MACRO).map(r => ({ date: r.date, value: r[column] }));
@@ -77,13 +83,13 @@ export function decide(snapshot, search = {}) {
 
 if (process.argv[1]?.endsWith('web_proposal_history.mjs')) {
   const option = (name, fallback) => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback,
-    output = option('output', null), years = option('cuts', null)?.split(',');
+    output = option('output', null), years = option('cuts', null)?.split(','), pageStockLimit = option('stock-limit', null) === 'page';
   if (!output) throw Error('Falta --output=<carpeta>');
   mkdirSync(output, { recursive: true });
   const rows = readFunds(DATA + option('prices', 'funds.csv.gz')), { cuts } = JSON.parse(readFileSync(DATA + 'cuts.json'));
   for (const [date, known] of Object.entries(cuts)) {
     const path = `${output}/${date}.json`;
     if (years && !years.includes(date.slice(0, 4)) || existsSync(path)) continue;
-    writeFileSync(path, JSON.stringify({ date, ...decide(historicalSnapshot(rows, known, date)) }) + '\n');
+    writeFileSync(path, JSON.stringify({ date, ...decide(historicalSnapshot(rows, known, date, { pageStockLimit })) }) + '\n');
   }
 }

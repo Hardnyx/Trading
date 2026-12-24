@@ -48,3 +48,18 @@ La sexta es *no respaldada* si los años peores superan el 5 % con p < 0,05, y *
 **Calidad de los datos.** Entre 2002 y 2022 la correlación mensual con los fondos reales es de 0,97 a 0,99 en los del Tesoro y en acciones, 0,93 en AGG, 0,89 en LQD y 0,75 en IGSB, que hasta 2018 tenía un plazo más corto. Las 15 decisiones de 2007 a 2021 se repiten con los precios de los fondos reales.
 
 **Límites.** El motor y sus supuestos son de 2026: la prueba muestra cómo decide esta regla con datos de otras épocas, no lo que un inversor habría podido hacer entonces. Solo hay activos de EE. UU., y `fondo-v2` tiene además un 28 % en acciones de otros países. El rendimiento esperado de las acciones usa la fórmula que la web aplica a los fondos con beneficio/precio publicado, no la suma de sus empresas. Sin impuestos y con una decisión al año. Es evidencia retrospectiva, no una confirmación. No se permite cambiar el diseño después de ver el resultado.
+
+## Enmienda 1 (24-dic-2026 UTC), antes de calcular ningún resultado
+
+**Qué se había visto.** Las 71 propuestas, sin calcular ninguna cuenta ni rendimiento. La variante nunca pasaba del 20 % en acciones. Al buscar la causa aparecieron dos diferencias entre el programa y la página, que empujan en sentidos contrarios:
+
+- **El tope era más bajo.** El programa no decía qué empresas tiene dentro el fondo de acciones. El motor lo trataba como una empresa desconocida y lo limitaba al 20 %. En la página el tope es del 35 %.
+- **El rendimiento esperado era más alto en tres de los cinco modelos.** En la página, lo que se espera de un fondo de EE. UU. sale de sus empresas y baja en los modelos exigentes: con los datos del 23-dic, de 6,3 % a 4,5 % en uno de ellos. En el programa no baja, porque los datos de cada empresa en cada fecha no son gratuitos.
+
+La regla actual casi no se ve afectada. Decide con el modelo que supone que las acciones rinden como una letra, igual en los dos sitios, y solo compró acciones en 1973 y 1979. La variante sí: con los datos del 23-dic, la página propondría un 20 % en acciones, el programa registrado también, y el programa con el tope de la página un 30 %.
+
+**Qué cambia.** Las 71 fechas se calculan otra vez con el tope de la página. **Cada afirmación cuenta por la lectura menos favorable de las dos**, la regla que el registro ya aplica a los bloques y a las pérdidas de crédito: queda respaldada, o no respaldada, solo si las dos lecturas coinciden. No cambian las afirmaciones, las referencias, los costos ni los umbrales.
+
+**Efecto previsible.** Más acciones mejoran el crecimiento de la variante, porque en este periodo ganaron a los bonos. Por eso la lectura nueva se suma a la registrada y no la sustituye.
+
+**Cómo se calcula:** `node scripts/web_proposal_history.mjs --stock-limit=page` y `python scripts/web_proposal_history_amended.py`. Sin esa opción, el programa devuelve las mismas propuestas que antes.

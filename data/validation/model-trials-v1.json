@@ -97,6 +97,21 @@
       "new_independent_holdout_required": true,
       "reuses_inspected_period": false,
       "claim_predictive_validation": false
+    },
+    {
+      "trial_id": "web-proposal-risk-only-20261224",
+      "reason": "The default proposal of the web ranks portfolios by the worst of five return models, and the worst one assumes no equity premium, so it practically never buys stocks. The registered 1966-2022 test also scores the only alternative considered, riskOnlyModels = [low_conviction], already declared for fondo-v1: that model limits the risk but does not rank. It was registered before asking for any past proposal and logged before computing any account. Amendment 1 reads it twice, with the stock limit of the program and with that of the page, and keeps the least favourable reading. Evaluation only: production does not change.",
+      "recorded_at": "2026-12-24T05:22:54Z",
+      "result_data_used": "none",
+      "model_affecting": false,
+      "old_cohort": "web-session-composition-v1/0.35.0/unsealed",
+      "new_cohort": "web-proposal-history-v1/evaluation-only",
+      "search_attempts": 2,
+      "all_search_attempts_logged": true,
+      "evidence_role": "research",
+      "new_independent_holdout_required": true,
+      "reuses_inspected_period": false,
+      "claim_predictive_validation": false
     }
   ]
 }
