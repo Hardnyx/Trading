@@ -91,7 +91,8 @@ class SettlementTests(unittest.TestCase):
                 (datetime(2027, 2, 17, 1, 0, tzinfo=timezone.utc), later)]
 
     def build(self):
-        # After the stamp deadline of the 26-feb capture, the second source of s20 and s21.
+        # After the decision day of the origin, 1-mar-2027: the stamp deadline of the 26-feb
+        # capture, the second source of s20 and s21.
         return builder.build(self.root, CUT, self.stamps(), today=date(2027, 3, 2))
 
     def test_records_hold_issuer_amounts_payment_dates_and_their_sources(self):
@@ -156,11 +157,20 @@ class SettlementTests(unittest.TestCase):
                              capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr)
 
-    def test_nothing_is_written_before_the_second_source_is_final(self):
+    def test_nothing_is_written_before_the_decision_day(self):
         result = builder.build(self.root, CUT, self.stamps(), today=date(2027, 3, 1))
         self.assertFalse(result["ready"])
-        self.assertEqual(result["reasons"], ["waiting for the stamp deadline of the capture at 2027-02-26, the "
-                                             "second source of a missing close"])
+        self.assertEqual(result["reasons"], ["waiting for the decision day 2027-03-01 of the account"])
+
+    def test_evidence_stamped_after_the_decision_day_does_not_count(self):
+        captures, later = self.stamps()
+        on_time = builder.build(self.root, CUT, [captures, (datetime(2027, 3, 1, 23, 59, tzinfo=timezone.utc), later[1])],
+                                today=date(2027, 3, 9))
+        self.assertTrue(on_time["ready"], on_time)
+        late = builder.build(self.root, CUT, [captures, (datetime(2027, 3, 2, tzinfo=timezone.utc), later[1])],
+                             today=date(2027, 3, 9))
+        self.assertFalse(late["ready"])
+        self.assertIn("stage 2", " ".join(late["reasons"]))
 
     def test_a_split_missing_stage_two_or_a_late_capture_writes_nothing(self):
         # Yahoo restates the January amount by the later split; stage 2 pairs it, the bridge cannot use it.
@@ -172,7 +182,7 @@ class SettlementTests(unittest.TestCase):
         (self.root / va.HISTORIES / "SPY/h.json").unlink()
         self.assertIn("SPY", " ".join(self.build()["reasons"]))
         late = [(datetime(2027, 1, 2, tzinfo=timezone.utc), stamp[1]) for stamp in self.stamps()]
-        self.assertIn("stage 1", " ".join(builder.build(self.root, CUT, late, today=date(2027, 2, 18))["reasons"]))
+        self.assertIn("stage 1", " ".join(builder.build(self.root, CUT, late, today=date(2027, 3, 2))["reasons"]))
         self.assertIn("no capture", " ".join(builder.build(self.root, "2027-01-29", [])["reasons"]))
 
 

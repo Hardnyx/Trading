@@ -21,8 +21,10 @@ for a stock, the SEC declarations it paired with the stamped Yahoo index (the
 issuer's amount and payment date at the index's ex-date). Nothing is
 estimated. A split in the window, which no issuer source here states, leaves
 the record incomplete, and the bridge refuses an incomplete record. A set
-waits until every capture it takes a second-source close from has passed its
-stamp deadline, so the closes it lists never change.
+is decided on the decision day of its origin (decision_day of
+scripts/v3_ranking_ic.py), from evidence stamped by the end of that day, and is
+written only after it, so what it lists never depends on when it is written
+(docs/protocolo-confirmacion-integral-v3-enmienda-analisis.json).
 
     python scripts/v3_cashflow_evidence.py --cut 2026-12-31 [--dry-run]
 """
@@ -31,7 +33,7 @@ import gzip
 import hashlib
 import json
 import sys
-from datetime import date
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
 try:
@@ -147,10 +149,17 @@ def second_source_closes(root, days, symbols, stamps, today=None):
 def build(root, cut, stamps=None, today=None):
     """Records for every needed symbol, or the reasons none can be written."""
     root = Path(root)
-    stamps = va.token_times(root) if stamps is None else stamps
+    today = today or date.today()
     origin = f"{va.CAPTURES}/origins/{cut}.json.gz"
     if not (root / origin).is_file():
         return {"ready": False, "reasons": [f"no capture for {cut}"]}
+    # docs/protocolo-confirmacion-integral-v3-enmienda-analisis.json: the set is decided on the
+    # decision day of the origin, from evidence stamped by its end, and written after it.
+    decided = ic.decision_day(cut)[3]
+    if today <= decided:
+        return {"ready": False, "reasons": [f"waiting for the decision day {decided.isoformat()} of the account"]}
+    cap = datetime.combine(decided + timedelta(days=1), time(0), tzinfo=timezone.utc)
+    stamps = [stamp for stamp in (va.token_times(root) if stamps is None else stamps) if stamp[0] < cap]
     admission = va.admit_origin(root, origin, stamps)
     if not admission["admitted"]:
         return {"ready": False, "reasons": ["stage 1: " + r for r in admission["reasons"]]}
