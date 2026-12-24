@@ -1,0 +1,2525 @@
+{
+ "schema": "web-proposal-history-cuts-v1",
+ "cuts": {
+  "1966-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.055396,
+     "duration": 0.3903,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.05557,
+     "duration": 1.7798,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.05116,
+     "duration": 6.8236,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0489,
+     "duration": 14.3383,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.05739,
+     "duration": 5.3621,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.058875,
+     "duration": 8.7614,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.062,
+     "duration": 2.6996,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 14.251,
+   "dividend_yield": 0.036371,
+   "inflation": 0.034865,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.055195,
+   "ten_year": 0.0502
+  },
+  "1967-09-29": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.046796,
+     "duration": 0.3918,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.052947,
+     "duration": 1.7852,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.05331,
+     "duration": 6.7639,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0519,
+     "duration": 13.9157,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.058182,
+     "duration": 5.3485,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.06115,
+     "duration": 8.6511,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.05993,
+     "duration": 2.7089,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 17.976,
+   "dividend_yield": 0.030268,
+   "inflation": 0.026034,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.04532,
+   "ten_year": 0.0531
+  },
+  "1968-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.053536,
+     "duration": 0.3906,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.05449,
+     "duration": 1.782,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.05487,
+     "duration": 6.7211,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0532,
+     "duration": 13.7385,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.06066,
+     "duration": 5.3063,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.065075,
+     "duration": 8.4654,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.06308,
+     "duration": 2.6948,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 18.187,
+   "dividend_yield": 0.029516,
+   "inflation": 0.044776,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.05332,
+   "ten_year": 0.0549
+  },
+  "1969-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.074577,
+     "duration": 0.387,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.080122,
+     "duration": 1.7306,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.07663,
+     "duration": 6.1631,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0682,
+     "duration": 11.9206,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.082932,
+     "duration": 4.9477,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.081125,
+     "duration": 7.7648,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.08635,
+     "duration": 2.5942,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 16.183,
+   "dividend_yield": 0.033118,
+   "inflation": 0.054286,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.073197,
+   "ten_year": 0.0751
+  },
+  "1970-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.06358,
+     "duration": 0.3889,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.06715,
+     "duration": 1.7563,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.07257,
+     "duration": 6.2619,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0681,
+     "duration": 11.9315,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.082745,
+     "duration": 4.9506,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.091,
+     "duration": 7.3761,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.08424,
+     "duration": 2.6031,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 14.96,
+   "dividend_yield": 0.038508,
+   "inflation": 0.056911,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.063025,
+   "ten_year": 0.0729
+  },
+  "1971-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.049038,
+     "duration": 0.3914,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.054477,
+     "duration": 1.782,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.06018,
+     "duration": 6.5783,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0597,
+     "duration": 12.9016,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.071667,
+     "duration": 5.1244,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.080375,
+     "duration": 7.7956,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.07301,
+     "duration": 2.6512,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 18.684,
+   "dividend_yield": 0.031187,
+   "inflation": 0.04359,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.048122,
+   "ten_year": 0.06
+  },
+  "1972-09-29": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.049468,
+     "duration": 0.3913,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.057383,
+     "duration": 1.7761,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.06432,
+     "duration": 6.47,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0609,
+     "duration": 12.7557,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.071487,
+     "duration": 5.1273,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.079925,
+     "duration": 7.8141,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.07147,
+     "duration": 2.6579,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 18.325,
+   "dividend_yield": 0.028062,
+   "inflation": 0.029484,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.04781,
+   "ten_year": 0.0654
+  },
+  "1973-09-28": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.08368,
+     "duration": 0.3855,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.073245,
+     "duration": 1.7441,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.06846,
+     "duration": 6.3643,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0705,
+     "duration": 11.6751,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.07368,
+     "duration": 5.0922,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.080175,
+     "duration": 7.8038,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.07974,
+     "duration": 2.6222,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 14.606,
+   "dividend_yield": 0.030492,
+   "inflation": 0.073986,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.08585,
+   "ten_year": 0.069
+  },
+  "1974-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.083155,
+     "duration": 0.3856,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.08174,
+     "duration": 1.7274,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.07973,
+     "duration": 6.0892,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0849,
+     "duration": 10.3051,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.08688,
+     "duration": 4.8879,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.092975,
+     "duration": 7.3019,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.09106,
+     "duration": 2.5745,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 7.794,
+   "dividend_yield": 0.05138,
+   "inflation": 0.108889,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.083419,
+   "ten_year": 0.0794
+  },
+  "1975-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.068592,
+     "duration": 0.388,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.079628,
+     "duration": 1.7315,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.08462,
+     "duration": 5.9753,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0861,
+     "duration": 10.2027,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.090815,
+     "duration": 4.8294,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.096825,
+     "duration": 7.1605,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.09061,
+     "duration": 2.5764,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 10.637,
+   "dividend_yield": 0.043817,
+   "inflation": 0.086172,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.066165,
+   "ten_year": 0.0848
+  },
+  "1976-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.0533,
+     "duration": 0.3906,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.06275,
+     "duration": 1.7652,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.074,
+     "duration": 6.2268,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0775,
+     "duration": 10.9751,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.07827,
+     "duration": 5.0197,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.0874,
+     "duration": 7.5143,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.07482,
+     "duration": 2.6433,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 11.405,
+   "dividend_yield": 0.03564,
+   "inflation": 0.057196,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.052176,
+   "ten_year": 0.0755
+  },
+  "1977-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.061148,
+     "duration": 0.3893,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.06804,
+     "duration": 1.7545,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.0732,
+     "duration": 6.2464,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0761,
+     "duration": 11.1096,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.076125,
+     "duration": 5.0534,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.0821,
+     "duration": 7.7251,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.075167,
+     "duration": 2.6418,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 9.235,
+   "dividend_yield": 0.045308,
+   "inflation": 0.066318,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.059785,
+   "ten_year": 0.0741
+  },
+  "1978-09-29": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.082581,
+     "duration": 0.3857,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.08711,
+     "duration": 1.717,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.08542,
+     "duration": 5.957,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0863,
+     "duration": 10.1858,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.087517,
+     "duration": 4.8784,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.090025,
+     "duration": 7.4132,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.089733,
+     "duration": 2.58,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 9.252,
+   "dividend_yield": 0.047257,
+   "inflation": 0.07856,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.081202,
+   "ten_year": 0.0856
+  },
+  "1979-09-28": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.107036,
+     "duration": 0.3816,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.1017,
+     "duration": 1.6891,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.09452,
+     "duration": 5.7542,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0931,
+     "duration": 9.6369,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.09842,
+     "duration": 4.7192,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.100875,
+     "duration": 7.0162,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.104373,
+     "duration": 2.5202,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 7.768,
+   "dividend_yield": 0.049171,
+   "inflation": 0.118361,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.106795,
+   "ten_year": 0.0944
+  },
+  "1980-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.110101,
+     "duration": 0.3811,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.12146,
+     "duration": 1.6525,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.11866,
+     "duration": 5.264,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.1184,
+     "duration": 7.9698,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.12435,
+     "duration": 4.3706,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.12875,
+     "duration": 6.1344,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.128627,
+     "duration": 2.4257,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 8.467,
+   "dividend_yield": 0.046957,
+   "inflation": 0.128901,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.106902,
+   "ten_year": 0.1186
+  },
+  "1981-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.15368,
+     "duration": 0.3742,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.16685,
+     "duration": 1.5732,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.15969,
+     "duration": 4.5655,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.1578,
+     "duration": 6.195,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.163748,
+     "duration": 3.9115,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.1625,
+     "duration": 5.2809,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.1689,
+     "duration": 2.2806,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 7.881,
+   "dividend_yield": 0.054015,
+   "inflation": 0.108173,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.1505,
+   "ten_year": 0.1584
+  },
+  "1982-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.08356,
+     "duration": 0.3855,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.11133,
+     "duration": 1.6711,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.11718,
+     "duration": 5.2922,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.1165,
+     "duration": 8.0776,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.131512,
+     "duration": 4.2812,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.14345,
+     "duration": 5.7374,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.134913,
+     "duration": 2.4021,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 8.638,
+   "dividend_yield": 0.055637,
+   "inflation": 0.059653,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0788,
+   "ten_year": 0.1173
+  },
+  "1983-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.0921,
+     "duration": 0.3841,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.10466,
+     "duration": 1.6835,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.11368,
+     "duration": 5.3598,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.1164,
+     "duration": 8.0833,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.11998,
+     "duration": 4.4266,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.1281,
+     "duration": 6.1529,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.118093,
+     "duration": 2.466,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 13.28,
+   "dividend_yield": 0.041507,
+   "inflation": 0.024565,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0904,
+   "ten_year": 0.1144
+  },
+  "1984-09-28": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.1079,
+     "duration": 0.3815,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.12006,
+     "duration": 1.6551,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.12473,
+     "duration": 5.1507,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.1237,
+     "duration": 7.6818,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.131013,
+     "duration": 4.2874,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.1358,
+     "duration": 5.9387,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.131147,
+     "duration": 2.4162,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 10.253,
+   "dividend_yield": 0.04401,
+   "inflation": 0.042957,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.1063,
+   "ten_year": 0.1247
+  },
+  "1985-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.07414,
+     "duration": 0.3871,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.08791,
+     "duration": 1.7154,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.10136,
+     "duration": 5.6085,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.1075,
+     "duration": 8.6236,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.104678,
+     "duration": 4.6313,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.11445,
+     "duration": 6.5637,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.099833,
+     "duration": 2.5385,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 11.794,
+   "dividend_yield": 0.042042,
+   "inflation": 0.033525,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0727,
+   "ten_year": 0.1031
+  },
+  "1986-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.05436,
+     "duration": 0.3905,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.06324,
+     "duration": 1.7642,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.07309,
+     "duration": 6.2491,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0755,
+     "duration": 11.1681,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.082183,
+     "duration": 4.9592,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.0947,
+     "duration": 7.238,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.08176,
+     "duration": 2.6136,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 16.2,
+   "dividend_yield": 0.033991,
+   "inflation": 0.015755,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0534,
+   "ten_year": 0.0745
+  },
+  "1987-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.07048,
+     "duration": 0.3877,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.08532,
+     "duration": 1.7204,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.09504,
+     "duration": 5.7429,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0979,
+     "duration": 9.2781,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.099878,
+     "duration": 4.6985,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.10855,
+     "duration": 6.7547,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.097513,
+     "duration": 2.548,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 22.101,
+   "dividend_yield": 0.026734,
+   "inflation": 0.042883,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0683,
+   "ten_year": 0.0963
+  },
+  "1988-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.07618,
+     "duration": 0.3868,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.084,
+     "duration": 1.723,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.08792,
+     "duration": 5.9002,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0898,
+     "duration": 9.8971,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.092875,
+     "duration": 4.7992,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.099875,
+     "duration": 7.0514,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.09362,
+     "duration": 2.5639,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 12.367,
+   "dividend_yield": 0.03444,
+   "inflation": 0.04112,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0749,
+   "ten_year": 0.0887
+  },
+  "1989-09-29": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.0824,
+     "duration": 0.3857,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.08462,
+     "duration": 1.7218,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.08325,
+     "duration": 6.0069,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0824,
+     "duration": 10.5239,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.090297,
+     "duration": 4.837,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.095375,
+     "duration": 7.2132,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.094227,
+     "duration": 2.5614,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 13.771,
+   "dividend_yield": 0.029859,
+   "inflation": 0.046218,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0818,
+   "ten_year": 0.0831
+  },
+  "1990-09-28": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.07434,
+     "duration": 0.3871,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.07987,
+     "duration": 1.7311,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.08715,
+     "duration": 5.9176,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0896,
+     "duration": 9.9132,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.09246,
+     "duration": 4.8052,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.10075,
+     "duration": 7.0206,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.09146,
+     "duration": 2.5729,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 14.836,
+   "dividend_yield": 0.036968,
+   "inflation": 0.057028,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0737,
+   "ten_year": 0.0882
+  },
+  "1991-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.05292,
+     "duration": 0.3907,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.05933,
+     "duration": 1.7721,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.07305,
+     "duration": 6.2501,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0782,
+     "duration": 10.9087,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.077175,
+     "duration": 5.0369,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.087075,
+     "duration": 7.527,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.0722,
+     "duration": 2.6547,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 19.948,
+   "dividend_yield": 0.031379,
+   "inflation": 0.037994,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0526,
+   "ten_year": 0.0747
+  },
+  "1992-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.02812,
+     "duration": 0.395,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.03726,
+     "duration": 1.818,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.06058,
+     "duration": 6.5677,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0738,
+     "duration": 11.3365,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.06148,
+     "duration": 5.2924,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.075425,
+     "duration": 8.0034,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.05046,
+     "duration": 2.7519,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 24.544,
+   "dividend_yield": 0.02944,
+   "inflation": 0.030747,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0275,
+   "ten_year": 0.0637
+  },
+  "1993-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.03062,
+     "duration": 0.3946,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.0384,
+     "duration": 1.8156,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.05217,
+     "duration": 6.7955,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0604,
+     "duration": 12.8162,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.055368,
+     "duration": 5.3971,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.06585,
+     "duration": 8.4295,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.0501,
+     "duration": 2.7536,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 23.758,
+   "dividend_yield": 0.027262,
+   "inflation": 0.028409,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0298,
+   "ten_year": 0.054
+  },
+  "1994-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.05032,
+     "duration": 0.3912,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.06554,
+     "duration": 1.7595,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.07518,
+     "duration": 6.1981,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0798,
+     "duration": 10.7595,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.078385,
+     "duration": 5.0179,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.0854,
+     "duration": 7.5928,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.07504,
+     "duration": 2.6424,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 18.53,
+   "dividend_yield": 0.027497,
+   "inflation": 0.029006,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.048,
+   "ten_year": 0.0762
+  },
+  "1995-09-29": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.0545,
+     "duration": 0.3904,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.05812,
+     "duration": 1.7746,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.06122,
+     "duration": 6.5508,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.066,
+     "duration": 12.1631,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.065943,
+     "duration": 5.2178,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.072525,
+     "duration": 8.129,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.0667,
+     "duration": 2.6788,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 16.81,
+   "dividend_yield": 0.023083,
+   "inflation": 0.026174,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.054,
+   "ten_year": 0.0617
+  },
+  "1996-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.05254,
+     "duration": 0.3908,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.06061,
+     "duration": 1.7695,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.06642,
+     "duration": 6.4161,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0705,
+     "duration": 11.6751,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.069945,
+     "duration": 5.1523,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.076325,
+     "duration": 7.965,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.06884,
+     "duration": 2.6694,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 19.332,
+   "dividend_yield": 0.021144,
+   "inflation": 0.028123,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0514,
+   "ten_year": 0.0672
+  },
+  "1997-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.05142,
+     "duration": 0.391,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.05767,
+     "duration": 1.7755,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.06084,
+     "duration": 6.5609,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0647,
+     "duration": 12.31,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.06531,
+     "duration": 5.2283,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.071075,
+     "duration": 8.1929,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.065867,
+     "duration": 2.6825,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 23.108,
+   "dividend_yield": 0.016179,
+   "inflation": 0.022901,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0506,
+   "ten_year": 0.0612
+  },
+  "1998-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.04378,
+     "duration": 0.3923,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.04311,
+     "duration": 1.8057,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.04377,
+     "duration": 7.0346,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0517,
+     "duration": 13.9433,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.050933,
+     "duration": 5.475,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.060775,
+     "duration": 8.6691,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.054407,
+     "duration": 2.7339,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 26.19,
+   "dividend_yield": 0.015627,
+   "inflation": 0.016169,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0437,
+   "ten_year": 0.0444
+  },
+  "1999-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.04948,
+     "duration": 0.3913,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.05589,
+     "duration": 1.7791,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.05864,
+     "duration": 6.6192,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0647,
+     "duration": 12.31,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.065448,
+     "duration": 5.226,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.073675,
+     "duration": 8.0788,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.0674,
+     "duration": 2.6757,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 32.135,
+   "dividend_yield": 0.012479,
+   "inflation": 0.022644,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0488,
+   "ten_year": 0.059
+  },
+  "2000-09-29": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.06198,
+     "duration": 0.3892,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.05989,
+     "duration": 1.771,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.05815,
+     "duration": 6.6324,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0613,
+     "duration": 12.7076,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.06858,
+     "duration": 5.1745,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.077425,
+     "duration": 7.9184,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.074247,
+     "duration": 2.6458,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 28.275,
+   "dividend_yield": 0.011376,
+   "inflation": 0.033513,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0623,
+   "ten_year": 0.058
+  },
+  "2001-09-28": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.02418,
+     "duration": 0.3957,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.02823,
+     "duration": 1.8374,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.04399,
+     "duration": 7.0282,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0545,
+     "duration": 13.5646,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.053107,
+     "duration": 5.4366,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.069575,
+     "duration": 8.2598,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.049327,
+     "duration": 2.7572,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 28.395,
+   "dividend_yield": 0.01502,
+   "inflation": 0.027215,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.024,
+   "ten_year": 0.046
+  },
+  "2002-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.01562,
+     "duration": 0.3972,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.01701,
+     "duration": 1.8618,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.0333,
+     "duration": 7.3501,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0475,
+     "duration": 14.5422,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.040245,
+     "duration": 5.6696,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.059,
+     "duration": 8.7553,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.036153,
+     "duration": 2.819,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 32.454,
+   "dividend_yield": 0.018483,
+   "inflation": 0.017475,
+   "inflation_source": "CPIAUCSL yearly change",
+   "bill": 0.0157,
+   "ten_year": 0.0363
+  },
+  "2003-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.0099,
+     "duration": 0.3982,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.01465,
+     "duration": 1.8671,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.03627,
+     "duration": 7.2586,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0491,
+     "duration": 14.3096,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.037715,
+     "duration": 5.7172,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.052675,
+     "duration": 9.0728,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.02806,
+     "duration": 2.858,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 29.506,
+   "dividend_yield": 0.015862,
+   "inflation": 0.0201,
+   "inflation_source": "T10YIE",
+   "bill": 0.0095,
+   "ten_year": 0.0396
+  },
+  "2004-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.0181,
+     "duration": 0.3968,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.02588,
+     "duration": 1.8424,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.03912,
+     "duration": 7.1723,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0489,
+     "duration": 14.3383,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.041415,
+     "duration": 5.6478,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.052975,
+     "duration": 9.0574,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.03656,
+     "duration": 2.817,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 19.905,
+   "dividend_yield": 0.016642,
+   "inflation": 0.0237,
+   "inflation_source": "T10YIE",
+   "bill": 0.0171,
+   "ten_year": 0.0414
+  },
+  "2005-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.03642,
+     "duration": 0.3936,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.04163,
+     "duration": 1.8088,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.04292,
+     "duration": 7.0595,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0462,
+     "duration": 14.7354,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.048137,
+     "duration": 5.5249,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.05475,
+     "duration": 8.9668,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.05032,
+     "duration": 2.7526,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 19.379,
+   "dividend_yield": 0.017073,
+   "inflation": 0.0256,
+   "inflation_source": "T10YIE",
+   "bill": 0.0355,
+   "ten_year": 0.0434
+  },
+  "2006-09-29": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.04894,
+     "duration": 0.3914,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.0473,
+     "duration": 1.7969,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.04625,
+     "duration": 6.9628,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0484,
+     "duration": 14.4106,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.051825,
+     "duration": 5.4592,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.0574,
+     "duration": 8.834,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.0551,
+     "duration": 2.7307,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 17.69,
+   "dividend_yield": 0.017788,
+   "inflation": 0.0237,
+   "inflation_source": "T10YIE",
+   "bill": 0.0489,
+   "ten_year": 0.0464
+  },
+  "2007-09-28": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.03866,
+     "duration": 0.3932,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.03978,
+     "duration": 1.8127,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.04482,
+     "duration": 7.0041,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0489,
+     "duration": 14.3383,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.050448,
+     "duration": 5.4836,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.0595,
+     "duration": 8.7309,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.050847,
+     "duration": 2.7502,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 17.63,
+   "dividend_yield": 0.01748,
+   "inflation": 0.0232,
+   "inflation_source": "T10YIE",
+   "bill": 0.0382,
+   "ten_year": 0.0459
+  },
+  "2008-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.01092,
+     "duration": 0.398,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.01978,
+     "duration": 1.8557,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.03589,
+     "duration": 7.2702,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0443,
+     "duration": 15.0248,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.04616,
+     "duration": 5.5607,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.06495,
+     "duration": 8.4713,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.043267,
+     "duration": 2.7853,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 23.69,
+   "dividend_yield": 0.023592,
+   "inflation": 0.016,
+   "inflation_source": "T10YIE",
+   "bill": 0.0092,
+   "ten_year": 0.0385
+  },
+  "2009-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.00192,
+     "duration": 0.3997,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.00895,
+     "duration": 1.8798,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.0301,
+     "duration": 7.4507,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0402,
+     "duration": 15.6788,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.034818,
+     "duration": 5.7723,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.050725,
+     "duration": 9.1741,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.026713,
+     "duration": 2.8646,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 139.088,
+   "dividend_yield": 0.024499,
+   "inflation": 0.0175,
+   "inflation_source": "T10YIE",
+   "bill": 0.0014,
+   "ten_year": 0.0331
+  },
+  "2010-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.00182,
+     "duration": 0.3997,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.00405,
+     "duration": 1.8908,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.02152,
+     "duration": 7.7301,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0338,
+     "duration": 16.7869,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.02572,
+     "duration": 5.9506,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.044225,
+     "duration": 9.5239,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.020473,
+     "duration": 2.8954,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 16.723,
+   "dividend_yield": 0.019642,
+   "inflation": 0.0178,
+   "inflation_source": "T10YIE",
+   "bill": 0.0016,
+   "ten_year": 0.0253
+  },
+  "2011-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.00042,
+     "duration": 0.3999,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.00238,
+     "duration": 1.8946,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.01632,
+     "duration": 7.9067,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0266,
+     "duration": 18.1755,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.023095,
+     "duration": 6.0036,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.04035,
+     "duration": 9.7417,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.020307,
+     "duration": 2.8962,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 13.996,
+   "dividend_yield": 0.020735,
+   "inflation": 0.0175,
+   "inflation_source": "T10YIE",
+   "bill": 0.0002,
+   "ten_year": 0.0192
+  },
+  "2012-09-28": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.00114,
+     "duration": 0.3998,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.00224,
+     "duration": 1.8949,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.01341,
+     "duration": 8.0081,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0242,
+     "duration": 18.6752,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.018365,
+     "duration": 6.1007,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.034925,
+     "duration": 10.0589,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.0168,
+     "duration": 2.9137,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 16.417,
+   "dividend_yield": 0.01962,
+   "inflation": 0.0242,
+   "inflation_source": "T10YIE",
+   "bill": 0.001,
+   "ten_year": 0.0165
+  },
+  "2013-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.00036,
+     "duration": 0.3999,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.00307,
+     "duration": 1.893,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.02265,
+     "duration": 7.6924,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0341,
+     "duration": 16.7325,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.026257,
+     "duration": 5.9399,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.043975,
+     "duration": 9.5377,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.019353,
+     "duration": 2.901,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 18.551,
+   "dividend_yield": 0.019719,
+   "inflation": 0.0219,
+   "inflation_source": "T10YIE",
+   "bill": 0.0002,
+   "ten_year": 0.0264
+  },
+  "2014-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.00042,
+     "duration": 0.3999,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.00535,
+     "duration": 1.8879,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.02298,
+     "duration": 7.6815,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0298,
+     "duration": 17.5386,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.027995,
+     "duration": 5.9053,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.04085,
+     "duration": 9.7132,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.0214,
+     "duration": 2.8908,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 19.329,
+   "dividend_yield": 0.018753,
+   "inflation": 0.0197,
+   "inflation_source": "T10YIE",
+   "bill": 0.0002,
+   "ten_year": 0.0252
+  },
+  "2015-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.00066,
+     "duration": 0.3999,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.00609,
+     "duration": 1.8862,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.01853,
+     "duration": 7.831,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0251,
+     "duration": 18.4855,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.027678,
+     "duration": 5.9116,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.043375,
+     "duration": 9.5711,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.026153,
+     "duration": 2.8673,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 20.487,
+   "dividend_yield": 0.021467,
+   "inflation": 0.0141,
+   "inflation_source": "T10YIE",
+   "bill": 0.0,
+   "ten_year": 0.0206
+  },
+  "2016-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.0035,
+     "duration": 0.3994,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.00752,
+     "duration": 1.883,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.01462,
+     "duration": 7.9658,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0199,
+     "duration": 19.6208,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.023093,
+     "duration": 6.0036,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.035725,
+     "duration": 10.0112,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.023933,
+     "duration": 2.8783,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 24.824,
+   "dividend_yield": 0.020605,
+   "inflation": 0.016,
+   "inflation_source": "T10YIE",
+   "bill": 0.0029,
+   "ten_year": 0.016
+  },
+  "2017-09-29": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.0111,
+     "duration": 0.398,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.01454,
+     "duration": 1.8673,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.02207,
+     "duration": 7.7117,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0263,
+     "duration": 18.2369,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.027828,
+     "duration": 5.9086,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.0375,
+     "duration": 9.9065,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.02696,
+     "duration": 2.8634,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 23.965,
+   "dividend_yield": 0.018942,
+   "inflation": 0.0184,
+   "inflation_source": "T10YIE",
+   "bill": 0.0106,
+   "ten_year": 0.0233
+  },
+  "2018-09-28": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.0227,
+     "duration": 0.396,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.02788,
+     "duration": 1.8381,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.03017,
+     "duration": 7.4484,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0313,
+     "duration": 17.2511,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.036935,
+     "duration": 5.7319,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.0438,
+     "duration": 9.5474,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.039013,
+     "duration": 2.8054,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 23.69,
+   "dividend_yield": 0.017574,
+   "inflation": 0.0214,
+   "inflation_source": "T10YIE",
+   "bill": 0.0219,
+   "ten_year": 0.0305
+  },
+  "2019-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.01854,
+     "duration": 0.3967,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.01642,
+     "duration": 1.8631,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.01641,
+     "duration": 7.9036,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0194,
+     "duration": 19.7352,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.024168,
+     "duration": 5.9819,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.0325,
+     "duration": 10.2055,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.028073,
+     "duration": 2.858,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 22.046,
+   "dividend_yield": 0.018804,
+   "inflation": 0.0153,
+   "inflation_source": "T10YIE",
+   "bill": 0.0188,
+   "ten_year": 0.0168
+  },
+  "2020-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.00104,
+     "duration": 0.3998,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.00129,
+     "duration": 1.8971,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.00567,
+     "duration": 8.287,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0123,
+     "duration": 21.4654,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.013105,
+     "duration": 6.2114,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.02475,
+     "duration": 10.6949,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.015,
+     "duration": 2.9228,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 33.916,
+   "dividend_yield": 0.017733,
+   "inflation": 0.0163,
+   "inflation_source": "T10YIE",
+   "bill": 0.001,
+   "ten_year": 0.0069
+  },
+  "2021-09-30": {
+   "profiles": {
+    "SHV": {
+     "yieldToMaturity": 0.0005,
+     "duration": 0.3999,
+     "expenseRatio": 0.0015
+    },
+    "SHY": {
+     "yieldToMaturity": 0.00261,
+     "duration": 1.8941,
+     "expenseRatio": 0.0015
+    },
+    "IEF": {
+     "yieldToMaturity": 0.01358,
+     "duration": 8.0022,
+     "expenseRatio": 0.0015
+    },
+    "TLT": {
+     "yieldToMaturity": 0.0202,
+     "duration": 19.5527,
+     "expenseRatio": 0.0015
+    },
+    "AGG": {
+     "yieldToMaturity": 0.017003,
+     "duration": 6.1291,
+     "expenseRatio": 0.0003
+    },
+    "LQD": {
+     "yieldToMaturity": 0.0266,
+     "duration": 10.5751,
+     "expenseRatio": 0.0014
+    },
+    "IGSB": {
+     "yieldToMaturity": 0.013253,
+     "duration": 2.9316,
+     "expenseRatio": 0.0004
+    }
+   },
+   "price_earnings": 28.002,
+   "dividend_yield": 0.013016,
+   "inflation": 0.0237,
+   "inflation_source": "T10YIE",
+   "bill": 0.0004,
+   "ten_year": 0.0152
+  }
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "schema": "web-proposal-history-registration-v1",
+ "registered_on_utc": "2026-12-24",
+ "role": "retrospective-test-of-the-default-proposal-of-the-web-net-of-costs",
+ "question": "Would following the default proposal of the web once a year have beaten a simple mix of the same funds, net of costs?",
+ "rules": {
+  "deployed": "default proposal of the page: three searches and reconcileSession of dist/assets/js/session-selection.mjs, funds only, default mandate, limits, horizon of one year and costs, from cash",
+  "risk_only": "same searches and same code with riskOnlyModels = [low_conviction], the setting already declared in dist/assets/js/fund-policy.mjs: the model that assumes no equity premium limits the risk but does not rank portfolios"
+ },
+ "period": {
+  "first_decision": "1966-09-30",
+  "last_decision": "2021-09-30",
+  "last_day": "2022-09-30",
+  "decisions": 56,
+  "months": 672,
+  "schedule": "close of the last session of every September; orders at the close of the next session",
+  "why": "five years of prices before the first decision, the earnings to June are already published in September, and the last year ends before the development period of the engine (2022-10-31)"
+ },
+ "sealed_files": {
+  "funds": {
+   "path": "data/historical/web-proposal-history-v1/funds.csv.gz",
+   "sha256": "036b37a6bbfefbfbbe3ee6daf439e693f35ed9309b3cbf9f58b0dfea89051aec"
+  },
+  "real_funds": {
+   "path": "data/historical/web-proposal-history-v1/etf.csv.gz",
+   "sha256": "d959585f945878040313bfa613a66aca2edafdfb25df6b6ae53a733d0a1f5196"
+  },
+  "cuts": {
+   "path": "data/historical/web-proposal-history-v1/cuts.json",
+   "sha256": "3950402601d99aeea83f1f1f3b5024b08a157cc55702cb2bf602fc98ba2845e5"
+  }
+ },
+ "decisions_file": "data/historical/web-proposal-history-v1/decisions.json",
+ "funds": {
+  "construction": "scripts/web_proposal_history_inputs.py: par bonds of constant maturity repriced daily from FRED yields; stocks are the US market of the Kenneth French library less a fee of 0.03 percent",
+  "credit": "AGG, LQD and IGSB take 55, 100 and 80 percent of the spread of Moody's Aaa and Baa averages over the 20-year Treasury, which gives the yields published by the issuer in December 2026",
+  "realized_credit_loss": {
+   "AGG": 0.0082,
+   "LQD": 0.0107,
+   "IGSB": 0.0116
+  },
+  "realized_credit_loss_rule": "the yearly loss that gives each rebuilt fund the average return of the real ETF from its first full month to September 2022",
+  "stock_anchor": "valuationAnchor of the engine with the price of September over the earnings of the year to June, and the breakeven or, before 2003, the last published yearly CPI change; without a P/E between 3 and 80 the engine cannot buy the stock fund",
+  "cash": "three-month Treasury bill, for the proposals and for every reference"
+ },
+ "engine_credit_loss_extra_return": {
+  "AGG": 0.0074,
+  "LQD": 0.0082,
+  "IGSB": 0.0091
+ },
+ "references": {
+  "mix": {
+   "SPY": 0.7,
+   "AGG": 0.25,
+   "CASH": 0.05
+  },
+  "mandate": {
+   "SPY": 0.5,
+   "AGG": 0.45,
+   "CASH": 0.05
+  },
+  "bonds": {
+   "AGG": 0.95,
+   "CASH": 0.05
+  },
+  "same_risk": "the mix diluted with cash to the volatility of the proposal over the 252 sessions up to the decision, never leveraged",
+  "same_beta": "protocol v1: SPY plus cash with weight clip(beta of the proposal, 0, 1), beta fitted on the 252 sessions up to the decision",
+  "hold": "first proposal, never traded again",
+  "trading": "same days and costs as the proposals"
+ },
+ "costs": {
+  "commission": 0,
+  "spread_bps": 5,
+  "slippage_bps": 2,
+  "capital_gains_tax": 0,
+  "stress_multiple": 3,
+  "rule": "half the spread plus slippage on every dollar bought or sold, as tradePlan of the engine"
+ },
+ "primary_claims": {
+  "growth:deployed": {
+   "rule": "deployed",
+   "reference": "mix",
+   "useful_effect": 0.01
+  },
+  "same_risk:deployed": {
+   "rule": "deployed",
+   "reference": "same_risk",
+   "useful_effect": 0.005
+  },
+  "growth:risk_only": {
+   "rule": "risk_only",
+   "reference": "mix",
+   "useful_effect": 0.01
+  },
+  "same_risk:risk_only": {
+   "rule": "risk_only",
+   "reference": "same_risk",
+   "useful_effect": 0.005
+  },
+  "same_beta:deployed": {
+   "rule": "deployed",
+   "reference": "same_beta",
+   "useful_effect": 0.005
+  }
+ },
+ "families": {
+  "rules": {
+   "claims": [
+    "growth:deployed",
+    "same_risk:deployed",
+    "growth:risk_only",
+    "same_risk:risk_only"
+   ],
+   "other_p": []
+  },
+  "protocol_v1": {
+   "claims": [
+    "same_beta:deployed"
+   ],
+   "other_p": [
+    0.12747,
+    0.44322,
+    0.12733,
+    0.3699,
+    0.0537,
+    0.36665
+   ],
+   "note": "seventh primary test of protocol v1; the other six are those of docs/estudio-horizontes-acciones-2011-2022-v1.json"
+  }
+ },
+ "statistics": {
+  "effect": "twelve times the mean monthly difference of log growth",
+  "alpha": 0.05,
+  "bootstrap_blocks": [
+   12,
+   24
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261030,
+  "method": "circular block bootstrap of protocol v1; each contrast keeps the largest p-value and the widest interval over the two block lengths and the two credit losses",
+  "loss_rate": 0.05,
+  "largest_loss_rate": 0.15
+ },
+ "verdict_rule": {
+  "supported": "p < 0.05 after Holm within its family in the least favourable reading",
+  "not_supported": "otherwise, if the upper end of every 95 percent interval is below the useful effect",
+  "inconclusive": "otherwise",
+  "shown_loss": "years after a proposal of the deployed rule with a result below the 5 percent quantile shown with it: not-supported if they exceed 5 percent with exact one-sided p < 0.05, supported if not and the exact 95 percent upper bound is at most 15 percent, inconclusive otherwise"
+ },
+ "consequences": {
+  "deployed_not_supported_at_the_same_risk": "propose that the page says next to the automatic proposal that it did not beat a simple mix in this history, and shows the mix of the fund as its reference portfolio",
+  "only_risk_only_supported": "propose it as the default rule of the page, as a new version with its own registration",
+  "neither_supported": "the composer stays as an exploration tool and these two rules are not tested again on this period",
+  "shown_loss_not_supported": "say so next to the figure",
+  "always": "fondo-v2 and the sealed forecasts do not change because of this test; no page changes without the approval of the owner"
+ },
+ "secondary_descriptive": [
+  "accounts of every reference",
+  "triple costs",
+  "three equal parts of the period",
+  "average weights, duration and corporate bonds",
+  "expected return and probability of loss against what happened",
+  "the 15 decisions of 2007-2021 with the prices of the real funds"
+ ],
+ "declared_knowledge": [
+  "US stocks earned more than bonds in this period and the 70/25/5 mix was already measured for 1900-2018, so the growth contrast of a rule that mostly buys bonds is partly foreseeable.",
+  "Average returns of the real and rebuilt funds since 2002 were compared to set the credit loss, and volatilities of today's proposals over the whole period to know the sensitivity of the test.",
+  "The program was run once on the inputs of 2026-12-23 and returned the proposal of the page. No proposal for a past date and no account was computed before this registration."
+ ],
+ "limits": "The funds are rebuilt and the engine and its assumptions date from 2026: this is how the rule decides with the data of other times, not what an investor of the time could have run. US assets only, while fondo-v2 also holds foreign stocks. No taxes. One decision a year. Retrospective evidence, not confirmation.",
+ "post_hoc_changes_permitted": false
+}
