@@ -1,0 +1,139 @@
+{
+ "schema": "issuer-distribution-receipt-v1",
+ "publisher": "State Street Global Advisors",
+ "source_url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx",
+ "observed_at": "2026-12-24T02:07:41.821315+00:00",
+ "source_sha256": "c6308a961a06d19d166cec19fdbfda308591cc43542e9a7ed01baf4117e0855b",
+ "source_bytes": 591461,
+ "source_last_modified": "Wed, 23 Dec 2026 05:18:23 GMT",
+ "funds": {
+  "BIL": {
+   "history": "data/distributions/histories/BIL/ec3ba423d6c89b0e69993c412a3eea6039ca0eb56e49da3c49cf2fa8ba9f7e28.json",
+   "sha256": "5c075874420f5d45048e0821ba0f84d02ac95e9052f274e751296343cd0fa53a",
+   "records": 235,
+   "last_ex_date": "2026-12-22"
+  },
+  "DIA": {
+   "history": "data/distributions/histories/DIA/74ba012e9e1d2aa0dbaf6fcfa884eda4c0cb181f9f2d362da4168b831445fdcf.json",
+   "sha256": "8cae7c99bb17c20740774f4a18e8c04476bcb9bbdcc714c8c7cdff03434957f4",
+   "records": 346,
+   "last_ex_date": "2026-12-18"
+  },
+  "JNK": {
+   "history": "data/distributions/histories/JNK/6dc96f15973736dda9d586bb353d3920a97bba2ddda354e4c952c6f1317177ff.json",
+   "sha256": "5f0344b19ce5281e28e3e003f91d4236ed2ca3756ab990e7f46524f4797223b5",
+   "records": 229,
+   "last_ex_date": "2026-12-22"
+  },
+  "KRE": {
+   "history": "data/distributions/histories/KRE/416e9eafa7a1b896d3949968d0281ee91c5a5b2303001e5ac18f9eba80568275.json",
+   "sha256": "7d42c5d97f340ba354254c785cc52480813817556c48d4fea3c763b200c98fcf",
+   "records": 81,
+   "last_ex_date": "2026-12-21"
+  },
+  "SPDW": {
+   "history": "data/distributions/histories/SPDW/21e37ee4e323084752ac472569c9aa5ba763b7ffe1a46eb12ca69220386d86f9.json",
+   "sha256": "5cd71b7b64d9353d192d2296dc145ab1fb5c9229e9b383a9e62378d436b99913",
+   "records": 38,
+   "last_ex_date": "2026-12-21"
+  },
+  "SPEM": {
+   "history": "data/distributions/histories/SPEM/1361d4a9d07579844de8c058cef6b663163fa02166593ab7068c0e1981a26e76.json",
+   "sha256": "ec41fbde93bf6016716a47ef53425a4c00aad5c6ef97c2eb2aac84558e9c772d",
+   "records": 38,
+   "last_ex_date": "2026-12-21"
+  },
+  "SPSM": {
+   "history": "data/distributions/histories/SPSM/9955361cdbfe2ab1c4bb781b6a3041952de543370a3382a84b8b14043705a75a.json",
+   "sha256": "dc071265f17e332af068bf95cf2a8def3e135d0c2b6d581d45818438ff033600",
+   "records": 55,
+   "last_ex_date": "2026-12-21"
+  },
+  "SPTM": {
+   "history": "data/distributions/histories/SPTM/3346efd58d98ce90738022a5dd0a2bdee7edbb1c6e7c4ebd9932540cf1fe065d.json",
+   "sha256": "e4130b52502968609b5419b7387eac6bc16791b70461215b5757fab25d679462",
+   "records": 104,
+   "last_ex_date": "2026-12-21"
+  },
+  "SPY": {
+   "history": "data/distributions/histories/SPY/756c10a3a8ae26e86f93beda39136f5cdd441331816b47baeecee6a69864a7b6.json",
+   "sha256": "65a9336d8cc5341419629ef38d05a6eb772d44a3f79a0071cee54d592d068db4",
+   "records": 137,
+   "last_ex_date": "2026-12-18"
+  },
+  "XBI": {
+   "history": "data/distributions/histories/XBI/c66ac82778dc40f999de5f48ace62ace4ce59ac0aab1f1a67eb6cb53a62d9091.json",
+   "sha256": "829316308a2f38c161d3a6944a9b2a86ecb31935d3fc626ce48c8abc8cf5cdc8",
+   "records": 82,
+   "last_ex_date": "2026-12-21"
+  },
+  "XLB": {
+   "history": "data/distributions/histories/XLB/b16199125b70bd3f17f7f16bd6975c9c7927fc24c31400766e1cc28c1d2e1be4.json",
+   "sha256": "cb0975bfd85d8b56b46c92271c002ade0987246db3292ad8a1bffea4470c918c",
+   "records": 112,
+   "last_ex_date": "2026-12-21"
+  },
+  "XLC": {
+   "history": "data/distributions/histories/XLC/8ec81218668a3080ddf30f6ec9e21f8d93e97b6ff251c471aff0b728b3892ad2.json",
+   "sha256": "229dedfd5e7443d1a3612bff3506eb8e6ef9681595235015c778924d433a1908",
+   "records": 34,
+   "last_ex_date": "2026-12-21"
+  },
+  "XLE": {
+   "history": "data/distributions/histories/XLE/f389abfb3fcdcd64ea8ce06da8c8036cf3fbfb5eff2d8c506b0f3525027c3c42.json",
+   "sha256": "301cd7d5be432728b92bd88e37345920d31eede0a2b09ac2d3eda283a7983a82",
+   "records": 113,
+   "last_ex_date": "2026-12-21"
+  },
+  "XLF": {
+   "history": "data/distributions/histories/XLF/71636ac09208a2ca7aefea634d86e833fe8747a426b7c8ad2b750b32641012cb.json",
+   "sha256": "8c083192bbe64912154ced8110893e1faeae3afb0ff3807fbbc0112376c86f71",
+   "records": 113,
+   "last_ex_date": "2026-12-21"
+  },
+  "XLI": {
+   "history": "data/distributions/histories/XLI/137ff233a23b6a253e5307df41e9e3610f25d632f5e8a47fdf4d916940566b86.json",
+   "sha256": "6aff6b713db058eb8bfe10667b399a8706a2d9bb1e7515b1d34b352190e72193",
+   "records": 112,
+   "last_ex_date": "2026-12-21"
+  },
+  "XLK": {
+   "history": "data/distributions/histories/XLK/0f16f22c65d7873ff21a3f0c7e2309117654e5f2c62585d0b645a37c6c478391.json",
+   "sha256": "13a4c6a2ffa02a3a9f19bb91ba2251d027f19268ffa67027e7d99c999195ca08",
+   "records": 95,
+   "last_ex_date": "2026-12-21"
+  },
+  "XLP": {
+   "history": "data/distributions/histories/XLP/136a11720fa65071a5c9c45a930c665397d69c43b740f22374b3f6cb02894ad7.json",
+   "sha256": "3772eaa8b4d611b2f6a122bb44def5cc8c66ac5c4fcd4cf6b3d01d9be6891712",
+   "records": 112,
+   "last_ex_date": "2026-12-21"
+  },
+  "XLRE": {
+   "history": "data/distributions/histories/XLRE/28faae669c15c6b0e822208ed1e33118b6ab85f68cd5712cc8547f73f8b87a3e.json",
+   "sha256": "db150cb497f89cb29460a04a4103a2c9c9857d6fbfb30d449928608b4dde5352",
+   "records": 46,
+   "last_ex_date": "2026-12-21"
+  },
+  "XLU": {
+   "history": "data/distributions/histories/XLU/3610c75cc78dc781ddae25bced06f4509e2d2c14c4310c16a659045625df743d.json",
+   "sha256": "a7fa1f8871edf2f2a9a9f17955c63ce640cb1016b35288122eea35b4d3af8e3b",
+   "records": 112,
+   "last_ex_date": "2026-12-21"
+  },
+  "XLV": {
+   "history": "data/distributions/histories/XLV/a1994658ee768c4547ffc826e8e64120aa6954c44e8ce6143010a8f5f528e749.json",
+   "sha256": "d6ef9902c7e7e3decaf9709d46930f0ce7de0c5e8ff4da6e4f7888f00a99ad6d",
+   "records": 107,
+   "last_ex_date": "2026-12-21"
+  },
+  "XLY": {
+   "history": "data/distributions/histories/XLY/1991c8b7a31f15d998f003e1d497e6e4a9e7c3bd61933b72e3600c1840c76e9b.json",
+   "sha256": "d71032520dbc2e05cf21df4cd8f548b49afd4fd205e5159f82984e309ebcddf2",
+   "records": 112,
+   "last_ex_date": "2026-12-21"
+  }
+ },
+ "errors": {},
+ "engine_input": false
+}
