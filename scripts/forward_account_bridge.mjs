@@ -339,6 +339,18 @@ function archiveFiles(root,folder,suffix){
  * admitted origin whose stage 2 is ready. The series itself is computed only
  * at the scheduled looks, never here.
  */
+/** Daily snapshots are filed by the UTC month of collection, so the evening close of
+ * a month's last day, collected after midnight UTC, sits in the next month's folder. */
+export function snapshotMonths(days){
+ const months=new Set();
+ for(const day of days){
+  requireEvidence(date(day),'Invalid exchange session date');
+  const next=new Date(day+'T12:00:00Z');
+  next.setUTCDate(next.getUTCDate()+1);
+  months.add(day.slice(0,7)).add(next.toISOString().slice(0,7));
+ }
+ return [...months].sort();
+}
 export function harmMonitorEligibility(activation,origin){
  const blockers=[];
  if(!activation)blockers.push('activation-not-recorded');
@@ -380,7 +392,7 @@ export function auditMonthlyAccount(root,capture){
  }
  if(row.blockers.length)return row;
  const files=[];
- for(const month of [...new Set(sessions.sessions.map(d=>d.slice(0,7)))])
+ for(const month of snapshotMonths(sessions.sessions))
   files.push(...archiveFiles(root,'data/snapshots/'+month,'.json'));
  const candidateSnapshots=files.flatMap(path=>{
   const bytes=readFileSync(path),snapshot=JSON.parse(bytes);

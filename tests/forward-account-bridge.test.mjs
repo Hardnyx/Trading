@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {decodeOriginalDecision,selectFirstPublishedCloses,buildForwardAccount,runForwardAccount,
   auditForwardAccount,classifyDailySnapshot,partitionDailyArchives,
-  exAnteBeta,buildMonthlyAccount,runMonthlyAccount,auditMonthlyAccount,harmMonitorEligibility}
+  exAnteBeta,buildMonthlyAccount,runMonthlyAccount,auditMonthlyAccount,harmMonitorEligibility,snapshotMonths}
   from '../scripts/forward_account_bridge.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const days=['2026-11-30','2026-12-01','2026-12-02','2026-12-03'];
@@ -333,6 +333,36 @@ test('a missing first-published close leaves only its origin unscored',()=>withR
  assert.equal(row.monthly_value,null);
  assert.equal(row.observed_sessions,20);
  assert.match(row.blockers.join(' '),/first-published close/);
+}));
+test('the evening close of a month\'s last day is read from the next month\'s folder',()=>{
+ assert.deepEqual(snapshotMonths(['2026-11-30','2026-12-01','2026-12-30']),['2026-11','2026-12']);
+ // 30-jun-2027 is s21 of the 28-may-2027 origin; collected after 20:00 New York it is filed in 2027-07.
+ assert.deepEqual(snapshotMonths(['2027-05-28','2027-06-01','2027-06-30']),['2027-05','2027-06','2027-07']);
+ assert.deepEqual(snapshotMonths(['2026-12-31']),['2026-12','2027-01']);
+ assert.throws(()=>snapshotMonths(['2027-02-30']),/Invalid exchange session date/);
+});
+test('a month-end close filed under the next month completes the account',()=>withRepo(({root,put,commit})=>{
+ const base='data/confirmatory/full-engine-v2';
+ // A window whose s21 is 31-dic: its evening close is collected on 1-ene UTC and filed in 2027-01.
+ const late=[...window.slice(0,3),...window.slice(4),'2026-12-31'];
+ assert.equal(late.length,22);
+ late.slice(1).forEach((day,i)=>{
+  const collected=day==='2026-12-31'?'2027-01-01T03:00:00Z':day+'T22:00:00Z';
+  const snapshot={schema_version:1,requested_as_of:day,price_as_of:day,collection_mode:'current',
+   collected_at:collected,assets:['SPY','AAA'].map(symbol=>({symbol,currency:'USD',price_date:day,
+    quote:{date:day,close:future(symbol,i+1)}}))};
+  put('data/snapshots/'+collected.slice(0,7)+'/'+collected.replace(/[-:]/g,'').replace('Z','000000Z')+'.json',
+   JSON.stringify(snapshot));
+  commit(new Date(Date.parse(collected)+600000).toISOString());
+ });
+ put(base+'/exchange-sessions/'+monthCut+'.json',JSON.stringify({...monthlySessions,sessions:late}));
+ for(const symbol of ['AAA','SPY'])
+  put(base+'/cashflow-evidence/'+monthCut+'/'+symbol+'.json',
+   JSON.stringify({...monthlyIssuer[symbol],coverage_end:'2026-12-31'}));
+ commit();
+ const row=auditMonthlyAccount(root,monthlyOrigin());
+ assert.equal(row.status,'complete',JSON.stringify(row.blockers));
+ assert.equal(row.observed_sessions,21);
 }));
 test('only origins of the activated cohort from the first eligible cut enter the harm series',()=>{
  const model='c'.repeat(64);
