@@ -18,16 +18,15 @@ requires an RFC 3161 stamp of the record itself before the close of its first
 eligible cut, since a commit date is set by whoever commits. It also compares
 the code that captures would hash now with the code of the activated capture:
 the inherited fixed cohort never pools source cohorts, so any change to those
-files starts a different cohort. Interface-only modules (interface_only) are not
-among them since 24-dic-2026, before the first capture. With no record the
-cohort stays closed and verify only reports that. Nothing here reads returns or
-scores.
+files starts a different cohort. Since 24-dic-2026, before the first capture,
+those files are the modules the capture loads (capture_cohort.py), not the
+whole engine tree. With no record the cohort stays closed and verify only
+reports that. Nothing here reads returns or scores.
 """
 import argparse
 import gzip
 import hashlib
 import json
-import os
 import sys
 from datetime import date, datetime, time, timezone
 from pathlib import Path
@@ -35,9 +34,11 @@ from zoneinfo import ZoneInfo
 
 try:
     from . import v3_admission as va
+    from .capture_cohort import capture_modules
     from .exchange_calendar import month_end_cut
 except ImportError:
     import v3_admission as va
+    from capture_cohort import capture_modules
     from exchange_calendar import month_end_cut
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,16 +47,6 @@ SCHEMA = "v3-activation-record-v1"
 CONTRACT = "docs/protocolo-confirmacion-integral-v3.json"
 CONTRACT_SHA256 = "6ee1533b27c8d990fdf64b0b328b8aae19287dfea328797a4b3f9301203d092e"
 NEW_YORK = ZoneInfo("America/New_York")
-# Files whose hashes a capture records (sourceHashMap in capture_full_engine_origin.mjs).
-COHORT_SCRIPTS = ("scripts/seal_forecast.mjs", "scripts/capture_full_engine_origin.mjs")
-COHORT_TREE = "dist/assets/js"
-
-
-def interface_only(path):
-    """Interface-only modules (ui/** and app.mjs, as the CI path filters split them). The capture
-    never loads them, so they are outside the code cohort (owner decision, 24-dic-2026); interfaceOnly
-    in capture_full_engine_origin.mjs is the same rule."""
-    return path.startswith(COHORT_TREE + "/ui/") or path == COHORT_TREE + "/app.mjs"
 BLOCKERS = {
     "publish original full-engine forecasts with independently verifiable first capture":
         "verified by the stage-1 admission of the first admitted capture",
@@ -87,20 +78,9 @@ def close_utc(cut):
 
 
 def tree_source_hashes(root=ROOT):
-    """The map capture_full_engine_origin.mjs sourceHashMap would record now."""
-    tracked = list(COHORT_SCRIPTS)
-
-    def walk(folder):
-        with os.scandir(root / folder) as entries:
-            for entry in entries:
-                child = f"{folder}/{entry.name}"
-                if entry.is_dir(follow_symlinks=False):
-                    walk(child)
-                elif entry.is_file(follow_symlinks=False) and child.endswith(".mjs") and not interface_only(child):
-                    tracked.append(child)
-
-    walk(COHORT_TREE)
-    return {path: sha((root / path).read_bytes()) for path in sorted(tracked)}
+    """The map capture_full_engine_origin.mjs sourceHashMap would record now: the modules the capture loads."""
+    paths = capture_modules(lambda path: (root / path).read_text(encoding="utf-8"))
+    return {path: sha((root / path).read_bytes()) for path in paths}
 
 
 def admitted_captures(root, stamps):
@@ -171,7 +151,7 @@ def record(root=ROOT, recorded_day=None, stamps=None, dry_run=False):
 def cohort_changes(root, capture_sources, tree):
     current = tree_source_hashes(root) if tree is None else tree
     return sorted(path for path in set(capture_sources) | set(current)
-                  if not interface_only(path) and capture_sources.get(path) != current.get(path))
+                  if capture_sources.get(path) != current.get(path))
 
 
 def verify(root=ROOT, stamps=None, now=None, tree=None):

@@ -24,7 +24,7 @@ def at(text):
     return datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
-def capture(root, cut):
+def capture(root, cut, source_map=SOURCES):
     """A synthetic capture the stage-1 audit admits when stamped in time."""
     base = root / va.CAPTURES
     (base / "inputs").mkdir(parents=True, exist_ok=True)
@@ -34,7 +34,7 @@ def capture(root, cut):
     (base / f"inputs/{cut}.volatility.json.gz").write_bytes(gzip.compress(vol, mtime=0))
     proposal = json.dumps({"positions": [{"symbol": "SPY", "weight": .95}, {"symbol": "CASH", "weight": .05}],
                            "trade_plan": {"total": 1}})
-    policy, sources = json.dumps({"seed": 1}), json.dumps(SOURCES)
+    policy, sources = json.dumps({"seed": 1}), json.dumps(source_map)
     record = {"cut": cut, "engine_version": "0.35.0", "price_kernel_version": "1.0.0",
               "reference_id": "default-20261024-4-regimes-v2",
               "input_market_archive": f"inputs/{cut}.market.json.gz",
@@ -161,25 +161,29 @@ class ActivationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "dist/assets/js/a.mjs, dist/assets/js/new.mjs$"):
             act.verify(self.root, stamps=stamps, now=at("2027-01-02T00:00:00Z"), tree=changed)
 
-    def test_an_interface_change_after_activation_keeps_the_cohort(self):
-        stamps = self.admitted_december()
-        act.record(self.root, date(2027, 1, 1), stamps=stamps)
-        changed = {**SOURCES, "dist/assets/js/ui/views.mjs": "4" * 64, "dist/assets/js/app.mjs": "5" * 64}
-        summary = act.verify(self.root, stamps=stamps, now=at("2027-01-02T00:00:00Z"), tree=changed)
-        self.assertTrue(summary["code_cohort_unchanged"])
-        self.assertEqual(act.cohort_changes(self.root, SOURCES, changed), [])
-        self.assertTrue(act.interface_only("dist/assets/js/ui/views.mjs"))
-        self.assertTrue(act.interface_only("dist/assets/js/app.mjs"))
-        for engine in ("dist/assets/js/composer.mjs", "dist/assets/js/app-model.mjs",
-                       "dist/assets/js/uikit.mjs", "scripts/seal_forecast.mjs"):
-            self.assertFalse(act.interface_only(engine), engine)
+    def test_only_a_change_to_code_the_capture_loads_breaks_the_cohort(self):
+        loaded = {"scripts/capture_full_engine_origin.mjs": "import {a} from '../dist/assets/js/a.mjs?v=0.35.0';",
+                  "scripts/seal_forecast.mjs": "import './capture_full_engine_origin.mjs';",
+                  "dist/assets/js/a.mjs": "export const a=1;"}
+        unloaded = {"dist/assets/js/app.mjs": "import './ui/views.mjs';", "dist/assets/js/ui/views.mjs": "1",
+                    "dist/assets/js/composer-worker.mjs": "import {a} from './a.mjs';"}
 
-    def test_the_cohort_tree_leaves_out_interface_modules(self):
-        tree = act.tree_source_hashes(ROOT)
-        self.assertFalse([path for path in tree if act.interface_only(path)])
-        self.assertTrue(set(act.COHORT_SCRIPTS) <= set(tree))
-        self.assertTrue((ROOT / "dist/assets/js/app.mjs").exists())
-        self.assertTrue(any((ROOT / "dist/assets/js/ui").glob("*.mjs")))
+        def put(files):
+            for path, text in files.items():
+                (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+                (self.root / path).write_text(text, encoding="utf-8")
+
+        put({**loaded, **unloaded})
+        tree = act.tree_source_hashes(self.root)
+        self.assertEqual(sorted(tree), sorted(loaded))
+        files = capture(self.root, "2026-12-31", tree)
+        stamps = [(at("2026-12-31T23:40:00Z"), files)]
+        act.record(self.root, date(2027, 1, 1), stamps=stamps)
+        put({path: "changed" for path in unloaded} | {"dist/assets/js/ui/added.mjs": "new view"})
+        self.assertTrue(act.verify(self.root, stamps=stamps, now=at("2027-01-02T00:00:00Z"))["code_cohort_unchanged"])
+        put({"dist/assets/js/a.mjs": "import './b.mjs';export const a=1;", "dist/assets/js/b.mjs": "1"})
+        with self.assertRaisesRegex(ValueError, "dist/assets/js/a.mjs, dist/assets/js/b.mjs$"):
+            act.verify(self.root, stamps=stamps, now=at("2027-01-02T00:00:00Z"))
 
     def test_the_cohort_tree_matches_the_capture_code(self):
         script = ("const m=await import(process.argv[1]);"

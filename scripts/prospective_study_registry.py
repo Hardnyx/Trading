@@ -10,8 +10,10 @@ import re
 import subprocess
 
 try:
+    from .capture_cohort import ENTRIES as CAPTURE_ENTRIES, capture_modules, cohort_path
     from .exchange_calendar import month_end_session
 except ImportError:
+    from capture_cohort import ENTRIES as CAPTURE_ENTRIES, capture_modules, cohort_path
     from exchange_calendar import month_end_session
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -275,20 +277,13 @@ def validate_capture_archives(root, origin):
             isinstance(proposal.get("trade_plan"), dict),
             "Original full-engine proposal is incomplete or from a different cut")
     sources = json.loads(origin["source_hashes_json"])
-    require(isinstance(sources, dict) and len(sources) >= 30,
+    # Since 24-dic-2026 the source map lists the modules the capture loads
+    # (capture_cohort.py); verify_published_sources checks it is exactly those.
+    require(isinstance(sources, dict) and set(CAPTURE_ENTRIES) <= set(sources),
             "Incomplete original source tree manifest")
     for path, digest in sources.items():
-        require(re.fullmatch(
-            r"scripts/(?:capture_full_engine_origin|seal_forecast)\.mjs|"
-            r"dist/assets/js/[\w/.-]+\.mjs", path) is not None and
-            ".." not in Path(path).parts and
-            HEX.fullmatch(digest) is not None,
-            "Source tree contains invalid paths or hashes")
-        # Interface-only modules are outside the code cohort since 24-dic-2026
-        # (interfaceOnly in capture_full_engine_origin.mjs).
-        require(not path.startswith("dist/assets/js/ui/") and
-                path != "dist/assets/js/app.mjs",
-                "Source tree contains interface-only modules outside the code cohort")
+        require(cohort_path(path) and HEX.fullmatch(digest) is not None,
+                "Source tree contains invalid paths or hashes")
     day = iso_day(cut, "decision cut")
     require(month_end_session(day), "Not the last exchange session of its month")
     require(all(origin.get(field) is False for field in
@@ -306,15 +301,24 @@ def validate_capture_archives(root, origin):
 
 
 def verify_published_sources(root, commit, hashes):
-    """Compare source modules in the actual first-publication Git tree."""
-    for path, digest in hashes.items():
+    """Compare source modules in the actual first-publication Git tree.
+
+    The map must list exactly the modules the capture loads in that tree, so a
+    loaded module missing from the map, or an extra one, fails.
+    """
+    def show(path):
         try:
-            data = subprocess.check_output(
+            return subprocess.check_output(
                 ["git", "show", commit + ":" + path], cwd=root,
                 stderr=subprocess.DEVNULL)
         except subprocess.CalledProcessError as error:
-            raise ValueError("Source module missing from first forecast publication") from error
-        require(sha(data) == digest,
+            raise ValueError("Source module missing from first forecast publication: " + path) from error
+
+    loaded = capture_modules(lambda path: show(path).decode("utf-8"))
+    require(loaded == sorted(hashes),
+            "Source map differs from the modules the published capture loads")
+    for path, digest in hashes.items():
+        require(sha(show(path)) == digest,
                 "Published code differs from source hash: " + path)
 
 

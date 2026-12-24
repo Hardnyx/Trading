@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
 import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync,existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname,join,relative,resolve} from 'node:path';
@@ -8,7 +9,7 @@ import {gunzipSync} from 'node:zlib';
 import {
   monthEndSession,buildFullEngineCapture,preserveFullEngineCapture,
   recordBlockedMonthlyCapture,withinPostCloseWindow,onCutEvening,
-  sourceHashMap,interfaceOnly,
+  sourceHashMap,captureModules,cohortPath,CAPTURE_ENTRIES,
 } from '../scripts/capture_full_engine_origin.mjs';
 import {prospectiveEligibility} from '../scripts/seal_forecast.mjs';
 import {referenceRequest} from '../dist/assets/js/reference-preset.mjs?v=0.35.0';
@@ -26,8 +27,8 @@ const proposal={as_of:cut,information_as_of:cut,calibration_end:cut,
   model_version:'0.35.0',status:'hold',positions:[{symbol:'CASH',weight:1}],
   trade_plan:{orders:[],total:0},settings:{informationAsOf:cut,seed:20261024},
   metrics:{meanReturn:.03,p05:-.1,p95:.2}};
-const sourceHashes=Object.fromEntries(Array.from({length:35},(_,i)=>
-  ['dist/assets/js/model-'+i+'.mjs','a'.repeat(64)]));
+const sourceHashes=Object.fromEntries([...CAPTURE_ENTRIES,
+  ...Array.from({length:27},(_,i)=>'dist/assets/js/model-'+i+'.mjs')].map(path=>[path,'a'.repeat(64)]));
 function bundle(){
   return buildFullEngineCapture({market,volatility,
     marketBytes:Buffer.from(JSON.stringify(market)),volatilityBytes:Buffer.from(JSON.stringify(volatility)),
@@ -255,63 +256,94 @@ test('a next-morning refresh leaves only a receipt; a cut-evening one may issue 
     rmSync(openRoot,{recursive:true,force:true});
   }
 });
-test('interface-only modules stay out of the code cohort',()=>{
+test('the code cohort is the set of modules the capture loads',()=>{
   const root=mkdtempSync(join(tmpdir(),'trading-cohort-'));
   const put=(path,text)=>{
     mkdirSync(dirname(resolve(root,path)),{recursive:true});
     writeFileSync(resolve(root,path),text);
   };
   try{
-    put('scripts/seal_forecast.mjs','seal');
-    put('scripts/capture_full_engine_origin.mjs','capture');
-    put('dist/assets/js/composer.mjs','engine');
-    put('dist/assets/js/app.mjs','app');
-    put('dist/assets/js/ui/views.mjs','views');
-    put('dist/assets/js/ui/nested/panel.mjs','panel');
+    put('scripts/capture_full_engine_origin.mjs',
+      "import {readFileSync} from 'node:fs';\nimport {\n  run,\n  plan as p\n} from '../dist/assets/js/composer.mjs?v=0.35.0';\n");
+    put('scripts/seal_forecast.mjs',"import './capture_full_engine_origin.mjs';\nexport * from \"../dist/assets/js/policy.mjs\";\n");
+    put('dist/assets/js/composer.mjs',"import * as random from './random.mjs#seed';\nexport {draw} from'./sub/draw.mjs';\n");
+    put('dist/assets/js/random.mjs','export const seed=1;');
+    put('dist/assets/js/sub/draw.mjs',"import {seed} from '../random.mjs';export const draw=seed;");
+    put('dist/assets/js/policy.mjs','export const MODEL_VERSION="0.35.0";');
+    put('dist/assets/js/composer-worker.mjs',"import {run} from './composer.mjs';");
+    put('dist/assets/js/app.mjs',"import './ui/views.mjs';");
+    put('dist/assets/js/ui/views.mjs','export const view=1;');
     const before=sourceHashMap(root);
-    assert.deepEqual(Object.keys(before),['dist/assets/js/composer.mjs',
+    assert.deepEqual(Object.keys(before),['dist/assets/js/composer.mjs','dist/assets/js/policy.mjs',
+      'dist/assets/js/random.mjs','dist/assets/js/sub/draw.mjs',
       'scripts/capture_full_engine_origin.mjs','scripts/seal_forecast.mjs']);
-    put('dist/assets/js/app.mjs','app changed');
-    put('dist/assets/js/ui/views.mjs','views changed');
+    // Code the capture does not load cannot start another cohort.
+    put('dist/assets/js/composer-worker.mjs','changed');
+    put('dist/assets/js/app.mjs','changed');
+    put('dist/assets/js/ui/views.mjs','changed');
     put('dist/assets/js/ui/added.mjs','new view');
     assert.deepEqual(sourceHashMap(root),before);
-    put('dist/assets/js/composer.mjs','engine changed');
+    // A loaded module, a new import or an interface module the capture starts
+    // to load all change the cohort.
+    put('dist/assets/js/sub/draw.mjs',"import {seed} from '../random.mjs';export const draw=seed+1;");
     assert.notDeepEqual(sourceHashMap(root),before);
-    put('dist/assets/js/composer.mjs','engine');
-    put('dist/assets/js/added-model.mjs','new engine module');
-    assert.deepEqual(Object.keys(sourceHashMap(root)).length,4);
+    put('dist/assets/js/random.mjs',"import '../js/ui/views.mjs';export const seed=1;");
+    assert.ok('dist/assets/js/ui/views.mjs' in sourceHashMap(root));
+    // Fail closed when the walk could miss code that runs.
+    for(const [text,why] of [
+      ["const m=await import('./policy.mjs');",/loads code at run time/],
+      ["const w=new Worker('./robust-worker.mjs');",/loads code at run time/],
+      ["import {createRequire} from 'node:module';",/loads code at run time/],
+      ["import _ from 'lodash';",/imports a package: lodash/],
+      ["import x from '/assets/js/random.mjs';",/imports a package/],
+      ["import x from '../../../outside.mjs';",/outside the code cohort paths/],
+      ["import data from './table.json' with {type:'json'};",/outside the code cohort paths/],
+      ["import x from './missing.mjs';",/missing\.mjs is imported by the capture but cannot be read/],
+    ]){
+      put('dist/assets/js/random.mjs',text);
+      assert.throws(()=>sourceHashMap(root),why);
+    }
   }finally{
     rmSync(root,{recursive:true,force:true});
   }
-  for(const path of ['dist/assets/js/ui/views.mjs','dist/assets/js/app.mjs'])
-    assert.throws(()=>buildFullEngineCapture({market,volatility,
-      marketBytes:Buffer.from(JSON.stringify(market)),
-      volatilityBytes:Buffer.from(JSON.stringify(volatility)),proposal,request,issuedAt:issued,
-      sourceHashes:{...sourceHashes,[path]:'b'.repeat(64)},registration:reg}),
-    /interface files in the code cohort/);
-});
-test('the capture loads no interface module and imports nothing at run time',()=>{
-  // Excluding interface modules is safe only while the capture never loads
-  // them. A dynamic import or a worker would hide modules from this walk.
-  const repo=fileURLToPath(new URL('..',import.meta.url)),
-    seen=new Set(),pending=['scripts/capture_full_engine_origin.mjs','scripts/seal_forecast.mjs'];
-  while(pending.length){
-    const file=pending.pop();
-    if(seen.has(file))continue;
-    seen.add(file);
-    const text=readFileSync(resolve(repo,file),'utf8');
-    assert.doesNotMatch(text,/\bimport\s*\(|\bnew\s+Worker\s*\(|\bimportScripts\s*\(/,
-      file+' loads code at run time');
-    for(const m of text.matchAll(
-      /(?:^|[;\s])(?:import|export)\s[^'"]*?[\s}*]from\s*['"]([^'"]+)['"]|(?:^|[;\s])import\s*['"]([^'"]+)['"]/g)){
-      const spec=(m[1]||m[2]).replace(/\?.*$/,'');
-      if(spec.startsWith('node:'))continue;
-      assert.ok(spec.startsWith('.'),file+' imports a package: '+spec);
-      pending.push(relative(repo,resolve(dirname(resolve(repo,file)),spec)).replaceAll('\\','/'));
-    }
+  assert.ok(cohortPath('scripts/seal_forecast.mjs')&&cohortPath('dist/assets/js/ui/views.mjs'));
+  for(const path of ['scripts/../dist/x.mjs','dist/assets/js/../x.mjs','dist/assets/data/x.json','docs/x.mjs'])
+    assert.equal(cohortPath(path),false,path);
+  const capture=sourceHashes=>buildFullEngineCapture({market,volatility,
+    marketBytes:Buffer.from(JSON.stringify(market)),
+    volatilityBytes:Buffer.from(JSON.stringify(volatility)),proposal,request,issuedAt:issued,
+    sourceHashes,registration:reg});
+  for(const entry of CAPTURE_ENTRIES){
+    const {[entry]:_,...without}=sourceHashes;
+    assert.throws(()=>capture(without),/Missing original source-file hashes/);
   }
-  const loaded=[...seen].sort(),cohort=sourceHashMap();
-  assert.ok(loaded.length>=20,'the walk found the engine modules');
-  assert.deepEqual(loaded.filter(interfaceOnly),[]);
-  assert.deepEqual(loaded.filter(path=>!(path in cohort)),[]);
+  assert.throws(()=>capture({...sourceHashes,'docs/x.mjs':'b'.repeat(64)}),/Missing original source-file hashes/);
+  assert.throws(()=>capture({...sourceHashes,'dist/assets/js/x.mjs':'short'}),/Missing original source-file hashes/);
+  assert.equal(capture(sourceHashMap()).candidate.source_hashes_json,JSON.stringify(sourceHashMap()));
+});
+test('Node loads exactly the code cohort when it imports the capture',()=>{
+  // The static walk is the cohort only if it finds every module Node loads.
+  const repo=fileURLToPath(new URL('..',import.meta.url)),
+    folder=mkdtempSync(join(tmpdir(),'trading-loads-')),log=join(folder,'loads.txt');
+  const hooks='import {appendFileSync} from "node:fs";let file;'+
+    'export function initialize(data){file=data.file;}'+
+    'export async function load(url,context,next){'+
+    'if(url.startsWith("file:"))appendFileSync(file,url+"\\n");return next(url,context);}';
+  const main='import {register} from "node:module";'+
+    'register("data:text/javascript,"+encodeURIComponent(process.env.HOOKS),{data:{file:process.env.LOADS}});'+
+    'for(const entry of JSON.parse(process.env.ENTRIES))await import(entry);';
+  try{
+    const run=spawnSync(process.execPath,['--input-type=module','-e',main],{encoding:'utf8',
+      env:{...process.env,HOOKS:hooks,LOADS:log,
+        ENTRIES:JSON.stringify(CAPTURE_ENTRIES.map(path=>new URL('../'+path,import.meta.url).href))}});
+    assert.equal(run.status,0,run.stderr);
+    const loaded=[...new Set(readFileSync(log,'utf8').trim().split('\n').map(url=>
+      relative(repo,fileURLToPath(url.replace(/[?#].*$/,''))).replaceAll('\\','/')))].sort();
+    const cohort=Object.keys(sourceHashMap());
+    assert.deepEqual(loaded,cohort);
+    assert.deepEqual(captureModules(path=>readFileSync(resolve(repo,path),'utf8')),cohort);
+    assert.ok(cohort.length>=20,'the walk found the engine modules');
+  }finally{
+    rmSync(folder,{recursive:true,force:true});
+  }
 });

@@ -72,7 +72,9 @@ class ProspectiveStudyRegistryTests(unittest.TestCase):
                     {"date": cut, "adj_close": 100}]}]}
             volatility = {"as_of": cut, "source_market_generated_at": stamp}
             sources = {"dist/assets/js/module-%s.mjs" % i: "a"*64
-                       for i in range(35)}
+                       for i in range(27)}
+            sources.update({"scripts/capture_full_engine_origin.mjs": "b"*64,
+                            "scripts/seal_forecast.mjs": "c"*64})
             request = {"settings":{"asOf":cut,"informationAsOf":cut,
                                    "seed":20261024,"account":{"enabled":False}}}
             proposal = {"as_of":cut,"information_as_of":cut,
@@ -143,14 +145,23 @@ class ProspectiveStudyRegistryTests(unittest.TestCase):
             bad["proposal_json"] = serialized({**proposal, "status":"buy"})
             with self.assertRaisesRegex(ValueError,"Frozen serialized proposal"):
                 validate_capture_archives(root, bad)
-            # Since 24-dic-2026 interface-only modules are outside the code cohort.
-            for interface in ("dist/assets/js/ui/views.mjs", "dist/assets/js/app.mjs"):
-                tree = serialized({**sources, interface: "b"*64})
-                with_interface = copy.deepcopy(origin)
-                with_interface["source_hashes_json"] = tree
-                with_interface["evidence"]["model_sha256"] = digest(tree.encode())
-                with self.assertRaisesRegex(ValueError, "interface-only"):
-                    validate_capture_archives(root, with_interface)
+            # The map names the capture's two entry scripts and only cohort paths;
+            # verify_published_sources checks it equals the modules the capture loads.
+            def with_sources(tree):
+                changed = copy.deepcopy(origin)
+                changed["source_hashes_json"] = serialized(tree)
+                changed["evidence"]["model_sha256"] = digest(serialized(tree).encode())
+                return changed
+            for entry in ("scripts/capture_full_engine_origin.mjs", "scripts/seal_forecast.mjs"):
+                without = {path: value for path, value in sources.items() if path != entry}
+                with self.assertRaisesRegex(ValueError, "Incomplete original source tree manifest"):
+                    validate_capture_archives(root, with_sources(without))
+            for path in ("docs/x.mjs", "dist/assets/js/../x.mjs", "dist/assets/data/x.json"):
+                with self.assertRaisesRegex(ValueError, "invalid paths or hashes"):
+                    validate_capture_archives(root, with_sources({**sources, path: "d"*64}))
+            self.assertEqual(validate_capture_archives(
+                root, with_sources({**sources, "dist/assets/js/ui/format.mjs": "d"*64}))
+                ["dist/assets/js/ui/format.mjs"], "d"*64)
 
     def test_exact_original_tests_and_family_preserved(self):
         self.assertTrue(check_contract(self.reg,self.old))

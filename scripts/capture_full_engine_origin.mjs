@@ -4,7 +4,7 @@
  * Public market/volatility bytes are archived, not fetched again or reconstructed.
  */
 import {readFileSync,writeFileSync,existsSync,mkdirSync,readdirSync} from 'node:fs';
-import {resolve,dirname,relative,join} from 'node:path';
+import {resolve,dirname,relative,join,posix} from 'node:path';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -117,25 +117,48 @@ export function onCutEvening(cut,instant) {
   const ny=nyParts(instant);
   return ny.year+'-'+ny.month+'-'+ny.day===cut&&Number(ny.hour)>=16;
 }
-/** Interface-only modules: dist/assets/js/ui/** and app.mjs, the split the CI
- * path filters use. The capture never loads them (a test walks its imports),
- * so they stay out of the code cohort and an interface change cannot start
- * another cohort. Owner decision of 24-dic-2026, before the first capture.
+/** Entry scripts of the monthly capture. */
+export const CAPTURE_ENTRIES=['scripts/capture_full_engine_origin.mjs','scripts/seal_forecast.mjs'];
+const STATIC_IMPORT=/(?:^|[;\s])(?:import|export)\s[^'"]*?[\s}*]from\s*['"]([^'"]+)['"]|(?:^|[;\s])import\s*['"]([^'"]+)['"]/g;
+const RUNTIME_LOAD=/\bimport\s*\(|\bnew\s+Worker\s*\(|\bimportScripts\s*\(|\bcreateRequire\b|\beval\s*\(|\bnew\s+Function\s*\(|\bWebAssembly\b|node:(?:worker_threads|child_process|vm|module|wasi|inspector)\b/;
+/** Whether a code cohort may list this path: a capture script or an engine module. */
+export function cohortPath(path) {
+  return /^(?:scripts\/[\w.-]+\.mjs|dist\/assets\/js\/[\w/.-]+\.mjs)$/.test(path)&&
+    !path.split('/').includes('..');
+}
+/** The code cohort: every module the capture loads, found by following the
+ * static imports of its entry scripts; read(path) returns a module's text.
+ * Code the capture does not load (the interface, the web workers, other pages)
+ * cannot change a captured forecast, so changing it does not start another
+ * cohort. Decision delegated by the repository owner on 24-dic-2026, before
+ * the first capture; capture_cohort.py applies the same rule. The walk fails
+ * closed when a module loads code at run time, imports a package or leaves
+ * the cohort paths, because the cohort could then miss code that runs.
  */
-export function interfaceOnly(path) {
-  return path.startsWith('dist/assets/js/ui/')||path==='dist/assets/js/app.mjs';
+export function captureModules(read) {
+  const seen=new Set(),pending=[...CAPTURE_ENTRIES];
+  while(pending.length){
+    const path=pending.pop();
+    if(seen.has(path))continue;
+    seen.add(path);
+    let text;
+    try{text=read(path);}
+    catch(error){throw Error(path+' is imported by the capture but cannot be read',{cause:error});}
+    check(!RUNTIME_LOAD.test(text),path+' loads code at run time');
+    for(const match of text.matchAll(STATIC_IMPORT)){
+      const spec=(match[1]||match[2]).replace(/[?#].*$/,'');
+      if(spec.startsWith('node:'))continue;
+      check(spec.startsWith('./')||spec.startsWith('../'),path+' imports a package: '+spec);
+      const child=posix.normalize(posix.join(posix.dirname(path),spec));
+      check(cohortPath(child),path+' imports a module outside the code cohort paths: '+child);
+      pending.push(child);
+    }
+  }
+  return [...seen].sort();
 }
 export function sourceHashMap(root=ROOT) {
-  const tracked=['scripts/seal_forecast.mjs','scripts/capture_full_engine_origin.mjs'];
-  const walk=dir=>{
-    for(const entry of readdirSync(resolve(root,dir),{withFileTypes:true})){
-      const child=dir+'/'+entry.name;
-      if(entry.isDirectory())walk(child);
-      else if(entry.isFile()&&child.endsWith('.mjs')&&!interfaceOnly(child))tracked.push(child);
-    }
-  };
-  walk('dist/assets/js');
-  return Object.fromEntries(tracked.sort().map(path=>[path,sha(readFileSync(resolve(root,path)))]));
+  return Object.fromEntries(captureModules(path=>readFileSync(resolve(root,path),'utf8'))
+    .map(path=>[path,sha(readFileSync(resolve(root,path)))]));
 }
 function requireNoFuture(source,issued,depth=0){
   check(depth<=30,'Nested source metadata exceeded audit limit');
@@ -192,11 +215,10 @@ export function buildFullEngineCapture({market,volatility,marketBytes,volatility
     json(JSON.parse(volatilityBytes.toString('utf8')))===json(volatility),
     'The supplied original bytes do not reproduce the decision inputs');
   check(sourceHashes&&typeof sourceHashes==='object'&&
-    Object.keys(sourceHashes).length>=30&&
+    CAPTURE_ENTRIES.every(path=>Object.hasOwn(sourceHashes,path))&&
     Object.entries(sourceHashes).every(([path,digest])=>
-      /^(scripts\/(?:capture_full_engine_origin|seal_forecast)\.mjs|dist\/assets\/js\/[\w/.-]+\.mjs)$/.test(path) &&
-      !interfaceOnly(path)&&/^[a-f0-9]{64}$/.test(digest)),
-    'Missing original source-file hashes, or interface files in the code cohort');
+      cohortPath(path)&&/^[a-f0-9]{64}$/.test(digest)),
+    'Missing original source-file hashes of the capture code');
   const rawMarketSha=sha(marketBytes),rawVolatilitySha=sha(volatilityBytes),
     marketArchive='inputs/'+cut+'.market.json.gz',
     volatilityArchive='inputs/'+cut+'.volatility.json.gz',
