@@ -24,6 +24,7 @@ import { applyVisualValues, showStartupError } from "./ui/dom.mjs?v=0.35.0";
 import { createTickerRotation } from "./ui/ticker-rotation.mjs?v=0.35.0";
 import { createValueFlash } from "./ui/value-flash.mjs?v=0.35.0";
 import { DEFAULT_COMPOSITION_RULES, MULTI_START_COUNT, startSeeds } from "./composer.mjs?v=0.35.0";
+import { compositionSettings } from "./stock-selection.mjs?v=0.35.0";
 
 import {
   DEFAULT_MANDATE,
@@ -118,6 +119,8 @@ state.robustnessBusy = false;
 state.robustnessError = null;
 state.robustnessProgress = null;
 if(state.robustness?.model_version!==MODEL_VERSION)state.robustness=null;
+// Older sessions predate this choice: their saved proposal becomes outdated.
+state.settings.stockSelection ??= "off";
 state.compositionBusy = false;
 state.compositionError = null;
 state.compositionRules = {
@@ -387,8 +390,9 @@ function currentRegimes() {
 }
 function calculationOptions(forComposition = false) {
   const policy = mandate({ ...state.mandate, horizon: state.settings.horizon });
+  const { stockSelection, ...settings } = state.settings;
   return {
-    ...state.settings,
+    ...(forComposition ? compositionSettings(state.settings) : settings),
     asOf: data.price_as_of,
     informationAsOf: informationDate(data),
     mandate: policy,
@@ -560,7 +564,7 @@ function runComposition(reference = false) {
       }
     }))
       .then(() => id === compositionJob
-        ? workerCall(pool[0], { ...base, kind: "reconcile", settings: request.settings, proposals })
+        ? workerCall(pool[0], { ...base, kind: "reconcile", registered: reference, settings: request.settings, proposals })
         : null)
       .then((proposal) => proposal && finish(proposal), fail);
   } catch (error) {
@@ -1608,6 +1612,8 @@ document.addEventListener("change", async (event) => {
             )
               state.settings[key] = input.settings[key];
           }
+          if (["on", "off"].includes(input.settings.stockSelection))
+            state.settings.stockSelection = input.settings.stockSelection;
           if ([1000, 3000, 5000].includes(input.settings.paths))
             state.settings.paths = input.settings.paths;
           if ([0.94, 0.97, 0.99].includes(input.settings.lambda))

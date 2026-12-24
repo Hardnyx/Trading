@@ -49,6 +49,14 @@ try {
   browser=await chromium.launch({headless:true,
     ...(process.env.PLAYWRIGHT_CHANNEL?{channel:process.env.PLAYWRIGHT_CHANNEL}:{})});
   const context=await browser.newContext({viewport:{width:1460,height:1080},locale:"es-PE"});
+  // What the composer asks its workers, to check a request without computing it.
+  await context.addInitScript(()=>{
+    const post=Worker.prototype.postMessage;globalThis.requested=[];
+    Worker.prototype.postMessage=function(message,...rest){
+      if(message?.rules&&message.settings)globalThis.requested.push(message.settings);
+      return post.call(this,message,...rest);
+    };
+  });
   const page=await context.newPage();
   const issues=[];
   page.on("pageerror",e=>issues.push(e.message));
@@ -106,6 +114,24 @@ try {
   if(!actualFooter.includes('v'+MODEL_VERSION) || actualFooter.includes("v0.6.0"))
     throw Error("La etiqueta de versión del pie de página no corresponde al motor: "+
       actualFooter);
+
+  // By default a proposal buys no single stock; the user can ask for them.
+  const requestedSettings=async()=>{
+    await page.locator('[data-action="compose"]').first().click();
+    const settings=await page.waitForFunction(()=>requested.at(-1)).then(h=>h.jsonValue());
+    await page.reload({waitUntil:'networkidle'});
+    return settings;
+  };
+  const fundsOnly=await requestedSettings();
+  if(JSON.stringify(fundsOnly.purchaseTypes)!=='["etf"]'||fundsOnly.informationCoefficient!==0)
+    throw Error('The default proposal still uses the unsupported stock ranking');
+  await page.locator('details.composition-controls > summary').click();
+  await page.locator('#composition-stocks').selectOption('on');
+  const withStocks=await requestedSettings();
+  if('purchaseTypes' in withStocks||'informationCoefficient' in withStocks)
+    throw Error('The user cannot bring individual stocks back');
+  if(!(await page.locator('details.composition-controls > summary').innerText()).includes('CON ACCIONES'))
+    throw Error('The controls do not say that stocks are on');
 
   // Simulate a genuine long-lived user workspace: previously selected stock,
   // different seed, tighter reserve cap, custom macro weights and broker holdings.

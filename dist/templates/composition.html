@@ -10,9 +10,17 @@
     <template id="composition-controls">
       <details class="composition-controls">
         <summary>
-          LÍMITES DE LA PROPUESTA · {{months}} MESES · CVaR MÁX. {{budget}}
+          LÍMITES DE LA PROPUESTA · {{months}} MESES · CVaR MÁX. {{budget}} · {{scope}}
         </summary>
         <div class="composition-fields">
+          <div class="field">
+            <label for="composition-stocks">ACCIONES INDIVIDUALES</label>
+            <select id="composition-stocks" data-setting="stockSelection">
+              <option value="off" {{{stocksOffSelected}}}>No, solo fondos · predeterminado</option>
+              <option value="on" {{{stocksOnSelected}}}>Sí · orden sin respaldo</option>
+            </select>
+            <small>En 2011–2022 el orden del motor no mejoró con claridad a beneficio/precio. Apagado, la propuesta no compra acciones ni usa ese orden al valorar los fondos.</small>
+          </div>
           {{{fields}}}
           <div class="field">
             <label for="composition-universe-limit">MUESTRA MÁXIMA DEL OPTIMIZADOR</label>

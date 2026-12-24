@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/diagnose_browser_defaults.mjs'
       - 'dist/assets/js/composer.mjs'
+      - 'dist/assets/js/session-selection.mjs'
+      - 'dist/assets/js/stock-selection.mjs'
       - 'dist/assets/js/universe.mjs'
       - 'dist/assets/js/path-model.mjs'
       - 'dist/assets/js/conditional-risk.mjs'
@@ -23,5 +25,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Compare browser defaults with the old single-regime test
+      - name: Reproduce the registered reference and the default web proposal
         run: node scripts/diagnose_browser_defaults.mjs

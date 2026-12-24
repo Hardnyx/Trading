@@ -81,6 +81,22 @@
       "new_independent_holdout_required": true,
       "reuses_inspected_period": false,
       "claim_predictive_validation": false
+    },
+    {
+      "trial_id": "web-session-composition-v1-20261224",
+      "reason": "Registered consequence of the 2011-2022 stock ranking test: the default proposal of the web buys no single stock and gives the ranking no weight. Removing stocks alone made the registered final choice pick volatile funds, because it screens candidates on 100 fixed paths and ranks the finalists on 1,000. The session therefore subtracts from each portfolio the luck of its sample, using the exact expected return of the simulator as control. Variants computed on frozen inputs: funds only with the ranking, funds only without it, the latter with samples rescaled to their expected mean, and the adopted one. No realized return was used to choose among them. The registered engine, its sealed forecasts and fondo-v2 do not change.",
+      "recorded_at": "2026-12-24T03:06:50Z",
+      "result_data_used": "confirmatory-inspected",
+      "model_affecting": true,
+      "old_cohort": "full-engine-prospective-registration-v3/0.35.0",
+      "new_cohort": "web-session-composition-v1/0.35.0/unsealed",
+      "first_eligible_new_origin": "2026-12-31",
+      "search_attempts": 4,
+      "all_search_attempts_logged": true,
+      "evidence_role": "exploratory",
+      "new_independent_holdout_required": true,
+      "reuses_inspected_period": false,
+      "claim_predictive_validation": false
     }
   ]
 }

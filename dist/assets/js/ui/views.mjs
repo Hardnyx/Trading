@@ -1034,6 +1034,9 @@ export function createViews(context) {
         selected:value===(state.settings.compositionUniverseLimit??state.settings.researchUniverseLimit??40)?'selected':''
       })).join(''),
       budget: pct(rules.cvarBudget, 0),
+      scope: state.settings.stockSelection === "on" ? "CON ACCIONES" : "SOLO FONDOS",
+      stocksOffSelected: state.settings.stockSelection === "on" ? "" : "selected",
+      stocksOnSelected: state.settings.stockSelection === "on" ? "selected" : "",
       volatilityHybridSelected: !["ewma", "legacy"].includes(state.settings.volatilityMode) ? "selected" : "",
       volatilityEWMASelected: state.settings.volatilityMode === "ewma" ? "selected" : "",
       volatilityLegacySelected: state.settings.volatilityMode === "legacy" ? "selected" : "",
@@ -1130,7 +1133,7 @@ export function createViews(context) {
     return reviewDecisionWarning(data.validationReview,data)+template("composition-report", {
       asOf: dateLabel(p.as_of),
       sourceNotice: p.reference_id
-        ? "CONFIGURACIÓN BASE · Capital USD 100.000 · cuenta vacía"
+        ? "CONFIGURACIÓN BASE · Capital USD 100.000 · cuenta vacía · motor registrado, con selección de acciones"
         : "TU SESIÓN · " + p.account_source + " · USD " + fmt(p.capital,0),
       notice: p.modified
         ? template("composition-notice", {
@@ -1171,7 +1174,7 @@ export function createViews(context) {
         rows.push(['Efectivo',p.positions.find(r=>r.symbol==='CASH')?.weight||0]);
         return rows.filter(([,w])=>w>1e-8).map(([label,w])=>`${label} ${pct(w,1)}`).join(' · ');
       })(),
-      selectionSummary:`Objetivo: ${{growth:'crecimiento logarítmico',preservation:'preservación',target:'capital objetivo'}[p.mandate?.objective]||'según mandato'} en el peor modelo declarado (incluye prima accionaria e IC cero). `+
+      selectionSummary:(p.settings?.purchaseTypes?'Solo fondos, sin selección de acciones. ':'')+`Objetivo: ${{growth:'crecimiento logarítmico',preservation:'preservación',target:'capital objetivo'}[p.mandate?.objective]||'según mandato'} en el peor modelo declarado (incluye prima accionaria e IC cero). `+
         (p.diagnostics?.selected?.nearLimits?.length
           ? 'Topes próximos: '+p.diagnostics.selected.nearLimits.slice(0,3)
               .map(r=>`${r.name} ${pct(r.observed,0)} / ${pct(r.limit,0)}`).join(' · ')
@@ -1185,7 +1188,7 @@ export function createViews(context) {
         :'',
       cashAuditSummary:(()=>{
         const selection=p.diagnostics?.reliableSelection;
-        if(selection)return `${selection.discovered} candidatas descubiertas, ${selection.finalists} finalistas contrastadas en cinco modelos y estrés de colas. Una transición llega a confirmación independiente. `+
+        if(selection)return `${selection.discovered} candidatas descubiertas, ${selection.finalists} finalistas contrastadas en cinco modelos y estrés de colas. ${selection.method==='registered-pool-with-expected-return-control'?'Se descuenta la suerte de cada muestra antes de compararlas. ':''}Una transición llega a confirmación independiente. `+
           (selection.selectedRegret?`Cota MC de pérdida de oportunidad por el desempate USD ${fmt(selection.selectedRegret.upperGain,0)}, frente al umbral USD ${fmt(selection.indifferenceDollars,0)}. `:'')+
           `Reserva mínima ${pct(p.diagnostics.cashAllocation?.requiredCash,1)}; no es un óptimo global.`;
         const a=p.diagnostics?.cashAllocation;
