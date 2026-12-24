@@ -102,6 +102,11 @@ Changes made in response:
   the proposal is kept and that month of `ranking_ic:21` is blocked
   ([amendment](protocolo-confirmacion-integral-v3.md#orden-de-acciones-qué-acciones-y-qué-dos-números-se-comparan-24-dic-2026)).
   Distributions of the unsimulated instruments are still not forecast.
+  The same day a second amendment fixed the realized return those scores are
+  ranked against: one share from the sealed cut price to the first-published
+  close of the 21st session, plus the dividends of the stamped Yahoo index,
+  with its splits undone, computed by `scripts/v3_ranking_ic.py`
+  ([rule](protocolo-confirmacion-integral-v3.md#rendimiento-realizado-de-ranking_ic21-24-dic-2026)).
 
 A second local what-if used the same inputs with the clocks moved to 23:50
 New York on the cut day. The engine, the capture and the archive passed every

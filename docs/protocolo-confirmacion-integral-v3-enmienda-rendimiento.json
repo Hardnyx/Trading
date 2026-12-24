@@ -1,0 +1,121 @@
+{
+ "schema": "full-engine-registration-amendment-v1",
+ "amends": {
+  "path": "docs/protocolo-confirmacion-integral-v3.json",
+  "sha256": "6ee1533b27c8d990fdf64b0b328b8aae19287dfea328797a4b3f9301203d092e"
+ },
+ "completes": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-orden.json",
+  "sha256": "bf83fcd5914dee57979032927f7573d9bf8a870c4e2f09e285dd95feb85a0b9c",
+  "field": "not_fixed_here"
+ },
+ "registration_day_utc": "2026-12-24",
+ "decided_by": "the repository owner delegated pending decisions on 2026-12-24; the prices and the distribution index are those the account and stage 2 already read, so ranking_ic:21 adds no source",
+ "owner_override_until_utc": "2026-12-31T21:00:00Z",
+ "owner_override": "the owner may replace this rule with another dated commit until the close of the first possible cut, 2026-12-31, before any price after a captured cut exists; afterwards it never changes",
+ "state_at_registration": {
+  "monthly_origins_captured": 0,
+  "eligible_origins": 0,
+  "confirmatory_outcomes_read": 0,
+  "confirmatory_collection_open": false
+ },
+ "scope": "the realized return that ranking_ic:21 ranks against both sealed scores at each origin, the source of its prices and distributions, and when a month's value is final",
+ "inherited_target": {
+  "path": "docs/protocolo-confirmacion-integral-v2.json",
+  "field": "forecast_target",
+  "text": "arithmetic total return in USD including distributions; no mixing log and arithmetic forecasts"
+ },
+ "inherited_candidate": {
+  "path": "docs/protocolo-replay-integral-v1.json",
+  "field": "primary_tests[1].candidate",
+  "text": "Spearman rank correlation of predicted and realized arithmetic total returns within each origin"
+ },
+ "inherited_maturity": {
+  "path": "docs/protocolo-replay-integral-v1.json",
+  "field": "maturity_rule",
+  "text": "first count sessions from origin for forecasts; account returns start at actual next-session execution; missing or immature outcomes remain explicitly unscored"
+ },
+ "inherited_intersection": {
+  "path": "docs/protocolo-replay-integral-v1.json",
+  "field": "primary_tests[1].effect",
+  "text": "candidate_IC-minus-reference_IC on identical instrument intersection; ties use midranks; fewer than 10 instruments or constant scores unscored"
+ },
+ "unchanged": [
+  "confirmatory_test",
+  "harm_monitor",
+  "sampling",
+  "descriptive_only",
+  "economic_effect_thresholds",
+  "inherited_from_v2_unchanged",
+  "activation",
+  "post_hoc_changes_permitted",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-flujos.json",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-cuenta.json",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-orden.json"
+ ],
+ "realized_return": {
+  "formula": "R = (S21 * P21 + Sobs * D) / P0 - 1",
+  "holding": "one share bought at P0 and held to the close of s21; distributions are kept as cash and not reinvested, so R is an arithmetic total return in USD",
+  "s21": "the 21st session after the cut in the verified NYSE calendar (docs/calendario-sesiones-nyse.md)",
+  "P0": "the cut price sealed for the stock in stock_signals_json, whose price_date is the cut; it is the price the benchmark score divides by",
+  "P21": "quote.close of the stock in the daily snapshot that first published the closes of s21, chosen as selectFirstPublishedCloses of scripts/forward_account_bridge.mjs chooses the closes of the account: a current collection made after the close on the New York evening of s21, first added to Git unchanged after it was collected and before 09:30 New York on the next weekday, the earliest commit first; every such snapshot of that evening must meet the publication rule or the month is blocked; the stock's price_date and quote.date are s21 and its currency is USD",
+  "D": "the sum of amount_per_share over the records with an ex-date in (s0, s21] of the stock's Yahoo ex-date index, taken from the first snapshot stamped after observe_after whose index for the stock was observed after observe_after, is complete, is in USD, starts on or before the cut and reaches four days past observe_after: the index stage 2 reads (stock_index of scripts/v3_admission.py)",
+  "splits": "those listed for the stock in that same snapshot: S21 is the product of the ratios dated in (s0, s21] and Sobs the product of the ratios dated in (s0, observation day], the New York date of observed_at",
+  "why_sobs": "Yahoo states every dividend before a split per share of the observation day. In the snapshot of 2026-12-24, KLAC (10-for-1 on 2026-06-12) shows 0.23 before and after its split, and BKNG (25-for-1 on 2026-04-06) shows 0.42 before and after; multiplying by Sobs turns those amounts back into the cash one share held at the cut received",
+  "ex_date_bounds": "a dividend whose ex-date is the cut is not received, since P0 already excludes it; one whose ex-date is s21 is received, since P21 excludes it"
+ },
+ "monthly_value": {
+  "rule": "the Spearman correlation of midranks of each sealed score with R, over the stocks scored in stock_signals_json that have an outcome; the same stocks for both scores; engine IC minus benchmark IC is the month's value of ranking_ic:21",
+  "unscored": "fewer than 10 stocks with an outcome, or constant scores or outcomes, leave the month unscored",
+  "extreme_returns": "stocks with |ln(1 + R)| above ln 2 are listed by symbol and kept"
+ },
+ "timing": {
+  "observe_after": "the margin of stage 2: ten weekdays after the 21-weekday horizon end",
+  "decided_after": "observe_after plus 14 calendar days",
+  "rule": "nothing is computed until the day after decided_after; only index observations stamped before 00:00 UTC of the day after decided_after count, so a month's value never changes once it can be computed",
+  "first_origins": [
+   {"cut": "2026-12-31", "s21": "2027-02-02", "observe_after": "2027-02-12", "index_reaches": "2027-02-16", "decided_after": "2027-02-26", "role": "verifies the blocker; never pooled"},
+   {"cut": "2027-01-29", "s21": "2027-03-02", "observe_after": "2027-03-15", "index_reaches": "2027-03-19", "decided_after": "2027-03-29", "role": "first eligible cut"}
+  ]
+ },
+ "series_eligibility": "a month enters the series of ranking_ic:21 when the activation record exists, the cut is the month-end cut of its month and not before first_eligible_cut, model_sha256 is the activated code cohort, the origin is admitted at stage 1 and the stage-2 cash flows of its account are verified, the rule of the activation record that harmMonitorEligibility of the account bridge applies; any other month is reported and never pooled",
+ "missing_data": "a stock without a first-published close at s21, or without such an index, has no outcome: it is listed with its reason, counted, never imputed, and both ICs use the remaining stocks. A month without a first-published s21 snapshot, or with one of that evening that fails the publication rule, is blocked, as its account is",
+ "testing": "the monthly values are reported as they become final and are not tested before 120 mature eligible months, when the registered KVB test runs once",
+ "alternatives_not_chosen": [
+  {
+   "rule": "Yahoo adjusted closes (adj_close) at s0 and s21",
+   "reason": "the adjusted series reinvests dividends at each ex-date and is restated after every later dividend and split, so a matured month would change value"
+  },
+  {
+   "rule": "dividends paired with SEC declarations, as stage 2 requires for held stocks",
+   "reason": "declarations are collected only for stocks held by a monthly capture or by a daily proposal of the last 45 days (scripts/sec_dividend_declarations.py), not for every eligible stock; requiring them would leave most months unscored for a part of the return that is usually under one percent in 21 sessions, and both scores are ranked against the same outcome"
+  },
+  {
+   "rule": "the s21 close of any later collection",
+   "reason": "a later file could replace a close after it was seen; the first publication rule of the account excludes that"
+  }
+ ],
+ "measured_before_registration": {
+  "inputs": "the daily snapshot collected at 2026-12-24T02:04:29Z (closes of 2026-12-23); no capture exists, and no realized return or IC was computed for any month",
+  "stocks": 160,
+  "complete_usd_index_from_2021_12_27": 160,
+  "index_coverage_end": "2026-12-23 for all 160: the index reaches the last session before its observation, so the index of an origin first counts about five days after observe_after",
+  "stocks_with_an_ex_date_in_the_last_year": 133,
+  "stock_splits_since_2024_12_01": 9
+ },
+ "records": {
+  "ranking": "computed by scripts/v3_ranking_ic.py from the immutable capture, the first-published s21 snapshot and the stamped index; it writes nothing, and the same files give the same value"
+ },
+ "implementation": [
+  "scripts/v3_ranking_ic.py"
+ ],
+ "known_limits": [
+  "a stock delisted, acquired or halted before s21 has no first-published close and no outcome; it is listed and counted, so the stocks with an outcome can be fewer than the stocks scored",
+  "the dividends come from the Yahoo index without the SEC cross-check that stage 2 applies to held stocks; a missing or misdated record moves R by one dividend",
+  "splits come from the same Yahoo snapshot; a split it does not list leaves R off by its ratio, and such a return appears among the extreme returns",
+  "P0 is the price the capture sealed; an error in it is the capture's and is not corrected"
+ ],
+ "implementation_errors": "code that departs from this text is corrected to match it by a dated commit that cites this amendment; every monthly value already reported is kept beside the corrected one",
+ "post_hoc_changes_permitted": false,
+ "corrections": []
+}
