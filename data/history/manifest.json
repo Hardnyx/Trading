@@ -5,7 +5,7 @@
    "terms": "Public; quarterly survey medians as published, by survey quarter",
    "layout": "consensus/spf-median-level/<VARIABLE>.csv.gz",
    "raw_sha256": "400b5f34fc6c749031f929c6809115e773ece6cc4afa9d479b097585892f593e",
-   "observed_at": "2026-12-19T17:39:55.990714+00:00",
+   "observed_at": "2026-12-24T05:02:21.832554+00:00",
    "entries": {
     "NGDP": {
      "rows": 233,
@@ -362,7 +362,7 @@
    "source": "Kenneth R. French Data Library (CRSP-based)",
    "terms": "Free for research; cite Fama and French",
    "layout": "factors/<NAME>/<YEAR>.csv.gz, percent",
-   "observed_at": "2026-12-19T17:39:55.990714+00:00",
+   "observed_at": "2026-12-24T05:02:21.832554+00:00",
    "entries": {
     "ff5-daily": {
      "rows": 15940,
@@ -432,57 +432,97 @@
    "source": "FRED, Federal Reserve Bank of St. Louis",
    "terms": "Public series; cite FRED and the original source",
    "layout": "macro/<SERIES>/<YEAR>.csv.gz",
-   "observed_at": "2026-12-19T17:39:55.990714+00:00",
+   "observed_at": "2026-12-24T05:02:21.832554+00:00",
    "entries": {
+    "DGS3MO": {
+     "rows": 11326,
+     "first": "1981-09-01",
+     "last": "2026-12-22",
+     "files": 46,
+     "changed_files": 1,
+     "frequency": "daily",
+     "description": "Treasury 3-month constant maturity",
+     "raw_sha256": "b45a62313b3b25db5f3c9d9e6ed569153dc709f6076386bce990d1f28b4cdd8e"
+    },
     "DGS1": {
-     "rows": 16225,
+     "rows": 16228,
      "first": "1962-01-02",
-     "last": "2026-12-17",
+     "last": "2026-12-22",
      "files": 65,
      "changed_files": 1,
      "frequency": "daily",
      "description": "Treasury 1-year constant maturity",
-     "raw_sha256": "ac5a980111e41c8cb5a9b9cf623cfa4798fe6c601f23c1c88bbac29893d6e381"
+     "raw_sha256": "ea7d478a5be20fb0aed4b347b343524d4b73e7c631750265c754de385aa3c46d"
     },
     "DGS2": {
-     "rows": 12633,
+     "rows": 12636,
      "first": "1976-06-01",
-     "last": "2026-12-17",
+     "last": "2026-12-22",
      "files": 51,
      "changed_files": 1,
      "frequency": "daily",
      "description": "Treasury 2-year constant maturity",
-     "raw_sha256": "69e6ed3c634598f07cd5a112ef01e8c1f7293ac9670f9607b0c687f25cc8fe88"
+     "raw_sha256": "6728ceac71db92ede79d8d12d5506700f80840b6e34bc5d53901dd4edce3b7bf"
     },
     "DGS5": {
-     "rows": 16225,
+     "rows": 16228,
      "first": "1962-01-02",
-     "last": "2026-12-17",
+     "last": "2026-12-22",
      "files": 65,
      "changed_files": 1,
      "frequency": "daily",
      "description": "Treasury 5-year constant maturity",
-     "raw_sha256": "1f6b181dc7e2e20c1b4c15395ed5762b3ed681e46db4493cbb31acdaeaaa46ac"
+     "raw_sha256": "f6f4fe5f967c509dbf74bf1f4918bdeef4e309e5c2a5cfa6354d80ca2ea58a25"
     },
     "DGS10": {
-     "rows": 16225,
+     "rows": 16228,
      "first": "1962-01-02",
-     "last": "2026-12-17",
+     "last": "2026-12-22",
      "files": 65,
      "changed_files": 1,
      "frequency": "daily",
      "description": "Treasury 10-year constant maturity",
-     "raw_sha256": "d1d7aedd73ee4483a1e566024c7656c859dd697e06d3890fa7dd78d948334558"
+     "raw_sha256": "d9484ed287ccb69d4bbf7ea75ec59a8bbe8e2523ac850f29fda58ffcaffd89e4"
+    },
+    "DGS20": {
+     "rows": 14539,
+     "first": "1962-01-02",
+     "last": "2026-12-22",
+     "files": 59,
+     "changed_files": 59,
+     "frequency": "daily",
+     "description": "Treasury 20-year constant maturity",
+     "raw_sha256": "86d8f1415df72702954030c6c98b42e44d637995fc6764f286cd64806b53ce3d"
     },
     "DGS30": {
-     "rows": 12455,
+     "rows": 12458,
      "first": "1977-02-15",
-     "last": "2026-12-17",
+     "last": "2026-12-22",
      "files": 50,
      "changed_files": 1,
      "frequency": "daily",
      "description": "Treasury 30-year constant maturity",
-     "raw_sha256": "ee0512287da524515765d15e0582112345ab8614da7ed6aeee020e4dea3cd832"
+     "raw_sha256": "60474603846eadb56a6b9b288991b9f024061dfcc3ac4831d12f3521398a1fd0"
+    },
+    "T10Y3M": {
+     "rows": 11246,
+     "first": "1982-01-04",
+     "last": "2026-12-23",
+     "files": 45,
+     "changed_files": 1,
+     "frequency": "daily",
+     "description": "10-year minus 3-month Treasury spread",
+     "raw_sha256": "692404e86ee20ed0bd605c34878e74ac670694e9518898ed43bb8a03b3cd7547"
+    },
+    "DFF": {
+     "rows": 26473,
+     "first": "1954-07-01",
+     "last": "2026-12-22",
+     "files": 73,
+     "changed_files": 1,
+     "frequency": "daily",
+     "description": "Effective federal funds rate",
+     "raw_sha256": "a2415f0c1ba37a4af4a3c7d4d0c05917bab39f0aa327e9b5cb626f4dfe17f691"
     },
     "TB3MS": {
      "rows": 1115,
@@ -495,54 +535,144 @@
      "raw_sha256": "276cea746442ecdea400333337901c0c566676a3b8e1626db2f6700ab2932f91"
     },
     "DFII10": {
-     "rows": 5994,
+     "rows": 5997,
      "first": "2003-01-02",
-     "last": "2026-12-17",
+     "last": "2026-12-22",
      "files": 24,
      "changed_files": 1,
      "frequency": "daily",
      "description": "10-year TIPS real yield",
-     "raw_sha256": "7cdda59cd556b345554ca2efe00cb284be96c15096ef398d2409944a293e4117"
+     "raw_sha256": "ec90b5ce0bb32fc0babede7501712f8e1fc156e6c8afc4f2cb6c2210585dac63"
+    },
+    "T10YIE": {
+     "rows": 5998,
+     "first": "2003-01-02",
+     "last": "2026-12-23",
+     "files": 24,
+     "changed_files": 1,
+     "frequency": "daily",
+     "description": "10-year breakeven inflation",
+     "raw_sha256": "1061f06c44c2f9b870685fe8fc4b0f29fd270f81d9be57447cf34c6c4303f552"
+    },
+    "T5YIE": {
+     "rows": 5998,
+     "first": "2003-01-02",
+     "last": "2026-12-23",
+     "files": 24,
+     "changed_files": 1,
+     "frequency": "daily",
+     "description": "5-year breakeven inflation",
+     "raw_sha256": "a37b7673fbe1cf52f8d2cf7b4340c9629235c7123d9bc2e0d182e7849ef476be"
     },
     "DTWEXBGS": {
-     "rows": 5250,
+     "rows": 5255,
      "first": "2006-01-02",
-     "last": "2026-12-11",
+     "last": "2026-12-18",
      "files": 21,
      "changed_files": 1,
      "frequency": "daily",
      "description": "Nominal broad US dollar index",
-     "raw_sha256": "9ca6334a7cbf15b56898a6c38b162229a50a3ba07052a701b8d75c885dac2dda"
+     "raw_sha256": "7a5aa441f86f1a35ccc8b8a653655fdf7e0de1880ddcd63da9501012a1e42d86"
+    },
+    "DAAA": {
+     "rows": 11038,
+     "first": "1983-01-03",
+     "last": "2026-12-22",
+     "files": 44,
+     "changed_files": 1,
+     "frequency": "daily",
+     "description": "Moody's Aaa corporate bond yield",
+     "raw_sha256": "35a14f509be7d37773d47e4fb5b23f22918e4ba52d05f1810d162d9e4467ccb1"
     },
     "DBAA": {
-     "rows": 10276,
+     "rows": 10279,
      "first": "1986-01-02",
-     "last": "2026-12-17",
+     "last": "2026-12-22",
      "files": 41,
      "changed_files": 1,
      "frequency": "daily",
      "description": "Moody's Baa corporate bond yield",
-     "raw_sha256": "8115d0cb1ae2a4516b0cd296685724fb4dc10decb7df66ea4ec2ba922cd144ba"
+     "raw_sha256": "e9b5c23f430ec20848009a240d333ff74ee7efeb8ab35a35332588f4c76b49c2"
+    },
+    "AAA": {
+     "rows": 1295,
+     "first": "1919-01-01",
+     "last": "2026-11-01",
+     "files": 108,
+     "changed_files": 108,
+     "frequency": "monthly",
+     "description": "Moody's Aaa corporate bond yield, monthly average",
+     "raw_sha256": "0496eb93dd282998a7cea7bc83f143f99e74397703b6f774f7c6294190ef1dd4"
+    },
+    "BAA": {
+     "rows": 1295,
+     "first": "1919-01-01",
+     "last": "2026-11-01",
+     "files": 108,
+     "changed_files": 108,
+     "frequency": "monthly",
+     "description": "Moody's Baa corporate bond yield, monthly average",
+     "raw_sha256": "fbc4eed17b66f32488122be12b3622a486f31300f9d55ea4a1269134a94fb5b6"
     },
     "AAA10Y": {
-     "rows": 10987,
+     "rows": 10990,
      "first": "1983-01-03",
-     "last": "2026-12-17",
+     "last": "2026-12-22",
      "files": 44,
      "changed_files": 1,
      "frequency": "daily",
      "description": "Moody's Aaa minus 10-year Treasury",
-     "raw_sha256": "4ddaee84a74f466fb613ca19bff05111fb54b852d7979154aacc22c922685eed"
+     "raw_sha256": "a96f5d0fc67852afda7a6eb4ef97f1e6da8e261c6316d0cd6354578b7218aca9"
+    },
+    "BAA10Y": {
+     "rows": 10243,
+     "first": "1986-01-02",
+     "last": "2026-12-22",
+     "files": 41,
+     "changed_files": 1,
+     "frequency": "daily",
+     "description": "Moody's Baa minus 10-year Treasury",
+     "raw_sha256": "1dbdc358e4cd379f9d0f052cd1b5d326e98ca393b1bec887fb465c557f37af22"
+    },
+    "VIXCLS": {
+     "rows": 9344,
+     "first": "1990-01-02",
+     "last": "2026-12-22",
+     "files": 37,
+     "changed_files": 1,
+     "frequency": "daily",
+     "description": "CBOE volatility index",
+     "raw_sha256": "fc910a8e6b73f330cf85506159d46cfe489ec261c3301ca78d6120699d0bca36"
     },
     "NFCI": {
-     "rows": 2919,
+     "rows": 2920,
      "first": "1971-01-08",
-     "last": "2026-12-11",
+     "last": "2026-12-18",
      "files": 56,
-     "changed_files": 55,
+     "changed_files": 52,
      "frequency": "weekly",
      "description": "Chicago Fed national financial conditions index",
-     "raw_sha256": "7b2d6517c007450856c0028ec4191571347c0335dd8bdf8443a31ef720bec886"
+     "raw_sha256": "5984b72a9bb4998be3ce5184c9d2ecd239008e524fd0378cfb8d79e09e862b7a"
+    },
+    "ICSA": {
+     "rows": 3128,
+     "first": "1967-01-07",
+     "last": "2026-12-12",
+     "files": 60,
+     "changed_files": 1,
+     "frequency": "weekly",
+     "description": "Initial unemployment claims",
+     "raw_sha256": "453332d7b4e46a455b7f5144d39b1e033eb47425f144e4414ea158a3efdecf5a"
+    },
+    "USREC": {
+     "rows": 2064,
+     "first": "1854-12-01",
+     "last": "2026-11-01",
+     "files": 173,
+     "changed_files": 0,
+     "frequency": "monthly",
+     "description": "NBER recession indicator",
+     "raw_sha256": "30b9e2eab8edc85be57f44080107f65f21b48efc05cb74a81066f4efa8bf0b2c"
     },
     "CPIAUCSL": {
      "rows": 958,
@@ -564,6 +694,26 @@
      "description": "Core CPI, seasonally adjusted",
      "raw_sha256": "abff017b57d7cae6951060865e5ea43a15ce17375b9a3573f1c89b8c5ccd925c"
     },
+    "UNRATE": {
+     "rows": 946,
+     "first": "1948-01-01",
+     "last": "2026-11-01",
+     "files": 79,
+     "changed_files": 0,
+     "frequency": "monthly",
+     "description": "Unemployment rate",
+     "raw_sha256": "2e01edb288c3e74a52da35706133d763ec6b488b56d5edb51a0ef57fa01e7754"
+    },
+    "PAYEMS": {
+     "rows": 1055,
+     "first": "1939-01-01",
+     "last": "2026-11-01",
+     "files": 88,
+     "changed_files": 0,
+     "frequency": "monthly",
+     "description": "Nonfarm payrolls",
+     "raw_sha256": "29bdd624081ff5b8fbe062c0ef67afc6107c523b4d42407e6f10f089d2b12ad1"
+    },
     "CIVPART": {
      "rows": 946,
      "first": "1948-01-01",
@@ -574,2899 +724,2904 @@
      "description": "Labour force participation rate",
      "raw_sha256": "0353c4c885d143699f95219e5f5b518199ec8d0eee9a50294c763b2787f14900"
     },
+    "AHETPI": {
+     "rows": 755,
+     "first": "1964-01-01",
+     "last": "2026-11-01",
+     "files": 63,
+     "changed_files": 0,
+     "frequency": "monthly",
+     "description": "Average hourly earnings, production workers",
+     "raw_sha256": "8ffc6a0cc84002de48d8479e3c12995b0237a320fac0f82533b88d91a55131c4"
+    },
     "INDPRO": {
      "rows": 1295,
      "first": "1919-01-01",
      "last": "2026-11-01",
      "files": 108,
-     "changed_files": 1,
+     "changed_files": 0,
      "frequency": "monthly",
      "description": "Industrial production index",
      "raw_sha256": "18803ae0a322197e7b0f5a4514f665a2779170a7a3ecbb67182d286d0bfbeadc"
+    },
+    "UMCSENT": {
+     "rows": 679,
+     "first": "1952-11-01",
+     "last": "2026-11-01",
+     "files": 75,
+     "changed_files": 1,
+     "frequency": "monthly",
+     "description": "University of Michigan consumer sentiment",
+     "raw_sha256": "3dcc12e6ff93b58d17e501c55d5a29a45a6a9d2a86174bfb2b0c3640ad561786"
     }
    },
-   "errors": [
-    "DGS3MO: HTTPError: HTTP Error 403: Forbidden",
-    "T10Y3M: HTTPError: HTTP Error 403: Forbidden",
-    "DFF: HTTPError: HTTP Error 403: Forbidden",
-    "T10YIE: HTTPError: HTTP Error 403: Forbidden",
-    "T5YIE: HTTPError: HTTP Error 403: Forbidden",
-    "DAAA: HTTPError: HTTP Error 403: Forbidden",
-    "BAA10Y: HTTPError: HTTP Error 403: Forbidden",
-    "VIXCLS: HTTPError: HTTP Error 403: Forbidden",
-    "ICSA: HTTPError: HTTP Error 403: Forbidden",
-    "USREC: HTTPError: HTTP Error 403: Forbidden",
-    "UNRATE: HTTPError: HTTP Error 403: Forbidden",
-    "PAYEMS: HTTPError: HTTP Error 403: Forbidden",
-    "AHETPI: HTTPError: HTTP Error 403: Forbidden",
-    "UMCSENT: HTTPError: HTTP Error 403: Forbidden"
-   ]
+   "errors": []
   },
   "prices": {
    "source": "Yahoo Finance chart API (unofficial)",
    "terms": "Unofficial endpoint; personal research use; restated after splits",
    "layout": "prices/<SYMBOL>/<YEAR>.csv.gz (split-adjusted OHLC, volume) and events.csv.gz (dividends, splits)",
-   "observed_at": "2026-12-19T17:39:55.990714+00:00",
+   "observed_at": "2026-12-24T05:02:21.832554+00:00",
    "entries": {
     "AAPL": {
-     "rows": 11598,
+     "rows": 11601,
      "first": "1980-12-12",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 93,
      "splits": 5,
-     "raw_sha256": "8324377be192335bb7f2c1be3a48893d56c1245500f2c25328a4872c84bdfc43"
+     "raw_sha256": "0dc3170491e28d1dbfd3c3fd3a7cd0eb4ee76c895a5af9b590495ecd9fff1fb7"
     },
     "ABBV": {
-     "rows": 3513,
+     "rows": 3515,
      "first": "2013-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 14,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 56,
      "splits": 0,
-     "raw_sha256": "4f0121d35d7fac4b74d8adfaef3ae890affbfaa3e7e7d4974cc5c2de8322141f"
+     "raw_sha256": "34c278c3141cf401247a4fc18f239ede4abdb5bf9ac96fe93d8aa2200c870f4a"
     },
     "ABT": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 177,
      "splits": 7,
-     "raw_sha256": "ec4aaa109a3b2d1c6443918ce8290b537a12e259502500170fb7991190590852"
+     "raw_sha256": "91fe7bd096ea521ad0c1b551230dd30b5ae5baded731f008fcb08f8ba6fd9eea"
     },
     "ACN": {
-     "rows": 6393,
+     "rows": 6396,
      "first": "2001-07-19",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 26,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 51,
      "splits": 0,
-     "raw_sha256": "04d219f11dcabd0dbe3b22dea5c492b791dfb911e85162fe369e9afb35863232"
+     "raw_sha256": "e3465fbc77fa4c57538493bc7442242609c93c66f4884453cc6209f34a7be843"
     },
     "ACWI": {
-     "rows": 4713,
+     "rows": 4716,
      "first": "2008-03-28",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 19,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 39,
      "splits": 0,
-     "raw_sha256": "302eed6fc91569343b7071dfe6fa19f20c3d970ff71702a99bf89c174e9fe847"
+     "raw_sha256": "a074b758d9aea95a593214144372a8ffb59e264281c0a9b510d73a91a07f6b42"
     },
     "ACWX": {
-     "rows": 4711,
+     "rows": 4714,
      "first": "2008-04-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 19,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 38,
      "splits": 0,
-     "raw_sha256": "b07601534bca59b84571641bc4a08da7a126f27bd5ed38930252454ab64cfd1e"
+     "raw_sha256": "ef8a5d81b74c10ea2e621375721d669b7a0ff232cf34988aa39b000eb80afc14"
     },
     "ADBE": {
-     "rows": 10166,
+     "rows": 10169,
      "first": "1986-08-13",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 41,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 63,
      "splits": 6,
-     "raw_sha256": "f2e852a70b6e399dcc74dc1534f618fb0db8b77bb0453e09cc4f98bcd6de899a"
+     "raw_sha256": "d19df59e59e8cf86b3f53ef72a7364a850305168e368ab6b0aeaf5027861000e"
     },
     "ADP": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 176,
      "splits": 7,
-     "raw_sha256": "f6d64fc1ab300b931025f523cdd1c14e6bd638d369f021e309c097f92ccf5f49"
+     "raw_sha256": "e00591556c3ca6e4e3eff68370614fa93f12efe946f0c7fcd6c745a83a50c290"
     },
     "ADSK": {
-     "rows": 10449,
+     "rows": 10452,
      "first": "1985-06-28",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 42,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 63,
      "splits": 4,
-     "raw_sha256": "709f8df547713d545cbfbaf24aea4b1616a20b6439897d2886a2f8f8062fceeb"
+     "raw_sha256": "62be345ec50afc20a7d9999e0aa776eb65ff84111ad020046252db7887309f5b"
     },
     "AEP": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 225,
      "splits": 0,
-     "raw_sha256": "b1701a1e7d91829755846935f76c9804ef2b384f11a00290029ca7fb052bb84b"
+     "raw_sha256": "a3866b39ce6a5b52ab2458b8131070b662a3707066a5712603d9060a86be41b3"
     },
     "AGG": {
-     "rows": 5844,
+     "rows": 5847,
      "first": "2003-09-29",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 24,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 279,
      "splits": 0,
-     "raw_sha256": "f29e95655abba0d2e64899e9f016d6f7fbed3fd711a69c746ac2e2e0ab0d3340"
+     "raw_sha256": "4f42f8d337cda7cbf2cb085c964554ec71c316b2711d6aa1fd75961b748e27ec"
     },
     "AJG": {
-     "rows": 10708,
+     "rows": 10711,
      "first": "1984-06-20",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 43,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 153,
      "splits": 3,
-     "raw_sha256": "3118b31ce707066805789e98129af8d390ea9de098fdaa147f6a6ddcb530130c"
+     "raw_sha256": "5b1522e1b6d7030688159ea0ef6744241bb176d65a316616ff4504c97f1d8eea"
     },
     "AMAT": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 87,
      "splits": 9,
-     "raw_sha256": "0532f487ea6cb6664d265db027159cd963f931129a61b96f8e1b676beb18f63f"
+     "raw_sha256": "cdf958867cf589ccb3b27bf3b43900fcd9b94fcd6fadab16400556b49b303fb4"
     },
     "AMD": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 4,
-     "raw_sha256": "eb2f77eb876b4f7a4fd62facec8ae26aac7216d1a369b3435434fda067e85f38"
+     "raw_sha256": "f0fe284e7209f69a4c10da52f18529178ac47b7f9b61e542e811c27456a2d74a"
     },
     "AMGN": {
-     "rows": 10963,
+     "rows": 10966,
      "first": "1983-06-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 44,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 62,
      "splits": 5,
-     "raw_sha256": "15643094aacfbd4f9cf58bbe3aa3a6f969a5d7d207ae9f0d994b0a74cc1d670f"
+     "raw_sha256": "e43a3492253c576255ea69d334e2d5db7a0e6059adb613361f1b73283ef15765"
     },
     "AMT": {
-     "rows": 7248,
+     "rows": 7251,
      "first": "1998-02-27",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 29,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 60,
      "splits": 0,
-     "raw_sha256": "1d6c2a1184ea97dfb4285f68a2bbf8e82a23f6e98c904cf2f106348f45892747"
+     "raw_sha256": "3a348c8d4f62ffbe4a2638173f5c9194838398249161f7dc10014d8e60d870de"
     },
     "AMZN": {
-     "rows": 7446,
+     "rows": 7449,
      "first": "1997-05-15",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 30,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 4,
-     "raw_sha256": "a73bcf9efb50b59f81cb0bf13b32ed13cd5465d98e889cbdf9d49cafc338c8dd"
+     "raw_sha256": "b8e706375eceb74d3ee16332a6d36bbd7d1236beef691888519ddc6d7ba2dda0"
     },
     "ANET": {
-     "rows": 3154,
+     "rows": 3156,
      "first": "2014-06-06",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 13,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "586bf311b26a33328eeb69ef785774591b1dc91df0cfacd2f6d74ee0bc297ee0"
+     "raw_sha256": "0c1af5a1e9c1f8f06f3e2d3c761bc373096e8af5fce1fd116e8f71cf989a3e34"
     },
     "AON": {
-     "rows": 11733,
+     "rows": 11736,
      "first": "1980-06-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 162,
      "splits": 4,
-     "raw_sha256": "efe308e858212ffa9ed421cd8ed5b9a4b62fe4dd1ecb4d47d38fde1c69f83572"
+     "raw_sha256": "abd34b361cb9bcddadbbea76ef71ff70538052c867f0621335821aacedf3f2ab"
     },
     "APD": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 173,
      "splits": 4,
-     "raw_sha256": "3992d055e29de547c222bfeb1b561158c1e6d83de74ef300b53272ab7174b061"
+     "raw_sha256": "6499f41ccbe85d60d38caa5b8a0c229690f0b2ff61cf3814a2376431ba1b7506"
     },
     "AVGO": {
-     "rows": 4370,
+     "rows": 4373,
      "first": "2009-08-06",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 18,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 64,
+     "dividends": 65,
      "splits": 1,
-     "raw_sha256": "0cf289bcb944ab61e1c31669d9d7ce671e5385b9bc95d0277a489bcdc0a1bc88"
+     "raw_sha256": "3883d665f784d772304ace7e2e67324fbb26306fd4d9a1a89324af62999b07d9"
     },
     "AXP": {
-     "rows": 13752,
+     "rows": 13755,
      "first": "1972-06-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 55,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 200,
      "splits": 6,
-     "raw_sha256": "0501a308c2316afc369230ad126804b6d4e11b1ba00f7df4582d80c37f4d529b"
+     "raw_sha256": "7ab48c95bef3acb0b77defebad08e10f24034e76ea390f65d7300242f685961b"
     },
     "AZO": {
-     "rows": 8995,
+     "rows": 8998,
      "first": "1991-04-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 36,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "91876ee6a9e998706387f79d768bb41707e6412b9f14690059a7ec10b0c8bca9"
+     "raw_sha256": "f7c126df4cae668c4d6eb0811e43328347b414aa1e469451d55d94095d1ab127"
     },
     "BAC": {
-     "rows": 13572,
+     "rows": 13575,
      "first": "1973-02-21",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 54,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 163,
      "splits": 3,
-     "raw_sha256": "55324c59be0cee855ef6b153570a70f6d30ccd584e0d36d11db55cd1322b8edf"
+     "raw_sha256": "a451c2227e860a2d86a1123ae207deb2f476b7b3778b3901c551fc12bf904fe1"
     },
     "BDX": {
-     "rows": 13572,
+     "rows": 13575,
      "first": "1973-02-21",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 54,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 177,
      "splits": 6,
-     "raw_sha256": "60299441d9033ee54eb66faa4433c1096ccc03094a9dd8a8ff4b918edc732705"
+     "raw_sha256": "13ab057b956fa66a72acb1601b7bc7ae28d9f79761559f54f4b4291ea137dc3b"
     },
     "BIL": {
-     "rows": 4922,
+     "rows": 4925,
      "first": "2007-05-30",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 130,
+     "dividends": 131,
      "splits": 1,
-     "raw_sha256": "35215bd978080cc1a22ced2d8ff25dc1f6e507806535c53f9b0103e6e831200e"
+     "raw_sha256": "c7e9f075983473298c1280cbf1f90b82c5226cc7a32701486a741928b5a43b2a"
     },
     "BKLN": {
-     "rows": 3974,
+     "rows": 3977,
      "first": "2011-03-03",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 16,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 188,
+     "dividends": 189,
      "splits": 0,
-     "raw_sha256": "fea9fb9da8977becd7a05e5d5fc6d92d298fc0bdb4f8205f4dba993dc6fb45f3"
+     "raw_sha256": "f1e57bbd46cd257267216da1237de62e1d222654e3d76c0feb8d28cc9488dd92"
     },
     "BKNG": {
-     "rows": 6974,
+     "rows": 6977,
      "first": "1999-03-31",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 28,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 12,
      "splits": 2,
-     "raw_sha256": "069c563c39a802a2073604f05fc546f794e5e042121b7feb7edea63da2e22a44"
+     "raw_sha256": "810312790b22b331f69da4e8a8825a0b0516a9460cc4a498f934308cfdda4b4e"
     },
     "BLK": {
-     "rows": 6846,
+     "rows": 6849,
      "first": "1999-10-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 28,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 94,
      "splits": 0,
-     "raw_sha256": "ca4ce85ed2b7e46e447a63ce769f8b099c4a41d10e753aefd24d9421b6ee8f77"
+     "raw_sha256": "2bb73bdccdc2fac3d43d197eb2e451f19f8fed167c786cf6a70c8d681d1a230d"
     },
     "BND": {
-     "rows": 4957,
+     "rows": 4960,
      "first": "2007-04-10",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 234,
      "splits": 0,
-     "raw_sha256": "fbc6ae8c452af9213a52fcd5f8934079be1d8f20fee936285d940b82ad48d8e2"
+     "raw_sha256": "12caaaca75adf4512108b2be150af2a3888d952f2a5f14fadbe5efe1302d7c65"
     },
     "BNDX": {
-     "rows": 3408,
+     "rows": 3410,
      "first": "2013-06-04",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 14,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 162,
      "splits": 0,
-     "raw_sha256": "ada7486d80c5e560b3e46855a2cea322e8eb0f55a278bd716177e86918388a6c"
+     "raw_sha256": "19f5470a6bfee692cb7150a395bf9d4dcb203a60fc5f48d17d96f0927b6ffed7"
     },
     "BSX": {
-     "rows": 8708,
+     "rows": 8711,
      "first": "1992-05-19",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 35,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "59984183caddef971f92aa7588407b78475b43e4715648fd7666f60aaacd0555"
+     "raw_sha256": "6bfd1989629d5b2f9a2a5635c4c864f480678ebe75d2b409c53a26541c8ed47e"
     },
     "C": {
-     "rows": 12595,
+     "rows": 12598,
      "first": "1977-01-03",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 50,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 152,
      "splits": 10,
-     "raw_sha256": "5d3b2e1d0cbf7fdf5712e0cce36ab1f6870d3a8e23ac3614f3b131259294f5c7"
+     "raw_sha256": "8308c4a379268fca63b390f6370cb6aa0099e667d230800d7525dad207cee1d2"
     },
     "CAT": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 180,
      "splits": 4,
-     "raw_sha256": "69eaeaa2bf628319a38da970e129ad79027bcc8387b9988a4021ab9de175803d"
+     "raw_sha256": "d990de747245e784031329be8fa348dfe5b6caf281ad153fb67fb371cde75c95"
     },
     "CB": {
-     "rows": 8493,
+     "rows": 8496,
      "first": "1993-03-25",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 34,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 134,
      "splits": 1,
-     "raw_sha256": "5e688a46f072feeea5160054d5365fb95f84873f9c3a13a3b77f0e2bfe6f5cfc"
+     "raw_sha256": "70f674438bd7332e672915ec195bbca224a85a95b7d2f93c14da7c248537b4e4"
     },
     "CDNS": {
-     "rows": 9958,
+     "rows": 9961,
      "first": "1987-06-10",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 40,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 3,
-     "raw_sha256": "3f5f9d81ca3f1cdaa94693212c305cb700c94d9cd3d28b901f176ce5511e00e9"
+     "raw_sha256": "e18878673c5f6023da76fcc5a44793c58d500849ea6deae95769536b59684527"
     },
     "CI": {
-     "rows": 11271,
+     "rows": 11274,
      "first": "1982-03-31",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 45,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 140,
      "splits": 2,
-     "raw_sha256": "68e495942245572a51dc7413f97d96230fdbe61ba58221614e354fcd3c4aafd2"
+     "raw_sha256": "20e0f321edea2d121982ab83d378b56ebdc6b8a6910338d3b6391d1784bc0b53"
     },
     "CL": {
-     "rows": 13523,
+     "rows": 13526,
      "first": "1973-05-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 54,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 214,
      "splits": 5,
-     "raw_sha256": "2d38b16e8db76be9b9e717c47bb4c5ff770b1ec1bd28f5080671058365e4e3d6"
+     "raw_sha256": "b6fd0d33336f5fa6a4949b3c3a4d7b572b624313d5a50ec0766144b7be840d73"
     },
     "CMCSA": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 122,
      "splits": 13,
-     "raw_sha256": "a76e34d0512c0f211e710c6a0fe7190124cee72bbac45cce1531e7f4f0fcb824"
+     "raw_sha256": "0dc766ba51809a924754c38952f5beda975b22c105044f8750e9afb7604d8728"
     },
     "CME": {
-     "rows": 6047,
+     "rows": 6050,
      "first": "2002-12-06",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 25,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 110,
      "splits": 1,
-     "raw_sha256": "6ad451207cc07bfd866a3b8df217b9b27b0a668a064778f6ebbad0d88794da5d"
+     "raw_sha256": "d7fd96a23fcf9a579a7b4440137eb7cd149903a7a6eb1258f58c9b8f7c0ba1ea"
     },
     "CMG": {
-     "rows": 5258,
+     "rows": 5261,
      "first": "2006-01-26",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 21,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 1,
-     "raw_sha256": "5e90d26b3927a7403d4ef87bb2e556c108dd750f871cecb559cf62a50abd9ecc"
+     "raw_sha256": "2cd1c94f560969f601b3775495dbcd8c1d8a1c4035e58d7dd850e6072e626449"
     },
     "CMI": {
-     "rows": 13572,
+     "rows": 13575,
      "first": "1973-02-21",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 54,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 169,
      "splits": 3,
-     "raw_sha256": "4f72ee8ceeeb36853cd183147599a001be40eb88db76902c2cb473dc3d83cb17"
+     "raw_sha256": "9017eaa9777808ad01e764b41ecccc0e86e3a4bf405598dbd40d062d27bd14b8"
     },
     "COP": {
-     "rows": 11333,
+     "rows": 11336,
      "first": "1981-12-31",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 46,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 188,
      "splits": 3,
-     "raw_sha256": "b29f1ea7c06c8f372043aee0dfb6ced9a9f2f4398a0ccd389065abc3a73e762d"
+     "raw_sha256": "ca343ccf425d69fa6b0ef1d1a69bcf43f3d6a4490f7e4ca5b1be7a4748598741"
     },
     "COST": {
-     "rows": 10191,
+     "rows": 10194,
      "first": "1986-07-09",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 41,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 97,
      "splits": 2,
-     "raw_sha256": "f27445fbcabea8fc82ca5e87af02ff9179ebfb7e57c1a5a065939ee672c8c26d"
+     "raw_sha256": "1755df0078e661ea4dcded772a091dde1e5a6b9efc7467eadd9dfbf2ccb4a258"
     },
     "CRM": {
-     "rows": 5660,
+     "rows": 5663,
      "first": "2004-06-23",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 23,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 12,
      "splits": 1,
-     "raw_sha256": "565c76aa91b743874b6c8af911f94ba4dea933188a9ac586753eb7e58bd2ecd3"
+     "raw_sha256": "43394b119e3b68573f1fc5ed15325a6f13208f4e543ea5cbda049d7267024de5"
     },
     "CRWD": {
-     "rows": 1892,
+     "rows": 1894,
      "first": "2019-06-12",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 8,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 1,
-     "raw_sha256": "c0d0de465380aaa387b1e8b9a41c6a3a6994e651971d88c88cf33db3e6f30614"
+     "raw_sha256": "3eb7bb620b94fce2b614a97cdd622c8ba04814bfffb74b33afbe0e93a131339b"
     },
     "CSCO": {
-     "rows": 9277,
+     "rows": 9280,
      "first": "1990-02-16",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 37,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 63,
      "splits": 9,
-     "raw_sha256": "10b4374ea6618c6fb35df0a5d7a735d9f8bfd94ae5ed347e6722e832e9bd39f8"
+     "raw_sha256": "dafe32da9c8649465641475a02e50e7afd26cd5199bf346ae630dfa0b88fe641"
     },
     "CTAS": {
-     "rows": 10919,
+     "rows": 10922,
      "first": "1983-08-19",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 44,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 59,
      "splits": 6,
-     "raw_sha256": "45a9ea3b56dc226d17ed19eb966c1512bdea537f6a5653897801eb9beb7588fd"
+     "raw_sha256": "7591ede42e37ea9af9c42514f3e4b7c7aa8af41dcd414217538298200144ab0f"
     },
     "CVX": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 199,
      "splits": 4,
-     "raw_sha256": "51c5698480f99ca2f30b53ff9d5836eac83ca0e7a728b15ad9a21bd6e1bf1719"
+     "raw_sha256": "5df01e9553081dae3b59df01485312afe45070e603af4e64ed5c27403325697c"
     },
     "DDOG": {
-     "rows": 1823,
+     "rows": 1825,
      "first": "2019-09-19",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 8,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "d8bc876778e25ed0acdf607f6536c378a450beb2276990d3785cfd4fc2f1f8e7"
+     "raw_sha256": "3d2cfa95fe0168ef95018977e9ee3653c1061bcc25813dc3cc702b1614c65483"
     },
     "DE": {
-     "rows": 13752,
+     "rows": 13755,
      "first": "1972-06-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 55,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 217,
      "splits": 4,
-     "raw_sha256": "fc4971c9e04fcf55752d69113e6237d281f01bb63961434e7aed81d3f27a0238"
+     "raw_sha256": "43997a82b4bb3878d66699a8a7f16e826b71e7b6d41458030c7622b9e9579ca9"
     },
     "DELL": {
-     "rows": 2600,
+     "rows": 2602,
      "first": "2016-08-17",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 11,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 19,
      "splits": 2,
-     "raw_sha256": "7eacb07372b5e9fbec2fec65bc89f359324e6c88fafb41d1b30b6536a00fcd59"
+     "raw_sha256": "56a56cfcb7fb09f9baeabdf9d29016cf96612dce387767baa9697ff02f571899"
     },
     "DG": {
-     "rows": 4300,
+     "rows": 4303,
      "first": "2009-11-13",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 18,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 47,
      "splits": 0,
-     "raw_sha256": "00a459c8116fd899552c41fb88de5efb9192c186e376fb96fdac574cf02a6a17"
+     "raw_sha256": "1df153e3e207522fc15a8b96f722a4fbb5879e1c8f956701eab443f20b548854"
     },
     "DGRO": {
-     "rows": 3150,
+     "rows": 3152,
      "first": "2014-06-12",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 13,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 50,
      "splits": 0,
-     "raw_sha256": "c139cea985422a1ea2baad39f46c855a997c10fcc80be2621ec800fdad5765e9"
+     "raw_sha256": "0393e62ce79f48db8978856a7b9d2ffbc8bdacb1b36b084eeaa0081d120a35db"
     },
     "DHR": {
-     "rows": 12092,
+     "rows": 12095,
      "first": "1978-12-29",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 49,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 136,
+     "dividends": 137,
      "splits": 7,
-     "raw_sha256": "2ee8ce126bc37858b94305fd4c83d19ad627b4a53f89aa82d6a15f8bfbb5b874"
+     "raw_sha256": "f0105058cb2282fdada1901e4d740326cbb99f53c5a973255852eb5e34c065cc"
     },
     "DIA": {
-     "rows": 7275,
+     "rows": 7278,
      "first": "1998-01-20",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 29,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 343,
      "splits": 0,
-     "raw_sha256": "0c6804bc4ddf77486e021859db70ac4ddb47676eb636990aa050712ab90ff753"
+     "raw_sha256": "8346b7d46ca78b9e956b3d7e06ddc7e209e0bbbe67a8df132e095317ab6f06f7"
     },
     "DIS": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 101,
      "splits": 6,
-     "raw_sha256": "93e9549272660df0978928d5ad075aadf52ee8588893e07084a767053ede2b3a"
+     "raw_sha256": "992b42b7d39ad618900f50aefb22c0f2fe2234834ecca5d2317be6ffc16aa38a"
     },
     "DLTR": {
-     "rows": 8001,
+     "rows": 8004,
      "first": "1995-03-07",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 32,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 6,
-     "raw_sha256": "8f1bb9e5c264e5c10b22fbaa20031ec73ea1371120a29594358622952c4d61f0"
+     "raw_sha256": "79d096ee73757bd5a460544ee88c34bf59f781e8551bad7f5ebb718f49c29a92"
     },
     "DTE": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 228,
+     "dividends": 229,
      "splits": 1,
-     "raw_sha256": "7489519d68f78e2c991d9c6a87f1180685d21ad1545fe380a1f1914ccb959f19"
+     "raw_sha256": "2b05a54a19d31b737e1a352d055d5d39c5d15b697930c8ad9df71f6c0aeea341"
     },
     "DUK": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 175,
      "splits": 4,
-     "raw_sha256": "acb5cfa3ab059c9be55efa34b50a235607370886d9751b67f63a5c23b57f0df1"
+     "raw_sha256": "30c3bc148b6e11fc0ed1821fcb5bc5b230157e286d755c4684b37b5dc13536ec"
     },
     "ECH": {
-     "rows": 4800,
+     "rows": 4803,
      "first": "2007-11-20",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 44,
      "splits": 0,
-     "raw_sha256": "61127b25254b45f8351d19399079961fcae018f13cf13593310e4c60ab2d4f5d"
+     "raw_sha256": "06ac85d9a3cba948926e1f648c6b18045c5985f6a17dfa4290e5bb2cb404d332"
     },
     "ED": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 226,
      "splits": 2,
-     "raw_sha256": "fb6d131815a406616eb7ba415b0c7f285360eaec16776995bf67a89ac79c115e"
+     "raw_sha256": "16acba5b7b762cb341436cdae1fd60d70cead873c656e1b0e60899f765c03102"
     },
     "EEM": {
-     "rows": 5960,
+     "rows": 5963,
      "first": "2003-04-14",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 24,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 48,
      "splits": 2,
-     "raw_sha256": "7370180c125260ffe8ab5bb08c56f5d5392698d7a0a775f4f256b3175d9b7841"
+     "raw_sha256": "fd06981c9f1bb726624708e0d880d1e0904ab7ea3dd96318753da666a23c0ec6"
     },
     "EFA": {
-     "rows": 6366,
+     "rows": 6369,
      "first": "2001-08-27",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 26,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 48,
      "splits": 1,
-     "raw_sha256": "4797611cea4dae5ce6ed7dfe8f1fc6c90fb4de515bf2f24ddded2d300c0f1b40"
+     "raw_sha256": "abc7f43af6d642dc51efd52d1a1dd00dd7977c8a088c6aefbc508a6977879be9"
     },
     "EMB": {
-     "rows": 4780,
+     "rows": 4783,
      "first": "2007-12-19",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 229,
      "splits": 0,
-     "raw_sha256": "4122a62b6a3a7e6155e42138f5cf58641054cf179f6a7405e12b001f3ef8b311"
+     "raw_sha256": "cbb261b1e1826639445174f47db91fd495bf0970b49290a4f87f1aeac201b8ff"
     },
     "EMR": {
-     "rows": 13752,
+     "rows": 13755,
      "first": "1972-06-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 55,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 218,
      "splits": 4,
-     "raw_sha256": "c5a4a795302fb4e457a26314adac8df89639161c0124eec4263ca85a200fb640"
+     "raw_sha256": "f8d57bdf9c377590465905647a4fbdabe0cc39b8a536d5c7f8bb59829d26a586"
     },
     "EOG": {
-     "rows": 9371,
+     "rows": 9374,
      "first": "1989-10-04",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 38,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 155,
      "splits": 3,
-     "raw_sha256": "6b1feca39ed9b78d17c6b75610a7c4493a6c78b39fcd7d761625eeecf11ccb26"
+     "raw_sha256": "11b5f321830a20d9f867ef6b4ad0a07a1506bf0b0aa786d659d07e974ee6ba43"
     },
     "EPU": {
-     "rows": 4402,
+     "rows": 4405,
      "first": "2009-06-22",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 18,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 65,
      "splits": 0,
-     "raw_sha256": "e378e9eaee53e36020d61ffda54c37fbe8312c6f2f09f133d76a81c86f511ed2"
+     "raw_sha256": "018d06730584afd9c7a0f0a005e99c2fe65856e3705417446b1e60bfac397354"
     },
     "ETN": {
-     "rows": 13752,
+     "rows": 13755,
      "first": "1972-06-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 55,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 217,
      "splits": 6,
-     "raw_sha256": "d8fd607ac4f4b2232b6f5109e5a538b10110bb886dbb6069b31fd14e71e22730"
+     "raw_sha256": "a1c049e4b9e328db7f44030d9cfe29e978c693a8d60c5f6be7600dd692940a79"
     },
     "EWA": {
-     "rows": 7740,
+     "rows": 7743,
      "first": "1996-03-18",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 31,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 58,
      "splits": 0,
-     "raw_sha256": "2a8118403c78c426ca69b29a0872ca1cfa829cc4d4e54723e18d83dc578c954b"
+     "raw_sha256": "e5d70abcb7f5b4c9677080bbaf4afd06dee32061a901eadd66879f143e756479"
     },
     "EWC": {
-     "rows": 7740,
+     "rows": 7743,
      "first": "1996-03-18",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 31,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 57,
      "splits": 0,
-     "raw_sha256": "00163482d3fd0272d444b21133130f5d6318d02b374fc307cde17e784e95f2c9"
+     "raw_sha256": "df5237d8544faf04838a7a3c360c36423baf3045bee39b01986a1993a86b14c7"
     },
     "EWG": {
-     "rows": 7740,
+     "rows": 7743,
      "first": "1996-03-18",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 31,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 42,
      "splits": 0,
-     "raw_sha256": "8efe152dd0fa6e06c83bfff446708ecc9f2f23c246d71b009b99144c10ae0364"
+     "raw_sha256": "c441fab692e0cf8cfa74a009a0abdb49738481db67bfd142f29f76e00e95fc6e"
     },
     "EWJ": {
-     "rows": 7740,
+     "rows": 7743,
      "first": "1996-03-18",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 31,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 51,
      "splits": 1,
-     "raw_sha256": "5f86e3c46fa39c9b30054b65830b8d72280c5ee12abde47ee77da0760c224cfd"
+     "raw_sha256": "5eb9dd3843e8972bacac6f500df147c3e9882a92ecb1251cddd20b44eb94fd1d"
     },
     "EWT": {
-     "rows": 6662,
+     "rows": 6665,
      "first": "2000-06-23",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 27,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 25,
      "splits": 1,
-     "raw_sha256": "83254d55c3eb9985fef0a30981f22472699d2aff013dfdbc32e9b3860d698d1d"
+     "raw_sha256": "2182a7f3118f84a0cbf36736b427c483ff4a05d714e618ab3f989b3847d1e62a"
     },
     "EWU": {
-     "rows": 7740,
+     "rows": 7743,
      "first": "1996-03-18",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 31,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 57,
      "splits": 1,
-     "raw_sha256": "ed69cf0a56be8cc635a50f407a852d5fb7dff44c47adc99926afcb3e7a20c867"
+     "raw_sha256": "8708baa44213856b3079ca6d2c77f1b9fe016cd5fe2dd7f2a07554d48b31594f"
     },
     "EWW": {
-     "rows": 7740,
+     "rows": 7743,
      "first": "1996-03-18",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 31,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 59,
      "splits": 0,
-     "raw_sha256": "8bd28c4d0ed7db09c0eaa72380498b992c573aa5888074f34a1c40c5579a4f04"
+     "raw_sha256": "fe3a0760225b23027b4ac86442f26cbe0f3bbbbd6d93e925b5fb70a166962ba5"
     },
     "EWZ": {
-     "rows": 6648,
+     "rows": 6651,
      "first": "2000-07-14",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 27,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 58,
      "splits": 0,
-     "raw_sha256": "70bd77016aaef0a603a5ebdd97338c2fcb2a4e06d405fca5d06726a99940a105"
+     "raw_sha256": "55740421b8308b26adc41811ef5a64dedc539f161eb3c3bb01478e015f329c42"
     },
     "FAST": {
-     "rows": 9908,
+     "rows": 9911,
      "first": "1987-08-20",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 40,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 97,
      "splits": 9,
-     "raw_sha256": "198c7741e4fb7a02f4da8d4ea52dde2e25ba3bbd821f5b4c7de6c640de8b9a4d"
+     "raw_sha256": "37bf49e751b6fee95414c915d0279feb4cf2a7dba5efa1722c9921bd5099af0c"
     },
     "FCX": {
-     "rows": 7915,
+     "rows": 7918,
      "first": "1995-07-10",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 32,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 102,
      "splits": 1,
-     "raw_sha256": "ef37d03fccd3612126a52ef2cb9911791502198c3beb90e036ddcf80d185bb9e"
+     "raw_sha256": "1f12055d06afc2600dcfc17f88967cfc389897837c4a6fb05ed29bf7375e27bb"
     },
     "FDX": {
-     "rows": 12274,
+     "rows": 12277,
      "first": "1978-04-12",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 49,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 98,
      "splits": 6,
-     "raw_sha256": "b2112de047fb9cbd84b4fcfa965de8e25d13b1a87aac0b67be3a14d28439cd81"
+     "raw_sha256": "7dd1542ab3c83edf430264028254ac87a068f5607703fcb9233b1836660d3523"
     },
     "FTNT": {
-     "rows": 4297,
+     "rows": 4300,
      "first": "2009-11-18",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 18,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "4ade3693dece266453287ec43f0af74a958e419ae90ce2d8ca28f02c6ea753fd"
+     "raw_sha256": "5aa992cda97d4dde678558b50f2577ed9979400a01c1d31f3f8b501cdbf9aea7"
     },
     "FXI": {
-     "rows": 5585,
+     "rows": 5588,
      "first": "2004-10-08",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 23,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 41,
      "splits": 1,
-     "raw_sha256": "4367744437b8d2d02d97e388a296a5f1d060fab19cb1b9331b537f5ae52a6457"
+     "raw_sha256": "c2820200141a88c685c760663df5b2faeb87a1f81d19aaf868969226f06a11ad"
     },
     "GE": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 228,
      "splits": 10,
-     "raw_sha256": "910073a8f78135e9e968114ae0bca51069abdbc36991bc45e6ffc7c78dbfc082"
+     "raw_sha256": "d4fe28e16d891cb50d1196a5cbabef8c4ee4d2db171e619875280b302261270e"
     },
     "GILD": {
-     "rows": 8790,
+     "rows": 8793,
      "first": "1992-01-22",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 35,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 47,
      "splits": 5,
-     "raw_sha256": "53e43e1fb26fb00f0bc2f961329007108a4b3ec886875dcb2e5771088decaacd"
+     "raw_sha256": "3186b2c3da878145219d1d938502fc407db47e8551163be05362b354406bbe4d"
     },
     "GLD": {
-     "rows": 5556,
+     "rows": 5559,
      "first": "2004-11-18",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 23,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "01fa72f72945f1b6a075be08847b58818a0d3d55641c13a3cae7296f06036ff8"
+     "raw_sha256": "a5c449f8af7cf648631a2db0dd629c14e12cea61fccbbb026e654def7f358593"
     },
     "GOOGL": {
-     "rows": 5620,
+     "rows": 5623,
      "first": "2004-08-19",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 23,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 11,
      "splits": 2,
-     "raw_sha256": "7fe42dbd0ab52a60f580a94d76afd011a9f08ea005888d649f287fe555638624"
+     "raw_sha256": "81ba06a99e9783c6c965d24c0e83e1917a7eaa037f9e87835995f58ec4442fde"
     },
     "GS": {
-     "rows": 6951,
+     "rows": 6954,
      "first": "1999-05-04",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 28,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 111,
      "splits": 0,
-     "raw_sha256": "ebe547b64c55b5aa0d02cd4a95cf4778bb1944d3ad3933ecebf1f238b6762eb6"
+     "raw_sha256": "f15bd8db0610d1f2ead6c523b31a7af33438eef77bfc25ccfbfb509c49845b94"
     },
     "HCA": {
-     "rows": 3969,
+     "rows": 3972,
      "first": "2011-03-10",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 16,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 38,
      "splits": 0,
-     "raw_sha256": "d57612425bccefd79eb34917e8b320fce1dac64d0d95f68c748d987c8e9a6ce9"
+     "raw_sha256": "1bf2e11870a394a90121d9ff31cfc00373a229171b5296da91fee8793f8542ba"
     },
     "HD": {
-     "rows": 11403,
+     "rows": 11406,
      "first": "1981-09-22",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 46,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 158,
      "splits": 13,
-     "raw_sha256": "9f6d37af4dc74f5dffc5f7e970973bfff0e2389fe0b9ddaa24e4594778159db5"
+     "raw_sha256": "09d43b9aeb665e094c6371123834a273fa9182020cb041a5406abe2a17c260e7"
     },
     "HON": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 227,
      "splits": 8,
-     "raw_sha256": "7f2cd4b39ad356d1dcc6ab3911a970757bbd44f564e5d221f2a542e91157b209"
+     "raw_sha256": "9dd52b297a313c27da5b00d0ce6fbeed0e47d3e78c5e746afe99060178699d4d"
     },
     "HPE": {
-     "rows": 2809,
+     "rows": 2811,
      "first": "2015-10-19",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 12,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 45,
      "splits": 2,
-     "raw_sha256": "c91eddfc2219c236a9ef62b40d6daf79edb0144db5773e9044cad43cc041fa94"
+     "raw_sha256": "f09ee84b8b09512d2ad89e17d5861f2db29a5cab54f0dd8e0bc9d5cbcd7eabd1"
     },
     "HPQ": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 214,
      "splits": 8,
-     "raw_sha256": "4570260db52d34a1e7070ff1c6bac6e3e87d648e1dcec39d8071b8714e22f1fc"
+     "raw_sha256": "c1b8afabe9941509517f3fc78fcd7958b81990c4f257b667de1915612f40f105"
     },
     "HUM": {
-     "rows": 11333,
+     "rows": 11336,
      "first": "1981-12-31",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 46,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 107,
      "splits": 4,
-     "raw_sha256": "18b125c452547c8921a0b9d2ae291ecd00283db646a74abdeb93c4c12857de07"
+     "raw_sha256": "58ddb68fa143e6837555cf640ad423bac2754ed0566e242562b27623866bcdbb"
     },
     "HYG": {
-     "rows": 4956,
+     "rows": 4959,
      "first": "2007-04-11",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 236,
      "splits": 0,
-     "raw_sha256": "98bae1347cc07e332aba50f5f77306764df2613db16d9e35bdb8d6c166e1cdc6"
+     "raw_sha256": "99ca5d49bf08c7607174ce8062ee1ce962466c67fc3e2cfad3e3844ea325838c"
     },
     "IAU": {
-     "rows": 5508,
+     "rows": 5511,
      "first": "2005-01-28",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 22,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "2c06873fab9e12c9839fbf823f449b5b820d82efc7330205fe24de6739d98b29"
+     "raw_sha256": "992f0644524317d9fbdfa47981b2763c33d73c5a9f8019675e486e97b136a0f5"
     },
     "IBB": {
-     "rows": 6502,
+     "rows": 6505,
      "first": "2001-02-12",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 26,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 57,
      "splits": 1,
-     "raw_sha256": "aef90545cbaa2d059325c6d0f6a7f712c77dceb41ab7ffc40feae29df7835266"
+     "raw_sha256": "665041bbd6a12605ba8461ee344fb9447a99d97bdc86e5101c05974e5fa78750"
     },
     "IBM": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 227,
      "splits": 5,
-     "raw_sha256": "7460d14dc7f0b12f367cab2c1ad335b80aeb08eea12e5f559a8544dfdff53d01"
+     "raw_sha256": "82446a06f62c3b42db0dd5a1db3b663454965ccb428aaf9eb27e01a07271680b"
     },
     "ICE": {
-     "rows": 5305,
+     "rows": 5308,
      "first": "2005-11-16",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 22,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 53,
      "splits": 1,
-     "raw_sha256": "3ba58082957962dbe3881844d67fdd4b3891dd0e93430fd61c946385ef162b0e"
+     "raw_sha256": "97a365431fbc87cd9989d04d215fca67f4f0e1bd5432123455f603c7afbbc014"
     },
     "IEF": {
-     "rows": 6138,
+     "rows": 6141,
      "first": "2002-07-30",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 25,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 294,
      "splits": 0,
-     "raw_sha256": "a6e4723c313b9b472f4fc2b5ab5ab4888ac21b9f7750dcce59b8ac225b129545"
+     "raw_sha256": "23b5236732fd98d696352102e245195cb05360293569a308d9e9b370274dd7e5"
     },
     "IEI": {
-     "rows": 5017,
+     "rows": 5020,
      "first": "2007-01-11",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 239,
      "splits": 0,
-     "raw_sha256": "7d6df27df21bfc88c2be281731be2b9818b9e3156f2b5f2f3e1a499eacece6c7"
+     "raw_sha256": "571bd7f2aa9ca4bcbd7c6e53c4e1d1e2beeda7262ddf06572c8bf97489a72201"
     },
     "IGSB": {
-     "rows": 5017,
+     "rows": 5020,
      "first": "2007-01-11",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 239,
      "splits": 1,
-     "raw_sha256": "aebca78f1fd76e694accd1d2f751d6dcaaf651a709d9afc4314de27553be2cd2"
+     "raw_sha256": "ed7cb9f37828661ea77636f01bf012d1477c024f094f78948c0ca59da647467c"
     },
     "IJH": {
-     "rows": 6681,
+     "rows": 6684,
      "first": "2000-05-26",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 27,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 109,
      "splits": 2,
-     "raw_sha256": "6b630f014f05b169f28533f41973b73e7d91dbedc987c1d58f83faf0a3f5cf22"
+     "raw_sha256": "80e4099f6d3486d59392841e261acec87e169f81cfc6b71163f877f951993cbe"
     },
     "IJR": {
-     "rows": 6681,
+     "rows": 6684,
      "first": "2000-05-26",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 27,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 107,
      "splits": 2,
-     "raw_sha256": "537d49b5fa7675755be76443dc8c33bfcc7f14077d12316f84c7ee2961a77c87"
+     "raw_sha256": "5d73467dba2453e32476049c29b3ccd8c601f9f3f3572cadb01d4e4cb3d1536a"
     },
     "INDA": {
-     "rows": 3741,
+     "rows": 3743,
      "first": "2012-02-03",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 15,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 22,
      "splits": 0,
-     "raw_sha256": "08a882f6538e6e275c6f455a88e116fcc0ff05761f965b389b3ab3db3d5fc85b"
+     "raw_sha256": "61e89a33a470b47fc4b4cbc814d26a380979e9c1c53f25fa84d7d0be96849f0c"
     },
     "INTC": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 128,
      "splits": 8,
-     "raw_sha256": "db85b2211edf2ed0c5606a3a044bd9735d4e4f53fb15b16dd3fbc344603514f7"
+     "raw_sha256": "7cc67840e73a1c7ef4e1e313374db9442d313afb425faf6c1549232d3dc15393"
     },
     "INTU": {
-     "rows": 8502,
+     "rows": 8505,
      "first": "1993-03-12",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 34,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 61,
      "splits": 3,
-     "raw_sha256": "7dd8af22de8b04852cef08dee1cee7ed68bfdbc5d1b56ab551ee62a77e820a91"
+     "raw_sha256": "332c44d8fade92af3ded8bc394441169160a50e81a0db5da99fbadd6ec2c11b4"
     },
     "ISRG": {
-     "rows": 6667,
+     "rows": 6670,
      "first": "2000-06-16",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 27,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 3,
-     "raw_sha256": "da8b690ce6a945fc3ce2abe2260ba2e649c4e31cefbe6e5869455d3de169c98d"
+     "raw_sha256": "5ea5fdcc844e79254bb183e70f2be486dc5cb2e3f190860cbd0c09c33a183343"
     },
     "ITOT": {
-     "rows": 5764,
+     "rows": 5767,
      "first": "2004-01-23",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 23,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 94,
      "splits": 2,
-     "raw_sha256": "fdb716f7d0ab67ba1cb98986bbd2c82f208fb09198a26302200c8d6d2fb1f699"
+     "raw_sha256": "4dcea62421a91b17db4c3a576331affc160b823e2fbacf61e57dbb3c0b947219"
     },
     "ITW": {
-     "rows": 13558,
+     "rows": 13561,
      "first": "1973-03-13",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 54,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 160,
      "splits": 5,
-     "raw_sha256": "d4cb74be3716dc293f09c9c0909730177d95300ce9f4149533e4ef1454d16d5a"
+     "raw_sha256": "d726be87fc616299bbfa3078304c30588f4fd408ec1c5140a9023179a698a69d"
     },
     "IWB": {
-     "rows": 6686,
+     "rows": 6689,
      "first": "2000-05-19",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 27,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 109,
      "splits": 0,
-     "raw_sha256": "b2e85901e4709853bb0e02bdfd057bb215dd5fd5c5a8b1ea15e05c968a274fd2"
+     "raw_sha256": "aba05b8be3e6da569ca3a992d8b461fd8ec9d67187d8c11fd0434b3153be6717"
     },
     "IWD": {
-     "rows": 6681,
+     "rows": 6684,
      "first": "2000-05-26",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 27,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 108,
      "splits": 0,
-     "raw_sha256": "6368438db486d4048853037ef6742c19f0c9d574e30a2870d614d311dacff174"
+     "raw_sha256": "7155803cc36423c9626ca1a8b97026496c736b07610785f88c69fe3adf996d50"
     },
     "IWF": {
-     "rows": 6681,
+     "rows": 6684,
      "first": "2000-05-26",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 27,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 109,
      "splits": 1,
-     "raw_sha256": "4a66d985e6ebe545267bf07aed8fd8fe226aed4dd65c77827cfbd41037d248fa"
+     "raw_sha256": "79610ecabad3fe0a7f06debeee4f05fb6a3ca68532670e8239cbe9de5f2e1322"
     },
     "IWM": {
-     "rows": 6681,
+     "rows": 6684,
      "first": "2000-05-26",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 27,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 108,
      "splits": 1,
-     "raw_sha256": "ebdb5068fce3d2a912e192e28c233d2ce8f26be563c6020fc7879dcee767fc1e"
+     "raw_sha256": "263a278863ac3220e68206ed8dad465fa35ae345d7e5ac97ed725ec00e508f54"
     },
     "JNJ": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 228,
      "splits": 6,
-     "raw_sha256": "6c6a57c1268656fddc336a1b8da89ebf31bf5f8f7ee8ebb76f6f17721d13ce2a"
+     "raw_sha256": "c4b16039eb0ab98f2aee70a5a37e4653f49c3d560a2905d053882be8933c1a03"
     },
     "JNK": {
-     "rows": 4791,
+     "rows": 4794,
      "first": "2007-12-04",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 228,
+     "dividends": 229,
      "splits": 1,
-     "raw_sha256": "988a1fca21aa778e0536f95179dc1fd8b33a07fb75d167e8250f0f22a40572c4"
+     "raw_sha256": "bf6a64e48e96c13341d9e5512f4adaef33c5e3f559a0ddb7e4e5f2be461c58c1"
     },
     "JPM": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 172,
      "splits": 4,
-     "raw_sha256": "b0679bd8fc829ce02e27c8441c683f8c1e743e592dc63a20e4a87a2bad224901"
+     "raw_sha256": "8cf662d367be7edd50e7665ea5d70edf4cc8b3b258c3419c7ccb7a11d4278d4f"
     },
     "KLAC": {
-     "rows": 11643,
+     "rows": 11646,
      "first": "1980-10-08",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 88,
      "splits": 6,
-     "raw_sha256": "3f814c8dea33a14fb266bafc2500199089cb3135c700e56d2a1249078187cc79"
+     "raw_sha256": "f34166c60569ae96c1a4d8a3db411352f2b0a07e2408c8bf52c2ee7b2324bf8f"
     },
     "KMB": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 169,
      "splits": 5,
-     "raw_sha256": "df6b48d2021518162278bcfb6002d02208e9a083436a352e47f7195729848a6c"
+     "raw_sha256": "4cdc6e6d87265a3f70c18bc97ac6a828b1a400cd6b1b26a4b70be6028161440e"
     },
     "KO": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 228,
      "splits": 6,
-     "raw_sha256": "1a10392ec96b53ed3133a15ae619d3318d2a5080925ed602ab5f1ea8c9bceb19"
+     "raw_sha256": "21aa15034b4fbbbce12292d781bd409e24121176cb0dc43224e8f7ca52b7dbd7"
     },
     "KRE": {
-     "rows": 5156,
+     "rows": 5159,
      "first": "2006-06-22",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 21,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 80,
+     "dividends": 81,
      "splits": 0,
-     "raw_sha256": "bbab356679039bc7cbe5cf36db2a5e89bde9f91b2db4824f848e0e76f6c84480"
+     "raw_sha256": "91d1f330c5e03cc91efce9910c286e9d5a8c8688bc991a73f1a09b3564ae94e0"
     },
     "KWEB": {
-     "rows": 3367,
+     "rows": 3369,
      "first": "2013-08-01",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 14,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 14,
      "splits": 0,
-     "raw_sha256": "5622c8558dd28dcaff9c182bd80861d18913f58cec901cd9ce56f1c90b27b590"
+     "raw_sha256": "76dbb3e0ef0d9d304d5c229c110ba371d769a2fee395d6145987cb40ff69c962"
     },
     "LIN": {
-     "rows": 8688,
+     "rows": 8691,
      "first": "1992-06-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 35,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 138,
      "splits": 1,
-     "raw_sha256": "2727bd665a08efbf086a26a61465f64117334ff97124e6420e3441e0676530d9"
+     "raw_sha256": "7e2ead33f163fe171c9602625bed4ff63a877ff33b1a34ef4abdedd596a83348"
     },
     "LLY": {
-     "rows": 13752,
+     "rows": 13755,
      "first": "1972-06-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 55,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 218,
      "splits": 4,
-     "raw_sha256": "356b7a72d68cb1cbf9c4030165090af44f0fa135bc43e7a36860940624b0cfd8"
+     "raw_sha256": "1bc1c9a36b56bc445877012eb2ec3f7954dced79cb4924f07f70f6a9c4173d17"
     },
     "LMT": {
-     "rows": 14363,
+     "rows": 14366,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 171,
      "splits": 3,
-     "raw_sha256": "9d4b52194f6f23545b33d7a7986d4928c491be6807cf8e5a66224f410b9773fe"
+     "raw_sha256": "cabd08a3b9192bffc0f5bbd70c611b22120b14e4efd878212b2a96307a792041"
     },
     "LOW": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 166,
      "splits": 5,
-     "raw_sha256": "5d68c340d5a91edd8de171d75f77d212542e02acb6931f5d6360170697c584e6"
+     "raw_sha256": "c11fbb394355190a73d8d664d32ba4a0089a86c9457f8875fa1357cf9237e700"
     },
     "LQD": {
-     "rows": 6138,
+     "rows": 6141,
      "first": "2002-07-30",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 25,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 293,
      "splits": 0,
-     "raw_sha256": "ca72238ec351c338fa6b61e64d579971b7cd4f76afd54ff686b4a9da981ded58"
+     "raw_sha256": "4475ea607ca094bcdd7200c32ba943f06b628b4cf04098d3db605720c18ffc55"
     },
     "LRCX": {
-     "rows": 10740,
+     "rows": 10743,
      "first": "1984-05-04",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 43,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 51,
      "splits": 3,
-     "raw_sha256": "0605cacee0fc52a5ac4c36783ad801eeb57b755b276162fa2b475e5795f6685d"
+     "raw_sha256": "52c445a5cbcb23ac45d05f0b07c9a697f339aaa8c7673b589b237a4574acc704"
     },
     "MA": {
-     "rows": 5175,
+     "rows": 5178,
      "first": "2006-05-25",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 21,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 81,
      "splits": 1,
-     "raw_sha256": "4360d310259a3fae6c27a56db35048314a7dd7e42c4f137f72129a3bdfe6157b"
+     "raw_sha256": "0bc5744eaa66c522971ae86a806397fa138300d775a7db9511aa9e55dfa90ade"
     },
     "MCD": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 179,
      "splits": 9,
-     "raw_sha256": "44446270e389be853504a0b1f6beee69aa0b0d9c2a3ed42bba5216da66b7e5bc"
+     "raw_sha256": "df34a5f935a257cb508aa2e68d36372f43e308ec750d043a0510242561b87415"
     },
     "MCHI": {
-     "rows": 3954,
+     "rows": 3957,
      "first": "2011-03-31",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 16,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 32,
      "splits": 0,
-     "raw_sha256": "38aff6bd0d20f5fad1a8b352f82d5c3e46094211bb503147cb021a30d3802959"
+     "raw_sha256": "bbbca6484dc7a09cc83a7ac1d5b9e15809946c451a340970ac06e729c1e464f6"
     },
     "MCHP": {
-     "rows": 8497,
+     "rows": 8500,
      "first": "1993-03-19",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 34,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 97,
      "splits": 8,
-     "raw_sha256": "a792056109a678dc3fa69068314f264c145f32f1f92183b6548503d85387c8d2"
+     "raw_sha256": "9181d4f555dbbd780e489ab8f67c54bee37e8d6189af48cab4cfc9ce62f91255"
     },
     "MCO": {
-     "rows": 8088,
+     "rows": 8091,
      "first": "1994-10-31",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 33,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 105,
      "splits": 1,
-     "raw_sha256": "b44069ed3f7489159ad6b33e98bbb86eedc2bb1cb3b94e9d6470b4f8ab1672a3"
+     "raw_sha256": "efacc3cb8c789e9fccbffa461bd33128df9a3981ac2a53287418e3277f3c3c7f"
     },
     "MDLZ": {
-     "rows": 6418,
+     "rows": 6421,
      "first": "2001-06-13",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 26,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 101,
      "splits": 0,
-     "raw_sha256": "445882b16203025193baa8ddc264bb19cb0825f81a25649e1c03e0cf801c3920"
+     "raw_sha256": "be888a7e9fa9fbfd3cb19656608deec2f2f7b97f30572ea6cb38d82d0cdc8ace"
     },
     "MDT": {
-     "rows": 13523,
+     "rows": 13526,
      "first": "1973-05-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 54,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 180,
+     "dividends": 181,
      "splits": 7,
-     "raw_sha256": "a6071ed549469664d221e8a137527648a5438d060ed89d780b74a6342ef51a18"
+     "raw_sha256": "86cfb84bc3422b3f9cae884a626a09f9dcef0dafcb962df90bfdd60f5ede8ea6"
     },
     "META": {
-     "rows": 3668,
+     "rows": 3670,
      "first": "2012-05-18",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 15,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 12,
      "splits": 0,
-     "raw_sha256": "8291539726d461ac388fd12eab8de4d46e7313383ed39aa6560fa8344b3cb529"
+     "raw_sha256": "5d5ad17ba8b05a80d257fae878256341335c7f28269cb792ca226fbcde79d511"
     },
     "MPC": {
-     "rows": 3895,
+     "rows": 3898,
      "first": "2011-06-24",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 16,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 62,
      "splits": 1,
-     "raw_sha256": "dec1ebcfdb02b198633ccd207c4a791f5ba6dec2a9c813953057aa8f4e172956"
+     "raw_sha256": "0427772977cb63674ef035b176539745fd51601cd538a57e70848d5236a76e8a"
     },
     "MPWR": {
-     "rows": 5555,
+     "rows": 5558,
      "first": "2004-11-19",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 23,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 51,
      "splits": 0,
-     "raw_sha256": "a9f9d157ef4d87bea723b73331ee2630879c8cd4ae60b5154b2565a8ab65e4c5"
+     "raw_sha256": "b50221754e52b61289dc2bacc322e1120e2f6f470c31a1b0a5c89aec2f5ebbdc"
     },
     "MRK": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 226,
      "splits": 6,
-     "raw_sha256": "edad87869f96ab758af6745b090df596e4e3026d31a6e3d39c4042aa9e14fab5"
+     "raw_sha256": "332c1ad6ffe57040da19d70402984e2c68efbdfbd25e8ecc6ef958479b284708"
     },
     "MRSH": {
-     "rows": 13572,
+     "rows": 13575,
      "first": "1973-02-21",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 54,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 176,
      "splits": 4,
-     "raw_sha256": "b096c28bc33cf3c1df620e5cc17e213162700f8c77ea0d32c782222dbcc6b3d4"
+     "raw_sha256": "a90106749e9bdb26c8723ab9c28a2b5d06405c802aa3d43d1174a93ee424ef2b"
     },
     "MS": {
-     "rows": 8515,
+     "rows": 8518,
      "first": "1993-02-23",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 34,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 136,
      "splits": 2,
-     "raw_sha256": "2990e4688a8d4393dc48f4f58ccef51d331c432f15916c02bb0b61ee0a43b607"
+     "raw_sha256": "49657357fd6bcea04ab6299a57bd0f52675128fb2a236fe0352516cda69931c6"
     },
     "MSFT": {
-     "rows": 10272,
+     "rows": 10275,
      "first": "1986-03-13",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 41,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 92,
      "splits": 9,
-     "raw_sha256": "36845898e95e6fbf460734fb5034a042a32300323f685eddf4ad736fbcf2a8e0"
+     "raw_sha256": "3e4e7a8aca0e97e510673518c4263b95a926498fbc9984728f53664cb66e209e"
     },
     "MTUM": {
-     "rows": 3440,
+     "rows": 3442,
      "first": "2013-04-18",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 14,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 55,
      "splits": 1,
-     "raw_sha256": "24c0f2a7e29820b8093709abf80430c565b8acd8212582d57069427b2d338f20"
+     "raw_sha256": "093b62336f5522cce6e98e9f49b07ecb3f2f626e46dd0acfba88b0189aa489ae"
     },
     "MU": {
-     "rows": 10721,
+     "rows": 10724,
      "first": "1984-06-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 43,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 34,
      "splits": 3,
-     "raw_sha256": "f76703bb237e3c83b1c0d73886dda6b83b635672f75ea714e33172d794415ea7"
+     "raw_sha256": "83862f4758d2f125d9ec723a21ceded045d31bac8b443d9056d6c2378dcba2d3"
     },
     "MUB": {
-     "rows": 4851,
+     "rows": 4854,
      "first": "2007-09-10",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 229,
      "splits": 0,
-     "raw_sha256": "282ee127e3f381e628c6befe9a7e47a39435c20c3fd0fb407add67a8f9b09a62"
+     "raw_sha256": "acc4d387b99cfcc3b38df31f8331a72b84adf6dc5fa9bff422dbe63c10b3285b"
     },
     "NEE": {
-     "rows": 13572,
+     "rows": 13575,
      "first": "1973-02-21",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 54,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 175,
      "splits": 3,
-     "raw_sha256": "2b9c3c03aa8e728597c8428b9d2bf87ee546f27485814d2d08b6a1ad854decc3"
+     "raw_sha256": "ba0b2b2fa1ae8ae90fd95bcde0d718893ef0e7be6dfb879a9b5534b7aff97778"
     },
     "NEM": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 163,
      "splits": 3,
-     "raw_sha256": "b5cf49b44bd1eca64e8cf718536f2b25d8cf1a9f2c5b399316f6366e06614c23"
+     "raw_sha256": "abee9393c5917a1ec3f4ba00fd841efe6c88769422d72862b03df3c1085b7afe"
     },
     "NET": {
-     "rows": 1827,
+     "rows": 1829,
      "first": "2019-09-13",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 8,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "e2b0960e6cf3dd5d8590e470be769509b1bd6230ce29f5ec8280fdecba05b55a"
+     "raw_sha256": "5c3a8c7924824838157b5dd4ffaa51fd967e650a8d5ff5f9de9e93d64d26f11f"
     },
     "NFLX": {
-     "rows": 6184,
+     "rows": 6187,
      "first": "2002-05-23",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 25,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 3,
-     "raw_sha256": "45bc4e4fe210b6442c2d09f7e9223f588626a3d5707d0c724e46f5e21e314ac5"
+     "raw_sha256": "1953d574bebac6cb1c61f6c2c991dab8a49dfc40f6ca6a847afd885e1eba2292"
     },
     "NKE": {
-     "rows": 11606,
+     "rows": 11609,
      "first": "1980-12-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 158,
      "splits": 6,
-     "raw_sha256": "9675fc4542f67244509c0d7f6a3db8217dcd91e9a773f6888e5d660982244e0f"
+     "raw_sha256": "911eb48a51399c77dcba607b11895610e9c7b64879297a31ea9fcde13a692cd9"
     },
     "NOW": {
-     "rows": 3639,
+     "rows": 3641,
      "first": "2012-06-29",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 15,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 1,
-     "raw_sha256": "b247daee724db29516078517e1ad103a51a5aec5605f6277c262685ee4e4b623"
+     "raw_sha256": "09c2bcf2457fd0909ebba6124c4a1bb021fb7b7820dd709ede6a8d264e2dc229"
     },
     "NUE": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 173,
      "splits": 6,
-     "raw_sha256": "00568028291f55f02fb7260b41aeed646ffa23e6022bbadd715dcad0df03c46e"
+     "raw_sha256": "e03c7a38b0dd9ac6b494b603c7e70b94373a715f32890d3f458d7c95b3fb8d2c"
     },
     "NVDA": {
-     "rows": 7021,
+     "rows": 7024,
      "first": "1999-01-22",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 28,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 57,
      "splits": 6,
-     "raw_sha256": "ebe1cbebd8610da10d2afc1c950d626e91db1afb74bcd71002f69ba0b04df19e"
+     "raw_sha256": "5f552defffc65c49b683828f7bd750c72c610b62a368e5f3ab9af9699ca3718b"
     },
     "O": {
-     "rows": 8097,
+     "rows": 8100,
      "first": "1994-10-18",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 33,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 385,
      "splits": 2,
-     "raw_sha256": "e475608cd2806626cb6ed1306903411fdcde4ac6c6bb0fb71aec9d8422c9c6fa"
+     "raw_sha256": "7ad75b168701bd9eb3a53acbd0fced5f3dc235a86aef32c54f94bcc4ce785199"
     },
     "ON": {
-     "rows": 6699,
+     "rows": 6702,
      "first": "2000-05-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 27,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "6f5f8a19969d94b607dc707eb868cd302c3d4f5e96cc3405dde1b64a448ef611"
+     "raw_sha256": "92c3e43a0b50852b403a2d0377fbf18fa6c2a67d459ca40e327a27a4459ebcc6"
     },
     "ORCL": {
-     "rows": 10273,
+     "rows": 10276,
      "first": "1986-03-12",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 41,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 70,
      "splits": 10,
-     "raw_sha256": "e270d2d659d1c0acc2c3b049344a88eaa51f3bd48a6064ebffe8d425c06170c2"
+     "raw_sha256": "b468aebe7b4949c7ffd96471066b3f594b39f7e1ba5492e9dfef4c57a9dc6a80"
     },
     "ORLY": {
-     "rows": 8473,
+     "rows": 8476,
      "first": "1993-04-23",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 34,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 4,
-     "raw_sha256": "994fd55168d2eef0a420fbd48da14bd11bfd4bbeb0a2dfba7db407f25a98cde4"
+     "raw_sha256": "cd0faedf572ed33c62b4f9a03f578cc33edf7823f99f488cf9d4b7662ece17ef"
     },
     "OXY": {
-     "rows": 11333,
+     "rows": 11336,
      "first": "1981-12-31",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 46,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 179,
      "splits": 3,
-     "raw_sha256": "9258cb8fdee6ff53b1a58a3a48bc8ca8d264e7f14c277796da62b60f9ee3fd9d"
+     "raw_sha256": "87fd4b5c361fe3302735899c382ca280b6eabcb1f525d7e30ef18842e17d4d01"
     },
     "PANW": {
-     "rows": 3625,
+     "rows": 3627,
      "first": "2012-07-20",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 15,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "72a40fc68b17e5150fcb0272b0a87d5177ab0fafdfe511b4a78843879bc391e0"
+     "raw_sha256": "c74e79f84652460526c713f7d4e64a8baba00a6f7258c37f9b66ae3d38e693ac"
     },
     "PCAR": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 192,
      "splits": 9,
-     "raw_sha256": "e7cd4d18f6ad00bb0803f4a0167d166d339a6fc13fd076005572de2d1f2006cd"
+     "raw_sha256": "5a7f12d6b906c997abb334609aaef10d198f3509f247f83b24eb85c826d950a7"
     },
     "PEP": {
-     "rows": 13752,
+     "rows": 13755,
      "first": "1972-06-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 55,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 220,
      "splits": 4,
-     "raw_sha256": "afaa8c3a007eda01f9fe4bd3baf070d9483196c695dad43cc0ee83ac305116f4"
+     "raw_sha256": "3c325bb2504e9c23ceeab8a499c19c960130c1e987526d35bb6a35bf0637f69e"
     },
     "PFE": {
-     "rows": 13752,
+     "rows": 13755,
      "first": "1972-06-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 55,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 218,
      "splits": 6,
-     "raw_sha256": "af8c767ba3d3c520f59d2f03011a747d2608bccaae0b424548a6799c60c64dec"
+     "raw_sha256": "071dda9d53ea305e961f915155106b898bb0ce3da73a23d6ffc8c19381ad76d5"
     },
     "PG": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 229,
      "splits": 6,
-     "raw_sha256": "a344638837691644804b3d1e186421a3ccf0a7d1be708b48b71398e0b274ff10"
+     "raw_sha256": "ce741198000b88c5567b0e1890f024d8a072a689b728d560eb83a5eb1564be98"
     },
     "PGR": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 126,
      "splits": 8,
-     "raw_sha256": "4b657c85eb17939dfa92c1653acb436b6aa5debfe0fa248b9b10b5ed077dbc03"
+     "raw_sha256": "7415edf6fbaddbd872c27e8c458d1c29aa6956ce58d8badf14a1c775b1185844"
     },
     "PH": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 165,
      "splits": 4,
-     "raw_sha256": "ce29a1b7b89769eab6a53a083be4f79a189fec8193c232cd44eb9ee4fbcc2590"
+     "raw_sha256": "e11fa8ba1f7e0c83d5a40878a4d272f2ca833485e7952dc11d7f5f2da4d7a65a"
     },
     "PLD": {
-     "rows": 7313,
+     "rows": 7316,
      "first": "1997-11-21",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 30,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 116,
      "splits": 0,
-     "raw_sha256": "fdcdd46ea2a1c611795ec95f0b09c060e12199ec7c3734dc7481db648447891f"
+     "raw_sha256": "9d6a3068a30f2e9823b7646ed20e161a02827ac6dfdf7938042d387067a36616"
     },
     "PNC": {
-     "rows": 12879,
+     "rows": 12882,
      "first": "1975-11-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 52,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 160,
      "splits": 3,
-     "raw_sha256": "964f04beb22178e7b9e627d88819c55de6a2b68ce5f5c9fa7048006f07c4c48a"
+     "raw_sha256": "e620de132bdde2bb6763fb3d89ccbdc32fc124fe8f9db5e1804af5010b11b207"
     },
     "PSX": {
-     "rows": 3694,
+     "rows": 3696,
      "first": "2012-04-12",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 15,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 58,
      "splits": 0,
-     "raw_sha256": "2a099b8946c18d8ffa6c31ad3362b8eb5b9f77819562ea015c806c329fd5fe1c"
+     "raw_sha256": "3610bfbf0736e3764b43fbbbb828a04d3a5e93d0eb9f05dd541298eaaa28acd2"
     },
     "QCOM": {
-     "rows": 8816,
+     "rows": 8819,
      "first": "1991-12-13",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 36,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 97,
      "splits": 4,
-     "raw_sha256": "4e5aca661e7e8b3f11ad7820376cd23af6b87dd93ae75b0ffff26421b79a03db"
+     "raw_sha256": "ff44abe365346386b1fc771a047772991a2524795847906e67571a9720d4972c"
     },
     "QQQ": {
-     "rows": 6989,
+     "rows": 6992,
      "first": "1999-03-10",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 28,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 90,
+     "dividends": 91,
      "splits": 1,
-     "raw_sha256": "475ff4dee7396e0931882f09e515cf3a51cd2d0f99c474b88e70f13f6a4ca610"
+     "raw_sha256": "d158a8b8537d2014c392562f05d66abd6fb47904b7a546f65b114630bace1e6f"
     },
     "QUAL": {
-     "rows": 3377,
+     "rows": 3379,
      "first": "2013-07-18",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 14,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 53,
      "splits": 1,
-     "raw_sha256": "dea6665580e7295fa84b68a8f3872492b6316b7eba51220df45496b874359e66"
+     "raw_sha256": "55abf6ca7ff2a18dbb5dec9932c4de3c10b9657ad1d20d400cb81929825d755c"
     },
     "REGN": {
-     "rows": 8995,
+     "rows": 8998,
      "first": "1991-04-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 36,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 8,
      "splits": 0,
-     "raw_sha256": "cc62de5906392ae114ed562b36f46bc37a11f7b9c84de1545ae937d5b4945b4a"
+     "raw_sha256": "8e7583586234a4977a77d287b3e19da2ad363339ff4a04ab90475d8552220fbb"
     },
     "ROK": {
-     "rows": 11333,
+     "rows": 11336,
      "first": "1981-12-31",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 46,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 181,
      "splits": 2,
-     "raw_sha256": "afa606d32aabb070d9f0d820fd75db8043856f2cafe599484000907627ce8f1a"
+     "raw_sha256": "d1c02b7a3a3451f574907deceb39832da0bcf6697819de1e15887955024c5a86"
     },
     "ROST": {
-     "rows": 10421,
+     "rows": 10424,
      "first": "1985-08-08",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 42,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 129,
      "splits": 5,
-     "raw_sha256": "eebb51d44249af6d1b9a3ec000be306c32d86fa62cf4bb2df80445f47b9ca394"
+     "raw_sha256": "d4cb3525ed1742fb97eedd91779f82db2c336f72c00bc5ec1b554f312c50fe5d"
     },
     "RSP": {
-     "rows": 5948,
+     "rows": 5951,
      "first": "2003-05-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 24,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 93,
+     "dividends": 94,
      "splits": 1,
-     "raw_sha256": "02b851797a8197ed0cea867822a776d46bd11239e02723af0e6156d40b110323"
+     "raw_sha256": "2375c9e14d58732f6b476336b84df25ad751fc89b00a9356fd3dc1e36c0077bf"
     },
     "RTX": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 227,
      "splits": 6,
-     "raw_sha256": "0763ac28325ae74f7c45de4c1335464b80e6c679a8e56028f710aba2743fa06f"
+     "raw_sha256": "8a7fb2e2a44dcfafbebc16d28f5790b65023945c1d5711458182b912244f53e0"
     },
     "SBUX": {
-     "rows": 8681,
+     "rows": 8684,
      "first": "1992-06-26",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 35,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 67,
      "splits": 6,
-     "raw_sha256": "90c698c66a962eadf94ade3763bb7078c15145c3668cb41165011d961cf06069"
+     "raw_sha256": "ce270cc1f638fe6daaad954122afe5488a3a670c39612655676a25c4afbec1fb"
     },
     "SCHB": {
-     "rows": 4308,
+     "rows": 4311,
      "first": "2009-11-03",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 18,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 70,
      "splits": 2,
-     "raw_sha256": "0593d119389bffadd5ef2330b092f149dee58feeeffa0858f601e559b814c994"
+     "raw_sha256": "f893226bfb58161e97eebd044eea59f105dc556124a02a7ecc0948999653b5e3"
     },
     "SCHD": {
-     "rows": 3813,
+     "rows": 3816,
      "first": "2011-10-20",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 16,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 61,
      "splits": 1,
-     "raw_sha256": "70496486314c242934f4ad23d8b922ddda4582f0b694c0515a2735920e9bcee8"
+     "raw_sha256": "dc42db4f55582bf01598d64f7c6fb01e05e3b8e9259d8e3039571f7558fb6367"
     },
     "SCHW": {
-     "rows": 9886,
+     "rows": 9889,
      "first": "1987-09-22",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 40,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 151,
      "splits": 8,
-     "raw_sha256": "62c845d46fccb3e7f43107960445bafcd0f19718ca3d4a173265372e7ddde33e"
+     "raw_sha256": "c9d231017bcc40c06c5f90f7ccc587bfae57b7868b055108ef32cc706b4402a3"
     },
     "SCHX": {
-     "rows": 4308,
+     "rows": 4311,
      "first": "2009-11-03",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 18,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 70,
      "splits": 2,
-     "raw_sha256": "20a302d8960bf0bc3cb523958ec8742f8b213106f47a6bbc1805ec19965ff514"
+     "raw_sha256": "88aeb36539ac5417ee5c8e56232bfc1f457b6354a4322d668db3bef2e72706a5"
     },
     "SGOV": {
-     "rows": 1648,
+     "rows": 1650,
      "first": "2020-06-01",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 7,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 78,
      "splits": 0,
-     "raw_sha256": "c4f58e5a5c5a563ff8dc64cf0ad8e8390658b55cee8eef9851803e404064ea01"
+     "raw_sha256": "cf06d808a080341172c911fbc40c6201353f921c1e724846b89b942124a87656"
     },
     "SHV": {
-     "rows": 5017,
+     "rows": 5020,
      "first": "2007-01-11",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 187,
      "splits": 0,
-     "raw_sha256": "aca2d32e38b733af4681767b6d566c7c35a4c4991ebd8a85bb582d23a1905e9d"
+     "raw_sha256": "caa87226dd2a5ed408470b900ec94f6609f2e02ae4e08e87a34e432dba849883"
     },
     "SHW": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 166,
      "splits": 6,
-     "raw_sha256": "16fd59b2cbc74753800f71a582d75038c689abcad1344fc7c30349a1f94d1e9b"
+     "raw_sha256": "19cdb19aae365e12abbb160952004fe639b6ec4ca3d62509ccb4ded6aea6cba6"
     },
     "SHY": {
-     "rows": 6138,
+     "rows": 6141,
      "first": "2002-07-30",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 25,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 293,
      "splits": 0,
-     "raw_sha256": "60ed72ff1107f2c59c6aab59bb515a74caab5c7b4154f09fffe0fec111407ed4"
+     "raw_sha256": "1c64f85cdf6545077d7138ef14a87a0d0c092ac0e42212e53805d71e71976138"
     },
     "SLB": {
-     "rows": 11333,
+     "rows": 11336,
      "first": "1981-12-31",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 46,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 181,
      "splits": 2,
-     "raw_sha256": "5ef0c9daa57d7fe013c71d93551d7cbfa4a9c06337811a7e6a893bfd02046ec4"
+     "raw_sha256": "415f1fbd41105efa81d502546477b2f0425f70ae2a6ff82d070cbd3932f4ce1f"
     },
     "SLV": {
-     "rows": 5194,
+     "rows": 5197,
      "first": "2006-04-28",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 21,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 1,
-     "raw_sha256": "a2535b020e116f712d9ced82211f6febd8f4309c6d3c9fad3b258765cd221ca0"
+     "raw_sha256": "9940466c1a99ed9adc6ec1ae25b567235bec52a5d9249da8ec9d2607824301e1"
     },
     "SMH": {
-     "rows": 6676,
+     "rows": 6679,
      "first": "2000-06-05",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 27,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 14,
+     "dividends": 15,
      "splits": 1,
-     "raw_sha256": "023ba3c75f7db0540810b7c77f354c33749edabf37b1bc211dd2af360247da1a"
+     "raw_sha256": "a6f71f2936574cb54e34b90ea58640101278cd99b83f6370fbd5010831c448a3"
     },
     "SNPS": {
-     "rows": 8766,
+     "rows": 8769,
      "first": "1992-02-26",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 35,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "cc30392080b7873d3fba21a8b7a4c837091e9b66dfc689ada56649334b78a584"
+     "raw_sha256": "3a77a085ddbd73e442502b322d1d15dcff1b47bec4996989cbd7df7f10197881"
     },
     "SO": {
-     "rows": 11333,
+     "rows": 11336,
      "first": "1981-12-31",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 46,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 180,
      "splits": 2,
-     "raw_sha256": "9aa130326b8e0b52ebd4a93071e0bfc373b3c273185399a7168392c557c541ff"
+     "raw_sha256": "2ab95d1ea61ce33ee2b1c593cc4ca735f7eeaa13b22adfe949582a97b2816eef"
     },
     "SOXX": {
-     "rows": 6397,
+     "rows": 6400,
      "first": "2001-07-13",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 26,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 79,
      "splits": 2,
-     "raw_sha256": "e0ff50bf5ce36d8c514fedae5af61b675d129ef39d09556947be8fd6caaf30b1"
+     "raw_sha256": "31365f0f9fce580ee64a3fbf53f29e831a7e9063dea058ade90f5c45fb120e96"
     },
     "SPDW": {
-     "rows": 4945,
+     "rows": 4948,
      "first": "2007-04-26",
-     "last": "2026-12-18",
-     "files": 20,
-     "changed_files": 2,
-     "currency": "USD",
-     "dividends": 36,
-     "splits": 0,
-     "raw_sha256": "92d854cfeb477b06d7f6732ac8b2f9ccd401b1737eb345df5282584ee12b2144"
-    },
-    "SPEM": {
-     "rows": 4968,
-     "first": "2007-03-23",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 37,
+     "splits": 0,
+     "raw_sha256": "b119a8be9cf9b7dc99b3afe2d66ca86bcf0ebb983cffe6a9cddc0ed5266bc9ac"
+    },
+    "SPEM": {
+     "rows": 4971,
+     "first": "2007-03-23",
+     "last": "2026-12-23",
+     "files": 20,
+     "changed_files": 2,
+     "currency": "USD",
+     "dividends": 38,
      "splits": 1,
-     "raw_sha256": "615d1454f8cc0a5906c9226e16cc52598e64db727aaf0b4d133d2d94d9521a55"
+     "raw_sha256": "572450582c7fd7717ca02aa5f7c53a5a11ce5ec9972e2cff4969b713d2c76300"
     },
     "SPGI": {
-     "rows": 13572,
+     "rows": 13575,
      "first": "1973-02-21",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 54,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 169,
      "splits": 5,
-     "raw_sha256": "997e7ce694ddce11a742d9045ff792af64203cb8a61b6b1f2034f900d6cea19f"
+     "raw_sha256": "c901cf1214cb916090b12247d90bc2ec3d37f5637fbd01a917c9e41d6308fd78"
     },
     "SPLV": {
-     "rows": 3930,
+     "rows": 3933,
      "first": "2011-05-05",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 16,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 185,
+     "dividends": 186,
      "splits": 0,
-     "raw_sha256": "21b6a77aa8c16b64fed512cd2ffb0cc449fa1e363f5446aeba2563eda8a129a5"
+     "raw_sha256": "a7edf4534b06f4798236ec7668cd9da067f5c61a3620ca3ed8f7262d2f4ae3ec"
     },
     "SPSM": {
-     "rows": 3384,
+     "rows": 3386,
      "first": "2013-07-09",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 14,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 55,
+     "dividends": 56,
      "splits": 1,
-     "raw_sha256": "8a18634ac24f8077f56acf4fd9332a547b19cefd42ae18dda1d855f9d57ca195"
+     "raw_sha256": "d72a5167087ab891b7014f8ad080e1329030caba81718f84a5b7932bbbffec91"
     },
     "SPTM": {
-     "rows": 6587,
+     "rows": 6590,
      "first": "2000-10-10",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 27,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 104,
+     "dividends": 105,
      "splits": 1,
-     "raw_sha256": "4264ebaa32e8a33f4dee60fd16ee4d233dde28b1872e995f16c46726611430a2"
+     "raw_sha256": "b6631a8c88776e4554c3b50b69a36993f2c477c86a77b62650150ab4d527cac6"
     },
     "SPY": {
-     "rows": 8531,
+     "rows": 8534,
      "first": "1993-01-29",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 34,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 137,
      "splits": 0,
-     "raw_sha256": "c202ecd49ee2c2b4128f1b2024bbb3cd46821bb18479a216579cf5cda45ad338"
+     "raw_sha256": "048a334d040611140abc38df954ebd6ae6685ca6e865a20df05f2522cacf1e7a"
     },
     "SYK": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 87,
      "splits": 9,
-     "raw_sha256": "e1807d936925e11f8f89cc144115a99e6c96239b67d545a9b779498b1544dd9f"
+     "raw_sha256": "c9112896ec071cac9c8b3996052ab9d83a60f2a30a50ccf785729162cd14981f"
     },
     "TEAM": {
-     "rows": 2773,
+     "rows": 2775,
      "first": "2015-12-09",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 12,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "5ba4e4c21e6080a403faca8c98c4c047b3c31ac3432eb0e7ee0c189dcd240111"
+     "raw_sha256": "8104fd541ed962fcaefac29c1f4f4aa97cff60bfcfec63e0ffbc2efa48bb9910"
     },
     "TFC": {
-     "rows": 11785,
+     "rows": 11788,
      "first": "1980-03-18",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 157,
      "splits": 5,
-     "raw_sha256": "aeaaf70a48916299f181cac2bb66c3393542b8b58de7eb62382d2d9c1425a679"
+     "raw_sha256": "113fb930eb0b5e7a5800634f46d0539e6f4124c6b4500c84cb64caff27f46fd2"
     },
     "TGT": {
-     "rows": 13572,
+     "rows": 13575,
      "first": "1973-02-21",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 54,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 175,
      "splits": 5,
-     "raw_sha256": "daf47ac4fa68a23f1c29c31b5b9c8ef8a360f412c352f0a66db26441883c6708"
+     "raw_sha256": "3c198046359d7405fa4a998e40039017ede92016dc18b8b545fa66521fad2183"
     },
     "TIP": {
-     "rows": 5796,
+     "rows": 5799,
      "first": "2003-12-05",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 24,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 204,
      "splits": 0,
-     "raw_sha256": "6e3108cb9152bd5edbfff11d902325ceec980c9db84a820d3588e6460196df41"
+     "raw_sha256": "a0fa916830ff089c8d4647a4443d7b2b8f5bba50385f97f64a1c804fb2ed33d3"
     },
     "TJX": {
-     "rows": 9946,
+     "rows": 9949,
      "first": "1987-06-26",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 40,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 158,
      "splits": 5,
-     "raw_sha256": "6693039bd7536ae17336ffdefcb3dac771e9e1c068a3de211e3df6a70166bcef"
+     "raw_sha256": "90fecfb318258bd453e58df5955010cc82cda868070268a184b33d986b4e7fa9"
     },
     "TLT": {
-     "rows": 6138,
+     "rows": 6141,
      "first": "2002-07-30",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 25,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 292,
      "splits": 0,
-     "raw_sha256": "fb3a900d1249ff982753f53694e84c41f9308280d28b47e1c0c9045890023d95"
+     "raw_sha256": "25acc1ee3d0ca4e8e64ad9af83ceefcd51cf29678371056dca494a2f0cb4865a"
     },
     "TMO": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 64,
      "splits": 6,
-     "raw_sha256": "86d25eeabf7946f32ba308d28d40f8180abda1eccc162ffc816e88b88345dfcb"
+     "raw_sha256": "ac446256c25fd49a92107a8b902dd09ff47746ce360b9c82029c01e0066ad21e"
     },
     "TMUS": {
-     "rows": 4950,
+     "rows": 4953,
      "first": "2007-04-19",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 14,
      "splits": 1,
-     "raw_sha256": "4e79648e15c241b1483ba71e79b6d0068c2b9f26748628083885f2c6160df3b9"
+     "raw_sha256": "1429da6ecab93f8dd03f0c0a2f96ac325e127374b31d17e047e90b765449c7fa"
     },
     "TRV": {
-     "rows": 12879,
+     "rows": 12882,
      "first": "1975-11-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 52,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 159,
      "splits": 2,
-     "raw_sha256": "2efd42e219b02f57b8c653ea189edbec89243feaa9f29a21324a12e1329966e6"
+     "raw_sha256": "9db340676f24f4b54e55c273065d3ddd137ba1e33f7e7a71b69adf8480b35416"
     },
     "TSLA": {
-     "rows": 4145,
+     "rows": 4148,
      "first": "2010-06-29",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 17,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 2,
-     "raw_sha256": "137155c0f65558a43832886c3ad57960fede6bed5af3e9201f8f2c510e81ceab"
+     "raw_sha256": "6df3c46d374ba4603755cdb3e1b4c72f637ddb57c44a50822e80c366127e4c82"
     },
     "TXN": {
-     "rows": 13752,
+     "rows": 13755,
      "first": "1972-06-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 55,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 218,
      "splits": 6,
-     "raw_sha256": "0644076198c1a78d92efc41ef7eced01ff3ea905f254ecdd36f35493686cc87e"
+     "raw_sha256": "d0c5e6e19c34b6186c1851430264060f722855a696f21f573a3cdb4b15d8943e"
     },
     "UBER": {
-     "rows": 1914,
+     "rows": 1916,
      "first": "2019-05-10",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 8,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "b8472729be4ca49913ef825d1c10acabfea1c04c556fa0e8892db9c3d6d46081"
+     "raw_sha256": "e1cc4999a987e3e23fa92dab2f42df8091309a47383e14286dab93c37b5b339f"
     },
     "UNH": {
-     "rows": 10625,
+     "rows": 10628,
      "first": "1984-10-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 43,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 88,
      "splits": 5,
-     "raw_sha256": "4c6185df06d6c8245bf174732684239869b3d99575f3976c0e8955857a121fb6"
+     "raw_sha256": "050987c0e82b3dfbd5ad7380e13fb44e3023ada462c8a5159c23fbb94bacf2ca"
     },
     "UNP": {
-     "rows": 11838,
+     "rows": 11841,
      "first": "1980-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 188,
      "splits": 5,
-     "raw_sha256": "d589d739faddb31c9dafaae363ccd9efdaf4e2cea161288048e460ed86b8d91f"
+     "raw_sha256": "bad51064c1e6aecdb3f5006cbf6e05c5be78e5e9c269e8e1ade6612f004df2fe"
     },
     "UPS": {
-     "rows": 6818,
+     "rows": 6821,
      "first": "1999-11-10",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 28,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 109,
      "splits": 0,
-     "raw_sha256": "508c1f096404c690bc9e6c7dbed516b2cc3548c6e63a111c3676d8fe721bb48a"
+     "raw_sha256": "8f5741de995bd3b594a433cf6b13af57c2f947fad55026aa6f683a35bbb2a392"
     },
     "URTH": {
-     "rows": 3756,
+     "rows": 3759,
      "first": "2012-01-12",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 15,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 32,
      "splits": 0,
-     "raw_sha256": "ef8c917c65567d505590845771f7d1d696165f27065d0aee864ef91d53b7adcc"
+     "raw_sha256": "4f5b74555b5425befa2d6e66494cd73abfad88aec3b99d17bf782d85837dea1e"
     },
     "USB": {
-     "rows": 13522,
+     "rows": 13525,
      "first": "1973-05-03",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 54,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 151,
      "splits": 5,
-     "raw_sha256": "c75c15c233aa471b0e4c7f2b5ffd5a839c9ba14761055ee3b552f1caa4ff5340"
+     "raw_sha256": "bf8b3a12890d0f230282fe08cfd97f42f96b144a4d200d4d215d18dfcb357066"
     },
     "USMV": {
-     "rows": 3813,
+     "rows": 3816,
      "first": "2011-10-20",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 16,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 63,
      "splits": 0,
-     "raw_sha256": "70db2e7eb47339168a1e67cee57e732d1067757034d493521bc540199b3b11dc"
+     "raw_sha256": "3e58d591d85c2342d028cf1f918ef4c9dc5036fd25728bbefd1e48b6e0b16753"
     },
     "V": {
-     "rows": 4719,
+     "rows": 4722,
      "first": "2008-03-19",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 19,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 74,
      "splits": 1,
-     "raw_sha256": "ba62bc40c8756fe31b489db029b46fe58b1a28c6dd966be03301f0ab30b3d13f"
+     "raw_sha256": "3cda5d8e01f3ccfc727a286fcb663a769a04fd261d9e35d8990c77e076499a7e"
     },
     "VB": {
-     "rows": 5759,
+     "rows": 5762,
      "first": "2004-01-30",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
+     "files": 23,
+     "changed_files": 2,
+     "currency": "USD",
+     "dividends": 69,
+     "splits": 0,
+     "raw_sha256": "6c2f1b7bfe0136c977bf35e9498bbd886dd4af0b5cfa5ac1d731a62626012c3d"
+    },
+    "VBK": {
+     "rows": 5762,
+     "first": "2004-01-30",
+     "last": "2026-12-23",
+     "files": 23,
+     "changed_files": 2,
+     "currency": "USD",
+     "dividends": 65,
+     "splits": 0,
+     "raw_sha256": "31c6c68f26542de05700db4070af852fdf12117f21ebac502fe1616b2ecdedfd"
+    },
+    "VBR": {
+     "rows": 5762,
+     "first": "2004-01-30",
+     "last": "2026-12-23",
      "files": 23,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 68,
      "splits": 0,
-     "raw_sha256": "dc027629e853e3de872b6c7c10a73e5bfb5803fbc98565ee96c906e8dedfcad6"
-    },
-    "VBK": {
-     "rows": 5759,
-     "first": "2004-01-30",
-     "last": "2026-12-18",
-     "files": 23,
-     "changed_files": 2,
-     "currency": "USD",
-     "dividends": 64,
-     "splits": 0,
-     "raw_sha256": "9568c5d0ad57954fb6a947cd13781f9c43be10b0806a4ed09e067330e0abe54b"
-    },
-    "VBR": {
-     "rows": 5759,
-     "first": "2004-01-30",
-     "last": "2026-12-18",
-     "files": 23,
-     "changed_files": 2,
-     "currency": "USD",
-     "dividends": 67,
-     "splits": 0,
-     "raw_sha256": "92018364f23e1c093bae206ace617c6a2c0ff977ef6aa1992997e1194b5edf8b"
+     "raw_sha256": "251bda21b45e14e83e3b1a0d200f955bbd87ceabd7a0cfd309a7dd93d5a513ca"
     },
     "VCIT": {
-     "rows": 4294,
+     "rows": 4297,
      "first": "2009-11-23",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 18,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 203,
      "splits": 0,
-     "raw_sha256": "0165a5b17cbc2d435a485e391acd4cb6a0fd13c9e3e1d4e448699cb1c3240a46"
+     "raw_sha256": "513381c1d274be54e4fb67cd4a146644375b22f55190548d9dc98119282abb01"
     },
     "VCSH": {
-     "rows": 4294,
+     "rows": 4297,
      "first": "2009-11-23",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 18,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 203,
      "splits": 0,
-     "raw_sha256": "ac9ed75381f155d04341ec6dfabba7c05c1e38b2582b209d23f3f3b8488a786f"
+     "raw_sha256": "b335a88a8296bd7e7907e84ee2d8281918e4a1af8173e1f38c7acb3e5c879f15"
     },
     "VEA": {
-     "rows": 4882,
+     "rows": 4885,
      "first": "2007-07-26",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 20,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 67,
      "splits": 0,
-     "raw_sha256": "0558f82eb3cb290a8eb82c6ca69446c31b28a4cd282a022282bf368f5a2fea5a"
+     "raw_sha256": "23bb9575562fbaf2110a3a48fa3190781b80433ddc49e2538560165f7751d2b7"
     },
     "VGIT": {
-     "rows": 4294,
+     "rows": 4297,
      "first": "2009-11-23",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 18,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 203,
      "splits": 0,
-     "raw_sha256": "d2269c77903842e63fb82b2f814fc05e5971e2433c3b447a195ecfaa90fd21ae"
+     "raw_sha256": "0844463d42f6ed8a84bff4b786feb2729e2d8155e759db03aaf383fea14b0a80"
     },
     "VGLT": {
-     "rows": 4267,
+     "rows": 4270,
      "first": "2010-01-04",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 17,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 203,
      "splits": 0,
-     "raw_sha256": "64a1e5e079eab31ee812faced61359d2c221f4b9ce7aec8638ac8b3afb2c7674"
+     "raw_sha256": "3475a025c28385f73f36e4a7c2056720f7b5018f9bf8f3748080496f9b413254"
     },
     "VGSH": {
-     "rows": 4294,
+     "rows": 4297,
      "first": "2009-11-23",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 18,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 203,
      "splits": 0,
-     "raw_sha256": "3df8a4835c8e323dac7d05807f69b3bfdb0563d04b92babfc1508bdb3a9072ea"
+     "raw_sha256": "f7da0d57a56456369ae0bbcc74aee2338c358324ab785cecc5bb17cba670373d"
     },
     "VIG": {
-     "rows": 5192,
+     "rows": 5195,
      "first": "2006-05-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 21,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 82,
+     "dividends": 83,
      "splits": 0,
-     "raw_sha256": "e995083eda25e3db5f21653d2e7a2484287b98335c28f17df04e39bc92c7db4a"
+     "raw_sha256": "dd0a906df1fa0a7bb198038f8528d2c1a96d397b7b094e51b7e20d62d575236a"
     },
     "VLO": {
-     "rows": 11332,
+     "rows": 11335,
      "first": "1982-01-04",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 45,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 163,
      "splits": 3,
-     "raw_sha256": "12c0c2713a83016fc3ea6b0fac8edb56e02f95a4c28c7284eed249bba0609a47"
+     "raw_sha256": "ade64009684168313fcfab02ecde05e354c5e3028065a896f42004040cfa94ca"
     },
     "VNQ": {
-     "rows": 5592,
+     "rows": 5595,
      "first": "2004-09-29",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 23,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 88,
+     "dividends": 89,
      "splits": 0,
-     "raw_sha256": "937e1c7b16be11e5ec8ac5d3491a08c2303fe086c0153557726f6700c78f6019"
+     "raw_sha256": "fd052584bdbf052cc99c2a1aa126cd052a41accb66c9971778e2292aba647048"
     },
     "VO": {
-     "rows": 5759,
+     "rows": 5762,
      "first": "2004-01-30",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 23,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 65,
+     "dividends": 66,
      "splits": 1,
-     "raw_sha256": "42d7ec379c56eead0b74bc18442c966530ee4196f791ee7dc90c47e9b12c47a0"
+     "raw_sha256": "2da950fe358dccc81f35e0b9459a1f96f8480afaa1042b1f80d679376a683dcd"
     },
     "VOE": {
-     "rows": 5111,
+     "rows": 5114,
      "first": "2006-08-25",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
+     "files": 21,
+     "changed_files": 2,
+     "currency": "USD",
+     "dividends": 64,
+     "splits": 0,
+     "raw_sha256": "098a30e2dbadd54130a341e38b3f9324a43ac0670c7f7781e4e7e42f5934f04c"
+    },
+    "VOT": {
+     "rows": 5114,
+     "first": "2006-08-25",
+     "last": "2026-12-23",
      "files": 21,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 63,
      "splits": 0,
-     "raw_sha256": "8df12e7d5db5c5c3f52f139c2c15db06919bfec1e1759a81a8fd50305b66c94c"
-    },
-    "VOT": {
-     "rows": 5111,
-     "first": "2006-08-25",
-     "last": "2026-12-18",
-     "files": 21,
-     "changed_files": 2,
-     "currency": "USD",
-     "dividends": 62,
-     "splits": 0,
-     "raw_sha256": "d3ec19163bb40476293dc5d207a39ed3e548df8f90957e5eb9b5bfcae5cffa4c"
+     "raw_sha256": "9ed5f23d208eadfc2a8456980dbbb9c38f5943eb55e98ec6f95811f2d4a56e60"
     },
     "VRTX": {
-     "rows": 8916,
+     "rows": 8919,
      "first": "1991-07-24",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 36,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 1,
-     "raw_sha256": "cd3d0fbf8828dccad246a975766284cc5dd8435ea3f7f9bf889b143ea9aa808c"
+     "raw_sha256": "d5cbe2559ea591178c9871e5b9f6315efc09979b4b58ff5be3ded37d4d384584"
     },
     "VT": {
-     "rows": 4650,
+     "rows": 4653,
      "first": "2008-06-26",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 19,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 61,
      "splits": 0,
-     "raw_sha256": "e1d75b73778ecaa5396f98925055f4f9422b9848600cc5c6b60b0152803ccf2e"
+     "raw_sha256": "88c0d3c56b84f10ef002c5a31592c92571e8752fd18dad5cf37e59d87ef986d1"
     },
     "VTI": {
-     "rows": 6416,
+     "rows": 6419,
      "first": "2001-06-15",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 26,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 102,
+     "dividends": 103,
      "splits": 1,
-     "raw_sha256": "1fb563da537181fb423d767b03649e604be13930f9ce1901c351c91baed0248e"
+     "raw_sha256": "903c4226436b37926d801956bf55d07ec1654c6a9c0e241c2b774615f07a2368"
     },
     "VTV": {
-     "rows": 5759,
+     "rows": 5762,
      "first": "2004-01-30",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 23,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 91,
+     "dividends": 92,
      "splits": 0,
-     "raw_sha256": "5fc34ee6b9a9a54edd68cd08e1be25330b8672891c25cf29f014c53c48c2cf35"
+     "raw_sha256": "b8ef32327216c2cfc10d473127121d68129c5cda8dba7d77c7dd172bd6f0608f"
     },
     "VUG": {
-     "rows": 5759,
+     "rows": 5762,
      "first": "2004-01-30",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 23,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 91,
+     "dividends": 92,
      "splits": 1,
-     "raw_sha256": "2345bd8f6409bd0bdb34b1a9da65755fc2a7a2e3ae180f0b593b9b69cd225776"
+     "raw_sha256": "d08ac15c9d3389f76670f30050a5a996815f4f25fcacab57ec5fac67adaf83c5"
     },
     "VV": {
-     "rows": 5759,
+     "rows": 5762,
      "first": "2004-01-30",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 23,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 91,
+     "dividends": 92,
      "splits": 0,
-     "raw_sha256": "7b188998af1177fe76ca52f031a44d856541ed6e4bef1d98614d60cd42595b33"
+     "raw_sha256": "6dc787a872293d47235eccba0b72bd66341d7c19357136c6b462e2c5f2f52002"
     },
     "VWO": {
-     "rows": 5480,
+     "rows": 5483,
      "first": "2005-03-10",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 22,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 63,
      "splits": 1,
-     "raw_sha256": "f7f4ea16623d691dcb0e1549677d54f6ee861bf8d0d1a0be5057faa5307adebb"
+     "raw_sha256": "8f1586014f1d2ab2e0fd7073c34924720f4857884056c395a9f89d908172b9e8"
     },
     "VXUS": {
-     "rows": 3997,
+     "rows": 4000,
      "first": "2011-01-28",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 16,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 59,
      "splits": 0,
-     "raw_sha256": "471406e8b2c38bdb2646cf6eac42a8619aee4947aaf5e4075689868bb6a45e46"
+     "raw_sha256": "33bb07bf43ffa12ad85ed6a711b18fcfce836f74f30f6b8584529a91d4f23c56"
     },
     "VZ": {
-     "rows": 10854,
+     "rows": 10857,
      "first": "1983-11-21",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 44,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 170,
      "splits": 6,
-     "raw_sha256": "6f5a05cc14e2deaf45576b100baca975bbc054e4874d42072e00f255f1c73276"
+     "raw_sha256": "16b0bd5f6fc9a3db345ef0b69c092b485844bdb204bf68480c7586bc372d0e76"
     },
     "WDAY": {
-     "rows": 3566,
+     "rows": 3568,
      "first": "2012-10-12",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 15,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 0,
      "splits": 0,
-     "raw_sha256": "2467b32a15b4a17f09ffff195f08186c91c599cdf65f1163956795437a2d1900"
+     "raw_sha256": "616633bbad25f1c910ca945bfef6f5cdeb04f8ab030172407cf43ad25f6f44a0"
     },
     "WEC": {
-     "rows": 11786,
+     "rows": 11789,
      "first": "1980-03-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 47,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 162,
      "splits": 4,
-     "raw_sha256": "39a64cae089b0096aafd811cfc11611b435c78a0a18ad95a81c44643f89ae7fe"
+     "raw_sha256": "494caf503371ea5d2f5815bbd1d4b5ed1c46c63d406e62f01171ba59b6aefead"
     },
     "WFC": {
-     "rows": 13752,
+     "rows": 13755,
      "first": "1972-06-01",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 55,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 220,
      "splits": 6,
-     "raw_sha256": "02f53983568a94809048eaa23b8ae27d69fc3c24e012307a2cbfbcc732267c48"
+     "raw_sha256": "c77abd3d004b42a9e06fe78318e2a0762cd351d10f9e5fc1500075a55e41a130"
     },
     "WM": {
-     "rows": 9696,
+     "rows": 9699,
      "first": "1988-06-22",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 39,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 99,
      "splits": 0,
-     "raw_sha256": "49f12fedcea239ae77f58a4984f79c72b2f2436e43f431a2908fbf74afd40910"
+     "raw_sha256": "a8772aec52b9f530a5ce9c1068c33ed1c4d5648c5c56ea752e600626e4ce1a79"
     },
     "WMT": {
-     "rows": 13692,
+     "rows": 13695,
      "first": "1972-08-25",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 55,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 210,
      "splits": 10,
-     "raw_sha256": "bd7d6609cbf279e2ad6088ce0217750dc9b926b7c15e0b252369fa3ee3bff185"
+     "raw_sha256": "a8401b6fecd57d38e5620391e39cd6c902e534c912d6c040717013a9a111c9da"
     },
     "XBI": {
-     "rows": 5251,
+     "rows": 5254,
      "first": "2006-02-06",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 21,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 47,
      "splits": 1,
-     "raw_sha256": "e80d09f1d480b80d57db6099ba23c3ba39dc2580c38a263217f0b631c8669a75"
+     "raw_sha256": "60eade9385811c49124f7df7d800a304e4d7c4ba181779f0fc762c2329901a8f"
     },
     "XLB": {
-     "rows": 7041,
+     "rows": 7044,
      "first": "1998-12-22",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 29,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 111,
+     "dividends": 112,
      "splits": 1,
-     "raw_sha256": "58c836996f48e54ce779ab3785438095d7d08b92606e31d957c34c55e4ff705d"
+     "raw_sha256": "690330251326f77baecae8cf47117c4b6780ef8d7cbc810ba848761793987472"
     },
     "XLC": {
-     "rows": 2138,
+     "rows": 2140,
      "first": "2018-06-19",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 9,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 33,
+     "dividends": 34,
      "splits": 0,
-     "raw_sha256": "7bf5016e654532a5774e27c06bd40c51509fcea6c2353a594d54f6dd198d6638"
+     "raw_sha256": "55ce79a4e639068d7aaf27fc1eb63198866f0a0b6a823f3bbb4cb9b71824d660"
     },
     "XLE": {
-     "rows": 7041,
+     "rows": 7044,
      "first": "1998-12-22",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
+     "files": 29,
+     "changed_files": 2,
+     "currency": "USD",
+     "dividends": 113,
+     "splits": 1,
+     "raw_sha256": "ecc200c3ddd2c1b0380e89f30a6359135dffd87dcb68f8c0292dbe11d9b3458e"
+    },
+    "XLF": {
+     "rows": 7044,
+     "first": "1998-12-22",
+     "last": "2026-12-23",
      "files": 29,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 112,
      "splits": 1,
-     "raw_sha256": "e725d31aab10f2257a64fe81c888f6777b1a57e69b959e2260b7c2bd8c000d9f"
-    },
-    "XLF": {
-     "rows": 7041,
-     "first": "1998-12-22",
-     "last": "2026-12-18",
-     "files": 29,
-     "changed_files": 2,
-     "currency": "USD",
-     "dividends": 111,
-     "splits": 1,
-     "raw_sha256": "3a12d422beec34721431a7c9462d073789cb3dc0003703611580e869e6f8c130"
+     "raw_sha256": "03875600f31974c0631ffdf393e0d970b343f9ab38b71969fa18f3c5895a2246"
     },
     "XLI": {
-     "rows": 7041,
+     "rows": 7044,
      "first": "1998-12-22",
-     "last": "2026-12-18",
-     "files": 29,
-     "changed_files": 2,
-     "currency": "USD",
-     "dividends": 110,
-     "splits": 0,
-     "raw_sha256": "84cba9ca1b99907b947ea8de124cd5dcec52223531e2aa7fa21024c9c121c0f1"
-    },
-    "XLK": {
-     "rows": 7041,
-     "first": "1998-12-22",
-     "last": "2026-12-18",
-     "files": 29,
-     "changed_files": 2,
-     "currency": "USD",
-     "dividends": 85,
-     "splits": 1,
-     "raw_sha256": "58cc299751955d8dcad183d5efae404a48afc67714f0c935797e11bcf0d9e542"
-    },
-    "XLP": {
-     "rows": 7041,
-     "first": "1998-12-22",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 29,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 111,
      "splits": 0,
-     "raw_sha256": "bd8ce82d9537f0564ee25edb8b4e6294e8ca23441ba0a12409d76f87c1ef3a09"
+     "raw_sha256": "422a9e2a921daeb28c03b69c8533033d7c812cb87de94f63f338d367db5f2eb1"
+    },
+    "XLK": {
+     "rows": 7044,
+     "first": "1998-12-22",
+     "last": "2026-12-23",
+     "files": 29,
+     "changed_files": 2,
+     "currency": "USD",
+     "dividends": 86,
+     "splits": 1,
+     "raw_sha256": "10812ccdbdbb6e0e24e338a57714555130bd87172354265e74274919913a69f6"
+    },
+    "XLP": {
+     "rows": 7044,
+     "first": "1998-12-22",
+     "last": "2026-12-23",
+     "files": 29,
+     "changed_files": 2,
+     "currency": "USD",
+     "dividends": 112,
+     "splits": 0,
+     "raw_sha256": "65ba0a6a627ada999f3fa7c527b7e1f7664da27116267742bd14787f72cf45bf"
     },
     "XLRE": {
-     "rows": 2816,
+     "rows": 2818,
      "first": "2015-10-08",
-     "last": "2026-12-18",
+     "last": "2026-12-22",
      "files": 12,
      "changed_files": 2,
      "currency": "USD",
-     "dividends": 44,
+     "dividends": 45,
      "splits": 0,
-     "raw_sha256": "c85380166fbf29a7634a16f4b1e8172f81596f3daee57c49ccf5ed3e77be0d80"
+     "raw_sha256": "7695bc341da09fdc4ffbc670efe4090c22a071a18a6d15a4c486641e96341c7c"
     },
     "XLU": {
-     "rows": 7041,
+     "rows": 7044,
      "first": "1998-12-22",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
+     "files": 29,
+     "changed_files": 2,
+     "currency": "USD",
+     "dividends": 113,
+     "splits": 1,
+     "raw_sha256": "1f8cf08eb99b1a34ab5b69ed290b8dad0640aca791280a034a0058e3f4735e80"
+    },
+    "XLV": {
+     "rows": 7044,
+     "first": "1998-12-22",
+     "last": "2026-12-23",
+     "files": 29,
+     "changed_files": 2,
+     "currency": "USD",
+     "dividends": 107,
+     "splits": 0,
+     "raw_sha256": "8b059e895c55c3707ff3bbd6e2ac9727f2b6821f884be33c1af41500cc6e3421"
+    },
+    "XLY": {
+     "rows": 7044,
+     "first": "1998-12-22",
+     "last": "2026-12-23",
      "files": 29,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 112,
      "splits": 1,
-     "raw_sha256": "badcb94fd56cdf34ad697c16c63b98dbe7340c9d89da91361f1fe1ec33cbabc6"
-    },
-    "XLV": {
-     "rows": 7041,
-     "first": "1998-12-22",
-     "last": "2026-12-18",
-     "files": 29,
-     "changed_files": 2,
-     "currency": "USD",
-     "dividends": 106,
-     "splits": 0,
-     "raw_sha256": "03f02c93f212f9254cb6637c69fe8249bc6785026073abb7b54b362f1dc6dafb"
-    },
-    "XLY": {
-     "rows": 7041,
-     "first": "1998-12-22",
-     "last": "2026-12-18",
-     "files": 29,
-     "changed_files": 2,
-     "currency": "USD",
-     "dividends": 111,
-     "splits": 1,
-     "raw_sha256": "7904f091f16b691599470e248022e571fb58c905af5de381c22bd680cc8c37be"
+     "raw_sha256": "c78e73de03aab04c4893c9e9cec2446ecb6a799e6a805b25de6e4adda661f8eb"
     },
     "XOM": {
-     "rows": 14364,
+     "rows": 14367,
      "first": "1970-01-02",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 57,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 229,
      "splits": 5,
-     "raw_sha256": "6ff2c9644909c41a64ada8d9a94a1b18f61709613b793162eeb6f898d15c7af5"
+     "raw_sha256": "0d804e3d17143bfb5d7cd86265e637756144c982bfd23181f85cf40ac9b052d1"
     },
     "YUM": {
-     "rows": 7360,
+     "rows": 7363,
      "first": "1997-09-17",
-     "last": "2026-12-18",
+     "last": "2026-12-23",
      "files": 30,
      "changed_files": 2,
      "currency": "USD",
      "dividends": 90,
      "splits": 3,
-     "raw_sha256": "a55e5f249f05579192e52058f256731023f360243b1098b594012d349cc35dad"
+     "raw_sha256": "39982641f50dd6f03d8610dbc892a4330f89bb249ed965b556bd0ec8de4939e5"
     }
    },
    "errors": []
@@ -3476,7 +3631,7 @@
    "terms": "Public; model probabilities, not observations",
    "layout": "recession/nyfed-yield-curve.csv.gz",
    "note": "Rows dated up to 12 months after the last spread hold the model's forecast for that month.",
-   "observed_at": "2026-12-19T17:39:55.990714+00:00",
+   "observed_at": "2026-12-24T05:02:21.832554+00:00",
    "entries": {
     "recession_model": {
      "rows": 827,
@@ -3498,19 +3653,19 @@
    "source": "Wikipedia, List of S&P 500 companies (secondary)",
    "terms": "CC BY-SA; secondary source, current members only",
    "layout": "universe/sp500-constituents.csv.gz; survivors only, no removed companies",
-   "observed_at": "2026-12-19T17:39:55.990714+00:00",
+   "observed_at": "2026-12-24T05:02:21.832554+00:00",
    "entries": {
     "universe": {
      "rows": 503,
      "files": 1,
-     "changed_files": 0,
+     "changed_files": 1,
      "columns": [
       "security",
       "gics_sector",
       "date_added",
       "cik"
      ],
-     "raw_sha256": "ebd5ac85429e618c8c99cb6839948ddfa778ec1bb87437c0cd7f3daa9d9ad248"
+     "raw_sha256": "af797c7edd9bf9159e1e78a7f870a5c34d5b0f116dc23f538d3481fdfbf7c590"
     }
    },
    "errors": []
@@ -3520,7 +3675,7 @@
    "terms": "Public academic dataset; cite Shiller",
    "layout": "valuation/shiller-monthly.csv.gz; recent months contain Shiller's own estimates",
    "note": "The public file ends where Shiller last updated it; it is not extended here.",
-   "observed_at": "2026-12-19T17:39:55.990714+00:00",
+   "observed_at": "2026-12-24T05:02:21.832554+00:00",
    "entries": {
     "valuation": {
      "rows": 1833,
