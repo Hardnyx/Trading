@@ -143,6 +143,14 @@ class ProspectiveStudyRegistryTests(unittest.TestCase):
             bad["proposal_json"] = serialized({**proposal, "status":"buy"})
             with self.assertRaisesRegex(ValueError,"Frozen serialized proposal"):
                 validate_capture_archives(root, bad)
+            # Since 24-dic-2026 interface-only modules are outside the code cohort.
+            for interface in ("dist/assets/js/ui/views.mjs", "dist/assets/js/app.mjs"):
+                tree = serialized({**sources, interface: "b"*64})
+                with_interface = copy.deepcopy(origin)
+                with_interface["source_hashes_json"] = tree
+                with_interface["evidence"]["model_sha256"] = digest(tree.encode())
+                with self.assertRaisesRegex(ValueError, "interface-only"):
+                    validate_capture_archives(root, with_interface)
 
     def test_exact_original_tests_and_family_preserved(self):
         self.assertTrue(check_contract(self.reg,self.old))

@@ -284,6 +284,11 @@ def validate_capture_archives(root, origin):
             ".." not in Path(path).parts and
             HEX.fullmatch(digest) is not None,
             "Source tree contains invalid paths or hashes")
+        # Interface-only modules are outside the code cohort since 24-dic-2026
+        # (interfaceOnly in capture_full_engine_origin.mjs).
+        require(not path.startswith("dist/assets/js/ui/") and
+                path != "dist/assets/js/app.mjs",
+                "Source tree contains interface-only modules outside the code cohort")
     day = iso_day(cut, "decision cut")
     require(month_end_session(day), "Not the last exchange session of its month")
     require(all(origin.get(field) is False for field in

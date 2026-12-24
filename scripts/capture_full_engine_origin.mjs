@@ -117,13 +117,21 @@ export function onCutEvening(cut,instant) {
   const ny=nyParts(instant);
   return ny.year+'-'+ny.month+'-'+ny.day===cut&&Number(ny.hour)>=16;
 }
+/** Interface-only modules: dist/assets/js/ui/** and app.mjs, the split the CI
+ * path filters use. The capture never loads them (a test walks its imports),
+ * so they stay out of the code cohort and an interface change cannot start
+ * another cohort. Owner decision of 24-dic-2026, before the first capture.
+ */
+export function interfaceOnly(path) {
+  return path.startsWith('dist/assets/js/ui/')||path==='dist/assets/js/app.mjs';
+}
 export function sourceHashMap(root=ROOT) {
   const tracked=['scripts/seal_forecast.mjs','scripts/capture_full_engine_origin.mjs'];
   const walk=dir=>{
     for(const entry of readdirSync(resolve(root,dir),{withFileTypes:true})){
       const child=dir+'/'+entry.name;
       if(entry.isDirectory())walk(child);
-      else if(entry.isFile()&&child.endsWith('.mjs'))tracked.push(child);
+      else if(entry.isFile()&&child.endsWith('.mjs')&&!interfaceOnly(child))tracked.push(child);
     }
   };
   walk('dist/assets/js');
@@ -187,8 +195,8 @@ export function buildFullEngineCapture({market,volatility,marketBytes,volatility
     Object.keys(sourceHashes).length>=30&&
     Object.entries(sourceHashes).every(([path,digest])=>
       /^(scripts\/(?:capture_full_engine_origin|seal_forecast)\.mjs|dist\/assets\/js\/[\w/.-]+\.mjs)$/.test(path) &&
-      /^[a-f0-9]{64}$/.test(digest)),
-    'Missing original source-file hashes');
+      !interfaceOnly(path)&&/^[a-f0-9]{64}$/.test(digest)),
+    'Missing original source-file hashes, or interface files in the code cohort');
   const rawMarketSha=sha(marketBytes),rawVolatilitySha=sha(volatilityBytes),
     marketArchive='inputs/'+cut+'.market.json.gz',
     volatilityArchive='inputs/'+cut+'.volatility.json.gz',

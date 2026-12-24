@@ -157,9 +157,29 @@ class ActivationTests(unittest.TestCase):
     def test_a_change_to_the_cohort_code_after_activation_fails(self):
         stamps = self.admitted_december()
         act.record(self.root, date(2027, 1, 1), stamps=stamps)
-        changed = {**SOURCES, "dist/assets/js/a.mjs": "2" * 64, "dist/assets/js/ui/new.mjs": "3" * 64}
-        with self.assertRaisesRegex(ValueError, "dist/assets/js/a.mjs, dist/assets/js/ui/new.mjs"):
+        changed = {**SOURCES, "dist/assets/js/a.mjs": "2" * 64, "dist/assets/js/new.mjs": "3" * 64}
+        with self.assertRaisesRegex(ValueError, "dist/assets/js/a.mjs, dist/assets/js/new.mjs$"):
             act.verify(self.root, stamps=stamps, now=at("2027-01-02T00:00:00Z"), tree=changed)
+
+    def test_an_interface_change_after_activation_keeps_the_cohort(self):
+        stamps = self.admitted_december()
+        act.record(self.root, date(2027, 1, 1), stamps=stamps)
+        changed = {**SOURCES, "dist/assets/js/ui/views.mjs": "4" * 64, "dist/assets/js/app.mjs": "5" * 64}
+        summary = act.verify(self.root, stamps=stamps, now=at("2027-01-02T00:00:00Z"), tree=changed)
+        self.assertTrue(summary["code_cohort_unchanged"])
+        self.assertEqual(act.cohort_changes(self.root, SOURCES, changed), [])
+        self.assertTrue(act.interface_only("dist/assets/js/ui/views.mjs"))
+        self.assertTrue(act.interface_only("dist/assets/js/app.mjs"))
+        for engine in ("dist/assets/js/composer.mjs", "dist/assets/js/app-model.mjs",
+                       "dist/assets/js/uikit.mjs", "scripts/seal_forecast.mjs"):
+            self.assertFalse(act.interface_only(engine), engine)
+
+    def test_the_cohort_tree_leaves_out_interface_modules(self):
+        tree = act.tree_source_hashes(ROOT)
+        self.assertFalse([path for path in tree if act.interface_only(path)])
+        self.assertTrue(set(act.COHORT_SCRIPTS) <= set(tree))
+        self.assertTrue((ROOT / "dist/assets/js/app.mjs").exists())
+        self.assertTrue(any((ROOT / "dist/assets/js/ui").glob("*.mjs")))
 
     def test_the_cohort_tree_matches_the_capture_code(self):
         script = ("const m=await import(process.argv[1]);"

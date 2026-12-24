@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,readFileSync,writeFileSync,rmSync,existsSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync,existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join,resolve} from 'node:path';
+import {dirname,join,relative,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 import {
   monthEndSession,buildFullEngineCapture,preserveFullEngineCapture,
   recordBlockedMonthlyCapture,withinPostCloseWindow,onCutEvening,
+  sourceHashMap,interfaceOnly,
 } from '../scripts/capture_full_engine_origin.mjs';
 import {prospectiveEligibility} from '../scripts/seal_forecast.mjs';
 import {referenceRequest} from '../dist/assets/js/reference-preset.mjs?v=0.35.0';
@@ -252,4 +254,64 @@ test('a next-morning refresh leaves only a receipt; a cut-evening one may issue 
     rmSync(root,{recursive:true,force:true});
     rmSync(openRoot,{recursive:true,force:true});
   }
+});
+test('interface-only modules stay out of the code cohort',()=>{
+  const root=mkdtempSync(join(tmpdir(),'trading-cohort-'));
+  const put=(path,text)=>{
+    mkdirSync(dirname(resolve(root,path)),{recursive:true});
+    writeFileSync(resolve(root,path),text);
+  };
+  try{
+    put('scripts/seal_forecast.mjs','seal');
+    put('scripts/capture_full_engine_origin.mjs','capture');
+    put('dist/assets/js/composer.mjs','engine');
+    put('dist/assets/js/app.mjs','app');
+    put('dist/assets/js/ui/views.mjs','views');
+    put('dist/assets/js/ui/nested/panel.mjs','panel');
+    const before=sourceHashMap(root);
+    assert.deepEqual(Object.keys(before),['dist/assets/js/composer.mjs',
+      'scripts/capture_full_engine_origin.mjs','scripts/seal_forecast.mjs']);
+    put('dist/assets/js/app.mjs','app changed');
+    put('dist/assets/js/ui/views.mjs','views changed');
+    put('dist/assets/js/ui/added.mjs','new view');
+    assert.deepEqual(sourceHashMap(root),before);
+    put('dist/assets/js/composer.mjs','engine changed');
+    assert.notDeepEqual(sourceHashMap(root),before);
+    put('dist/assets/js/composer.mjs','engine');
+    put('dist/assets/js/added-model.mjs','new engine module');
+    assert.deepEqual(Object.keys(sourceHashMap(root)).length,4);
+  }finally{
+    rmSync(root,{recursive:true,force:true});
+  }
+  for(const path of ['dist/assets/js/ui/views.mjs','dist/assets/js/app.mjs'])
+    assert.throws(()=>buildFullEngineCapture({market,volatility,
+      marketBytes:Buffer.from(JSON.stringify(market)),
+      volatilityBytes:Buffer.from(JSON.stringify(volatility)),proposal,request,issuedAt:issued,
+      sourceHashes:{...sourceHashes,[path]:'b'.repeat(64)},registration:reg}),
+    /interface files in the code cohort/);
+});
+test('the capture loads no interface module and imports nothing at run time',()=>{
+  // Excluding interface modules is safe only while the capture never loads
+  // them. A dynamic import or a worker would hide modules from this walk.
+  const repo=fileURLToPath(new URL('..',import.meta.url)),
+    seen=new Set(),pending=['scripts/capture_full_engine_origin.mjs','scripts/seal_forecast.mjs'];
+  while(pending.length){
+    const file=pending.pop();
+    if(seen.has(file))continue;
+    seen.add(file);
+    const text=readFileSync(resolve(repo,file),'utf8');
+    assert.doesNotMatch(text,/\bimport\s*\(|\bnew\s+Worker\s*\(|\bimportScripts\s*\(/,
+      file+' loads code at run time');
+    for(const m of text.matchAll(
+      /(?:^|[;\s])(?:import|export)\s[^'"]*?[\s}*]from\s*['"]([^'"]+)['"]|(?:^|[;\s])import\s*['"]([^'"]+)['"]/g)){
+      const spec=(m[1]||m[2]).replace(/\?.*$/,'');
+      if(spec.startsWith('node:'))continue;
+      assert.ok(spec.startsWith('.'),file+' imports a package: '+spec);
+      pending.push(relative(repo,resolve(dirname(resolve(repo,file)),spec)).replaceAll('\\','/'));
+    }
+  }
+  const loaded=[...seen].sort(),cohort=sourceHashMap();
+  assert.ok(loaded.length>=20,'the walk found the engine modules');
+  assert.deepEqual(loaded.filter(interfaceOnly),[]);
+  assert.deepEqual(loaded.filter(path=>!(path in cohort)),[]);
 });
