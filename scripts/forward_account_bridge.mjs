@@ -186,6 +186,7 @@ export function verifySecondSourceCloses(root,record,cut){
    const path=resolve(root,BASE,'origins',row.capture_cut+'.json.gz');
    requireEvidence(existsSync(path),'No capture at '+row.capture_cut+' for a second-source close');
    const capture=JSON.parse(gunzipSync(readFileSync(path)));
+   requireEvidence(capture?.cut===row.capture_cut,'The capture at '+row.capture_cut+' names another cut');
    const input=resolve(root,BASE,String(capture.input_market_archive));
    requireEvidence(input.startsWith(resolve(root,BASE)+'/')&&existsSync(input),
     'The capture at '+row.capture_cut+' has no archived market');

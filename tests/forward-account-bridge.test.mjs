@@ -430,13 +430,13 @@ test('a stale quote takes the second source, which never replaces a first-publis
  assert.throws(()=>buildMonthlyAccount(month(monthlyOrigin(),{secondSource:second([[window[9],'SPY',1]])})),
   /second-source close was recorded where a first-published close exists for SPY/);
 });
-function putSecondCapture(put,{history,splits={},generated='2026-12-31T22:10:00Z',tamper=false}){
+function putSecondCapture(put,{history,splits={},generated='2026-12-31T22:10:00Z',tamper=false,cut='2026-12-31'}){
  const base='data/confirmatory/full-engine-v2';
  const market={generated_at:generated,price_as_of:'2026-12-31',assets:Object.entries(history).map(([symbol,rows])=>
   ({symbol,currency:'USD',splits:splits[symbol]||[],history:Object.entries(rows).map(([date,close])=>({date,close}))}))};
  const raw=Buffer.from(JSON.stringify(market));
  put(base+'/inputs/2026-12-31.market.json.gz',gzipSync(raw));
- put(base+'/origins/2026-12-31.json.gz',gzipSync(Buffer.from(JSON.stringify({cut:'2026-12-31',
+ put(base+'/origins/2026-12-31.json.gz',gzipSync(Buffer.from(JSON.stringify({cut,
   input_market_archive:'inputs/2026-12-31.market.json.gz',
   evidence:{market_sha256:tamper?'0'.repeat(64):sha(raw)}}))));
  return sha(raw);
@@ -470,10 +470,11 @@ test('the audit recomputes each second-source close from the archived month-end 
   assert.equal(row.monthly_value,runMonthlyAccount(buildMonthlyAccount(month(monthlyOrigin()))).monthly_value);
  }));
 test('a second-source close the archive does not reproduce blocks only its origin',()=>{
- for(const variant of ['close','hash','split-after-collection']){
+ for(const variant of ['close','hash','split-after-collection','capture-cut']){
   secondSourceRepo(({root,put,commit,base})=>{
    const history={SPY:{[window[7]]:future('SPY',7)},AAA:{[window[7]]:future('AAA',7)}};
    const marketSha=putSecondCapture(put,{history,tamper:variant==='hash',
+    cut:variant==='capture-cut'?'2026-12-30':'2026-12-31',
     splits:variant==='split-after-collection'?{AAA:[{date:'2027-01-04',ratio:2}]}:{}});
    const aaa=variant==='close'?future('AAA',7)+1:variant==='split-after-collection'?future('AAA',7)*2:future('AAA',7);
    put(base+'/close-evidence/'+monthCut+'.json',
@@ -481,7 +482,8 @@ test('a second-source close the archive does not reproduce blocks only its origi
    commit();
    const row=auditMonthlyAccount(root,monthlyOrigin());
    assert.equal(row.status,'blocked-account-reconciliation',variant);
-   assert.match(row.blockers.join(' '),variant==='hash'?/does not reproduce its capture/:/not in the history archived/,variant);
+   assert.match(row.blockers.join(' '),{hash:/does not reproduce its capture/,'capture-cut':/names another cut/}[variant]||
+    /not in the history archived/,variant);
   });
  }
  assert.throws(()=>verifySecondSourceCloses('.',{schema:'other',cut:monthCut,closes:[],missing:[]},monthCut),
