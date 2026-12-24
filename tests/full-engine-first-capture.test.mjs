@@ -62,6 +62,9 @@ test('first original archive binds the proposal to model, policy and raw inputs'
   assert.equal(r.evidence.forecast_sha256.length,64);
   assert.equal(JSON.parse(r.proposal_json).metrics.meanReturn,.03);
   assert.equal(JSON.parse(gunzipSync(result.marketArchiveBytes)).generated_at,generated);
+  // A replay reproduces the proposal bytes only on the recorded runtime.
+  assert.deepEqual(r.runtime,{node:process.version,v8:process.versions.v8,
+    platform:process.platform,arch:process.arch});
 });
 test('future inputs and backdated or mismatched proposals are rejected before archive',()=>{
   const laterMarket={...market,generated_at:'2026-12-01T01:00:00Z'};

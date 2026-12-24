@@ -119,6 +119,10 @@ export function onCutEvening(cut,instant) {
 }
 /** Entry scripts of the monthly capture. */
 export const CAPTURE_ENTRIES=['scripts/capture_full_engine_origin.mjs','scripts/seal_forecast.mjs'];
+// The same code and inputs give the same proposal bytes only on the same
+// runtime: another V8 can change the last digits of floating-point results.
+export const captureRuntime=()=>({node:process.version,v8:process.versions.v8,
+  platform:process.platform,arch:process.arch});
 const STATIC_IMPORT=/(?:^|[;\s])(?:import|export)\s[^'"]*?[\s}*]from\s*['"]([^'"]+)['"]|(?:^|[;\s])import\s*['"]([^'"]+)['"]/g;
 const RUNTIME_LOAD=/\bimport\s*\(|\bnew\s+Worker\s*\(|\bimportScripts\s*\(|\bcreateRequire\b|\beval\s*\(|\bnew\s+Function\s*\(|\bWebAssembly\b|node:(?:worker_threads|child_process|vm|module|wasi|inspector)\b/;
 /** Whether a code cohort may list this path: a capture script or an engine module. */
@@ -237,6 +241,7 @@ export function buildFullEngineCapture({market,volatility,marketBytes,volatility
     engine_version:proposal.model_version,
     price_kernel_version:PRICE_KERNEL_VERSION,
     reference_id:REFERENCE_ID,
+    runtime:captureRuntime(),
     horizons_sessions:[21,63,252],
     calibration_end:proposal.calibration_end,
     optimizer_executed:true,

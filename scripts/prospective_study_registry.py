@@ -192,6 +192,11 @@ def candidate_preflight(origin, reg):
             "Incomplete frozen input or model hashes")
     require(iso_day(origin.get("calibration_end"), "calibration end") <= cut,
             "Future risk calibration in historical forecast")
+    runtime = origin.get("runtime")
+    require(isinstance(runtime, dict) and set(runtime) == {"node", "v8", "platform", "arch"} and
+            re.fullmatch(r"v\d+\.\d+\.\d+", str(runtime["node"])) is not None and
+            all(isinstance(runtime[k], str) and runtime[k] for k in ("v8", "platform", "arch")),
+            "Capture runtime (Node, V8, platform, architecture) is not recorded")
     require(origin.get("horizons_sessions") == reg["sampling"]["horizons_sessions"] and
             origin.get("optimizer_executed") is True and
             origin.get("orders_recorded") is True,

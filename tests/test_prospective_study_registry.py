@@ -25,6 +25,7 @@ def candidate():
         "issued_at":"2026-11-30T22:00:00Z",
         "market_collected_at":"2026-11-30T21:15:00Z",
         "engine_version":"0.35.0","price_kernel_version":"1.0.0",
+        "runtime":{"node":"v22.23.5","v8":"12.4.254.21-node.57","platform":"linux","arch":"x64"},
         "horizons_sessions":[21,63,252],"calibration_end":"2026-11-30",
         "optimizer_executed":True,"orders_recorded":True,
         "evidence":{k:"a"*64 for k in ("market_sha256","inputs_sha256",
@@ -195,7 +196,11 @@ class ProspectiveStudyRegistryTests(unittest.TestCase):
             ({"calibration_end":"2026-12-02"},"Future risk"),
             ({"future_outcomes":{"realized":1}},"Realized outcomes"),
             ({"engine_version":"0.36.0"},"Unregistered model"),
-            ({"orders_recorded":False},"orders not captured")):
+            ({"orders_recorded":False},"orders not captured"),
+            ({"runtime":None},"runtime"),
+            ({"runtime":{"node":"22","v8":"12","platform":"linux","arch":"x64"}},"runtime"),
+            ({"runtime":{"node":"v22.23.5","v8":"","platform":"linux","arch":"x64"}},"runtime"),
+            ({"runtime":{"node":"v22.23.5","v8":"12","platform":"linux"}},"runtime")):
             c=candidate()
             c.update(change)
             with self.assertRaisesRegex(ValueError,pattern):
