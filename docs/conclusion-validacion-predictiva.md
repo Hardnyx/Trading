@@ -1,6 +1,6 @@
 # Dictamen de validación predictiva
 
-**Versión:** 23-dic-2026 UTC. Es el entregable H6.3 del [plan](plan-validacion-predictiva.md). Se actualiza cuando cambia un veredicto.
+**Versión:** 24-dic-2026 UTC. Es el entregable H6.3 del [plan](plan-validacion-predictiva.md). Se actualiza cuando cambia un veredicto.
 
 ## Dictamen
 
@@ -11,7 +11,7 @@
 - La pérdida anual que muestra el fondo.
 - Ajustar las acciones por volatilidad, pero solo en EE. UU.
 
-**Elegir acciones individuales no está respaldado.** `fondo-v2` no lo usa.
+**Elegir acciones individuales no está respaldado.** `fondo-v2` no lo usa y, desde el 24-dic-2026, la propuesta por defecto de la web tampoco.
 
 ## Historia: qué dice cada prueba
 
@@ -57,7 +57,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 
 | Medición | Estado | Cuándo se sabrá |
 |---|---|---|
-| [Riesgo del día siguiente](registro-riesgo-diario-en-vivo.md) de los tres fondos de `fondo-v2` | Empieza con el cierre del 23-dic-2026 | Mediados de abril, finales de julio de 2027 y comienzos de febrero de 2028 |
+| [Riesgo del día siguiente](registro-riesgo-diario-en-vivo.md) de los tres fondos de `fondo-v2` | En marcha: primer pronóstico sellado con el cierre del 23-dic-2026 | Mediados de abril, finales de julio de 2027 y comienzos de febrero de 2028 |
 | `fondo-v3` frente a `fondo-v2` | En sombra desde el 14-nov-2026 | Finales de 2027, con 12 objetivos mensuales. Por sí solo dirá poco |
 | Pronósticos a doce meses | Sellados, ninguno vencido | Desde octubre de 2027 |
 | [Motor completo, protocolo v3](protocolo-confirmacion-integral-v3.md) | Registrado, sin activar | 120 meses, con un 45 % de probabilidad de detectar una mejora de 0,03. Para el 80 % harían falta unos 370 |
@@ -69,7 +69,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Seguir `fondo-v2` como mezcla fija y diversificada | Sí. Sus pesos no dependen de ningún pronóstico; tampoco promete ganar al mercado |
 | Leer la pérdida anual del fondo | Sí, como orden de magnitud. En 2008 el mercado perdió un 37,5 % y lo anunciado era un 32,4 % |
 | Estimar bonos a un año y acciones a diez años | Sí, con datos de EE. UU. |
-| Elegir acciones con el orden del motor | No |
+| Elegir acciones con el orden del motor | No. En la web está apagado salvo que alguien lo active |
 | Mover la cartera por valoración a uno o cinco años | No |
 | Anunciar una pérdida mensual | No |
 | Reemplazar `fondo-v2` por `fondo-v3` | No, hasta cumplir su registro |

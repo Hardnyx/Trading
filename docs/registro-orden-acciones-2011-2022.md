@@ -62,3 +62,5 @@ Registro publicado en [`b77e23a`](https://github.com/Hardnyx/Trading/commit/b77e
 **Qué implica para v3.** H1 es la prueba única de v3. Con la dispersión medida, sus 120 meses detectarían una mejora de 0,03 solo el 45 % de las veces; para llegar al 80 % harían falta unos 370 meses, cerca de 30 años.
 
 **Consecuencia fijada antes del resultado:** se propone que las acciones individuales dejen de mover las carteras publicadas hasta tener evidencia prospectiva. `fondo-v2` ya tiene apagada la selección de acciones y no cambia. La decisión es del dueño del proyecto.
+
+**Aplicada el 24-dic-2026:** la propuesta por defecto de la web ya no compra acciones ni usa su orden. Se pueden volver a activar en la página ([auditoría](auditoria-propuesta-web-2026-12-24.md)).

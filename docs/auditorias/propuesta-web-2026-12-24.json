@@ -1,0 +1,1003 @@
+{
+ "schema": "web-proposal-selection-audit-v1",
+ "computed_on_utc": "2026-12-24",
+ "script": "scripts/session_selection_audit.mjs",
+ "value": "certainty equivalent in USD of 100,000 USD after one year under the worst of the five declared models; paths not used by either rule",
+ "scope": "numerical error of the simulator; no realized return was used and nothing here is evidence about future returns",
+ "cuts": [
+  {
+   "price_as_of": "2026-11-18",
+   "generated_at": "2026-11-19T04:25:17.597288+00:00",
+   "market_sha256": "179f1b52f03fdd197017e7f8e6659ea5722a043dd8989db24ae3013b434ef1c8",
+   "volatility_sha256": "657ec04166695a7f798570df75954c7caf9dfd26b1f52a0a029170182be57c85",
+   "starts": 1,
+   "fresh": {
+    "seeds": [
+     101,
+     202,
+     303,
+     404
+    ],
+    "paths": 1000
+   },
+   "stocks": {
+    "choices": [
+     {
+      "seed": 20261024,
+      "candidates": 312,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "SPY": 0.35,
+        "LQD": 0.35,
+        "CASH": 0.05,
+        "TIP": 0.25
+       },
+       "unresolved": 11,
+       "median_return": 0.051756071618443755,
+       "cvar95": 0.11267986927267304,
+       "loss_probability": 0.28
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "CASH": 0.05,
+        "IGSB": 0.25
+       },
+       "unresolved": 5,
+       "median_return": 0.056574063907017136,
+       "cvar95": 0.0654631387279097,
+       "loss_probability": 0.162
+      }
+     }
+    ],
+    "fresh_samples": [
+     {
+      "mix": {
+       "SPY": 0.35,
+       "LQD": 0.35,
+       "CASH": 0.05,
+       "TIP": 0.25
+      },
+      "worst_model_value": 104146,
+      "each_sample": [
+       104140,
+       104146,
+       104140,
+       104157
+      ],
+      "each_sample_with_luck": [
+       105113,
+       104262,
+       103877,
+       103822
+      ]
+     },
+     {
+      "mix": {
+       "AGG": 0.35,
+       "LQD": 0.35,
+       "CASH": 0.05,
+       "IGSB": 0.25
+      },
+      "worst_model_value": 104713,
+      "each_sample": [
+       104712,
+       104705,
+       104715,
+       104718
+      ],
+      "each_sample_with_luck": [
+       104937,
+       105017,
+       104620,
+       104414
+      ]
+     }
+    ]
+   },
+   "funds": {
+    "choices": [
+     {
+      "seed": 20261024,
+      "candidates": 319,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "SPY": 0.1,
+        "XLK": 0.2,
+        "AGG": 0.1,
+        "LQD": 0.25,
+        "HYG": 0.1,
+        "DGRO": 0.05,
+        "IGSB": 0.15,
+        "CASH": 0.05
+       },
+       "unresolved": 9,
+       "median_return": 0.04836180805094881,
+       "cvar95": 0.13692743957057898,
+       "loss_probability": 0.312
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "IGSB": 0.25,
+        "CASH": 0.05
+       },
+       "unresolved": 3,
+       "median_return": 0.057762036958881824,
+       "cvar95": 0.06504824815775319,
+       "loss_probability": 0.167
+      }
+     }
+    ],
+    "fresh_samples": [
+     {
+      "mix": {
+       "SPY": 0.1,
+       "XLK": 0.2,
+       "AGG": 0.1,
+       "LQD": 0.25,
+       "HYG": 0.1,
+       "DGRO": 0.05,
+       "IGSB": 0.15,
+       "CASH": 0.05
+      },
+      "worst_model_value": 103807,
+      "each_sample": [
+       103844,
+       103780,
+       103789,
+       103815
+      ],
+      "each_sample_with_luck": [
+       105065,
+       103849,
+       103526,
+       103524
+      ]
+     },
+     {
+      "mix": {
+       "AGG": 0.35,
+       "LQD": 0.35,
+       "IGSB": 0.25,
+       "CASH": 0.05
+      },
+      "worst_model_value": 104711,
+      "each_sample": [
+       104710,
+       104704,
+       104712,
+       104718
+      ],
+      "each_sample_with_luck": [
+       104927,
+       104975,
+       104627,
+       104417
+      ]
+     }
+    ]
+   },
+   "data_commit": "024d11ba"
+  },
+  {
+   "price_as_of": "2026-12-18",
+   "generated_at": "2026-12-18T22:34:45.887621+00:00",
+   "market_sha256": "1e85655545396936a47215426fffc252fd1c79240da763e30be7375591aa46c3",
+   "volatility_sha256": "aa32a1b26351d0e4360c07347a88d27de497e2e4da092ef26f625652746defbb",
+   "starts": 1,
+   "fresh": {
+    "seeds": [
+     101,
+     202,
+     303,
+     404
+    ],
+    "paths": 1000
+   },
+   "stocks": {
+    "choices": [
+     {
+      "seed": 20261024,
+      "candidates": 294,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "SPY": 0.35,
+        "AGG": 0.35,
+        "CASH": 0.05,
+        "IGSB": 0.25
+       },
+       "unresolved": 19,
+       "median_return": 0.0535538355196038,
+       "cvar95": 0.09225116307835558,
+       "loss_probability": 0.221
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "CASH": 0.05,
+        "IGSB": 0.25
+       },
+       "unresolved": 3,
+       "median_return": 0.05604245917504458,
+       "cvar95": 0.06399041300462895,
+       "loss_probability": 0.165
+      }
+     }
+    ],
+    "fresh_samples": [
+     {
+      "mix": {
+       "SPY": 0.35,
+       "AGG": 0.35,
+       "CASH": 0.05,
+       "IGSB": 0.25
+      },
+      "worst_model_value": 104269,
+      "each_sample": [
+       104263,
+       104270,
+       104268,
+       104274
+      ],
+      "each_sample_with_luck": [
+       105140,
+       104244,
+       104091,
+       104166
+      ]
+     },
+     {
+      "mix": {
+       "AGG": 0.35,
+       "LQD": 0.35,
+       "CASH": 0.05,
+       "IGSB": 0.25
+      },
+      "worst_model_value": 104725,
+      "each_sample": [
+       104732,
+       104713,
+       104728,
+       104728
+      ],
+      "each_sample_with_luck": [
+       104748,
+       104796,
+       104690,
+       104562
+      ]
+     }
+    ]
+   },
+   "funds": {
+    "choices": [
+     {
+      "seed": 20261024,
+      "candidates": 319,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "QQQ": 0.05,
+        "XLK": 0.15,
+        "IEI": 0.15,
+        "LQD": 0.25,
+        "IGSB": 0.25,
+        "IJR": 0.1,
+        "CASH": 0.05
+       },
+       "unresolved": 17,
+       "median_return": 0.04922726575552083,
+       "cvar95": 0.11163892271438686,
+       "loss_probability": 0.278
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "IGSB": 0.25,
+        "CASH": 0.05
+       },
+       "unresolved": 1,
+       "median_return": 0.05565875567471801,
+       "cvar95": 0.0644538572434434,
+       "loss_probability": 0.159
+      }
+     }
+    ],
+    "fresh_samples": [
+     {
+      "mix": {
+       "QQQ": 0.05,
+       "XLK": 0.15,
+       "IEI": 0.15,
+       "LQD": 0.25,
+       "IGSB": 0.25,
+       "IJR": 0.1,
+       "CASH": 0.05
+      },
+      "worst_model_value": 104123,
+      "each_sample": [
+       104145,
+       104102,
+       104116,
+       104128
+      ],
+      "each_sample_with_luck": [
+       105140,
+       103985,
+       103969,
+       103981
+      ]
+     },
+     {
+      "mix": {
+       "AGG": 0.35,
+       "LQD": 0.35,
+       "IGSB": 0.25,
+       "CASH": 0.05
+      },
+      "worst_model_value": 104725,
+      "each_sample": [
+       104731,
+       104712,
+       104726,
+       104729
+      ],
+      "each_sample_with_luck": [
+       104748,
+       104790,
+       104695,
+       104569
+      ]
+     }
+    ]
+   },
+   "data_commit": "76ed9954"
+  },
+  {
+   "price_as_of": "2026-12-23",
+   "generated_at": "2026-12-24T02:04:29.848688+00:00",
+   "market_sha256": "bf005e693fbea6750444e59f9d66b759347601b26f3c947a6e24549c5e8a94a3",
+   "volatility_sha256": "2dacb378dce6f84672b385f32290eb14d2decf544fd6229803e9165c6cf478b7",
+   "starts": 1,
+   "fresh": {
+    "seeds": [
+     101,
+     202,
+     303,
+     404
+    ],
+    "paths": 1000
+   },
+   "stocks": {
+    "choices": [
+     {
+      "seed": 20261024,
+      "candidates": 292,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "SPY": 0.35,
+        "AGG": 0.35,
+        "CASH": 0.05,
+        "IGSB": 0.25
+       },
+       "unresolved": 20,
+       "median_return": 0.05470846998938972,
+       "cvar95": 0.0912805053695479,
+       "loss_probability": 0.224
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "CASH": 0.05,
+        "IGSB": 0.25
+       },
+       "unresolved": 3,
+       "median_return": 0.056828190885587104,
+       "cvar95": 0.06213110948894225,
+       "loss_probability": 0.154
+      }
+     },
+     {
+      "seed": 20261025,
+      "candidates": 304,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "CASH": 0.05,
+        "IGSB": 0.35,
+        "TIP": 0.35,
+        "SHV": 0.25
+       },
+       "unresolved": 17,
+       "median_return": 0.044715828055453044,
+       "cvar95": 0,
+       "loss_probability": 0.015
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "CASH": 0.05,
+        "IGSB": 0.25
+       },
+       "unresolved": 3,
+       "median_return": 0.056828190885587104,
+       "cvar95": 0.06213110948894225,
+       "loss_probability": 0.154
+      }
+     }
+    ],
+    "fresh_samples": [
+     {
+      "mix": {
+       "SPY": 0.35,
+       "AGG": 0.35,
+       "CASH": 0.05,
+       "IGSB": 0.25
+      },
+      "worst_model_value": 104294,
+      "each_sample": [
+       104289,
+       104294,
+       104291,
+       104300
+      ],
+      "each_sample_with_luck": [
+       105181,
+       104265,
+       104112,
+       104189
+      ]
+     },
+     {
+      "mix": {
+       "AGG": 0.35,
+       "LQD": 0.35,
+       "CASH": 0.05,
+       "IGSB": 0.25
+      },
+      "worst_model_value": 104739,
+      "each_sample": [
+       104747,
+       104726,
+       104741,
+       104742
+      ],
+      "each_sample_with_luck": [
+       104800,
+       104837,
+       104692,
+       104551
+      ]
+     },
+     {
+      "mix": {
+       "CASH": 0.05,
+       "IGSB": 0.35,
+       "TIP": 0.35,
+       "SHV": 0.25
+      },
+      "worst_model_value": 104376,
+      "each_sample": [
+       104378,
+       104375,
+       104376,
+       104376
+      ],
+      "each_sample_with_luck": [
+       104295,
+       104429,
+       104416,
+       104287
+      ]
+     }
+    ]
+   },
+   "funds": {
+    "choices": [
+     {
+      "seed": 20261024,
+      "candidates": 319,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "XLK": 0.15,
+        "IEI": 0.05,
+        "LQD": 0.35,
+        "IGSB": 0.25,
+        "IJR": 0.15,
+        "CASH": 0.05
+       },
+       "unresolved": 18,
+       "median_return": 0.053200245536228485,
+       "cvar95": 0.11568772662596925,
+       "loss_probability": 0.277
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "IGSB": 0.25,
+        "CASH": 0.05
+       },
+       "unresolved": 1,
+       "median_return": 0.05705622905082153,
+       "cvar95": 0.06214966280020808,
+       "loss_probability": 0.152
+      }
+     },
+     {
+      "seed": 20261025,
+      "candidates": 317,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "SPY": 0.35,
+        "LQD": 0.35,
+        "IGSB": 0.25,
+        "CASH": 0.05
+       },
+       "unresolved": 18,
+       "median_return": 0.05734272824689568,
+       "cvar95": 0.10226227025317496,
+       "loss_probability": 0.239
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "IGSB": 0.25,
+        "CASH": 0.05
+       },
+       "unresolved": 1,
+       "median_return": 0.05705622905082153,
+       "cvar95": 0.06214966280020808,
+       "loss_probability": 0.152
+      }
+     }
+    ],
+    "fresh_samples": [
+     {
+      "mix": {
+       "XLK": 0.15,
+       "IEI": 0.05,
+       "LQD": 0.35,
+       "IGSB": 0.25,
+       "IJR": 0.15,
+       "CASH": 0.05
+      },
+      "worst_model_value": 104189,
+      "each_sample": [
+       104211,
+       104170,
+       104180,
+       104196
+      ],
+      "each_sample_with_luck": [
+       105247,
+       104072,
+       104027,
+       103973
+      ]
+     },
+     {
+      "mix": {
+       "AGG": 0.35,
+       "LQD": 0.35,
+       "IGSB": 0.25,
+       "CASH": 0.05
+      },
+      "worst_model_value": 104739,
+      "each_sample": [
+       104745,
+       104726,
+       104740,
+       104743
+      ],
+      "each_sample_with_luck": [
+       104800,
+       104819,
+       104698,
+       104573
+      ]
+     },
+     {
+      "mix": {
+       "SPY": 0.35,
+       "LQD": 0.35,
+       "IGSB": 0.25,
+       "CASH": 0.05
+      },
+      "worst_model_value": 104284,
+      "each_sample": [
+       104278,
+       104283,
+       104287,
+       104289
+      ],
+      "each_sample_with_luck": [
+       105265,
+       104285,
+       104052,
+       104074
+      ]
+     }
+    ]
+   },
+   "data_commit": "d37f16d8"
+  },
+  {
+   "price_as_of": "2026-12-23",
+   "generated_at": "2026-12-24T02:04:29.848688+00:00",
+   "market_sha256": "bf005e693fbea6750444e59f9d66b759347601b26f3c947a6e24549c5e8a94a3",
+   "volatility_sha256": "2dacb378dce6f84672b385f32290eb14d2decf544fd6229803e9165c6cf478b7",
+   "starts": 3,
+   "fresh": {
+    "seeds": [
+     101,
+     202,
+     303,
+     404
+    ],
+    "paths": 1000
+   },
+   "stocks": {
+    "choices": [
+     {
+      "seed": 20261024,
+      "candidates": 879,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "CASH": 0.05,
+        "IGSB": 0.35,
+        "TIP": 0.35,
+        "SHV": 0.25
+       },
+       "unresolved": 18,
+       "median_return": 0.044715828055453044,
+       "cvar95": 0,
+       "loss_probability": 0.015
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "CASH": 0.05,
+        "IGSB": 0.25
+       },
+       "unresolved": 3,
+       "median_return": 0.056828190885587104,
+       "cvar95": 0.06213110948894225,
+       "loss_probability": 0.154
+      }
+     },
+     {
+      "seed": 20261025,
+      "candidates": 897,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "CASH": 0.05,
+        "IGSB": 0.35,
+        "TIP": 0.35,
+        "SHV": 0.25
+       },
+       "unresolved": 11,
+       "median_return": 0.044715828055453044,
+       "cvar95": 0,
+       "loss_probability": 0.015
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "CASH": 0.05,
+        "IGSB": 0.25
+       },
+       "unresolved": 3,
+       "median_return": 0.056828190885587104,
+       "cvar95": 0.06213110948894225,
+       "loss_probability": 0.154
+      }
+     },
+     {
+      "seed": 20261026,
+      "candidates": 854,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "CASH": 0.05,
+        "IGSB": 0.35,
+        "TIP": 0.35,
+        "SHV": 0.25
+       },
+       "unresolved": 19,
+       "median_return": 0.044715828055453044,
+       "cvar95": 0,
+       "loss_probability": 0.015
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "CASH": 0.05,
+        "IGSB": 0.25
+       },
+       "unresolved": 3,
+       "median_return": 0.056828190885587104,
+       "cvar95": 0.06213110948894225,
+       "loss_probability": 0.154
+      }
+     }
+    ],
+    "fresh_samples": [
+     {
+      "mix": {
+       "CASH": 0.05,
+       "IGSB": 0.35,
+       "TIP": 0.35,
+       "SHV": 0.25
+      },
+      "worst_model_value": 104376,
+      "each_sample": [
+       104378,
+       104375,
+       104376,
+       104376
+      ],
+      "each_sample_with_luck": [
+       104295,
+       104429,
+       104416,
+       104287
+      ]
+     },
+     {
+      "mix": {
+       "AGG": 0.35,
+       "LQD": 0.35,
+       "CASH": 0.05,
+       "IGSB": 0.25
+      },
+      "worst_model_value": 104739,
+      "each_sample": [
+       104747,
+       104726,
+       104741,
+       104742
+      ],
+      "each_sample_with_luck": [
+       104800,
+       104837,
+       104692,
+       104551
+      ]
+     }
+    ]
+   },
+   "funds": {
+    "choices": [
+     {
+      "seed": 20261024,
+      "candidates": 962,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "QQQ": 0.1,
+        "XLK": 0.15,
+        "IEI": 0.05,
+        "LQD": 0.3,
+        "IGSB": 0.25,
+        "IJR": 0.1,
+        "CASH": 0.05
+       },
+       "unresolved": 15,
+       "median_return": 0.05067256288140909,
+       "cvar95": 0.1342734311953549,
+       "loss_probability": 0.307
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "IGSB": 0.25,
+        "CASH": 0.05
+       },
+       "unresolved": 1,
+       "median_return": 0.05705622905082153,
+       "cvar95": 0.06214966280020808,
+       "loss_probability": 0.152
+      }
+     },
+     {
+      "seed": 20261025,
+      "candidates": 952,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "XLK": 0.15,
+        "AGG": 0.2,
+        "TIP": 0.05,
+        "LQD": 0.35,
+        "VUG": 0.05,
+        "IJH": 0.15,
+        "CASH": 0.05
+       },
+       "unresolved": 17,
+       "median_return": 0.051733185428482265,
+       "cvar95": 0.135801887703467,
+       "loss_probability": 0.295
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "IGSB": 0.25,
+        "CASH": 0.05
+       },
+       "unresolved": 1,
+       "median_return": 0.05705622905082153,
+       "cvar95": 0.06214966280020808,
+       "loss_probability": 0.152
+      }
+     },
+     {
+      "seed": 20261026,
+      "candidates": 945,
+      "registered": {
+       "status": "proposed",
+       "mix": {
+        "TLT": 0.15,
+        "SHY": 0.05,
+        "XLK": 0.2,
+        "XLE": 0.05,
+        "VTI": 0.05,
+        "LQD": 0.3,
+        "IGSB": 0.15,
+        "CASH": 0.05
+       },
+       "unresolved": 19,
+       "median_return": 0.0506905765825727,
+       "cvar95": 0.1298122401331099,
+       "loss_probability": 0.265
+      },
+      "session": {
+       "status": "proposed",
+       "mix": {
+        "AGG": 0.35,
+        "LQD": 0.35,
+        "IGSB": 0.25,
+        "CASH": 0.05
+       },
+       "unresolved": 1,
+       "median_return": 0.05705622905082153,
+       "cvar95": 0.06214966280020808,
+       "loss_probability": 0.152
+      }
+     }
+    ],
+    "fresh_samples": [
+     {
+      "mix": {
+       "QQQ": 0.1,
+       "XLK": 0.15,
+       "IEI": 0.05,
+       "LQD": 0.3,
+       "IGSB": 0.25,
+       "IJR": 0.1,
+       "CASH": 0.05
+      },
+      "worst_model_value": 104041,
+      "each_sample": [
+       104066,
+       104017,
+       104035,
+       104047
+      ],
+      "each_sample_with_luck": [
+       105229,
+       103923,
+       103839,
+       103855
+      ]
+     },
+     {
+      "mix": {
+       "AGG": 0.35,
+       "LQD": 0.35,
+       "IGSB": 0.25,
+       "CASH": 0.05
+      },
+      "worst_model_value": 104739,
+      "each_sample": [
+       104745,
+       104726,
+       104740,
+       104743
+      ],
+      "each_sample_with_luck": [
+       104800,
+       104819,
+       104698,
+       104573
+      ]
+     },
+     {
+      "mix": {
+       "XLK": 0.15,
+       "AGG": 0.2,
+       "TIP": 0.05,
+       "LQD": 0.35,
+       "VUG": 0.05,
+       "IJH": 0.15,
+       "CASH": 0.05
+      },
+      "worst_model_value": 104097,
+      "each_sample": [
+       104126,
+       104067,
+       104094,
+       104102
+      ],
+      "each_sample_with_luck": [
+       105254,
+       104014,
+       103928,
+       104003
+      ]
+     },
+     {
+      "mix": {
+       "TLT": 0.15,
+       "SHY": 0.05,
+       "XLK": 0.2,
+       "XLE": 0.05,
+       "VTI": 0.05,
+       "LQD": 0.3,
+       "IGSB": 0.15,
+       "CASH": 0.05
+      },
+      "worst_model_value": 104200,
+      "each_sample": [
+       104225,
+       104170,
+       104192,
+       104214
+      ],
+      "each_sample_with_luck": [
+       105164,
+       104115,
+       104040,
+       104174
+      ]
+     }
+    ]
+   },
+   "data_commit": "d37f16d8"
+  }
+ ]
+}
