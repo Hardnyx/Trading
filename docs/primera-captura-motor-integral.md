@@ -107,6 +107,10 @@ Changes made in response:
   close of the 21st session, plus the dividends of the stamped Yahoo index,
   with its splits undone, computed by `scripts/v3_ranking_ic.py`
   ([rule](protocolo-confirmacion-integral-v3.md#rendimiento-realizado-de-ranking_ic21-24-dic-2026)).
+  A stock without that close takes the s21 close archived in the history of
+  the admitted month-end capture of the month of s21, so that capture also
+  holds the closes of an earlier origin
+  ([second source](protocolo-confirmacion-integral-v3.md#segunda-fuente-del-cierre-de-s21-24-dic-2026)).
 
 A second local what-if used the same inputs with the clocks moved to 23:50
 New York on the cut day. The engine, the capture and the archive passed every

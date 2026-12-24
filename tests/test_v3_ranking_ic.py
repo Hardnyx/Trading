@@ -14,7 +14,7 @@ from scripts import v3_admission as va
 from scripts import v3_ranking_ic as ic
 
 ROOT = Path(__file__).resolve().parents[1]
-CUT, S21 = "2026-12-31", "2027-02-02"
+CUT, S21, CUT2 = "2026-12-31", "2027-02-02", "2027-02-26"
 UTC = timezone.utc
 
 
@@ -63,6 +63,27 @@ class PureFunctionTests(unittest.TestCase):
         for bad in ((0, (), ()), (100, (("2027-01-05", -1),), ()), (100, (), (("2027-01-05", 0),))):
             with self.assertRaises(ValueError):
                 t(bad[0], bad[1], bad[2])
+
+    def test_the_decision_day_waits_for_the_capture_that_holds_the_second_close(self):
+        self.assertEqual(ic.decision_day(CUT), (S21, date(2027, 2, 12), CUT2, date(2027, 3, 1)))
+        self.assertEqual(ic.decision_day("2027-01-29"),
+                         ("2027-03-02", date(2027, 3, 15), "2027-03-31", date(2027, 4, 1)))
+        # When s21 is itself a month-end cut, its own capture holds the close and the margin decides.
+        self.assertEqual(ic.decision_day("2027-05-28"),
+                         ("2027-06-30", date(2027, 7, 12), "2027-06-30", date(2027, 7, 26)))
+
+    def test_history_close_multiplies_back_the_splits_after_s21_up_to_the_observation(self):
+        def asset(splits, close=50.0, currency="USD"):
+            return {"currency": currency, "splits": splits, "history": [{"date": S21, "close": close}]}
+        h = lambda a: ic.history_close(a, S21, "2027-02-26")
+        self.assertAlmostEqual(h(asset([])), 50.0)
+        self.assertAlmostEqual(h(asset([{"date": "2027-02-10", "ratio": 2.0}])), 100.0)
+        # A split on s21 is already in its close; one after the observation is not yet in the history.
+        self.assertAlmostEqual(h(asset([{"date": S21, "ratio": 2.0}, {"date": "2027-02-27", "ratio": 4.0}])), 50.0)
+        self.assertAlmostEqual(h(asset([{"date": "2027-02-26", "ratio": .5}])), 25.0)
+        for bad in (asset([], 0.0), asset([], currency="EUR"), asset([{"date": "2027-02-10", "ratio": 0}]),
+                    {"currency": "USD", "history": [{"date": "2027-02-01", "close": 5.0}]}, None):
+            self.assertIsNone(h(bad))
 
     def test_daily_classification_is_the_account_bridge_rule(self):
         base = {"schema_version": 1, "price_as_of": S21, "requested_as_of": S21,
@@ -113,36 +134,44 @@ class OriginTests(unittest.TestCase):
                      "price_date": CUT, "earnings_yield": None, "scored": False})
         return rows
 
-    def write_capture(self, signals=None):
+    def write_capture(self, signals=None, cut=CUT, market=b'{"m":1}', stamped=None):
         base = self.root / va.CAPTURES
         (base / "inputs").mkdir(parents=True, exist_ok=True)
         (base / "origins").mkdir(exist_ok=True)
-        market, vol = b'{"m":1}', b'{"v":1}'
-        (base / f"inputs/{CUT}.market.json.gz").write_bytes(gzip.compress(market, mtime=0))
-        (base / f"inputs/{CUT}.volatility.json.gz").write_bytes(gzip.compress(vol, mtime=0))
+        vol = b'{"v":1}'
+        (base / f"inputs/{cut}.market.json.gz").write_bytes(gzip.compress(market, mtime=0))
+        (base / f"inputs/{cut}.volatility.json.gz").write_bytes(gzip.compress(vol, mtime=0))
         rows = self.rows()
         proposal = json.dumps({"positions": [{"symbol": "S00", "weight": .5}, {"symbol": "CASH", "weight": .5}],
                                "trade_plan": {"total": 1}, "excluded": [{"symbol": "X99", "reason": "Sin BPA"}],
                                "model_inputs": {"anchors": [{"symbol": "S00", "kind": "stock", "annual": 0.0},
                                                             {"symbol": "S05", "kind": "stock", "annual": .05}]}})
         if signals is None:
-            signals = {"schema": "full-engine-stock-signals-v1", "status": "sealed", "cut": CUT,
-                       "information_as_of": CUT, "stocks": 13, "eligible": 12, "scored": 12, "simulated": 2,
+            signals = {"schema": "full-engine-stock-signals-v1", "status": "sealed", "cut": cut,
+                       "information_as_of": cut, "stocks": 13, "eligible": 12, "scored": 12, "simulated": 2,
                        "rows": rows}
         signals_json = json.dumps(signals)
         policy, sources = json.dumps({"seed": 1}), json.dumps({"a.mjs": "0" * 64})
-        capture = {"cut": CUT, "input_market_archive": f"inputs/{CUT}.market.json.gz",
-                   "input_volatility_archive": f"inputs/{CUT}.volatility.json.gz",
+        capture = {"cut": cut, "input_market_archive": f"inputs/{cut}.market.json.gz",
+                   "input_volatility_archive": f"inputs/{cut}.volatility.json.gz",
                    "proposal_json": proposal, "policy_json": policy, "source_hashes_json": sources,
                    "stock_signals_json": signals_json,
                    "evidence": {"market_sha256": sha(market), "risk_calibration_sha256": sha(vol),
                                 "inputs_sha256": "x", "model_sha256": sha(sources.encode()),
                                 "policy_sha256": sha(policy.encode()), "forecast_sha256": sha(proposal.encode()),
                                 "signals_sha256": sha(signals_json.encode())}}
-        (base / f"origins/{CUT}.json.gz").write_bytes(gzip.compress(json.dumps(capture).encode(), mtime=0))
-        files = {p.relative_to(self.root).as_posix(): sha(p.read_bytes()) for p in base.rglob("*.gz")}
-        self.stamps = [s for s in self.stamps if not any(k.startswith(va.CAPTURES) for k in s[1])]
-        self.stamps.append((datetime(2026, 12, 31, 23, 50, tzinfo=UTC), files))
+        (base / f"origins/{cut}.json.gz").write_bytes(gzip.compress(json.dumps(capture).encode(), mtime=0))
+        files = {p.relative_to(self.root).as_posix(): sha(p.read_bytes()) for p in base.rglob(f"{cut}.*.gz")}
+        self.stamps = [s for s in self.stamps if not any(k in files for k in s[1])]
+        self.stamps.append((stamped or datetime.fromisoformat(f"{cut}T23:50:00+00:00"), files))
+
+    def write_fallback(self, closes, splits=None, generated_at="2027-02-26T22:10:00+00:00", stamped=None):
+        """The month-end capture of s21's month, whose market archives every stock's history."""
+        assets = [{"symbol": s, "type": "stock", "currency": "USD", "splits": (splits or {}).get(s, []),
+                   "history": [{"date": "2027-02-01", "close": 1.0}, {"date": S21, "close": c},
+                               {"date": CUT2, "close": 2.0}]} for s, c in closes.items()]
+        market = json.dumps({"generated_at": generated_at, "price_as_of": CUT2, "assets": assets}).encode()
+        self.write_capture(cut=CUT2, market=market, stamped=stamped)
 
     def closes(self):
         out = {s: 100 * (1 + (i - 5) / 100) for i, s in enumerate(self.SYMBOLS)}
@@ -181,7 +210,7 @@ class OriginTests(unittest.TestCase):
         rel = path.relative_to(self.root).as_posix()
         self.stamps.append((stamped, {rel: sha(path.read_bytes())}))
 
-    def score(self, today=date(2027, 2, 27), activation=None):
+    def score(self, today=date(2027, 3, 2), activation=None):
         return ic.origin_ranking(self.root, CUT, self.stamps, today, activation)
 
     def test_a_mature_origin_ranks_both_scores_on_the_same_stocks(self):
@@ -192,7 +221,9 @@ class OriginTests(unittest.TestCase):
         row = self.score()
         self.assertEqual(row["status"], "scored", row.get("reasons"))
         self.assertEqual((row["s21"], row["cross_section"], row["with_outcome"]), (S21, 12, 11))
-        self.assertEqual(row["missing"], [{"symbol": "S11", "reason": f"no first-published close on {S21}"}])
+        self.assertEqual(row["missing"], [{"symbol": "S11", "reason": f"no first-published close on {S21} and no "
+                                                                     f"s21 close in the admitted capture of {CUT2}"}])
+        self.assertEqual((row["fallback_capture_admitted"], row["closes_from_fallback"]), (False, 0))
         by = {o["symbol"]: o for o in row["outcomes"]}
         self.assertAlmostEqual(by["S01"]["realized_return"], (96 + .5) / 100 - 1)
         self.assertAlmostEqual(by["S03"]["realized_return"], (2 * 51 + 2 * .25) / 100 - 1)
@@ -211,13 +242,19 @@ class OriginTests(unittest.TestCase):
 
     def test_nothing_is_scored_before_the_margin_or_without_original_closes(self):
         self.write_index()
-        immature = self.score(today=date(2027, 2, 26))
-        self.assertEqual((immature["status"], immature["observe_after"], immature["decided_after"]),
-                         ("immature", "2027-02-12", "2027-02-26"))
+        # The decision day waits for the stamp deadline of the capture of 26-feb, 13:30 UTC on 1-mar.
+        immature = self.score(today=date(2027, 3, 1))
+        self.assertEqual((immature["status"], immature["s21"], immature["observe_after"], immature["fallback_cut"],
+                          immature["decided_after"]), ("immature", S21, "2027-02-12", CUT2, "2027-03-01"))
         self.assertNotIn("outcomes", immature)
-        self.assertEqual(self.score()["status"], "blocked-closes")
+        blocked = self.score()
+        self.assertEqual((blocked["status"], blocked["reasons"]),
+                         ("blocked-closes", [f"no first-published daily snapshot for {S21}",
+                                             f"no admitted capture at {CUT2}"]))
         # A snapshot first committed after the next open is not an original close, and as in
-        # the account bridge it blocks the session instead of being skipped.
+        # the account bridge it blocks the session instead of being skipped, even with a
+        # month-end history at hand.
+        self.write_fallback(self.closes())
         self.write_daily(self.closes(), committed="2027-02-03T15:00:00+00:00")
         row = self.score()
         self.assertEqual(row["status"], "blocked-closes")
@@ -268,7 +305,7 @@ class OriginTests(unittest.TestCase):
 
     def test_an_index_stamped_after_the_decision_day_does_not_count(self):
         self.write_daily(self.closes())
-        self.write_index(stamped=datetime(2027, 2, 27, 0, 0, tzinfo=UTC))
+        self.write_index(stamped=datetime(2027, 3, 2, 0, 0, tzinfo=UTC))
         row = self.score(today=date(2027, 3, 31))
         self.assertEqual((row["status"], row["with_outcome"]), ("unscored-fewer-than-10-stocks", 0))
         self.assertTrue(all("stamped by the decision day" in m["reason"] for m in row["missing"]))
@@ -284,6 +321,55 @@ class OriginTests(unittest.TestCase):
                             "reason": "Historia insuficiente", "rows": []})
         row = self.score()
         self.assertEqual((row["status"], row["reasons"]), ("blocked-stock-signals", ["Historia insuficiente"]))
+
+    def test_an_index_stamped_by_the_end_of_the_later_decision_day_counts(self):
+        self.write_daily(self.closes())
+        self.write_index(stamped=datetime(2027, 3, 1, 23, 59, tzinfo=UTC))
+        self.assertEqual(self.score()["status"], "scored")
+
+    def test_a_stock_without_a_first_published_close_takes_the_stamped_month_end_history(self):
+        closes = self.closes()
+        daily = {s: c for s, c in closes.items() if s not in ("S04", "S11")}
+        self.write_daily(daily)
+        history = {**closes, "S04": 95 / 3, "S07": 999.0, "S11": 104.0}
+        # S04 split 3-for-1 after s21: the history is restated and the ratio is multiplied back.
+        # S11 lists a split after the observation, which the history cannot reflect yet.
+        self.write_fallback(history, {"S04": [{"date": "2027-02-10", "ratio": 3.0}],
+                                      "S11": [{"date": "2027-03-01", "ratio": 2.0}]})
+        self.write_index()
+        row = self.score()
+        self.assertEqual(row["status"], "scored", row.get("reasons"))
+        self.assertEqual((row["with_outcome"], row["missing"], row["fallback_capture_admitted"],
+                          row["closes_from_fallback"]), (12, [], True, 2))
+        by = {o["symbol"]: o for o in row["outcomes"]}
+        self.assertAlmostEqual(by["S04"]["realized_return"], -.05)
+        self.assertAlmostEqual(by["S11"]["realized_return"], .04)
+        self.assertEqual(by["S04"]["close_source"], f"history-of-capture-{CUT2}")
+        # A first-published close is never replaced by the history.
+        self.assertAlmostEqual(by["S07"]["realized_return"], .02)
+        self.assertEqual(by["S07"]["close_source"], "first-published-s21-snapshot")
+
+    def test_without_a_daily_snapshot_the_month_is_scored_from_the_stamped_history(self):
+        self.write_fallback(self.closes())
+        self.write_index()
+        row = self.score()
+        self.assertEqual(row["status"], "scored", row.get("reasons"))
+        self.assertEqual((row["close_source"], row["closes_from_fallback"], row["with_outcome"]), (None, 12, 12))
+        by = {o["symbol"]: o for o in row["outcomes"]}
+        self.assertAlmostEqual(by["S01"]["realized_return"], (96 + .5) / 100 - 1)
+        self.assertAlmostEqual(by["S03"]["realized_return"], (2 * 51 + 2 * .25) / 100 - 1)
+        self.assertEqual(row["extreme_returns"], ["S10"])
+
+    def test_the_history_counts_only_from_an_admitted_capture(self):
+        self.write_index()
+        # Stamped after its deadline, the next possible open after 26-feb: not admitted.
+        self.write_fallback(self.closes(), stamped=datetime(2027, 3, 1, 14, 0, tzinfo=UTC))
+        self.assertEqual(self.score()["status"], "blocked-closes")
+        # Admitted, but its market carries no zoned collection time to date its splits.
+        self.write_fallback(self.closes(), generated_at="2027-02-26T22:10:00")
+        self.assertEqual(self.score()["status"], "blocked-closes")
+        self.write_fallback(self.closes())
+        self.assertEqual(self.score()["status"], "scored")
 
     def test_series_eligibility_follows_the_activation_record(self):
         model = "a" * 64

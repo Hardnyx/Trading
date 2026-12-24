@@ -1,4 +1,4 @@
-"""Monthly ranking_ic:21 of each v3 origin, as fixed by three amendments of 24-dic-2026.
+"""Monthly ranking_ic:21 of each v3 origin, as fixed by four amendments of 24-dic-2026.
 
 docs/protocolo-confirmacion-integral-v3-enmienda-orden.json fixes the stocks
 and the two scores, sealed by the capture in stock_signals_json.
@@ -10,13 +10,17 @@ splits applied and nothing reinvested.
 docs/protocolo-confirmacion-integral-v3-enmienda-serie.json fixes which
 months enter the series: the stage-2 cash flows of the account are not
 required, since the test reads none of them.
+docs/protocolo-confirmacion-integral-v3-enmienda-cierre.json adds a second
+source for P21: a stock without a first-published s21 close takes the s21
+close archived in the history of the month-end capture of s21's month.
 
-An origin is computed only after its decision day, observe_after plus 14
-days, and only from index observations stamped by then, so its value never
-changes. It gets the Spearman IC of both scores on the same stocks and their
-difference. These monthly values are reported, never tested here: the
-registered KVB test runs once, after 120 mature eligible months. A stock
-without an outcome is listed with its reason and never imputed.
+An origin is computed only after its decision day, the later of observe_after
+plus 14 days and the stamp deadline of that capture, and only from
+observations stamped by then, so its value never changes. It gets the
+Spearman IC of both scores on the same stocks and their difference. These
+monthly values are reported, never tested here: the registered KVB test runs
+once, after 120 mature eligible months. A stock without an outcome is listed
+with its reason and never imputed.
 """
 import argparse
 import gzip
@@ -197,6 +201,57 @@ def series_eligibility(activation, capture):
     return {"confirmatory_series_eligible": not blockers, "eligibility_blockers": blockers}
 
 
+def fallback_cut(s21):
+    """The month-end cut of s21's month: the first month-end capture on or after s21."""
+    return va.month_end_cut(int(s21[:4]), int(s21[5:7])).isoformat()
+
+
+def decision_day(cut):
+    """s21, observe_after, the fallback cut and the decision day of an origin.
+
+    The decision day is the later of observe_after plus DECISION_DAYS and the UTC day of
+    the stamp deadline of the fallback capture, so every input is final before a value."""
+    s21 = exchange_calendar.session_after(cut, HORIZON_SESSIONS)
+    after = va.observe_after(cut)
+    cut2 = fallback_cut(s21)
+    return s21, after, cut2, max(after + timedelta(days=DECISION_DAYS), va.earliest_open_utc(cut2).date())
+
+
+def fallback_market(root, cut2, stamps):
+    """New York day of observation and assets of the market archived by the capture at
+    cut2, if that capture is admitted at stage 1 with these stamps; None otherwise."""
+    rel = f"{va.CAPTURES}/origins/{cut2}.json.gz"
+    if not (root / rel).is_file() or not va.admit_origin(root, rel, stamps)["admitted"]:
+        return None
+    try:
+        capture = json.loads(gzip.decompress((root / rel).read_bytes()))
+        market = json.loads(gzip.decompress((root / va.CAPTURES / capture["input_market_archive"]).read_bytes()))
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    observed = _instant(market.get("generated_at")) if isinstance(market, dict) else None
+    if observed is None:
+        return None
+    return (observed.astimezone(NEW_YORK).date().isoformat(),
+            {a["symbol"]: a for a in market.get("assets") or [] if isinstance(a, dict) and "symbol" in a})
+
+
+def history_close(asset, s21, observed_on):
+    """The s21 close of an archived history per share held at s21, or None.
+
+    Yahoo restates the closes of a history for every later split, as it restates the
+    dividends of the index, so the ratios dated in (s21, observed_on] are multiplied back."""
+    if not isinstance(asset, dict) or asset.get("currency") != "USD":
+        return None
+    row = next((r for r in asset.get("history") or [] if isinstance(r, dict) and r.get("date") == s21), None)
+    if not row or not (_finite(row.get("close")) and row["close"] > 0):
+        return None
+    ratios = [x.get("ratio") for x in asset.get("splits") or []
+              if isinstance(x, dict) and s21 < str(x.get("date")) <= observed_on]
+    if not all(_finite(r) and r > 0 for r in ratios):
+        return None
+    return row["close"] * math.prod(ratios)
+
+
 def origin_ranking(root, cut, stamps, today=None, activation=None):
     """ranking_ic:21 of one origin, or the reason it has no value yet."""
     root = Path(root)
@@ -216,24 +271,26 @@ def origin_ranking(root, cut, stamps, today=None, activation=None):
         registry.validate_stock_signals(capture, json.loads(capture["proposal_json"]))
     except ValueError as error:
         return {**row, "status": "blocked-stock-signals", "reasons": [str(error)]}
-    after = va.observe_after(cut)
-    decided = after + timedelta(days=DECISION_DAYS)
-    row.update({"observe_after": after.isoformat(), "decided_after": decided.isoformat()})
+    # docs/protocolo-confirmacion-integral-v3-enmienda-cierre.json: the decision day also
+    # waits for the stamp deadline of the capture that holds the fallback closes.
+    s21, after, cut2, decided = decision_day(cut)
+    row.update({"s21": s21, "observe_after": after.isoformat(), "fallback_cut": cut2,
+                "decided_after": decided.isoformat()})
     if (today or date.today()) <= decided:
         return {**row, "status": "immature"}
-    # The index observations stamped by the end of the decision day fix the month for good.
+    # The observations stamped by the end of the decision day fix the month for good.
     cap = datetime.combine(decided + timedelta(days=1), time(0), timezone.utc)
     decisive = [(signed, files) for signed, files in stamps if signed < cap]
     row.update(series_eligibility(activation, capture))
-    s21 = exchange_calendar.session_after(cut, HORIZON_SESSIONS)
-    row["s21"] = s21
     try:
         found = first_published_snapshot(root, s21)
     except ValueError as error:
         return {**row, "status": "blocked-closes", "reasons": [str(error)]}
-    if found is None:
-        return {**row, "status": "blocked-closes", "reasons": [f"no first-published daily snapshot for {s21}"]}
-    close_source, snapshot = found
+    fallback = fallback_market(root, cut2, decisive)
+    if found is None and fallback is None:
+        return {**row, "status": "blocked-closes", "reasons": [f"no first-published daily snapshot for {s21}",
+                                                               f"no admitted capture at {cut2}"]}
+    close_source, snapshot = found if found else (None, {})
     assets = {a.get("symbol"): a for a in snapshot.get("assets") or []}
     stocks = [r for r in signals["rows"] if r["scored"]]
     outcomes, missing, cache = [], [], {}
@@ -241,9 +298,15 @@ def origin_ranking(root, cut, stamps, today=None, activation=None):
         symbol = stock["symbol"]
         asset = assets.get(symbol) or {}
         quote = asset.get("quote") or {}
-        if not (asset.get("currency") == "USD" and asset.get("price_date") == s21 and quote.get("date") == s21
+        if (asset.get("currency") == "USD" and asset.get("price_date") == s21 and quote.get("date") == s21
                 and _finite(quote.get("close")) and quote["close"] > 0):
-            missing.append({"symbol": symbol, "reason": f"no first-published close on {s21}"})
+            p21, p21_source = quote["close"], "first-published-s21-snapshot"
+        else:
+            p21 = history_close(fallback[1].get(symbol), s21, fallback[0]) if fallback else None
+            p21_source = f"history-of-capture-{cut2}"
+        if p21 is None:
+            missing.append({"symbol": symbol, "reason": f"no first-published close on {s21} and no s21 close "
+                                                        f"in the admitted capture of {cut2}"})
             continue
         located = va.stock_index(root, symbol, after, after, decisive, cache)
         if located is None:
@@ -259,15 +322,17 @@ def origin_ranking(root, cut, stamps, today=None, activation=None):
                      if cut < r["ex_date"] <= s21]
         splits = [(s["date"], s["ratio"]) for s in index_asset.get("splits") or [] if cut < s["date"] <= observed_on]
         try:
-            realized = total_return(stock["price"], quote["close"], dividends, splits, cut, s21, observed_on)
+            realized = total_return(stock["price"], p21, dividends, splits, cut, s21, observed_on)
         except (ValueError, TypeError, KeyError) as error:
             missing.append({"symbol": symbol, "reason": f"unusable index or prices: {error}"})
             continue
         outcomes.append({"symbol": symbol, "expected_return": stock["expected_return"],
                          "earnings_yield": stock["earnings_yield"], "price_at_cut": stock["price"],
-                         "close_at_s21": quote["close"], "dividends": dividends, "splits": splits,
-                         "index_source": index_source, "realized_return": realized})
-    row.update({"close_source": close_source, "cross_section": len(stocks), "with_outcome": len(outcomes),
+                         "close_at_s21": p21, "close_source": p21_source, "dividends": dividends,
+                         "splits": splits, "index_source": index_source, "realized_return": realized})
+    row.update({"close_source": close_source, "fallback_capture_admitted": fallback is not None,
+                "closes_from_fallback": sum(o["close_source"] != "first-published-s21-snapshot" for o in outcomes),
+                "cross_section": len(stocks), "with_outcome": len(outcomes),
                 "missing": missing,
                 "extreme_returns": [o["symbol"] for o in outcomes
                                     if abs(math.log1p(o["realized_return"])) > EXTREME_LOG_RETURN],

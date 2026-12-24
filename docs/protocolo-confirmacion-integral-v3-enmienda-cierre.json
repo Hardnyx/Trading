@@ -1,0 +1,179 @@
+{
+ "schema": "full-engine-registration-amendment-v1",
+ "amends": {
+  "path": "docs/protocolo-confirmacion-integral-v3.json",
+  "sha256": "6ee1533b27c8d990fdf64b0b328b8aae19287dfea328797a4b3f9301203d092e"
+ },
+ "supersedes": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json",
+  "sha256": "0b8433d29805674bbb4781b142c92849f2112f878b0c9d8e7876a27261b99054",
+  "fields": [
+   "realized_return.P21",
+   "missing_data",
+   "timing.decided_after",
+   "timing.rule",
+   "timing.first_origins",
+   "records.ranking"
+  ]
+ },
+ "registration_day_utc": "2026-12-24",
+ "decided_by": "the repository owner delegated pending decisions on 2026-12-24",
+ "owner_override_until_utc": "2026-12-31T21:00:00Z",
+ "owner_override": "the owner may replace this rule with another dated commit until the close of the first possible cut, 2026-12-31, before the activation record is written; afterwards it never changes",
+ "state_at_registration": {
+  "monthly_origins_captured": 0,
+  "eligible_origins": 0,
+  "confirmatory_outcomes_read": 0,
+  "confirmatory_collection_open": false
+ },
+ "scope": "the source of P21, the close of s21 in the realized return of ranking_ic:21, and the day from which a month's value is computed. Under the realized-return amendment a stock without a first-published close of s21 has no outcome, and a month without a first-published daily snapshot of s21 is blocked",
+ "inherited_P21": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json",
+  "field": "realized_return.P21",
+  "text": "quote.close of the stock in the daily snapshot that first published the closes of s21, chosen as selectFirstPublishedCloses of scripts/forward_account_bridge.mjs chooses the closes of the account: a current collection made after the close on the New York evening of s21, first added to Git unchanged after it was collected and before 09:30 New York on the next weekday, the earliest commit first; every such snapshot of that evening must meet the publication rule or the month is blocked; the stock's price_date and quote.date are s21 and its currency is USD"
+ },
+ "inherited_missing_data": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json",
+  "field": "missing_data",
+  "text": "a stock without a first-published close at s21, or without such an index, has no outcome: it is listed with its reason, counted, never imputed, and both ICs use the remaining stocks. A month without a first-published s21 snapshot, or with one of that evening that fails the publication rule, is blocked, as its account is"
+ },
+ "inherited_decided_after": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json",
+  "field": "timing.decided_after",
+  "text": "observe_after plus 14 calendar days"
+ },
+ "inherited_timing_rule": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json",
+  "field": "timing.rule",
+  "text": "nothing is computed until the day after decided_after; only index observations stamped before 00:00 UTC of the day after decided_after count, so a month's value never changes once it can be computed"
+ },
+ "inherited_rejected_alternative": {
+  "path": "docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json",
+  "field": "alternatives_not_chosen[2]",
+  "text": {
+   "rule": "the s21 close of any later collection",
+   "reason": "a later file could replace a close after it was seen; the first publication rule of the account excludes that"
+  }
+ },
+ "unchanged": [
+  "confirmatory_test",
+  "harm_monitor",
+  "sampling",
+  "descriptive_only",
+  "economic_effect_thresholds",
+  "inherited_from_v2_unchanged",
+  "activation",
+  "post_hoc_changes_permitted",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-flujos.json",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-cuenta.json",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-orden.json",
+  "docs/protocolo-confirmacion-integral-v3-enmienda-serie.json"
+ ],
+ "unchanged_in_superseded": [
+  "realized_return.formula",
+  "realized_return.holding",
+  "realized_return.s21",
+  "realized_return.P0",
+  "realized_return.D",
+  "realized_return.splits",
+  "realized_return.why_sobs",
+  "realized_return.ex_date_bounds",
+  "monthly_value",
+  "timing.observe_after",
+  "testing"
+ ],
+ "rule": {
+  "P21": "first, quote.close of the daily snapshot that first published the closes of s21, exactly as the superseded P21 fixes it, including that every eligible snapshot of that evening must meet the publication rule or the month is blocked. A stock without that close takes the close dated s21 in the history of the market archived by the capture at the month-end cut of the month of s21, the first month-end capture on or after s21, if that capture is admitted at stage 1, the asset is in USD and the close is positive. The ratios of the splits that the archived asset lists with a date after s21 and on or before the New York day of the market's generated_at are multiplied back, since Yahoo states a history per share after its later splits",
+  "missing_data": "a stock without either close, or without the index of D, has no outcome: it is listed with its reason, counted, never imputed, and both ICs use the remaining stocks. A month is blocked for closes when an eligible snapshot of the evening of s21 fails the publication rule, or when it has neither a first-published snapshot of s21 nor an admitted capture at that month-end cut",
+  "decided_after": "the later of observe_after plus 14 calendar days and the UTC day of the stamp deadline of that capture, its earliest possible next open (earliest_open_utc of scripts/v3_admission.py)",
+  "timing_rule": "nothing is computed until the day after decided_after; only observations stamped before 00:00 UTC of the day after decided_after count, for the index and for the capture that holds the second source alike, so a month's value never changes once it can be computed",
+  "records": "computed by scripts/v3_ranking_ic.py from the immutable capture, the first-published s21 snapshot, the admitted capture of the month-end cut of s21 and the stamped index; each outcome records the source of its close; it writes nothing, and the same files give the same value"
+ },
+ "first_origins": [
+  {
+   "cut": "2026-12-31",
+   "s21": "2027-02-02",
+   "observe_after": "2027-02-12",
+   "fallback_cut": "2027-02-26",
+   "stamp_deadline_utc": "2027-03-01T13:30:00Z",
+   "decided_after": "2027-03-01",
+   "first_computed": "2027-03-02",
+   "role": "verifies the blocker; never pooled"
+  },
+  {
+   "cut": "2027-01-29",
+   "s21": "2027-03-02",
+   "observe_after": "2027-03-15",
+   "fallback_cut": "2027-03-31",
+   "stamp_deadline_utc": "2027-04-01T13:30:00Z",
+   "decided_after": "2027-04-01",
+   "first_computed": "2027-04-02",
+   "role": "first eligible cut"
+  }
+ ],
+ "why": "the daily refresh does not make a current collection on every session evening, and a snapshot can carry a stale quote for some stocks. With the first-published snapshot as the only source, about one month in three would have been blocked for P21 at the measured rate, and stocks with a stale quote would have lost their outcome. The gaps come from run times and a blank provider bar, not from outcomes, so they would not bias the test, but they would delay its 120 mature months. The month-end capture already archives the full daily history of every stock, is stamped before the next open and gives P0",
+ "not_the_rejected_alternative": "the realized-return amendment rejected the s21 close of any later collection because a later file could replace a close after it was seen. This source never replaces a first-published close, it is one file fixed in advance by the calendar for each origin, not a choice among collections, and it counts only if its capture carries an independent timestamp before the next possible open after its own cut",
+ "measured_before_registration": {
+  "inputs": "the daily snapshots archived in data/snapshots, the first collected at 2026-10-24T17:37Z, and the history of dist/data/market.json collected at 2026-12-24T02:04:29Z (commit d37f16d89e20633c0283f452ffde9a8743dceb59); prices only: no capture exists, no forecast was compared and no realized return or IC was computed",
+  "sessions": 42,
+  "window": "2026-10-26 to 2026-12-23, the sessions whose evening came after the first collection",
+  "sessions_with_an_eligible_snapshot": 29,
+  "sessions_without": [
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-14",
+   "2026-12-22"
+  ],
+  "causes": "12 evenings without a current collection, because the refresh ran after midnight New York or not at all, and 2026-12-22, whose two collections that evening still had the closes of 2026-12-21 because Yahoo left the bar blank",
+  "since_2026_12_15": "1 of 7 sessions without an eligible snapshot (2026-12-22), after the watchdog started the successors of the refresh",
+  "eligible_snapshots": 38,
+  "eligible_snapshots_first_committed_after_the_next_open": 0,
+  "stocks_on_2026_10_26": 100,
+  "eligible_sessions_since_2026_10_27": 28,
+  "stock_sessions_in_eligible_snapshots_since_the_160_stock_universe": 4480,
+  "without_a_same_day_close": 28,
+  "stale_quotes": "the same 14 stocks on 2026-11-19 and 2026-12-17 (META, ABBV, NOW, PANW, UBER, ANET, CRWD, WDAY, TEAM, DDOG, NET, DELL, HPE, PSX), quoted at the previous session",
+  "history_closes": "a positive USD close for each of the 160 stocks at each of the 42 sessions",
+  "stock_sessions_with_both_closes": 4552,
+  "identical": 4550,
+  "the_other_two": "FAST on 2026-12-15, 51.314999 first published and 51.32 in the history (9.75e-05), and MCHP on 2026-12-03, 66.834999 and 66.839996 (7.48e-05)",
+  "splits_in_the_window": 0,
+  "restated_history": "the history states the closes before a listed split per share after it: NFLX (10-for-1 on 2025-11-17) closes at 111.217003 on 2025-11-14 and 110.290001 on 2025-11-17, and BKNG (25-for-1 on 2026-04-06) at 167.7724 on 2026-04-02 and 176.190002 on 2026-04-06",
+  "reading": "where both closes exist the history repeats the first publication within one basis point; the measured window has no split between a session and the collection, so the multiplied-back ratios rest on the restated histories above"
+ },
+ "alternatives_not_chosen": [
+  {
+   "rule": "keep the first-published snapshot as the only source",
+   "reason": "13 of 42 sessions had no eligible snapshot, so a month whose s21 fell on one of them would have been blocked, and 28 stock-sessions in eligible snapshots would have had no outcome"
+  },
+  {
+   "rule": "take every close from the month-end history",
+   "reason": "it would replace first-published closes by a later observation where the earlier one exists, and drop the rule the account follows"
+  },
+  {
+   "rule": "a later daily snapshot",
+   "reason": "daily snapshots keep only the last quote of each asset, which is not a close of s21, and choosing among them is what the rejected alternative excludes"
+  }
+ ],
+ "consequence": "the closes of a month can come from two sources, and the report lists the source of each; a month whose s21 snapshot is missing is computed after the next month-end capture, about four weeks later when s21 falls early in a month",
+ "implementation": [
+  "scripts/v3_ranking_ic.py"
+ ],
+ "known_limits": [
+  "the second source is observed weeks after s21 and can carry a provider revision that the first publication would not; the measured revisions were under one basis point",
+  "if the month-end capture of the month of s21 is missing or not admitted, the stocks without a first-published close have no outcome, and a month without its s21 snapshot is blocked",
+  "a split that the archived asset does not list, or lists without restating its history, leaves the close off by the ratio, and such a return appears among the extreme returns"
+ ],
+ "implementation_errors": "code that departs from this text is corrected to match it by a dated commit that cites this amendment; every monthly value already reported is kept beside the corrected one",
+ "post_hoc_changes_permitted": false,
+ "corrections": []
+}

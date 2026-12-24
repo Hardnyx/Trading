@@ -80,7 +80,7 @@ class ReturnAmendmentTests(unittest.TestCase):
         for origin in self.origins():
             self.assertGreaterEqual(origin["cut"], day.isoformat())
 
-    def test_the_registered_dates_follow_the_calendar_and_the_code(self):
+    def test_the_registered_dates_follow_the_calendar_and_their_superseding_rule(self):
         self.assertEqual(ic.HORIZON_SESSIONS, 21)
         self.assertEqual(ic.MINIMUM_STOCKS, 10)
         self.assertEqual(ic.EXTREME_LOG_RETURN, math.log(2))
@@ -92,8 +92,15 @@ class ReturnAmendmentTests(unittest.TestCase):
             self.assertEqual(row["observe_after"], after.isoformat())
             self.assertEqual(row["index_reaches"], (after + timedelta(days=va.INDEX_LEAD_DAYS)).isoformat())
             self.assertEqual(row["decided_after"], (after + timedelta(days=ic.DECISION_DAYS)).isoformat())
+            # The close amendment of the same day keeps this date as a lower bound of the decision day.
+            self.assertGreaterEqual(ic.decision_day(cut)[3].isoformat(), row["decided_after"])
             self.assertEqual(va.month_end_cut(int(cut[:4]), int(cut[5:7])).isoformat(), cut)
         self.assertIn(f"plus {ic.DECISION_DAYS} calendar days", self.amendment["timing"]["decided_after"])
+        close = json.loads((ROOT / "docs/protocolo-confirmacion-integral-v3-enmienda-cierre.json")
+                           .read_text(encoding="utf-8"))
+        self.assertEqual(close["supersedes"]["sha256"], digest(AMENDMENT))
+        self.assertTrue({"timing.decided_after", "timing.rule", "timing.first_origins"}
+                        <= set(close["supersedes"]["fields"]))
         self.assertEqual(self.amendment["timing"]["first_origins"][1]["cut"], "2027-01-29")
 
     def test_the_formula_and_its_bounds_are_the_code(self):
