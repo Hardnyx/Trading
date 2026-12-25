@@ -1,0 +1,382 @@
+{
+ "schema": "stock-proposal-history-verdict-v1",
+ "design_sha256": "cfdb54bce006cd5d3d3c5fa95855ff2a173ef0937610360278e78c68263dcc32",
+ "decisions_sha256": "d408f48ba241009330e5910dac22891fefa9c1aae0eedc9cf32166517960ef3e",
+ "verdicts": {
+  "growth:stocks": "not-supported",
+  "same_risk:stocks": "inconclusive",
+  "stocks_added:stocks": "not-supported"
+ },
+ "primary": {
+  "growth:stocks": {
+   "months": 132,
+   "yearly": -0.057839262167287006,
+   "one_sided_p": 0.998000199980002,
+   "interval95": [
+    -0.10891970979637221,
+    -0.0059990640206323146
+   ]
+  },
+  "same_risk:stocks": {
+   "months": 132,
+   "yearly": -0.00383191753233395,
+   "one_sided_p": 0.6431356864313569,
+   "interval95": [
+    -0.026313597736388396,
+    0.019076743381204908
+   ]
+  },
+  "stocks_added:stocks": {
+   "months": 132,
+   "yearly": 0.0,
+   "one_sided_p": 1.0,
+   "interval95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "least_favourable": {
+  "growth:stocks": {
+   "one_sided_p": 0.998000199980002,
+   "upper": -0.0059990640206323146
+  },
+  "same_risk:stocks": {
+   "one_sided_p": 0.6431356864313569,
+   "upper": 0.019076743381204908
+  },
+  "stocks_added:stocks": {
+   "one_sided_p": 1.0,
+   "upper": 0.0
+  }
+ },
+ "triple_costs": {
+  "growth:stocks": -0.05805631806650976,
+  "same_risk:stocks": -0.003984493951943701,
+  "stocks_added:stocks": 0.0
+ },
+ "by_thirds": {
+  "growth:stocks": [
+   -0.10429,
+   -0.04522,
+   -0.02401
+  ],
+  "same_risk:stocks": [
+   -0.02589,
+   -0.00489,
+   0.01929
+  ],
+  "stocks_added:stocks": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "descriptive": {
+  "index_instead": {
+   "months": 132,
+   "yearly": 0.0,
+   "one_sided_p": 1.0,
+   "interval95": [
+    0.0,
+    0.0
+   ]
+  },
+  "same_beta": {
+   "months": 132,
+   "yearly": 0.030048415809506686,
+   "one_sided_p": 0.0053994600539946005,
+   "interval95": [
+    0.008609498068299068,
+    0.05252295627767305
+   ]
+  },
+  "hold": {
+   "months": 132,
+   "yearly": 0.020240464054717893,
+   "one_sided_p": 0.0756924307569243,
+   "interval95": [
+    -0.00019344949324840653,
+    0.0499609691124093
+   ]
+  }
+ },
+ "accounts": {
+  "own": {
+   "yearly_growth": 0.03708993463616374,
+   "volatility": 0.03920294396443588,
+   "worst_drawdown": -0.13665957968748788,
+   "worst_year": -0.017454516379164463,
+   "years_with_loss": 2,
+   "yearly_trades": 0.3767689445602164,
+   "final_value_of_one": 1.4927277694095507
+  },
+  "funds_only": {
+   "yearly_growth": 0.03708993463616374,
+   "volatility": 0.03920294396443588,
+   "worst_drawdown": -0.13665957968748788,
+   "worst_year": -0.017454516379164463,
+   "years_with_loss": 2,
+   "yearly_trades": 0.3767689445602164,
+   "final_value_of_one": 1.4927277694095507
+  },
+  "mix": {
+   "yearly_growth": 0.09884311577724947,
+   "volatility": 0.10486835725402735,
+   "worst_drawdown": -0.24793005056408868,
+   "worst_year": -0.14370369601559216,
+   "years_with_loss": 1,
+   "yearly_trades": 0.13579240098375175,
+   "final_value_of_one": 2.8202824733856025
+  },
+  "same_risk": {
+   "yearly_growth": 0.04107160157688562,
+   "volatility": 0.033976036366386055,
+   "worst_drawdown": -0.06662509672499606,
+   "worst_year": 0.0006645313041566892,
+   "years_with_loss": 0,
+   "yearly_trades": 0.20745076640610757,
+   "final_value_of_one": 1.5569927817093754
+  },
+  "same_beta": {
+   "yearly_growth": 0.006390568562168176,
+   "volatility": 0.0024423155925418355,
+   "worst_drawdown": 0.0,
+   "worst_year": 0.0002732370985436982,
+   "years_with_loss": 0,
+   "yearly_trades": 3.514475984023409e-07,
+   "final_value_of_one": 1.0725860375089802
+  },
+  "index_instead": {
+   "yearly_growth": 0.03708993463616374,
+   "volatility": 0.03920294396443588,
+   "worst_drawdown": -0.13665957968748788,
+   "worst_year": -0.017454516379164463,
+   "years_with_loss": 2,
+   "yearly_trades": 0.3767689445602164,
+   "final_value_of_one": 1.4927277694095507
+  },
+  "hold": {
+   "yearly_growth": 0.016309762678398714,
+   "volatility": 0.04389610100671347,
+   "worst_drawdown": -0.16984938841667763,
+   "worst_year": -0.15130155931696362,
+   "years_with_loss": 3,
+   "yearly_trades": 0.95,
+   "final_value_of_one": 1.1947776000982868
+  }
+ },
+ "weights": {
+  "own": {
+   "TLT": 0.0636,
+   "AGG": 0.2545,
+   "LQD": 0.2773,
+   "IGSB": 0.1818,
+   "CASH": 0.2227,
+   "single_stocks": 0.0
+  },
+  "funds_only": {
+   "TLT": 0.0636,
+   "AGG": 0.2545,
+   "LQD": 0.2773,
+   "IGSB": 0.1818,
+   "CASH": 0.2227
+  },
+  "same_risk": {
+   "SPY": 0.2406,
+   "AGG": 0.0859,
+   "CASH": 0.6734
+  }
+ },
+ "stocks_per_decision": {
+  "2011-09-30": 0,
+  "2012-09-28": 0,
+  "2013-09-30": 0,
+  "2014-09-30": 0,
+  "2015-09-30": 0,
+  "2016-09-30": 0,
+  "2017-09-29": 0,
+  "2018-09-28": 0,
+  "2019-09-30": 0,
+  "2020-09-30": 0,
+  "2021-09-30": 0
+ },
+ "without_proposal": {
+  "on": [
+   "2020-09-30",
+   "2021-09-30"
+  ],
+  "off": [
+   "2020-09-30",
+   "2021-09-30"
+  ]
+ },
+ "shown_figures": {
+  "origins": 9,
+  "exceptions": 0,
+  "rate": 0.0,
+  "exact95": [
+   0.0,
+   0.3362671168799428
+  ],
+  "kupiec_p": 0.33661540607929086,
+  "excess_p": 1.0,
+  "christoffersen_p": null,
+  "worse_than_shown": [],
+  "average_result": 0.0452804951994717,
+  "average_expected": 0.027222999999999997,
+  "years_with_loss": 2,
+  "expected_years_with_loss": 2.255,
+  "years_better_than_p95": 1,
+  "by_year": {
+   "2011-09-30": [
+    0.0685,
+    -0.078451,
+    0.02428
+   ],
+   "2012-09-28": [
+    -0.01817,
+    -0.079622,
+    0.020686
+   ],
+   "2013-09-30": [
+    0.0868,
+    -0.138832,
+    0.029551
+   ],
+   "2014-09-30": [
+    0.03677,
+    -0.132595,
+    0.025635
+   ],
+   "2015-09-30": [
+    0.05517,
+    -0.06849,
+    0.028137
+   ],
+   "2016-09-30": [
+    0.01086,
+    -0.07254,
+    0.02546
+   ],
+   "2017-09-29": [
+    -0.01064,
+    -0.070623,
+    0.027698
+   ],
+   "2018-09-28": [
+    0.10999,
+    -0.059149,
+    0.036285
+   ],
+   "2019-09-30": [
+    0.06824,
+    -0.072152,
+    0.027275
+   ]
+  }
+ },
+ "by_decision": {
+  "2011-09-30": {
+   "status": "proposed",
+   "own": 0.0685,
+   "funds_only": 0.0685,
+   "mix": 0.25009,
+   "same_risk": 0.07325,
+   "index": 0.34114,
+   "stocks": {}
+  },
+  "2012-09-28": {
+   "status": "proposed",
+   "own": -0.01817,
+   "funds_only": -0.01817,
+   "mix": 0.13413,
+   "same_risk": 0.03019,
+   "index": 0.1989,
+   "stocks": {}
+  },
+  "2013-09-30": {
+   "status": "proposed",
+   "own": 0.0868,
+   "funds_only": 0.0868,
+   "mix": 0.13082,
+   "same_risk": 0.10475,
+   "index": 0.16999,
+   "stocks": {}
+  },
+  "2014-09-30": {
+   "status": "proposed",
+   "own": 0.03677,
+   "funds_only": 0.03677,
+   "mix": 0.01204,
+   "same_risk": 0.00936,
+   "index": 0.00859,
+   "stocks": {}
+  },
+  "2015-09-30": {
+   "status": "proposed",
+   "own": 0.05517,
+   "funds_only": 0.05517,
+   "mix": 0.11573,
+   "same_risk": 0.04026,
+   "index": 0.14742,
+   "stocks": {}
+  },
+  "2016-09-30": {
+   "status": "proposed",
+   "own": 0.01086,
+   "funds_only": 0.01086,
+   "mix": 0.13568,
+   "same_risk": 0.04389,
+   "index": 0.19301,
+   "stocks": {}
+  },
+  "2017-09-29": {
+   "status": "proposed",
+   "own": -0.01064,
+   "funds_only": -0.01064,
+   "mix": 0.12143,
+   "same_risk": 0.07509,
+   "index": 0.17726,
+   "stocks": {}
+  },
+  "2018-09-28": {
+   "status": "proposed",
+   "own": 0.10999,
+   "funds_only": 0.10999,
+   "mix": 0.04592,
+   "same_risk": 0.02923,
+   "index": 0.02528,
+   "stocks": {}
+  },
+  "2019-09-30": {
+   "status": "proposed",
+   "own": 0.06824,
+   "funds_only": 0.06824,
+   "mix": 0.13772,
+   "same_risk": 0.04013,
+   "index": 0.17196,
+   "stocks": {}
+  },
+  "2020-09-30": {
+   "status": "hold",
+   "own": 0.00055,
+   "funds_only": 0.00055,
+   "mix": 0.21272,
+   "same_risk": 0.00096,
+   "index": 0.30667,
+   "stocks": {}
+  },
+  "2021-09-30": {
+   "status": "hold",
+   "own": 0.01053,
+   "funds_only": 0.01053,
+   "mix": -0.15178,
+   "same_risk": 0.0105,
+   "index": -0.16499,
+   "stocks": {}
+  }
+ },
+ "production_eligible": false,
+ "limits": "The engine and its assumptions date from 2026. Prices and statements are current revisions, not original vintages. Only US companies and eight US funds: the page also offers foreign, sector and gold funds. The members and their weights come from filings published weeks after each close. One decision a year, eleven in total, without taxes. It is retrospective evidence, not a confirmation."
+}

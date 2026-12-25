@@ -51,5 +51,14 @@ class Figures(unittest.TestCase):
             self.assertEqual((c["exact95"][1] <= limit, c["excess_p"] < .05), (upper, excess))
 
 
+class Stored(unittest.TestCase):
+    def test_the_report_is_reproduced_from_the_archived_figures(self):
+        nine = lambda text: json.loads(text, parse_float=lambda v: round(float(v), 9))
+        stored = nine(scorer.OUTPUT.read_text(encoding="utf-8"))
+        announced = json.loads((ROOT / DESIGN["announced_file"]).read_text(encoding="utf-8"))["announced"]
+        out = scorer.score(DESIGN, announced, scorer.web.read_sealed(DESIGN)["funds"])
+        self.assertEqual({k: stored[k] for k in out}, nine(json.dumps(out)))
+
+
 if __name__ == "__main__":
     unittest.main()

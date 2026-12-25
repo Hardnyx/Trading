@@ -67,3 +67,34 @@ Contrato: [estudio-cartera-acciones-2011-2022-v1-enmienda-1.json](estudio-carter
 **Consecuencias.** Las del registro, para las dos carteras. Además, se propone que la página diga que activar las acciones no las compra.
 
 **Cómo se calcula:** `node scripts/stock_reference_history.mjs` y `python scripts/stock_proposal_history_amended.py`.
+
+## Resultado (25-dic-2026 UTC)
+
+Registro publicado en [`eb288d9`](https://github.com/Hardnyx/Trading/commit/eb288d91) y enmienda en [`08ba508`](https://github.com/Hardnyx/Trading/commit/08ba5084), antes de calcular ninguna cuenta. Cada lectura se puntuó una sola vez. Las cuentas están en los [resultados económicos](resultados-economicos-integrales.md#con-acciones-sueltas-permitidas-20112022).
+
+**El motor no compró acciones sueltas en ninguna de las 11 fechas, ni con la elección de la página ni con la suya propia.** Las dos carteras fueron de bonos y efectivo, y rindieron mucho menos que la mezcla del fondo.
+
+| Afirmación | Diferencia al año, en puntos | p | Veredicto |
+|---|---|---:|---|
+| Página con acciones permitidas, crecimiento | −5,8 (−10,9 a −0,6) | 1,00 | **No respaldada** |
+| Página con acciones permitidas, a igual riesgo | −0,4 (−2,6 a +1,9) | 0,64 | **Inconclusa** |
+| Página con acciones permitidas, frente a la página sin ellas | 0,0 | 1,00 | **No respaldada** |
+| Motor registrado, crecimiento | −7,2 (−12,1 a −2,1) | 1,00 | **No respaldada** |
+| Motor registrado, a igual riesgo | −0,7 (−1,9 a +0,5) | 0,91 | **No respaldada** |
+| Motor registrado, frente a la página sin acciones | −1,4 (−3,2 a 0,0) | 0,95 | **No respaldada** |
+
+- **Una queda no respaldada por muy poco.** A igual riesgo, el intervalo del motor registrado llega a +0,48 y la ventaja útil era 0,50.
+- **Lo que el motor pierde frente a la página sin acciones no viene de las acciones.** Eligió otros fondos en 5 de las 11 fechas.
+- **El último año fue favorable al motor.** Quedó en efectivo y ganó un 1 %, mientras la mezcla perdía un 15 %.
+
+**Qué no responde.** Cuánto rendiría una cartera que sí llevara acciones sueltas: el motor no formó ninguna en estas fechas. En 2026 sí las ha llevado, en 10 de sus 41 propuestas diarias selladas, pero ninguna ha vencido.
+
+**Un límite que no estaba declarado.** En la página, con los datos del 24-dic-2026, 24 de los 260 activos, entre ellos SPY, usan un modelo de volatilidad ajustado. En la historia todos usan la volatilidad móvil sencilla. Pasa lo mismo en el [estudio de 1966–2022](registro-propuesta-web-1966-2022.md).
+
+**Corrección técnica después de puntuar.** El último decimal de las cuentas cambiaba en cada ejecución por el orden de una suma. Se fijó ese orden para que el informe se reproduzca igual; ninguna cifra cambió más de 10⁻¹⁵.
+
+**Consecuencias que se aplican, fijadas antes del resultado:**
+
+- Las acciones sueltas siguen desactivadas por defecto y `fondo-v2` no cambia.
+- Se propone que la página diga, junto a la opción de permitir acciones, que en esta prueba activarla no compró ninguna y que no hay ventaja demostrada. Espera la aprobación del propietario.
+- Ninguna de las dos carteras se vuelve a probar en este periodo.

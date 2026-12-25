@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDITS = ROOT / "docs/auditorias"
 WORDS = {"supported": "Respaldada", "not-supported": "No respaldada", "inconclusive": "Inconclusa"}
 STOCKS, WEB = "horizontes-acciones-2011-2022", "propuesta-web-1966-2022-enmienda-1"
+YEAR, SINGLE = "perdida-caida-1966-2022", "cartera-acciones-2011-2022-enmienda-1"
 ABROAD = "bonos-internacionales-1960-2020"
 # A row that joins several tests lists all of them: every one must have its verdict.
 CLAIMS = {
@@ -25,6 +26,8 @@ CLAIMS = {
     "Un modelo publicado de la literatura ordena mejor": ("orden-acciones-2011-2022", "verdicts", "H3"),
     "La pérdida anual se cumple": ("riesgo-fondo-1928-2018", "verdicts", "C_yearly_loss_figure"),
     "La pérdida anual que la web muestra con su propuesta se cumple": (WEB, "final_verdicts", "shown_loss"),
+    "La probabilidad de perder en un año acierta más que la historia": (YEAR, "verdicts", "loss_probability"),
+    "La caída máxima de 1 de cada 20 años se cumple": (YEAR, "verdicts", "largest_fall"),
     "La pérdida mensual original se cumple": ("riesgo-fondo-1928-2018", "verdicts", "A_monthly_calibration"),
     "La pérdida mensual corregida se cumple": ("perdida-mensual-1992-2021", "verdicts", "A_monthly_loss_holds"),
     "La corrección mejora a la original": ("perdida-mensual-1992-2021", "verdicts", "B_better_than_the_replaced_forecast"),
@@ -39,6 +42,11 @@ CLAIMS = {
     "La propuesta automática gana a acciones y efectivo con la misma beta": (WEB, "final_verdicts", "same_beta:deployed"),
     "Una variante con más acciones gana a la mezcla del fondo": (WEB, "final_verdicts", "growth:risk_only"),
     "Esa variante gana a la misma mezcla a igual riesgo": (WEB, "final_verdicts", "same_risk:risk_only"),
+    "La web, con las acciones sueltas permitidas, gana a la mezcla del fondo": (SINGLE, "final_verdicts", "growth:stocks"),
+    "La web, con las acciones sueltas permitidas, gana a la misma mezcla a igual riesgo": (SINGLE, "final_verdicts", "same_risk:stocks"),
+    "Permitir acciones sueltas mejora la propuesta de la web": (SINGLE, "final_verdicts", "stocks_added:stocks"),
+    "El motor registrado, que también puede comprar acciones sueltas, gana a la mezcla del fondo, a esa mezcla a igual riesgo o a la web sin acciones":
+        [(SINGLE, "final_verdicts", f"{k}:reference") for k in ("growth", "same_risk", "stocks_added")],
 }
 
 
@@ -61,10 +69,12 @@ class ValidationConclusionTests(unittest.TestCase):
         self.rows = {claim: (verdict, link) for claim, verdict, link in rows}
 
     def test_every_verdict_is_the_stored_one(self):
-        self.assertEqual({c: v for c, (v, _) in self.rows.items() if v != "Sin evaluar"},
-                         {c: verdict(paths) for c, paths in CLAIMS.items()})
-        self.assertEqual([c for c, (v, _) in self.rows.items() if v == "Sin evaluar"],
-                         ["La cartera del motor con acciones sueltas gana a una simple"])
+        self.assertEqual({c: v for c, (v, _) in self.rows.items()}, {c: verdict(paths) for c, paths in CLAIMS.items()})
+
+    def test_the_count_of_claims_is_the_one_stated(self):
+        found = [v for v, _ in self.rows.values()]
+        self.assertIn(f"De las {len(found)} afirmaciones evaluadas, {found.count('Respaldada')} están respaldadas, "
+                      f"{found.count('No respaldada')} no lo están y {found.count('Inconclusa')} quedan inconclusas.", self.text)
 
     def test_every_link_exists(self):
         for link in re.findall(r"\]\(([^)#]+)", self.text):
@@ -83,19 +93,21 @@ class ValidationConclusionTests(unittest.TestCase):
             "abroad": stored("momento-riesgo-costos", "abroad_1995_2021", "bootstrap_p_one_sided"),
             "month": max(x["one_sided_p"] for x in stored("riesgo-fondo-1928-2018", "B")),
             "monthly": stored("perdida-mensual-1992-2021", "B", "one_sided_p"),
+            "loss_year": max(stored(YEAR, "loss_probability", k, "one_sided_p") for k in ("fund_mix", "proposal")),
             **{h: ranking[h]["one_sided_p"] for h in ("H1", "H2", "H3")},
             **{k: v["one_sided_p"] for k, v in stored(STOCKS, "primary").items()},
-            **{k: v["one_sided_p"] for k, v in stored(WEB, "final_least_favourable").items()}}
+            **{k: v["one_sided_p"] for k, v in stored(WEB, "final_least_favourable").items()},
+            **{k: v["one_sided_p"] for k, v in stored(SINGLE, "final_least_favourable").items()}}
         adjusted, worst = {}, 0
         for i, name in enumerate(sorted(values, key=values.get)):
             worst = max(worst, min(1, values[name] * (len(values) - i)))
             adjusted[name] = worst
-        self.assertEqual(len(values), 24)
+        self.assertEqual(len(values), 31)
         self.assertEqual([k for k, p in adjusted.items() if p < 0.05], ["carry_abroad", "spread_abroad", "spread"])
-        self.assertLess(max(adjusted["carry_abroad"], adjusted["spread_abroad"]), 0.001)
-        self.assertIn("veinticuatro", self.text)
-        self.assertIn("(Holm, p < 0,001)", self.text)
-        for name, shown in (("spread", "0,011"), ("carry", "0,13"), ("timing", "0,63")):
+        self.assertLess(max(adjusted["carry_abroad"], adjusted["spread_abroad"]), 0.002)
+        self.assertIn("treinta y una con valor p", self.text)
+        self.assertIn("(Holm, p < 0,002)", self.text)
+        for name, shown in (("spread", "0,015"), ("carry", "0,18"), ("timing", "0,86")):
             self.assertEqual(f"{adjusted[name]:.{len(shown) - 2}f}".replace(".", ","), shown)
             self.assertIn(shown, self.text)
 

@@ -60,6 +60,23 @@ class PredictiveReport(unittest.TestCase):
         self.assertIn(f"{es(100*monthly['B']['relative'], 1, True)} % sobre la anterior, {chance(monthly['B']['one_sided_p'])}", self.text)
 
 
+    def test_loss_and_largest_fall_of_a_year(self):
+        data = stored("perdida-caida-1966-2022")
+        loss = {**data["loss_probability"], "market": data["descriptive"]["market_loss_probability"]}
+        for key, name in (("fund_mix", "Mezcla del fondo, 70/25/5"), ("proposal", "Propuesta de la web"), ("market", "Fondo de acciones de EE. UU.")):
+            x, fall = loss[key], data["largest_fall"][key]
+            tail = "< 0,001" if fall["excess_p"] < .001 else es(fall["excess_p"], 3)
+            self.assertIn(f"| {name} | {es(x['announced_with_loss'], 1)} y {x['with_loss']} de {x['years']} | "
+                          f"{es(100*x['gain']/x['brier_history'], 1)} % menor | {es(x['one_sided_p'], 2)} | "
+                          f"{fall['worse']} de {fall['years']} ({es(100*fall['rate'], 1)} %) | {tail} |", self.text)
+        verdicts = [WORDS[data["verdicts"][k]] for k in ("loss_probability", "largest_fall")]
+        self.assertIn(f"| **Veredicto** | | **{verdicts[0]}** | | **{verdicts[1]}** | |", self.text)
+        rates = [20*data["largest_fall"][k]["rate"] for k in ("fund_mix", "proposal")]
+        self.assertIn(f"Se superó entre {es(rates[0], 1)} y {es(rates[1], 1)} veces más a menudo de lo previsto", self.text)
+        worse = [d for d, *_ in data["descriptive"]["proposal"]["worse_than_announced"]]
+        self.assertIn(f"{sum(d < '1987' for d in worse)} de los {len(worse)} años peores de la propuesta", self.text)
+
+
 class EconomicReport(unittest.TestCase):
     COMPARISONS = {"growth:deployed": "Propuesta automática frente a la mezcla del fondo", "same_risk:deployed": "Propuesta automática a igual riesgo",
                    "same_beta:deployed": "Propuesta automática frente a acciones y efectivo con la misma beta",
@@ -113,6 +130,36 @@ class EconomicReport(unittest.TestCase):
         self.assertIn(f"| Años con pérdida | {es(f['expected_years_with_loss'], 1)} | {f['years_with_loss']} |", self.text)
         self.assertIn(f"| Años peores que el límite del 5 % | {es(.05*f['origins'], 1)} | {f['exceptions']} |", self.text)
         self.assertEqual(self.final["final_verdicts"]["shown_loss"], "inconclusive")
+
+
+class SingleStocksReport(unittest.TestCase):
+    """Section of the economic report on the option that allows single stocks."""
+    def setUp(self):
+        text = (ROOT / "docs/resultados-economicos-integrales.md").read_text(encoding="utf-8")
+        self.text = text.split("## Con acciones sueltas permitidas, 2011–2022")[1].split("\n## ")[0]
+        self.page, self.engine = stored("cartera-acciones-2011-2022"), stored("cartera-acciones-2011-2022-enmienda-1")
+
+    def test_comparisons(self):
+        def cell(data, key):
+            x = data["primary"][f"{key}:stocks"]
+            return f"{es(100*x['yearly'], 1, True)} ({es(100*x['interval95'][0], 1, True)} a {es(100*x['interval95'][1], 1, True)})"
+        for key, name in (("growth", "Frente a la mezcla del fondo"), ("same_risk", "Frente a la misma mezcla a igual riesgo"),
+                          ("stocks_added", "Frente a la página sin acciones")):
+            words = [WORDS[self.engine["final_verdicts"][f"{key}:{rule}"]] for rule in ("stocks", "reference")]
+            self.assertIn(f"| {name} | {cell(self.page, key)} | **{words[0]}** | {cell(self.engine, key)} | **{words[1]}** |", self.text)
+
+    def test_accounts(self):
+        for data, key, name in ((self.page, "own", "Página con acciones permitidas"), (self.engine, "own", "Motor registrado"),
+                                (self.page, "mix", "Mezcla del fondo, 70/25/5"), (self.page, "same_risk", "La misma mezcla, al riesgo de la página")):
+            a = data["accounts"][key]
+            self.assertIn(f"| {name} | {es(a['final_value_of_one'], 2)} | {es(100*a['yearly_growth'], 1)} % | {es(100*a['volatility'], 1)} % | "
+                          f"{es(100*a['worst_drawdown'], 1)} % | {a['years_with_loss']} |", self.text)
+
+    def test_what_was_bought(self):
+        stocks = [sum(n > 0 for n in d["stocks_per_decision"].values()) for d in (self.page, self.engine)]
+        self.assertEqual([len(d["stocks_per_decision"]) for d in (self.page, self.engine)], [11, 11])
+        self.assertEqual(stocks, [0, 0])
+        self.assertIn("**Ninguna de las dos compró una sola acción en las 11 fechas.**", self.text)
 
 
 if __name__ == "__main__":

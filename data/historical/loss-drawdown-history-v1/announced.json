@@ -1,0 +1,2055 @@
+{
+ "announced": {
+  "1966-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0023,
+    "fall_p05": -0.146704,
+    "loss_probability": 0.3038,
+    "mean": 0.072922,
+    "p05": -0.111538,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0267,
+    "fall_p05": -0.221472,
+    "loss_probability": 0.3475,
+    "mean": 0.085003,
+    "p05": -0.17811,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.010202,
+    "loss_probability": 0.0285,
+    "mean": 0.051177,
+    "p05": 0.004699,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "SHV": 0.35
+    }
+   }
+  },
+  "1967-09-29": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0003,
+    "fall_p05": -0.129337,
+    "loss_probability": 0.283,
+    "mean": 0.064411,
+    "p05": -0.109503,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0113,
+    "fall_p05": -0.192785,
+    "loss_probability": 0.3263,
+    "mean": 0.072474,
+    "p05": -0.167995,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.033571,
+    "loss_probability": 0.1593,
+    "mean": 0.052217,
+    "p05": -0.030804,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1968-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0003,
+    "fall_p05": -0.118482,
+    "loss_probability": 0.2786,
+    "mean": 0.071884,
+    "p05": -0.09777,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0082,
+    "fall_p05": -0.183369,
+    "loss_probability": 0.3259,
+    "mean": 0.082395,
+    "p05": -0.159653,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.034876,
+    "loss_probability": 0.1382,
+    "mean": 0.054771,
+    "p05": -0.030813,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1969-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0006,
+    "fall_p05": -0.126182,
+    "loss_probability": 0.2637,
+    "mean": 0.083075,
+    "p05": -0.09411,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0141,
+    "fall_p05": -0.194865,
+    "loss_probability": 0.326,
+    "mean": 0.090985,
+    "p05": -0.160698,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.010462,
+    "loss_probability": 0.0062,
+    "mean": 0.07325,
+    "p05": 0.019051,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "SHY": 0.35
+    }
+   }
+  },
+  "1970-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0041,
+    "fall_p05": -0.162836,
+    "loss_probability": 0.2652,
+    "mean": 0.087153,
+    "p05": -0.119495,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.039,
+    "fall_p05": -0.238686,
+    "loss_probability": 0.3152,
+    "mean": 0.096645,
+    "p05": -0.191421,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.019648,
+    "loss_probability": 0.0567,
+    "mean": 0.075953,
+    "p05": -0.00192,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1971-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0037,
+    "fall_p05": -0.161493,
+    "loss_probability": 0.2851,
+    "mean": 0.073994,
+    "p05": -0.126557,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0334,
+    "fall_p05": -0.230922,
+    "loss_probability": 0.3319,
+    "mean": 0.081429,
+    "p05": -0.192129,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.034674,
+    "loss_probability": 0.0975,
+    "mean": 0.066572,
+    "p05": -0.017108,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1972-09-29": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0004,
+    "fall_p05": -0.129292,
+    "loss_probability": 0.2562,
+    "mean": 0.068752,
+    "p05": -0.109541,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0112,
+    "fall_p05": -0.189358,
+    "loss_probability": 0.303,
+    "mean": 0.073936,
+    "p05": -0.162705,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.025122,
+    "loss_probability": 0.1079,
+    "mean": 0.066097,
+    "p05": -0.014023,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1973-09-28": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0006,
+    "fall_p05": -0.12529,
+    "loss_probability": 0.2225,
+    "mean": 0.091705,
+    "p05": -0.075866,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0117,
+    "fall_p05": -0.189141,
+    "loss_probability": 0.29,
+    "mean": 0.106002,
+    "p05": -0.133342,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.049684,
+    "loss_probability": 0.06,
+    "mean": 0.083054,
+    "p05": -0.003781,
+    "weights": {
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "SHV": 0.35,
+     "SPY": 0.35
+    }
+   }
+  },
+  "1974-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0335,
+    "fall_p05": -0.228836,
+    "loss_probability": 0.2586,
+    "mean": 0.132427,
+    "p05": -0.141471,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.1469,
+    "fall_p05": -0.330956,
+    "loss_probability": 0.3035,
+    "mean": 0.159857,
+    "p05": -0.231439,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.023767,
+    "loss_probability": 0.0537,
+    "mean": 0.079571,
+    "p05": -0.002316,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1975-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0157,
+    "fall_p05": -0.204582,
+    "loss_probability": 0.2584,
+    "mean": 0.11229,
+    "p05": -0.138813,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.1014,
+    "fall_p05": -0.296102,
+    "loss_probability": 0.301,
+    "mean": 0.129736,
+    "p05": -0.217115,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.02405,
+    "loss_probability": 0.0425,
+    "mean": 0.08237,
+    "p05": 0.002683,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1976-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0023,
+    "fall_p05": -0.155164,
+    "loss_probability": 0.2324,
+    "mean": 0.095177,
+    "p05": -0.110767,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0292,
+    "fall_p05": -0.225665,
+    "loss_probability": 0.2771,
+    "mean": 0.109361,
+    "p05": -0.172387,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.04972,
+    "loss_probability": 0.1452,
+    "mean": 0.071937,
+    "p05": -0.037455,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.25,
+     "TLT": 0.35
+    }
+   }
+  },
+  "1977-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.105432,
+    "loss_probability": 0.1703,
+    "mean": 0.106601,
+    "p05": -0.075371,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0039,
+    "fall_p05": -0.157402,
+    "loss_probability": 0.2066,
+    "mean": 0.126498,
+    "p05": -0.121169,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.049733,
+    "loss_probability": 0.1566,
+    "mean": 0.069198,
+    "p05": -0.042979,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.25,
+     "TLT": 0.35
+    }
+   }
+  },
+  "1978-09-29": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0002,
+    "fall_p05": -0.110187,
+    "loss_probability": 0.178,
+    "mean": 0.113822,
+    "p05": -0.070865,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0064,
+    "fall_p05": -0.167511,
+    "loss_probability": 0.2236,
+    "mean": 0.133329,
+    "p05": -0.125718,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.008344,
+    "loss_probability": 0.0015,
+    "mean": 0.077922,
+    "p05": 0.029391,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "SHY": 0.35
+    }
+   }
+  },
+  "1979-09-28": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0001,
+    "fall_p05": -0.103533,
+    "loss_probability": 0.1197,
+    "mean": 0.138911,
+    "p05": -0.041904,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.005,
+    "fall_p05": -0.162291,
+    "loss_probability": 0.1845,
+    "mean": 0.165372,
+    "p05": -0.093757,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.038483,
+    "loss_probability": 0.0129,
+    "mean": 0.116639,
+    "p05": 0.026271,
+    "weights": {
+     "CASH": 0.05,
+     "SHV": 0.35,
+     "SHY": 0.25,
+     "SPY": 0.35
+    }
+   }
+  },
+  "1980-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0065,
+    "fall_p05": -0.167499,
+    "loss_probability": 0.1705,
+    "mean": 0.147215,
+    "p05": -0.093144,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0434,
+    "fall_p05": -0.242954,
+    "loss_probability": 0.221,
+    "mean": 0.16875,
+    "p05": -0.158971,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.03954,
+    "loss_probability": 0.0191,
+    "mean": 0.111807,
+    "p05": 0.024684,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1981-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0059,
+    "fall_p05": -0.171197,
+    "loss_probability": 0.1787,
+    "mean": 0.148668,
+    "p05": -0.089368,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0534,
+    "fall_p05": -0.253498,
+    "loss_probability": 0.2586,
+    "mean": 0.158673,
+    "p05": -0.169754,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.039142,
+    "loss_probability": 0.0035,
+    "mean": 0.144475,
+    "p05": 0.057396,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "SHY": 0.35
+    }
+   }
+  },
+  "1982-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0056,
+    "fall_p05": -0.168097,
+    "loss_probability": 0.2045,
+    "mean": 0.119187,
+    "p05": -0.107369,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0458,
+    "fall_p05": -0.244089,
+    "loss_probability": 0.2677,
+    "mean": 0.12636,
+    "p05": -0.175632,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.037819,
+    "loss_probability": 0.0123,
+    "mean": 0.120296,
+    "p05": 0.034401,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1983-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0038,
+    "fall_p05": -0.16372,
+    "loss_probability": 0.2582,
+    "mean": 0.085845,
+    "p05": -0.12045,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0419,
+    "fall_p05": -0.243435,
+    "loss_probability": 0.3311,
+    "mean": 0.082468,
+    "p05": -0.196023,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.02237,
+    "loss_probability": 0.0071,
+    "mean": 0.107834,
+    "p05": 0.031517,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1984-09-28": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0011,
+    "fall_p05": -0.144737,
+    "loss_probability": 0.2067,
+    "mean": 0.105055,
+    "p05": -0.097641,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0246,
+    "fall_p05": -0.217719,
+    "loss_probability": 0.2768,
+    "mean": 0.1065,
+    "p05": -0.167957,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.014589,
+    "loss_probability": 0.0017,
+    "mean": 0.116363,
+    "p05": 0.045138,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1985-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0003,
+    "fall_p05": -0.121908,
+    "loss_probability": 0.204,
+    "mean": 0.090331,
+    "p05": -0.092012,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0114,
+    "fall_p05": -0.189391,
+    "loss_probability": 0.2679,
+    "mean": 0.093706,
+    "p05": -0.151394,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.046278,
+    "loss_probability": 0.065,
+    "mean": 0.097061,
+    "p05": -0.008372,
+    "weights": {
+     "AGG": 0.3,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "TLT": 0.3
+    }
+   }
+  },
+  "1986-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0096,
+    "fall_p05": -0.18497,
+    "loss_probability": 0.3091,
+    "mean": 0.068325,
+    "p05": -0.143703,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0575,
+    "fall_p05": -0.259634,
+    "loss_probability": 0.3606,
+    "mean": 0.069803,
+    "p05": -0.210245,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.042774,
+    "loss_probability": 0.074,
+    "mean": 0.076817,
+    "p05": -0.010543,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1987-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0058,
+    "fall_p05": -0.170451,
+    "loss_probability": 0.2789,
+    "mean": 0.077168,
+    "p05": -0.129879,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0463,
+    "fall_p05": -0.245308,
+    "loss_probability": 0.3399,
+    "mean": 0.076527,
+    "p05": -0.199932,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.042858,
+    "loss_probability": 0.0491,
+    "mean": 0.090916,
+    "p05": 0.000744,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.2,
+     "LQD": 0.35,
+     "TLT": 0.05
+    }
+   }
+  },
+  "1988-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0326,
+    "fall_p05": -0.234063,
+    "loss_probability": 0.3192,
+    "mean": 0.088827,
+    "p05": -0.171434,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.156,
+    "fall_p05": -0.329366,
+    "loss_probability": 0.3659,
+    "mean": 0.095615,
+    "p05": -0.260414,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.034952,
+    "loss_probability": 0.0472,
+    "mean": 0.084557,
+    "p05": 0.001644,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1989-09-29": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0247,
+    "fall_p05": -0.219997,
+    "loss_probability": 0.3276,
+    "mean": 0.08662,
+    "p05": -0.158464,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.1407,
+    "fall_p05": -0.320451,
+    "loss_probability": 0.3773,
+    "mean": 0.093551,
+    "p05": -0.251616,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.032224,
+    "loss_probability": 0.0549,
+    "mean": 0.081783,
+    "p05": -0.001889,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1990-09-28": {
+   "fund_mix": {
+    "fall_beyond_25": 0.01,
+    "fall_p05": -0.185985,
+    "loss_probability": 0.2747,
+    "mean": 0.089982,
+    "p05": -0.132509,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0709,
+    "fall_p05": -0.271448,
+    "loss_probability": 0.3268,
+    "mean": 0.097402,
+    "p05": -0.210478,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.028276,
+    "loss_probability": 0.0405,
+    "mean": 0.084139,
+    "p05": 0.00399,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1991-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0035,
+    "fall_p05": -0.164859,
+    "loss_probability": 0.2888,
+    "mean": 0.071548,
+    "p05": -0.128963,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0411,
+    "fall_p05": -0.241572,
+    "loss_probability": 0.3411,
+    "mean": 0.075987,
+    "p05": -0.198107,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.060866,
+    "loss_probability": 0.1421,
+    "mean": 0.072496,
+    "p05": -0.040662,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "TLT": 0.25
+    }
+   }
+  },
+  "1992-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0019,
+    "fall_p05": -0.157372,
+    "loss_probability": 0.2982,
+    "mean": 0.061308,
+    "p05": -0.129608,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0276,
+    "fall_p05": -0.223755,
+    "loss_probability": 0.3435,
+    "mean": 0.066548,
+    "p05": -0.18749,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.08284,
+    "loss_probability": 0.1826,
+    "mean": 0.063815,
+    "p05": -0.062338,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "TLT": 0.35
+    }
+   }
+  },
+  "1993-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0005,
+    "fall_p05": -0.13997,
+    "loss_probability": 0.2836,
+    "mean": 0.059335,
+    "p05": -0.120435,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.012,
+    "fall_p05": -0.191691,
+    "loss_probability": 0.3216,
+    "mean": 0.065858,
+    "p05": -0.168121,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0.0001,
+    "fall_p05": -0.10364,
+    "loss_probability": 0.2312,
+    "mean": 0.053942,
+    "p05": -0.081378,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.25,
+     "TLT": 0.35
+    }
+   }
+  },
+  "1994-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0005,
+    "fall_p05": -0.134135,
+    "loss_probability": 0.2521,
+    "mean": 0.070093,
+    "p05": -0.11089,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0096,
+    "fall_p05": -0.183229,
+    "loss_probability": 0.2967,
+    "mean": 0.073528,
+    "p05": -0.15851,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0.0001,
+    "fall_p05": -0.097673,
+    "loss_probability": 0.1764,
+    "mean": 0.072738,
+    "p05": -0.057322,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "TLT": 0.25
+    }
+   }
+  },
+  "1995-09-29": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0003,
+    "fall_p05": -0.125005,
+    "loss_probability": 0.2737,
+    "mean": 0.068298,
+    "p05": -0.10536,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0071,
+    "fall_p05": -0.180644,
+    "loss_probability": 0.319,
+    "mean": 0.075421,
+    "p05": -0.160328,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.070918,
+    "loss_probability": 0.1474,
+    "mean": 0.060296,
+    "p05": -0.040129,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1996-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0011,
+    "fall_p05": -0.145953,
+    "loss_probability": 0.279,
+    "mean": 0.066719,
+    "p05": -0.120034,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0158,
+    "fall_p05": -0.200814,
+    "loss_probability": 0.3197,
+    "mean": 0.071609,
+    "p05": -0.172175,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0.0001,
+    "fall_p05": -0.083743,
+    "loss_probability": 0.1682,
+    "mean": 0.06409,
+    "p05": -0.04936,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.15,
+     "LQD": 0.35,
+     "TLT": 0.1
+    }
+   }
+  },
+  "1997-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0069,
+    "fall_p05": -0.178119,
+    "loss_probability": 0.3305,
+    "mean": 0.060061,
+    "p05": -0.143342,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0484,
+    "fall_p05": -0.248475,
+    "loss_probability": 0.3733,
+    "mean": 0.063752,
+    "p05": -0.210422,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.065026,
+    "loss_probability": 0.1398,
+    "mean": 0.05963,
+    "p05": -0.037094,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1998-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0824,
+    "fall_p05": -0.279335,
+    "loss_probability": 0.4338,
+    "mean": 0.050985,
+    "p05": -0.213365,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.2992,
+    "fall_p05": -0.409887,
+    "loss_probability": 0.4655,
+    "mean": 0.055746,
+    "p05": -0.33295,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.07116,
+    "loss_probability": 0.1771,
+    "mean": 0.048616,
+    "p05": -0.048247,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1999-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0413,
+    "fall_p05": -0.240777,
+    "loss_probability": 0.3891,
+    "mean": 0.054999,
+    "p05": -0.190899,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.1728,
+    "fall_p05": -0.33808,
+    "loss_probability": 0.4284,
+    "mean": 0.056413,
+    "p05": -0.281983,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.068327,
+    "loss_probability": 0.1394,
+    "mean": 0.06104,
+    "p05": -0.036681,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2000-09-29": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0328,
+    "fall_p05": -0.232701,
+    "loss_probability": 0.3938,
+    "mean": 0.060335,
+    "p05": -0.176993,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.1696,
+    "fall_p05": -0.339432,
+    "loss_probability": 0.4369,
+    "mean": 0.063117,
+    "p05": -0.276221,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.045657,
+    "loss_probability": 0.0943,
+    "mean": 0.064715,
+    "p05": -0.021822,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2001-09-28": {
+   "fund_mix": {
+    "fall_beyond_25": 0.1108,
+    "fall_p05": -0.295949,
+    "loss_probability": 0.4286,
+    "mean": 0.055601,
+    "p05": -0.229873,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.3465,
+    "fall_p05": -0.431612,
+    "loss_probability": 0.4599,
+    "mean": 0.06118,
+    "p05": -0.350467,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.106071,
+    "loss_probability": 0.2422,
+    "mean": 0.053434,
+    "p05": -0.085341,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "TLT": 0.25
+    }
+   }
+  },
+  "2002-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.1199,
+    "fall_p05": -0.300015,
+    "loss_probability": 0.4519,
+    "mean": 0.046506,
+    "p05": -0.235349,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.3707,
+    "fall_p05": -0.4402,
+    "loss_probability": 0.4761,
+    "mean": 0.052519,
+    "p05": -0.360216,
+    "weights": {
+     "SPY": 1
+    }
+   }
+  },
+  "2003-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0414,
+    "fall_p05": -0.241766,
+    "loss_probability": 0.4065,
+    "mean": 0.048681,
+    "p05": -0.194681,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.1931,
+    "fall_p05": -0.350127,
+    "loss_probability": 0.4333,
+    "mean": 0.056411,
+    "p05": -0.284767,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0.0004,
+    "fall_p05": -0.131387,
+    "loss_probability": 0.3195,
+    "mean": 0.037512,
+    "p05": -0.100047,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IEF": 0.35,
+     "LQD": 0.25
+    }
+   }
+  },
+  "2004-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0081,
+    "fall_p05": -0.187547,
+    "loss_probability": 0.3417,
+    "mean": 0.057631,
+    "p05": -0.151438,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0725,
+    "fall_p05": -0.270394,
+    "loss_probability": 0.3729,
+    "mean": 0.067979,
+    "p05": -0.221508,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0.0014,
+    "fall_p05": -0.147463,
+    "loss_probability": 0.3232,
+    "mean": 0.043332,
+    "p05": -0.119674,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.25,
+     "TLT": 0.35
+    }
+   }
+  },
+  "2005-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0011,
+    "fall_p05": -0.144269,
+    "loss_probability": 0.3102,
+    "mean": 0.060459,
+    "p05": -0.119871,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0228,
+    "fall_p05": -0.215764,
+    "loss_probability": 0.3492,
+    "mean": 0.070179,
+    "p05": -0.18599,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.074989,
+    "loss_probability": 0.2006,
+    "mean": 0.044712,
+    "p05": -0.056238,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2006-09-29": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0011,
+    "fall_p05": -0.139184,
+    "loss_probability": 0.3276,
+    "mean": 0.061197,
+    "p05": -0.112997,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0205,
+    "fall_p05": -0.20937,
+    "loss_probability": 0.373,
+    "mean": 0.070032,
+    "p05": -0.179921,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.064886,
+    "loss_probability": 0.1558,
+    "mean": 0.04764,
+    "p05": -0.049909,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2007-09-28": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0072,
+    "fall_p05": -0.180166,
+    "loss_probability": 0.3416,
+    "mean": 0.061921,
+    "p05": -0.139542,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0726,
+    "fall_p05": -0.269832,
+    "loss_probability": 0.3775,
+    "mean": 0.071547,
+    "p05": -0.223203,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.071571,
+    "loss_probability": 0.1874,
+    "mean": 0.046924,
+    "p05": -0.051254,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2008-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.2432,
+    "fall_p05": -0.36271,
+    "loss_probability": 0.4805,
+    "mean": 0.052181,
+    "p05": -0.278491,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.5596,
+    "fall_p05": -0.541108,
+    "loss_probability": 0.5054,
+    "mean": 0.058552,
+    "p05": -0.447414,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0.0016,
+    "fall_p05": -0.140194,
+    "loss_probability": 0.2983,
+    "mean": 0.047009,
+    "p05": -0.097119,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2009-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.197,
+    "fall_p05": -0.338303,
+    "loss_probability": 0.4869,
+    "mean": 0.034179,
+    "p05": -0.273492,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.4681,
+    "fall_p05": -0.480218,
+    "loss_probability": 0.5092,
+    "mean": 0.036646,
+    "p05": -0.403521,
+    "weights": {
+     "SPY": 1
+    }
+   }
+  },
+  "2010-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.1558,
+    "fall_p05": -0.318881,
+    "loss_probability": 0.4449,
+    "mean": 0.05525,
+    "p05": -0.25096,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.403,
+    "fall_p05": -0.454173,
+    "loss_probability": 0.4586,
+    "mean": 0.069953,
+    "p05": -0.37048,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0.0003,
+    "fall_p05": -0.122386,
+    "loss_probability": 0.3485,
+    "mean": 0.027809,
+    "p05": -0.097388,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2011-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.1086,
+    "fall_p05": -0.29674,
+    "loss_probability": 0.419,
+    "mean": 0.059273,
+    "p05": -0.227179,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.3212,
+    "fall_p05": -0.42041,
+    "loss_probability": 0.4344,
+    "mean": 0.076753,
+    "p05": -0.334647,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0.0003,
+    "fall_p05": -0.11539,
+    "loss_probability": 0.3419,
+    "mean": 0.025228,
+    "p05": -0.093867,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2012-09-28": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0195,
+    "fall_p05": -0.214667,
+    "loss_probability": 0.368,
+    "mean": 0.056627,
+    "p05": -0.173853,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.1169,
+    "fall_p05": -0.305892,
+    "loss_probability": 0.3837,
+    "mean": 0.074717,
+    "p05": -0.248227,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.100236,
+    "loss_probability": 0.3284,
+    "mean": 0.020692,
+    "p05": -0.087157,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2013-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0079,
+    "fall_p05": -0.184169,
+    "loss_probability": 0.3413,
+    "mean": 0.054884,
+    "p05": -0.151213,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0528,
+    "fall_p05": -0.253193,
+    "loss_probability": 0.3587,
+    "mean": 0.069402,
+    "p05": -0.207534,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.092571,
+    "loss_probability": 0.2895,
+    "mean": 0.027193,
+    "p05": -0.078031,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2014-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0015,
+    "fall_p05": -0.154283,
+    "loss_probability": 0.3131,
+    "mean": 0.053382,
+    "p05": -0.131572,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0259,
+    "fall_p05": -0.222971,
+    "loss_probability": 0.3438,
+    "mean": 0.066621,
+    "p05": -0.186796,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0.0005,
+    "fall_p05": -0.145028,
+    "loss_probability": 0.3421,
+    "mean": 0.029333,
+    "p05": -0.131567,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.25,
+     "TLT": 0.35
+    }
+   }
+  },
+  "2015-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0241,
+    "fall_p05": -0.218096,
+    "loss_probability": 0.3826,
+    "mean": 0.049704,
+    "p05": -0.174651,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.1304,
+    "fall_p05": -0.314751,
+    "loss_probability": 0.4058,
+    "mean": 0.0615,
+    "p05": -0.253451,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.093828,
+    "loss_probability": 0.2827,
+    "mean": 0.029093,
+    "p05": -0.07838,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2016-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0119,
+    "fall_p05": -0.196462,
+    "loss_probability": 0.3804,
+    "mean": 0.045729,
+    "p05": -0.16376,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0798,
+    "fall_p05": -0.274838,
+    "loss_probability": 0.3965,
+    "mean": 0.057534,
+    "p05": -0.233203,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.088785,
+    "loss_probability": 0.2823,
+    "mean": 0.024139,
+    "p05": -0.079383,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2017-09-29": {
+   "fund_mix": {
+    "fall_beyond_25": 0.001,
+    "fall_p05": -0.149079,
+    "loss_probability": 0.3355,
+    "mean": 0.048679,
+    "p05": -0.13033,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0255,
+    "fall_p05": -0.220933,
+    "loss_probability": 0.3624,
+    "mean": 0.060127,
+    "p05": -0.192508,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.079832,
+    "loss_probability": 0.2465,
+    "mean": 0.026973,
+    "p05": -0.071817,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2018-09-28": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0009,
+    "fall_p05": -0.141633,
+    "loss_probability": 0.3259,
+    "mean": 0.052128,
+    "p05": -0.123526,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.018,
+    "fall_p05": -0.207381,
+    "loss_probability": 0.3561,
+    "mean": 0.062172,
+    "p05": -0.182319,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.068148,
+    "loss_probability": 0.1995,
+    "mean": 0.034452,
+    "p05": -0.061052,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2019-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0077,
+    "fall_p05": -0.184633,
+    "loss_probability": 0.3999,
+    "mean": 0.04638,
+    "p05": -0.148734,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.0823,
+    "fall_p05": -0.276515,
+    "loss_probability": 0.421,
+    "mean": 0.058261,
+    "p05": -0.232121,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.09499,
+    "loss_probability": 0.2813,
+    "mean": 0.023733,
+    "p05": -0.082978,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2020-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.1315,
+    "fall_p05": -0.306426,
+    "loss_probability": 0.4684,
+    "mean": 0.038401,
+    "p05": -0.246921,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.349,
+    "fall_p05": -0.430174,
+    "loss_probability": 0.4764,
+    "mean": 0.05089,
+    "p05": -0.359345,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.080694,
+    "loss_probability": 0.3164,
+    "mean": 0.014971,
+    "p05": -0.074328,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.15,
+     "SHY": 0.1,
+     "SPY": 0.1
+    }
+   }
+  },
+  "2021-09-30": {
+   "fund_mix": {
+    "fall_beyond_25": 0.0897,
+    "fall_p05": -0.280942,
+    "loss_probability": 0.4365,
+    "mean": 0.045525,
+    "p05": -0.225756,
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "SPY": 0.7
+    }
+   },
+   "market": {
+    "fall_beyond_25": 0.2721,
+    "fall_p05": -0.393403,
+    "loss_probability": 0.4468,
+    "mean": 0.059366,
+    "p05": -0.321478,
+    "weights": {
+     "SPY": 1
+    }
+   },
+   "proposal": {
+    "fall_beyond_25": 0,
+    "fall_p05": -0.103384,
+    "loss_probability": 0.3472,
+    "mean": 0.016363,
+    "p05": -0.092291,
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  }
+ },
+ "schema": "loss-drawdown-history-announced-v1"
+}

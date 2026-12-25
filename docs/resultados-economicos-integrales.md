@@ -1,6 +1,6 @@
 # Resultados económicos integrales
 
-**Hito H5 del [plan](plan-validacion-predictiva.md).** Versión: 24-dic-2026 UTC. Mide si la propuesta automática de la web, seguida una vez al año, gana dinero frente a carteras simples después de costos. [Registro previo](registro-propuesta-web-1966-2022.md), publicado antes de calcular.
+**Hito H5 del [plan](plan-validacion-predictiva.md).** Versión: 25-dic-2026 UTC. Mide si la propuesta automática de la web, seguida una vez al año, gana dinero frente a carteras simples después de costos. [Registro previo](registro-propuesta-web-1966-2022.md), publicado antes de calcular. La opción de permitir acciones sueltas se mide [aparte](#con-acciones-sueltas-permitidas-20112022).
 
 ## En pocas palabras
 
@@ -15,6 +15,7 @@ De un dólar invertido en septiembre de 1966 quedarían en septiembre de 2022, s
 - **La propuesta automática no gana a la mezcla del fondo.** Rinde un 6,7 % al año en vez de un 9,5 %, a cambio de caídas mucho menores.
 - **A igual riesgo, empata.** Lo mismo se consigue sin ningún motor, con un 27 % en acciones, un 10 % en bonos y un 63 % en letras del Tesoro, de media.
 - **El motivo es la regla, no los costos.** El motor elige lo que mejor resiste en el peor de sus cinco modelos, y ese modelo supone que las acciones rinden como una letra del Tesoro. Por eso compró bonos en 54 de las 56 fechas y acciones en solo dos (tres con el tope de la página).
+- **Permitir acciones sueltas no cambia nada.** En 11 fechas de 2011 a 2021 el motor no compró ninguna, y la cuenta quedó muy por debajo de la mezcla del fondo.
 
 ## Las cinco comparaciones
 
@@ -90,11 +91,37 @@ La probabilidad de pérdida acertó en promedio. El límite del 5 % queda **inco
 
 Las 15 decisiones de 2007 a 2021 se repitieron con los precios de los fondos de verdad. Coincide el 84 % de los pesos. La propuesta rindió 2,6 puntos menos al año que la mezcla del fondo (3,9 con los reconstruidos) y, a igual riesgo, 1,0 más (0,1). Quince años no bastan para un veredicto.
 
+## Con acciones sueltas permitidas, 2011–2022
+
+[Registro, enmienda y resultado](registro-cartera-acciones-2011-2022.md). El registro y la enmienda se publicaron antes de calcular ninguna cuenta. Son 11 decisiones, una cada septiembre, con las mayores empresas que tenía el S&P 500 ese día y las cuentas que ya habían presentado. Incluye las que después quebraron o fueron compradas.
+
+Se midieron dos carteras: la que propone la página al activar la opción y la que elige el motor registrado, la «base limpia» que se sella cada día. **Ninguna de las dos compró una sola acción en las 11 fechas.** Con los datos del 24-dic-2026, la página tampoco compra ninguna.
+
+| Cartera | 1 USD | Al año | Volatilidad | Caída máxima | Años con pérdida |
+|---|---:|---:|---:|---:|---:|
+| Página con acciones permitidas | 1,49 | 3,7 % | 3,9 % | −13,7 % | 2 |
+| Motor registrado | 1,27 | 2,2 % | 2,2 % | −4,8 % | 1 |
+| Mezcla del fondo, 70/25/5 | 2,82 | 9,9 % | 10,5 % | −24,8 % | 1 |
+| La misma mezcla, al riesgo de la página | 1,56 | 4,1 % | 3,4 % | −6,7 % | 0 |
+
+Diferencia de crecimiento al año, en puntos, con costos y corregida por las seis pruebas:
+
+| Comparación | Página con acciones | Veredicto | Motor registrado | Veredicto |
+|---|---|---|---|---|
+| Frente a la mezcla del fondo | −5,8 (−10,9 a −0,6) | **No respaldada** | −7,2 (−12,1 a −2,1) | **No respaldada** |
+| Frente a la misma mezcla a igual riesgo | −0,4 (−2,6 a +1,9) | **Inconclusa** | −0,7 (−1,9 a +0,5) | **No respaldada** |
+| Frente a la página sin acciones | 0,0 (0,0 a 0,0) | **No respaldada** | −1,4 (−3,2 a 0,0) | **No respaldada** |
+
+- **El motivo es el mismo:** la cartera tiene que resistir en el modelo más pesimista, que supone que las acciones rinden como una letra del Tesoro.
+- **Fue una época buena para las acciones**, y la mezcla del fondo lleva un 70 %. Por eso las dos carteras del motor quedan tan lejos. A igual riesgo la diferencia es pequeña.
+- **El último año salió al revés:** el motor quedó en efectivo y la mezcla perdió un 15 %.
+
 ## Qué no se puede afirmar
 
 - **Que el motor no sirva para nada.** A igual riesgo, una ventaja de hasta 2,3 puntos al año sigue siendo posible, y una desventaja de hasta 1,7 también.
 - **Que `fondo-v2` rindiera exactamente eso.** La mezcla medida tiene todas sus acciones en EE. UU.; el fondo tiene un 28 % en otros países.
-- **Que esto valga para las acciones sueltas.** La propuesta por defecto no las compra. Su orden se midió [aparte](resultados-predictivos-integrales.md).
+- **Cuánto rendiría una cartera que sí llevara acciones sueltas.** El motor no formó ninguna en las 11 fechas de 2011 a 2021. En 2026 las ha llevado en 10 de sus 41 propuestas diarias selladas, y ninguna ha vencido. Lo que espera de cada una y su orden se midieron [aparte](resultados-predictivos-integrales.md) y no tienen respaldo.
+- **Que la historia use exactamente el riesgo de la página.** En los datos del 24-dic-2026, 24 de los 260 activos, entre ellos SPY, usan un modelo de volatilidad ajustado. En la historia todos usan la volatilidad móvil sencilla.
 - **Que un inversor de 1966 hubiera podido hacerlo.** El motor es de 2026 y los fondos se reconstruyeron con índices y tipos oficiales.
 - **Que se confirme hacia adelante.** Es una prueba con el pasado, y ya se sabía que las acciones ganaron a los bonos.
 
@@ -105,6 +132,7 @@ Lo que el registro fijó antes de ver el resultado:
 - Se **propone** que la página diga, junto a la propuesta automática, que en esta historia no ganó a una mezcla simple, y que muestre la mezcla del fondo como cartera de referencia. **Aprobado por el propietario y aplicado el 25-dic-2026.**
 - El compositor queda como herramienta para explorar, y estas dos reglas no se vuelven a probar en este periodo.
 - `fondo-v2` y los pronósticos sellados no cambian.
+- Se **propone** que la página diga, junto a la opción de permitir acciones, que en esta prueba activarla no compró ninguna y que no hay ventaja demostrada. Espera la aprobación del propietario.
 
 ## Reproducir
 
@@ -114,6 +142,8 @@ node scripts/web_proposal_history.mjs --output=lectura-2 --stock-limit=page
 python scripts/web_proposal_history_score.py                                    # con las propuestas guardadas
 python scripts/web_proposal_history_amended.py
 python scripts/web_proposal_history_ledger.py --verify
+python scripts/stock_proposal_history_score.py --verify                         # con acciones sueltas permitidas
+python scripts/stock_proposal_history_amended.py --verify
 ```
 
-Resultados completos: [lectura registrada](auditorias/propuesta-web-1966-2022.json) y [segunda lectura con el veredicto final](auditorias/propuesta-web-1966-2022-enmienda-1.json).
+Resultados completos: [lectura registrada](auditorias/propuesta-web-1966-2022.json) y [segunda lectura con el veredicto final](auditorias/propuesta-web-1966-2022-enmienda-1.json). Con acciones sueltas permitidas: [página](auditorias/cartera-acciones-2011-2022.json) y [motor registrado con el veredicto final](auditorias/cartera-acciones-2011-2022-enmienda-1.json).

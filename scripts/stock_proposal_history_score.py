@@ -66,7 +66,7 @@ def accounts(dates, returns, targets, rate, last):
             days = slice(position[d] + 2, (position[end] + 1 if end else position[last]) + 1)
             for k in w:
                 require(np.isfinite(returns[k][days]).all(), f"{k} has no return after {d}")
-        used = {k: returns[k] for k in {"CASH", *(k for w in plan.values() for k in w)}}
+        used = {k: returns[k] for k in sorted({"CASH", *(k for w in plan.values() for k in w)})}  # same order, same rounding in every run
         out[name] = web.account(dates, used, plan, rate, last)
     return out
 
@@ -106,7 +106,7 @@ def ledger(dates, returns, targets, rate, last, books):
             order = position[d] + 1
             held, at = grow(held, at, order), order
             before = sum(held.values())
-            traded = sum(abs(plan[d].get(k, 0)*before - held.get(k, 0)) for k in {*plan[d], *held} if k != "CASH")
+            traded = sum(abs(plan[d].get(k, 0)*before - held.get(k, 0)) for k in sorted({*plan[d], *held}) if k != "CASH")
             after = before - rate*traded
             held = {k: w*after for k, w in plan[d].items()}
             rows.append({"account": name, "decision": d, "order": dates[order], "before": f"{before:.6f}",

@@ -1,0 +1,198 @@
+{
+ "amendment": 1,
+ "reference": {
+  "2011-09-30": {
+   "forecast": {
+    "cvar95": 0.099587,
+    "drawdown_probability": 0,
+    "loss_probability": 0.286,
+    "mean": 0.02428,
+    "median": 0.032538,
+    "p05": -0.078451,
+    "p95": 0.100556
+   },
+   "status": "proposed",
+   "weights": {
+    "AGG": 0.35,
+    "CASH": 0.05,
+    "IGSB": 0.25,
+    "LQD": 0.35
+   }
+  },
+  "2012-09-28": {
+   "forecast": {
+    "cvar95": 0.099335,
+    "drawdown_probability": 0,
+    "loss_probability": 0.267,
+    "mean": 0.020686,
+    "median": 0.030607,
+    "p05": -0.079622,
+    "p95": 0.09168
+   },
+   "status": "proposed",
+   "weights": {
+    "AGG": 0.35,
+    "CASH": 0.05,
+    "IGSB": 0.25,
+    "LQD": 0.35
+   }
+  },
+  "2013-09-30": {
+   "forecast": {
+    "cvar95": 0.097947,
+    "drawdown_probability": 0,
+    "loss_probability": 0.25,
+    "mean": 0.027066,
+    "median": 0.034754,
+    "p05": -0.076683,
+    "p95": 0.101589
+   },
+   "status": "proposed",
+   "weights": {
+    "AGG": 0.35,
+    "CASH": 0.05,
+    "IGSB": 0.25,
+    "LQD": 0.35
+   }
+  },
+  "2014-09-30": {
+   "forecast": {
+    "cvar95": 0.08487,
+    "drawdown_probability": 0,
+    "loss_probability": 0.225,
+    "mean": 0.02579,
+    "median": 0.037537,
+    "p05": -0.067466,
+    "p95": 0.086855
+   },
+   "status": "proposed",
+   "weights": {
+    "AGG": 0.35,
+    "CASH": 0.05,
+    "IGSB": 0.25,
+    "LQD": 0.35
+   }
+  },
+  "2015-09-30": {
+   "forecast": {
+    "cvar95": 0.087778,
+    "drawdown_probability": 0,
+    "loss_probability": 0.233,
+    "mean": 0.028137,
+    "median": 0.037795,
+    "p05": -0.06849,
+    "p95": 0.095095
+   },
+   "status": "proposed",
+   "weights": {
+    "AGG": 0.35,
+    "CASH": 0.05,
+    "IGSB": 0.25,
+    "LQD": 0.35
+   }
+  },
+  "2016-09-30": {
+   "forecast": {
+    "cvar95": 0.090697,
+    "drawdown_probability": 0,
+    "loss_probability": 0.223,
+    "mean": 0.02546,
+    "median": 0.034088,
+    "p05": -0.07254,
+    "p95": 0.092602
+   },
+   "status": "proposed",
+   "weights": {
+    "AGG": 0.35,
+    "CASH": 0.05,
+    "IGSB": 0.25,
+    "LQD": 0.35
+   }
+  },
+  "2017-09-29": {
+   "forecast": {
+    "cvar95": 0.015999,
+    "drawdown_probability": 0,
+    "loss_probability": 0.161,
+    "mean": 0.015317,
+    "median": 0.017861,
+    "p05": -0.012371,
+    "p95": 0.033171
+   },
+   "status": "proposed",
+   "weights": {
+    "CASH": 0.05,
+    "IGSB": 0.35,
+    "SHV": 0.25,
+    "SHY": 0.35
+   }
+  },
+  "2018-09-28": {
+   "forecast": {
+    "cvar95": 0,
+    "drawdown_probability": 0,
+    "loss_probability": 0,
+    "mean": 0,
+    "median": 0,
+    "p05": 0,
+    "p95": 0
+   },
+   "reason": "Mantener: transici\u00f3n descartada en Combinado (P\u00e9rdida); Baja convicci\u00f3n (P\u00e9rdida); Colas Student (P\u00e9rdida).",
+   "status": "hold",
+   "weights": {
+    "CASH": 1
+   }
+  },
+  "2019-09-30": {
+   "forecast": {
+    "cvar95": 0.016839,
+    "drawdown_probability": 0,
+    "loss_probability": 0.11,
+    "mean": 0.018726,
+    "median": 0.019949,
+    "p05": -0.011398,
+    "p95": 0.040632
+   },
+   "status": "proposed",
+   "weights": {
+    "CASH": 0.05,
+    "IGSB": 0.35,
+    "SHV": 0.25,
+    "SHY": 0.35
+   }
+  },
+  "2020-09-30": {
+   "forecast": {
+    "cvar95": 0,
+    "drawdown_probability": 0,
+    "loss_probability": 0,
+    "mean": 0,
+    "median": 0,
+    "p05": 0,
+    "p95": 0
+   },
+   "reason": "Mantener: ninguna transici\u00f3n del conjunto comprobado super\u00f3 los controles. transici\u00f3n descartada en Base (mejora insuficiente); Sin re-rating (mejora insuficiente); Margen y cr\u00e9dito (mejora insuficiente); Combinado (mejora insuficiente); Baja convicci\u00f3n (mejora insuficiente).",
+   "status": "hold",
+   "weights": {
+    "CASH": 1
+   }
+  },
+  "2021-09-30": {
+   "forecast": {
+    "cvar95": 0,
+    "drawdown_probability": 0,
+    "loss_probability": 0,
+    "mean": 0,
+    "median": 0,
+    "p05": 0,
+    "p95": 0
+   },
+   "reason": "Mantener: ninguna transici\u00f3n del conjunto comprobado super\u00f3 los controles. transici\u00f3n descartada en Base (mejora insuficiente); Sin re-rating (mejora insuficiente); Margen y cr\u00e9dito (mejora insuficiente); Combinado (mejora insuficiente); Baja convicci\u00f3n (mejora insuficiente).",
+   "status": "hold",
+   "weights": {
+    "CASH": 1
+   }
+  }
+ },
+ "schema": "stock-proposal-history-decisions-v1"
+}

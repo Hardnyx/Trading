@@ -4,14 +4,16 @@
 
 ## Dictamen
 
-**La capacidad del motor para predecir y ganar más que una cartera simple no está acreditada.** Seguir la propuesta automática de la web entre 1966 y 2022 habría rendido un 6,7 % al año; la mezcla del fondo, un 9,5 %. A igual riesgo, habrían quedado empatadas. Están respaldadas algunas piezas sueltas:
+**La capacidad del motor para predecir y ganar más que una cartera simple no está acreditada.** Seguir la propuesta automática de la web entre 1966 y 2022 habría rendido un 6,7 % al año; la mezcla del fondo, un 9,5 %. A igual riesgo, habrían quedado empatadas. Permitir acciones sueltas no lo cambia: entre 2011 y 2021 el motor no compró ninguna. Están respaldadas algunas piezas sueltas:
 
 - Lo que rinden los bonos del Estado a un año, en EE. UU. y en otros 15 países.
 - Lo que rinden las acciones a diez años, no a uno ni a cinco.
 - La pérdida anual que muestra el fondo.
 - Ajustar las acciones por volatilidad, pero solo en EE. UU.
 
-**Elegir acciones individuales no está respaldado.** `fondo-v2` no lo usa y, desde el 24-dic-2026, la propuesta por defecto de la web tampoco.
+**Elegir acciones individuales no está respaldado.** `fondo-v2` no lo usa y, desde el 24-dic-2026, la propuesta por defecto de la web tampoco. Cuánto rendiría una cartera del motor que sí las llevara sigue sin saberse.
+
+De las 34 afirmaciones evaluadas, 8 están respaldadas, 8 no lo están y 18 quedan inconclusas.
 
 ## Historia: qué dice cada prueba
 
@@ -40,6 +42,8 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 |---|---|---|---|
 | La pérdida anual se cumple | EE. UU., 1928–2018 | 4 de 91 años y 3 de 55 peores que lo anunciado; se espera el 5 % | [**Respaldada**](registro-riesgo-fondo-1928-2018.md) |
 | La pérdida anual que la web muestra con su propuesta se cumple | EE. UU., 1966–2022, fondos reconstruidos | 5 de 54 años peores que lo anunciado; se espera el 5 % | [**Inconclusa**](resultados-economicos-integrales.md) |
+| La probabilidad de perder en un año acierta más que la historia | EE. UU., 1966–2022, fondos reconstruidos | Error 3,5 % menor en la mezcla del fondo y 1,8 % en la propuesta de la web; p = 0,34 y 0,41 | [**Inconclusa**](registro-perdida-caida-1966-2022.md) |
+| La caída máxima de 1 de cada 20 años se cumple | EE. UU., 1966–2022, fondos reconstruidos | Peor de lo calculado en 7 de 56 años en la mezcla y 13 de 54 en la propuesta; se espera el 5 % | [**No respaldada**](registro-perdida-caida-1966-2022.md) |
 | La pérdida mensual original se cumple | EE. UU., 1928–2008 | 10,2 % de 763 meses y 8,6 % de 383; se espera el 5 % | [**No respaldada**](registro-riesgo-fondo-1928-2018.md) |
 | La pérdida mensual corregida se cumple | Europa, Japón y Asia-Pacífico, 1992–2021 | 14, 14 y 21 meses de 312; la regla admitía 20 | [**Inconclusa**](registro-perdida-mensual-v1.md) |
 | La corrección mejora a la original | Los mismos tres mercados | +6,0 %, p = 0,018 | [**Respaldada**](registro-perdida-mensual-v1.md) |
@@ -59,9 +63,12 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | La propuesta automática gana a acciones y efectivo con la misma beta | EE. UU., 1966–2022, fondos reconstruidos | +1,5 puntos al año, p = 0,041; corregida, 0,29 | [**Inconclusa**](resultados-economicos-integrales.md) |
 | Una variante con más acciones gana a la mezcla del fondo | EE. UU., 1966–2022, fondos reconstruidos | −1,5 (−3,9 a +1,0) puntos al año; con el tope de la página, −1,6 (−4,0 a +0,8) | [**Inconclusa**](resultados-economicos-integrales.md) |
 | Esa variante gana a la misma mezcla a igual riesgo | EE. UU., 1966–2022, fondos reconstruidos | +0,8 (−0,5 a +2,1) puntos al año; con el tope de la página, +1,0 (−0,1 a +2,1) | [**Inconclusa**](resultados-economicos-integrales.md) |
-| La cartera del motor con acciones sueltas gana a una simple | 48 cortes mensuales | Ninguno reúne todos los datos que se conocían entonces | **Sin evaluar** |
+| La web, con las acciones sueltas permitidas, gana a la mezcla del fondo | EE. UU., 2011–2022, 11 decisiones | 3,7 % al año frente a 9,9 %; no compró ninguna acción | [**No respaldada**](registro-cartera-acciones-2011-2022.md) |
+| La web, con las acciones sueltas permitidas, gana a la misma mezcla a igual riesgo | EE. UU., 2011–2022, 11 decisiones | −0,4 puntos al año (−2,6 a +1,9) | [**Inconclusa**](registro-cartera-acciones-2011-2022.md) |
+| Permitir acciones sueltas mejora la propuesta de la web | EE. UU., 2011–2022, 11 decisiones | 0,0 puntos: la propuesta fue la misma | [**No respaldada**](registro-cartera-acciones-2011-2022.md) |
+| El motor registrado, que también puede comprar acciones sueltas, gana a la mezcla del fondo, a esa mezcla a igual riesgo o a la web sin acciones | EE. UU., 2011–2022, 11 decisiones | −7,2, −0,7 y −1,4 puntos al año; no compró ninguna acción | [**No respaldada**](registro-cartera-acciones-2011-2022.md) |
 
-**Si se corrige por haber hecho muchas pruebas, queda menos.** Entre las veinticuatro con valor p, siguen siendo significativas las dos de bonos fuera de EE. UU. (Holm, p < 0,001) y el diferencial de plazos en EE. UU. (p = 0,011). El rendimiento de los bonos en EE. UU. sube a 0,13 y la regla de volatilidad en EE. UU. a 0,63. Esta corrección se calculó después, como comprobación, y no cambia los veredictos registrados.
+**Si se corrige por haber hecho muchas pruebas, queda menos.** Entre las treinta y una con valor p, siguen siendo significativas las dos de bonos fuera de EE. UU. (Holm, p < 0,002) y el diferencial de plazos en EE. UU. (p = 0,015). El rendimiento de los bonos en EE. UU. sube a 0,18 y la regla de volatilidad en EE. UU. a 0,86. Esta corrección se calculó después, como comprobación, y no cambia los veredictos registrados.
 
 ## En vivo: qué se está midiendo
 
@@ -81,9 +88,11 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Estimar bonos del Estado a un año | Sí, en EE. UU. y en otros 15 países desarrollados, en su moneda. No cubre la divisa de BNDX ni el crédito de EMB |
 | Estimar acciones a diez años | Sí, con datos de EE. UU. |
 | Seguir la propuesta automática de la web | Para explorar. Es una cartera de bonos: arriesga menos que `fondo-v2` y ha rendido menos. A igual riesgo, no mejora a una mezcla simple |
-| Elegir acciones con el orden del motor, o por lo que espera de cada una | No. En la web está apagado salvo que alguien lo active |
+| Elegir acciones con el orden del motor, o por lo que espera de cada una | No. En la web está apagado salvo que alguien lo active, y al activarlo no compró ninguna en la prueba ni la compra hoy |
 | Mover la cartera por valoración a uno o cinco años | No |
 | Anunciar una pérdida mensual | No |
+| Leer la probabilidad de perder en un año | Solo como orden de magnitud: no mejora de forma demostrable a la historia |
+| Anunciar la caída máxima de un año | No. Se queda corta, y la web no la muestra |
 | Reemplazar `fondo-v2` por `fondo-v3` | No, hasta cumplir su registro |
 
 ## Límites
@@ -91,6 +100,6 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 - **Potencia.** «Inconclusa» no significa que no funcione. La prueba de volatilidad fuera de EE. UU. habría salido respaldada entre el 42 % y el 76 % de las veces aunque la regla funcionara igual que en EE. UU.
 - **Datos.** Son fuentes gratuitas en su revisión actual, no las cifras que se veían en cada fecha. Casi todo es EE. UU.: fuera solo se probaron los bonos, la pérdida mensual y la regla de volatilidad. Son índices y bonos aproximados, no los ETF.
 - **Independencia.** Las grandes caídas del siglo y varios de estos hallazgos ya eran conocidos antes de registrar.
-- **Propuesta de la web.** Se midió con fondos reconstruidos y una decisión al año. Con acciones sueltas no se puede: exige precios de empresas retiradas de la bolsa y versiones originales de los datos, que no están en fuentes gratuitas.
+- **Propuesta de la web.** Se midió con fondos reconstruidos y una decisión al año. Con acciones sueltas permitidas, solo en 11 fechas de 2011 a 2021, con datos gratuitos en su revisión actual. Como el motor no compró ninguna, esa prueba no dice cuánto rendiría una cartera que las llevara.
 
 **Cierre.** H6 sigue abierto. Cambia si una lectura en vivo respalda o contradice una de estas afirmaciones.

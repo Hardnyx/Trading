@@ -117,6 +117,22 @@ class Sealed(unittest.TestCase):
                     compared += 1
         self.assertGreater(compared, 1800)
 
+    def test_both_reports_and_their_ledgers_are_reproduced(self):
+        nine = lambda text: json.loads(text, parse_float=lambda v: round(float(v), 9))
+        files, text = web.read_sealed(DESIGN), json.loads(amended.AMENDMENT.read_text(encoding="utf-8"))
+        page = json.loads((ROOT / DESIGN["decisions_file"]).read_text(encoding="utf-8"))
+        engine = json.loads((ROOT / text["decisions_file"]).read_text(encoding="utf-8"))["reference"]
+        first = None
+        for decisions, output, book in (({k: page[k] for k in ("on", "off")}, scorer.OUTPUT, DESIGN["ledger_file"]),
+                                        ({"on": engine, "off": page["off"]}, amended.OUTPUT, text["ledger_file"])):
+            out, rows = scorer.score(DESIGN, decisions, files)
+            stored, kept = nine(output.read_text(encoding="utf-8")), [k for k in out if first is None or k not in ("verdicts", "least_favourable")]
+            self.assertEqual({k: stored[k] for k in kept}, {k: nine(json.dumps(out[k])) for k in kept})
+            self.assertEqual((ROOT / book).read_text(encoding="utf-8"), scorer.render(rows))
+            first = first or out["primary"]
+        final, _ = amended.combine(first, out["primary"], text, DESIGN)
+        self.assertEqual(stored["final_verdicts"], final)
+
 
 if __name__ == "__main__":
     unittest.main()
