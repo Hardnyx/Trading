@@ -12,7 +12,7 @@ Research, composición y seguimiento de una cartera personal de acciones y ETFs 
 
 1. **F8 · Mandato:** objetivo, horizonte, moneda, metas, retiros, drawdown tolerable y liquidez. Configura costos y, si corresponde, las cantidades que realmente tienes.
 2. **F5 · Valoración:** revisa crecimiento, múltiplo, márgenes, dilución, confianza y tesis de cada empresa. Compara previsión propia, consenso comparable y crecimiento implícito en el precio.
-3. **F1 · Componer:** pulsa **Proponer cartera**. Compara mantener, una alternativa con ETF/SHY/efectivo y candidatas activas, después de costos. Desde el 24-dic-2026 propone solo fondos, porque el [orden de acciones no está respaldado](docs/registro-orden-acciones-2011-2022.md), y descuenta la suerte de cada simulación antes de elegir ([auditoría](docs/auditoria-propuesta-web-2026-12-24.md)). Las acciones se pueden volver a activar en **Límites de la propuesta**. Los pesos se pueden editar antes de registrar una referencia.
+3. **F1 · Componer:** pulsa **Proponer cartera**. Compara mantener, una alternativa con ETF/SHY/efectivo y candidatas activas, después de costos. Desde el 24-dic-2026 propone solo fondos, porque el [orden de acciones no está respaldado](docs/registro-orden-acciones-2011-2022.md), y descuenta la suerte de cada simulación antes de elegir ([auditoría](docs/auditoria-propuesta-web-2026-12-24.md)). Seguida una vez al año entre 1966 y 2022, esa propuesta [no ganó a una mezcla simple](docs/resultados-economicos-integrales.md). Las acciones se pueden volver a activar en **Límites de la propuesta**. Los pesos se pueden editar antes de registrar una referencia.
 4. **F2 · Seguimiento:** revisa nueva evidencia, condiciones de tesis, desvíos y previsiones registradas. Reevaluar calcula cambios; registrar una composición no confirma operaciones en un broker.
 5. **F3/F6:** trayectorias futuras, riesgo durante el horizonte, contribuciones marginales y correlaciones residuales después de mercado/sector. **F4/F7:** universo y contexto macro.
 
@@ -24,7 +24,7 @@ El [plan de validación predictiva](docs/plan-validacion-predictiva.md) define e
 
 El modelo de producción y sus pronósticos **siguen siendo experimentales**. La versión 0.8.0 añade investigaciones independientes sobre vintages/point-in-time, GJR multifactorial, coexcedencias y colas, Student-t bivariante, registros de eventos SEC y estabilidad de selección. Estas pruebas no se convierten automáticamente en nuevas reglas de inversión.
 
-[**Dictamen: qué está respaldado y qué no**](docs/conclusion-validacion-predictiva.md)
+[**Dictamen: qué está respaldado y qué no**](docs/conclusion-validacion-predictiva.md) · [resultados predictivos](docs/resultados-predictivos-integrales.md) · [resultados económicos](docs/resultados-economicos-integrales.md)
 
 [Paper: cómo funciona el motor y qué resiste la evidencia](docs/paper/trading.pdf)
 

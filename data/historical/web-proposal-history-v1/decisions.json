@@ -1,0 +1,2733 @@
+{
+ "real_funds": {
+  "2007-09-28": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.059999,
+     "drawdown_probability": 0,
+     "loss_probability": 0.164,
+     "mean": 0.048843,
+     "median": 0.056025,
+     "p05": -0.046085,
+     "p95": 0.115135
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.078598,
+     "drawdown_probability": 0,
+     "loss_probability": 0.17,
+     "mean": 0.05391,
+     "median": 0.062074,
+     "p05": -0.060252,
+     "p95": 0.139301
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.3,
+     "CASH": 0.05,
+     "IGSB": 0.1,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2008-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.159851,
+     "drawdown_probability": 0.005,
+     "loss_probability": 0.323,
+     "mean": 0.045344,
+     "median": 0.043184,
+     "p05": -0.12351,
+     "p95": 0.218173
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.25,
+     "TLT": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.140849,
+     "drawdown_probability": 0,
+     "loss_probability": 0.269,
+     "mean": 0.046406,
+     "median": 0.052599,
+     "p05": -0.114001,
+     "p95": 0.184518
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.05,
+     "SPY": 0.2,
+     "TLT": 0.35
+    }
+   }
+  },
+  "2009-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Base (CVaR); Sin re-rating (CVaR); Margen y cr\u00e9dito (CVaR); Combinado (CVaR); Baja convicci\u00f3n (CVaR); Colas Student (CVaR).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Base (CVaR); Sin re-rating (CVaR); Margen y cr\u00e9dito (CVaR); Combinado (CVaR); Baja convicci\u00f3n (CVaR); Colas Student (CVaR).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   }
+  },
+  "2010-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.13079,
+     "drawdown_probability": 0.001,
+     "loss_probability": 0.347,
+     "mean": 0.02633,
+     "median": 0.027749,
+     "p05": -0.094344,
+     "p95": 0.148841
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Baja convicci\u00f3n (CVaR); Colas Student (CVaR).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   }
+  },
+  "2011-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.099266,
+     "drawdown_probability": 0,
+     "loss_probability": 0.284,
+     "mean": 0.023967,
+     "median": 0.03269,
+     "p05": -0.077592,
+     "p95": 0.100458
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.131134,
+     "drawdown_probability": 0,
+     "loss_probability": 0.249,
+     "mean": 0.037883,
+     "median": 0.046177,
+     "p05": -0.104825,
+     "p95": 0.145574
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.05
+    }
+   }
+  },
+  "2012-09-28": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.099042,
+     "drawdown_probability": 0,
+     "loss_probability": 0.263,
+     "mean": 0.02088,
+     "median": 0.030864,
+     "p05": -0.079851,
+     "p95": 0.091328
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.156805,
+     "drawdown_probability": 0,
+     "loss_probability": 0.263,
+     "mean": 0.034511,
+     "median": 0.04873,
+     "p05": -0.132561,
+     "p95": 0.152419
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.2,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.2
+    }
+   }
+  },
+  "2013-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.168809,
+     "drawdown_probability": 0.002,
+     "loss_probability": 0.336,
+     "mean": 0.02993,
+     "median": 0.035489,
+     "p05": -0.134549,
+     "p95": 0.169537
+    },
+    "status": "proposed",
+    "weights": {
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35,
+     "TLT": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.160126,
+     "drawdown_probability": 0,
+     "loss_probability": 0.282,
+     "mean": 0.040575,
+     "median": 0.051412,
+     "p05": -0.127672,
+     "p95": 0.169549
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.2,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.2
+    }
+   }
+  },
+  "2014-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.162401,
+     "drawdown_probability": 0.002,
+     "loss_probability": 0.322,
+     "mean": 0.025836,
+     "median": 0.034445,
+     "p05": -0.130049,
+     "p95": 0.151148
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.25,
+     "TLT": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.116171,
+     "drawdown_probability": 0,
+     "loss_probability": 0.209,
+     "mean": 0.036358,
+     "median": 0.052816,
+     "p05": -0.100733,
+     "p95": 0.117913
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.05
+    }
+   }
+  },
+  "2015-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.088635,
+     "drawdown_probability": 0,
+     "loss_probability": 0.229,
+     "mean": 0.028029,
+     "median": 0.037222,
+     "p05": -0.069504,
+     "p95": 0.094317
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.110492,
+     "drawdown_probability": 0,
+     "loss_probability": 0.22,
+     "mean": 0.03698,
+     "median": 0.048326,
+     "p05": -0.08854,
+     "p95": 0.126049
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2016-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.09086,
+     "drawdown_probability": 0,
+     "loss_probability": 0.231,
+     "mean": 0.025353,
+     "median": 0.034947,
+     "p05": -0.072514,
+     "p95": 0.092579
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.116814,
+     "drawdown_probability": 0,
+     "loss_probability": 0.265,
+     "mean": 0.033019,
+     "median": 0.038369,
+     "p05": -0.094867,
+     "p95": 0.137239
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.3,
+     "CASH": 0.05,
+     "IGSB": 0.1,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2017-09-29": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.086299,
+     "drawdown_probability": 0,
+     "loss_probability": 0.2,
+     "mean": 0.02779,
+     "median": 0.037462,
+     "p05": -0.070723,
+     "p95": 0.090945
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.102348,
+     "drawdown_probability": 0,
+     "loss_probability": 0.186,
+     "mean": 0.035045,
+     "median": 0.048949,
+     "p05": -0.086904,
+     "p95": 0.105946
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2018-09-28": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.071039,
+     "drawdown_probability": 0,
+     "loss_probability": 0.175,
+     "mean": 0.036643,
+     "median": 0.045603,
+     "p05": -0.057644,
+     "p95": 0.09634
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.086579,
+     "drawdown_probability": 0,
+     "loss_probability": 0.178,
+     "mean": 0.041414,
+     "median": 0.052365,
+     "p05": -0.070974,
+     "p95": 0.114204
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.1,
+     "LQD": 0.3,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2019-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.090257,
+     "drawdown_probability": 0,
+     "loss_probability": 0.214,
+     "mean": 0.027288,
+     "median": 0.031653,
+     "p05": -0.072592,
+     "p95": 0.094731
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.080228,
+     "drawdown_probability": 0,
+     "loss_probability": 0.216,
+     "mean": 0.035858,
+     "median": 0.038548,
+     "p05": -0.064962,
+     "p95": 0.116067
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.05,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2020-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Base (mejora insuficiente); Sin re-rating (mejora insuficiente); Margen y cr\u00e9dito (mejora insuficiente); Combinado (mejora insuficiente); Baja convicci\u00f3n (mejora insuficiente).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Base (mejora insuficiente); Sin re-rating (mejora insuficiente); Margen y cr\u00e9dito (mejora insuficiente); Combinado (mejora insuficiente).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   }
+  },
+  "2021-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Base (mejora insuficiente); Sin re-rating (mejora insuficiente); Margen y cr\u00e9dito (mejora insuficiente); Combinado (mejora insuficiente); Baja convicci\u00f3n (mejora insuficiente).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Base (mejora insuficiente); Sin re-rating (mejora insuficiente); Margen y cr\u00e9dito (mejora insuficiente); Combinado (mejora insuficiente).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   }
+  }
+ },
+ "rebuilt_funds": {
+  "1966-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0.015,
+     "mean": 0.053311,
+     "median": 0.053971,
+     "p05": 0.00851,
+     "p95": 0.084177
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "SHV": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.028688,
+     "drawdown_probability": 0,
+     "loss_probability": 0.079,
+     "mean": 0.062096,
+     "median": 0.063758,
+     "p05": -0.013252,
+     "p95": 0.12448
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "SHV": 0.05,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1967-09-29": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.037856,
+     "drawdown_probability": 0,
+     "loss_probability": 0.152,
+     "mean": 0.054178,
+     "median": 0.064516,
+     "p05": -0.029072,
+     "p95": 0.096158
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.044694,
+     "drawdown_probability": 0,
+     "loss_probability": 0.138,
+     "mean": 0.057139,
+     "median": 0.06479,
+     "p05": -0.033206,
+     "p95": 0.115548
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.3,
+     "LQD": 0.1,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1968-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.036723,
+     "drawdown_probability": 0,
+     "loss_probability": 0.113,
+     "mean": 0.058589,
+     "median": 0.064716,
+     "p05": -0.027078,
+     "p95": 0.099753
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.041415,
+     "drawdown_probability": 0,
+     "loss_probability": 0.096,
+     "mean": 0.063125,
+     "median": 0.067851,
+     "p05": -0.027163,
+     "p95": 0.122982
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.3,
+     "CASH": 0.05,
+     "IGSB": 0.3,
+     "LQD": 0.15,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1969-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0.076422,
+     "median": 0.076769,
+     "p05": 0.024429,
+     "p95": 0.114855
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "SHY": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.010633,
+     "drawdown_probability": 0,
+     "loss_probability": 0.041,
+     "mean": 0.081027,
+     "median": 0.082224,
+     "p05": 0.00637,
+     "p95": 0.147532
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "SHY": 0.05,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1970-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.010935,
+     "drawdown_probability": 0,
+     "loss_probability": 0.049,
+     "mean": 0.077985,
+     "median": 0.085904,
+     "p05": 0.00045,
+     "p95": 0.124707
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.043117,
+     "drawdown_probability": 0,
+     "loss_probability": 0.115,
+     "mean": 0.082074,
+     "median": 0.08878,
+     "p05": -0.026374,
+     "p95": 0.165625
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1971-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.033236,
+     "drawdown_probability": 0,
+     "loss_probability": 0.104,
+     "mean": 0.068016,
+     "median": 0.075476,
+     "p05": -0.016114,
+     "p95": 0.127261
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.062205,
+     "drawdown_probability": 0,
+     "loss_probability": 0.155,
+     "mean": 0.070847,
+     "median": 0.077811,
+     "p05": -0.043735,
+     "p95": 0.160893
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1972-09-29": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.027752,
+     "drawdown_probability": 0,
+     "loss_probability": 0.112,
+     "mean": 0.066171,
+     "median": 0.077419,
+     "p05": -0.014612,
+     "p95": 0.113017
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.057289,
+     "drawdown_probability": 0,
+     "loss_probability": 0.16,
+     "mean": 0.067705,
+     "median": 0.080055,
+     "p05": -0.042297,
+     "p95": 0.138607
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1973-09-28": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0.007,
+     "mean": 0.080194,
+     "median": 0.07646,
+     "p05": 0.029088,
+     "p95": 0.142803
+    },
+    "status": "proposed",
+    "weights": {
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.05,
+     "SHV": 0.35,
+     "SPY": 0.2
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0.007,
+     "mean": 0.080194,
+     "median": 0.07646,
+     "p05": 0.029088,
+     "p95": 0.142803
+    },
+    "status": "proposed",
+    "weights": {
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.05,
+     "SHV": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1974-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.01541,
+     "drawdown_probability": 0,
+     "loss_probability": 0.045,
+     "mean": 0.080668,
+     "median": 0.085489,
+     "p05": 0.002261,
+     "p95": 0.127465
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.026637,
+     "drawdown_probability": 0,
+     "loss_probability": 0.048,
+     "mean": 0.100418,
+     "median": 0.096492,
+     "p05": 0.001917,
+     "p95": 0.224287
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.1,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.3,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1975-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.013191,
+     "drawdown_probability": 0,
+     "loss_probability": 0.04,
+     "mean": 0.082548,
+     "median": 0.091161,
+     "p05": 0.003034,
+     "p95": 0.137879
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.049058,
+     "drawdown_probability": 0,
+     "loss_probability": 0.11,
+     "mean": 0.092736,
+     "median": 0.097306,
+     "p05": -0.027109,
+     "p95": 0.197872
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1976-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.058476,
+     "drawdown_probability": 0,
+     "loss_probability": 0.149,
+     "mean": 0.072034,
+     "median": 0.083639,
+     "p05": -0.039269,
+     "p95": 0.147707
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.25,
+     "TLT": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.055983,
+     "drawdown_probability": 0,
+     "loss_probability": 0.146,
+     "mean": 0.079967,
+     "median": 0.090221,
+     "p05": -0.03967,
+     "p95": 0.164586
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.05
+    }
+   }
+  },
+  "1977-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.057283,
+     "drawdown_probability": 0,
+     "loss_probability": 0.161,
+     "mean": 0.071152,
+     "median": 0.079619,
+     "p05": -0.042505,
+     "p95": 0.16327
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.25,
+     "TLT": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.04734,
+     "drawdown_probability": 0,
+     "loss_probability": 0.14,
+     "mean": 0.080997,
+     "median": 0.094138,
+     "p05": -0.033009,
+     "p95": 0.150286
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.05
+    }
+   }
+  },
+  "1978-09-29": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0.079834,
+     "median": 0.082107,
+     "p05": 0.031819,
+     "p95": 0.1193
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "SHY": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.000246,
+     "drawdown_probability": 0,
+     "loss_probability": 0.018,
+     "mean": 0.089526,
+     "median": 0.093001,
+     "p05": 0.013412,
+     "p95": 0.150324
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.3,
+     "CASH": 0.05,
+     "IGSB": 0.15,
+     "SHY": 0.3,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1979-09-28": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0.001,
+     "mean": 0.109319,
+     "median": 0.105343,
+     "p05": 0.055933,
+     "p95": 0.177339
+    },
+    "status": "proposed",
+    "weights": {
+     "CASH": 0.05,
+     "IGSB": 0.2,
+     "SHV": 0.35,
+     "SHY": 0.2,
+     "SPY": 0.2
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0.001,
+     "mean": 0.109319,
+     "median": 0.105343,
+     "p05": 0.055933,
+     "p95": 0.177339
+    },
+    "status": "proposed",
+    "weights": {
+     "CASH": 0.05,
+     "IGSB": 0.2,
+     "SHV": 0.35,
+     "SHY": 0.2,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1980-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0.021,
+     "mean": 0.113679,
+     "median": 0.116255,
+     "p05": 0.028116,
+     "p95": 0.195525
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.005261,
+     "drawdown_probability": 0,
+     "loss_probability": 0.026,
+     "mean": 0.124566,
+     "median": 0.126959,
+     "p05": 0.019254,
+     "p95": 0.224657
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.05,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1981-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0.149529,
+     "median": 0.148834,
+     "p05": 0.069007,
+     "p95": 0.239138
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "SHY": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0.004,
+     "mean": 0.152937,
+     "median": 0.148738,
+     "p05": 0.05993,
+     "p95": 0.262204
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.05,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "SHY": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1982-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0.014,
+     "mean": 0.121395,
+     "median": 0.123498,
+     "p05": 0.035033,
+     "p95": 0.204432
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.00174,
+     "drawdown_probability": 0,
+     "loss_probability": 0.023,
+     "mean": 0.1223,
+     "median": 0.125973,
+     "p05": 0.021319,
+     "p95": 0.208576
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.1,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.35,
+     "SPY": 0.15
+    }
+   }
+  },
+  "1983-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0.009,
+     "mean": 0.108412,
+     "median": 0.114653,
+     "p05": 0.030643,
+     "p95": 0.166524
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0.009,
+     "mean": 0.108412,
+     "median": 0.114653,
+     "p05": 0.030643,
+     "p95": 0.166524
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1984-09-28": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0.001,
+     "mean": 0.116895,
+     "median": 0.123624,
+     "p05": 0.046827,
+     "p95": 0.167311
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0.001,
+     "mean": 0.116895,
+     "median": 0.123624,
+     "p05": 0.046827,
+     "p95": 0.167311
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1985-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.032748,
+     "drawdown_probability": 0,
+     "loss_probability": 0.068,
+     "mean": 0.096555,
+     "median": 0.1029,
+     "p05": -0.009368,
+     "p95": 0.181283
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.3,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "TLT": 0.3
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.032748,
+     "drawdown_probability": 0,
+     "loss_probability": 0.068,
+     "mean": 0.096555,
+     "median": 0.1029,
+     "p05": -0.009368,
+     "p95": 0.181283
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.3,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "TLT": 0.3
+    }
+   }
+  },
+  "1986-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.031073,
+     "drawdown_probability": 0,
+     "loss_probability": 0.07,
+     "mean": 0.078497,
+     "median": 0.083966,
+     "p05": -0.009447,
+     "p95": 0.151936
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.031073,
+     "drawdown_probability": 0,
+     "loss_probability": 0.07,
+     "mean": 0.078497,
+     "median": 0.083966,
+     "p05": -0.009447,
+     "p95": 0.151936
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1987-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.033036,
+     "drawdown_probability": 0,
+     "loss_probability": 0.063,
+     "mean": 0.092402,
+     "median": 0.097926,
+     "p05": -0.009864,
+     "p95": 0.173825
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.15,
+     "LQD": 0.35,
+     "TLT": 0.1
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.033036,
+     "drawdown_probability": 0,
+     "loss_probability": 0.063,
+     "mean": 0.092402,
+     "median": 0.097926,
+     "p05": -0.009864,
+     "p95": 0.173825
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.15,
+     "LQD": 0.35,
+     "TLT": 0.1
+    }
+   }
+  },
+  "1988-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.017665,
+     "drawdown_probability": 0,
+     "loss_probability": 0.045,
+     "mean": 0.086137,
+     "median": 0.091562,
+     "p05": 0.000725,
+     "p95": 0.151431
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.06153,
+     "drawdown_probability": 0,
+     "loss_probability": 0.119,
+     "mean": 0.088861,
+     "median": 0.08901,
+     "p05": -0.034593,
+     "p95": 0.210287
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1989-09-29": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.013359,
+     "drawdown_probability": 0,
+     "loss_probability": 0.041,
+     "mean": 0.085901,
+     "median": 0.088935,
+     "p05": 0.004206,
+     "p95": 0.146096
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.032755,
+     "drawdown_probability": 0,
+     "loss_probability": 0.075,
+     "mean": 0.088086,
+     "median": 0.085638,
+     "p05": -0.011487,
+     "p95": 0.193669
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.15,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1990-09-28": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.014055,
+     "drawdown_probability": 0,
+     "loss_probability": 0.046,
+     "mean": 0.085042,
+     "median": 0.092482,
+     "p05": 0.001019,
+     "p95": 0.144787
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.04826,
+     "drawdown_probability": 0,
+     "loss_probability": 0.106,
+     "mean": 0.088143,
+     "median": 0.093006,
+     "p05": -0.024221,
+     "p95": 0.188165
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1991-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.06702,
+     "drawdown_probability": 0,
+     "loss_probability": 0.14,
+     "mean": 0.073337,
+     "median": 0.08216,
+     "p05": -0.039194,
+     "p95": 0.157164
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "TLT": 0.25
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.065289,
+     "drawdown_probability": 0,
+     "loss_probability": 0.143,
+     "mean": 0.073529,
+     "median": 0.083052,
+     "p05": -0.044564,
+     "p95": 0.153967
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.1,
+     "TLT": 0.15
+    }
+   }
+  },
+  "1992-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.095242,
+     "drawdown_probability": 0,
+     "loss_probability": 0.175,
+     "mean": 0.06485,
+     "median": 0.073118,
+     "p05": -0.068248,
+     "p95": 0.164812
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "TLT": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.112142,
+     "drawdown_probability": 0,
+     "loss_probability": 0.187,
+     "mean": 0.066668,
+     "median": 0.077073,
+     "p05": -0.084251,
+     "p95": 0.180887
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.05,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.35
+    }
+   }
+  },
+  "1993-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.11397,
+     "drawdown_probability": 0,
+     "loss_probability": 0.209,
+     "mean": 0.055874,
+     "median": 0.06098,
+     "p05": -0.082741,
+     "p95": 0.170863
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.25,
+     "TLT": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.126977,
+     "drawdown_probability": 0,
+     "loss_probability": 0.22,
+     "mean": 0.058612,
+     "median": 0.06894,
+     "p05": -0.099723,
+     "p95": 0.177073
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.1,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.3
+    }
+   }
+  },
+  "1994-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.09257,
+     "drawdown_probability": 0,
+     "loss_probability": 0.161,
+     "mean": 0.075101,
+     "median": 0.078413,
+     "p05": -0.062539,
+     "p95": 0.194191
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "TLT": 0.25
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.09257,
+     "drawdown_probability": 0,
+     "loss_probability": 0.161,
+     "mean": 0.075101,
+     "median": 0.078413,
+     "p05": -0.062539,
+     "p95": 0.194191
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "TLT": 0.25
+    }
+   }
+  },
+  "1995-09-29": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.056642,
+     "drawdown_probability": 0,
+     "loss_probability": 0.136,
+     "mean": 0.064593,
+     "median": 0.066341,
+     "p05": -0.035707,
+     "p95": 0.156761
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.07786,
+     "drawdown_probability": 0,
+     "loss_probability": 0.174,
+     "mean": 0.066452,
+     "median": 0.071855,
+     "p05": -0.051581,
+     "p95": 0.171872
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1996-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.076097,
+     "drawdown_probability": 0,
+     "loss_probability": 0.161,
+     "mean": 0.06742,
+     "median": 0.070377,
+     "p05": -0.050143,
+     "p95": 0.175344
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.15,
+     "LQD": 0.35,
+     "TLT": 0.1
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.087348,
+     "drawdown_probability": 0,
+     "loss_probability": 0.183,
+     "mean": 0.067608,
+     "median": 0.072998,
+     "p05": -0.05828,
+     "p95": 0.181398
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "1997-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.054299,
+     "drawdown_probability": 0,
+     "loss_probability": 0.137,
+     "mean": 0.063701,
+     "median": 0.066567,
+     "p05": -0.033041,
+     "p95": 0.149777
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.054299,
+     "drawdown_probability": 0,
+     "loss_probability": 0.137,
+     "mean": 0.063701,
+     "median": 0.066567,
+     "p05": -0.033041,
+     "p95": 0.149777
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "1998-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.070623,
+     "drawdown_probability": 0,
+     "loss_probability": 0.157,
+     "mean": 0.050284,
+     "median": 0.05223,
+     "p05": -0.046506,
+     "p95": 0.134806
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.075068,
+     "drawdown_probability": 0,
+     "loss_probability": 0.145,
+     "mean": 0.053421,
+     "median": 0.058393,
+     "p05": -0.055469,
+     "p95": 0.132224
+    },
+    "status": "proposed",
+    "weights": {
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.35,
+     "SPY": 0.15,
+     "TLT": 0.1
+    }
+   }
+  },
+  "1999-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.056017,
+     "drawdown_probability": 0,
+     "loss_probability": 0.139,
+     "mean": 0.065164,
+     "median": 0.067125,
+     "p05": -0.031993,
+     "p95": 0.155167
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.056017,
+     "drawdown_probability": 0,
+     "loss_probability": 0.139,
+     "mean": 0.065164,
+     "median": 0.067125,
+     "p05": -0.031993,
+     "p95": 0.155167
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2000-09-29": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.031477,
+     "drawdown_probability": 0,
+     "loss_probability": 0.08,
+     "mean": 0.068159,
+     "median": 0.071565,
+     "p05": -0.013566,
+     "p95": 0.133463
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.031477,
+     "drawdown_probability": 0,
+     "loss_probability": 0.08,
+     "mean": 0.068159,
+     "median": 0.071565,
+     "p05": -0.013566,
+     "p95": 0.133463
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.35
+    }
+   }
+  },
+  "2001-09-28": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.11949,
+     "drawdown_probability": 0,
+     "loss_probability": 0.239,
+     "mean": 0.052328,
+     "median": 0.05809,
+     "p05": -0.08325,
+     "p95": 0.171548
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "TLT": 0.25
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.110163,
+     "drawdown_probability": 0,
+     "loss_probability": 0.22,
+     "mean": 0.056333,
+     "median": 0.058455,
+     "p05": -0.082272,
+     "p95": 0.18736
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.05
+    }
+   }
+  },
+  "2002-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Colas Student (CVaR).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.15513,
+     "drawdown_probability": 0,
+     "loss_probability": 0.242,
+     "mean": 0.047805,
+     "median": 0.059708,
+     "p05": -0.123437,
+     "p95": 0.177564
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.05,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.35
+    }
+   }
+  },
+  "2003-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.137662,
+     "drawdown_probability": 0.002,
+     "loss_probability": 0.299,
+     "mean": 0.037164,
+     "median": 0.04037,
+     "p05": -0.095868,
+     "p95": 0.167757
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IEF": 0.35,
+     "LQD": 0.25
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Baja convicci\u00f3n (CVaR); Colas Student (CVaR).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   }
+  },
+  "2004-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.161493,
+     "drawdown_probability": 0.004,
+     "loss_probability": 0.306,
+     "mean": 0.041524,
+     "median": 0.043388,
+     "p05": -0.11655,
+     "p95": 0.193264
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.25,
+     "TLT": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.15992,
+     "drawdown_probability": 0.002,
+     "loss_probability": 0.256,
+     "mean": 0.048739,
+     "median": 0.059318,
+     "p05": -0.12589,
+     "p95": 0.180925
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.1,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.3
+    }
+   }
+  },
+  "2005-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.07476,
+     "drawdown_probability": 0,
+     "loss_probability": 0.193,
+     "mean": 0.046941,
+     "median": 0.051905,
+     "p05": -0.055588,
+     "p95": 0.13132
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.079496,
+     "drawdown_probability": 0,
+     "loss_probability": 0.18,
+     "mean": 0.051109,
+     "median": 0.058333,
+     "p05": -0.056707,
+     "p95": 0.137658
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.3,
+     "CASH": 0.05,
+     "IGSB": 0.15,
+     "LQD": 0.3,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2006-09-29": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.055359,
+     "drawdown_probability": 0,
+     "loss_probability": 0.129,
+     "mean": 0.052416,
+     "median": 0.056162,
+     "p05": -0.038445,
+     "p95": 0.123604
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.03401,
+     "drawdown_probability": 0,
+     "loss_probability": 0.098,
+     "mean": 0.054971,
+     "median": 0.056879,
+     "p05": -0.018526,
+     "p95": 0.118996
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "SHV": 0.05,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2007-09-28": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.069248,
+     "drawdown_probability": 0,
+     "loss_probability": 0.179,
+     "mean": 0.048714,
+     "median": 0.053407,
+     "p05": -0.049164,
+     "p95": 0.133022
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.083608,
+     "drawdown_probability": 0,
+     "loss_probability": 0.182,
+     "mean": 0.054015,
+     "median": 0.06054,
+     "p05": -0.063331,
+     "p95": 0.143723
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2008-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.135759,
+     "drawdown_probability": 0.003,
+     "loss_probability": 0.31,
+     "mean": 0.042548,
+     "median": 0.042683,
+     "p05": -0.093369,
+     "p95": 0.188967
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.12417,
+     "drawdown_probability": 0,
+     "loss_probability": 0.238,
+     "mean": 0.050505,
+     "median": 0.056135,
+     "p05": -0.09407,
+     "p95": 0.170369
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.05
+    }
+   }
+  },
+  "2009-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Margen y cr\u00e9dito (CVaR); Combinado (CVaR); Baja convicci\u00f3n (CVaR).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Margen y cr\u00e9dito (CVaR); Combinado (CVaR); Baja convicci\u00f3n (CVaR).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   }
+  },
+  "2010-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.131013,
+     "drawdown_probability": 0.001,
+     "loss_probability": 0.345,
+     "mean": 0.026193,
+     "median": 0.029518,
+     "p05": -0.093815,
+     "p95": 0.140239
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Baja convicci\u00f3n (CVaR); Colas Student (CVaR).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   }
+  },
+  "2011-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.123892,
+     "drawdown_probability": 0,
+     "loss_probability": 0.348,
+     "mean": 0.023533,
+     "median": 0.025885,
+     "p05": -0.09165,
+     "p95": 0.132947
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0,
+     "drawdown_probability": 0,
+     "loss_probability": 0,
+     "mean": 0,
+     "median": 0,
+     "p05": 0,
+     "p95": 0
+    },
+    "reason": "Mantener: transici\u00f3n descartada en Colas Student (CVaR).",
+    "status": "hold",
+    "weights": {
+     "CASH": 1
+    }
+   }
+  },
+  "2012-09-28": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.115595,
+     "drawdown_probability": 0,
+     "loss_probability": 0.325,
+     "mean": 0.020682,
+     "median": 0.025915,
+     "p05": -0.086603,
+     "p95": 0.113308
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.132384,
+     "drawdown_probability": 0,
+     "loss_probability": 0.26,
+     "mean": 0.033139,
+     "median": 0.044488,
+     "p05": -0.10457,
+     "p95": 0.131541
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.3,
+     "CASH": 0.1,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.05
+    }
+   }
+  },
+  "2013-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.108636,
+     "drawdown_probability": 0,
+     "loss_probability": 0.282,
+     "mean": 0.027825,
+     "median": 0.035471,
+     "p05": -0.07762,
+     "p95": 0.118524
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.159691,
+     "drawdown_probability": 0,
+     "loss_probability": 0.278,
+     "mean": 0.040829,
+     "median": 0.050456,
+     "p05": -0.123512,
+     "p95": 0.173818
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.25,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.15
+    }
+   }
+  },
+  "2014-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.16786,
+     "drawdown_probability": 0.002,
+     "loss_probability": 0.339,
+     "mean": 0.025544,
+     "median": 0.032211,
+     "p05": -0.134137,
+     "p95": 0.164183
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.25,
+     "TLT": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.121626,
+     "drawdown_probability": 0,
+     "loss_probability": 0.222,
+     "mean": 0.036117,
+     "median": 0.052159,
+     "p05": -0.102279,
+     "p95": 0.121813
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2,
+     "TLT": 0.05
+    }
+   }
+  },
+  "2015-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.105157,
+     "drawdown_probability": 0,
+     "loss_probability": 0.28,
+     "mean": 0.028,
+     "median": 0.033465,
+     "p05": -0.07771,
+     "p95": 0.115677
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.119402,
+     "drawdown_probability": 0,
+     "loss_probability": 0.239,
+     "mean": 0.036966,
+     "median": 0.047141,
+     "p05": -0.096726,
+     "p95": 0.131077
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2016-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.101434,
+     "drawdown_probability": 0,
+     "loss_probability": 0.267,
+     "mean": 0.025602,
+     "median": 0.032758,
+     "p05": -0.078134,
+     "p95": 0.107295
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.121995,
+     "drawdown_probability": 0,
+     "loss_probability": 0.26,
+     "mean": 0.033418,
+     "median": 0.0409,
+     "p05": -0.095272,
+     "p95": 0.136665
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2017-09-29": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.09293,
+     "drawdown_probability": 0,
+     "loss_probability": 0.23,
+     "mean": 0.02743,
+     "median": 0.035313,
+     "p05": -0.074048,
+     "p95": 0.101403
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.105168,
+     "drawdown_probability": 0,
+     "loss_probability": 0.195,
+     "mean": 0.034752,
+     "median": 0.049482,
+     "p05": -0.088448,
+     "p95": 0.106086
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.05,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2018-09-28": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.075639,
+     "drawdown_probability": 0,
+     "loss_probability": 0.19,
+     "mean": 0.036666,
+     "median": 0.045087,
+     "p05": -0.060097,
+     "p95": 0.105002
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.088172,
+     "drawdown_probability": 0,
+     "loss_probability": 0.182,
+     "mean": 0.041451,
+     "median": 0.05218,
+     "p05": -0.071694,
+     "p95": 0.11644
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.1,
+     "LQD": 0.3,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2019-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.098489,
+     "drawdown_probability": 0,
+     "loss_probability": 0.256,
+     "mean": 0.026475,
+     "median": 0.030284,
+     "p05": -0.073819,
+     "p95": 0.104131
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.079182,
+     "drawdown_probability": 0,
+     "loss_probability": 0.21,
+     "mean": 0.035229,
+     "median": 0.038658,
+     "p05": -0.065151,
+     "p95": 0.109361
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.05,
+     "CASH": 0.05,
+     "IGSB": 0.35,
+     "LQD": 0.35,
+     "SPY": 0.2
+    }
+   }
+  },
+  "2020-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.029353,
+     "drawdown_probability": 0,
+     "loss_probability": 0.298,
+     "mean": 0.004456,
+     "median": 0.006368,
+     "p05": -0.023617,
+     "p95": 0.024544
+    },
+    "status": "proposed",
+    "weights": {
+     "CASH": 0.3,
+     "IGSB": 0.35,
+     "SHY": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.029353,
+     "drawdown_probability": 0,
+     "loss_probability": 0.298,
+     "mean": 0.004456,
+     "median": 0.006368,
+     "p05": -0.023617,
+     "p95": 0.024544
+    },
+    "status": "proposed",
+    "weights": {
+     "CASH": 0.3,
+     "IGSB": 0.35,
+     "SHY": 0.35
+    }
+   }
+  },
+  "2021-09-30": {
+   "deployed": {
+    "forecast": {
+     "cvar95": 0.118293,
+     "drawdown_probability": 0,
+     "loss_probability": 0.319,
+     "mean": 0.017697,
+     "median": 0.02519,
+     "p05": -0.092938,
+     "p95": 0.10929
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.35,
+     "CASH": 0.05,
+     "IGSB": 0.25,
+     "LQD": 0.35
+    }
+   },
+   "risk_only": {
+    "forecast": {
+     "cvar95": 0.025603,
+     "drawdown_probability": 0,
+     "loss_probability": 0.329,
+     "mean": 0.00357,
+     "median": 0.00494,
+     "p05": -0.020539,
+     "p95": 0.023643
+    },
+    "status": "proposed",
+    "weights": {
+     "AGG": 0.2,
+     "CASH": 0.65,
+     "SHY": 0.15
+    }
+   }
+  }
+ },
+ "schema": "web-proposal-history-decisions-v1"
+}

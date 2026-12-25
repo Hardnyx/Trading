@@ -63,3 +63,26 @@ La regla actual casi no se ve afectada. Decide con el modelo que supone que las 
 **Efecto previsible.** Más acciones mejoran el crecimiento de la variante, porque en este periodo ganaron a los bonos. Por eso la lectura nueva se suma a la registrada y no la sustituye.
 
 **Cómo se calcula:** `node scripts/web_proposal_history.mjs --stock-limit=page` y `python scripts/web_proposal_history_amended.py`. Sin esa opción, el programa devuelve las mismas propuestas que antes.
+
+## Resultado (24-dic-2026 UTC)
+
+Registro publicado en [`ca49125`](https://github.com/Hardnyx/Trading/commit/ca49125c085b2db02648016037cc5affaed6767c) y enmienda en [`1a4a2e5`](https://github.com/Hardnyx/Trading/commit/1a4a2e52ae6f8139460cd2125a81ea8b38b3f92b), antes de calcular ninguna cuenta. Cada lectura se puntuó una sola vez. Explicación, cuentas y límites: [resultados económicos](resultados-economicos-integrales.md).
+
+**Que la regla actual gane a la mezcla del fondo no está respaldado. Las otras cinco afirmaciones quedan inconclusas.** A igual riesgo, la propuesta automática rindió lo mismo que una mezcla simple.
+
+| Afirmación | Lectura registrada | Con el tope de la página | p | Veredicto |
+|---|---|---|---:|---|
+| Crecimiento, regla actual | −2,5 (−5,4 a +0,4) | −2,6 (−5,4 a +0,4) | 0,97 | **No respaldada** |
+| Igual riesgo, regla actual | 0,0 (−1,7 a +1,7) | 0,0 (−1,7 a +1,7) | 0,51 | **Inconclusa** |
+| Crecimiento, variante | −1,5 (−3,9 a +1,0) | −1,6 (−4,0 a +0,8) | 0,92 | **Inconclusa** |
+| Igual riesgo, variante | +0,8 (−0,5 a +2,1) | +1,0 (−0,1 a +2,1) | 0,11 | **Inconclusa** |
+| Protocolo v1, regla actual | +1,5 (−0,2 a +3,2) | +1,5 (−0,1 a +3,2) | 0,041 | **Inconclusa** |
+| Pérdida mostrada, regla actual | 5 de 54 años | 5 de 54 años | 0,13 | **Inconclusa** |
+
+**Lo que habría cambiado con otra pérdida de crédito.** Usando solo la que supone el motor, la regla actual habría ganado a la referencia del protocolo v1 en las dos lecturas, y la variante, a igual riesgo, en la segunda. El registro exige la menos favorable, así que no cuenta como respaldo.
+
+**Consecuencias que se aplican, fijadas antes del resultado:**
+
+- Se propone que la página diga, junto a la propuesta automática, que en esta historia no ganó a una mezcla simple, y que muestre la mezcla del fondo como referencia. La decisión es del propietario.
+- El compositor queda como herramienta para explorar y estas dos reglas no se vuelven a probar en este periodo.
+- `fondo-v2` y los pronósticos sellados no cambian.

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import web_proposal_history_amended as amended
 import web_proposal_history_inputs as inputs
+import web_proposal_history_ledger as ledger
 import web_proposal_history_score as scorer
 
 DESIGN = json.loads(scorer.DESIGN.read_text(encoding="utf-8"))
@@ -63,6 +64,23 @@ class Accounts(unittest.TestCase):
         later = {k: np.r_[v[:last], v[last:]*7 + .01] for k, v in returns.items()}
         self.assertEqual(scorer.references(dates, later, targets, DESIGN), plans)
         self.assertEqual(plans["hold"], {ends[0]: targets[ends[0]]})
+
+
+class Ledger(unittest.TestCase):
+    def test_a_book_by_years_ends_with_the_money_of_the_daily_account(self):
+        dates, returns, ends = invented(4)
+        targets = {d: {"SPY": .2 + .1*i, "AGG": .5, "CASH": .3 - .1*i} for i, d in enumerate(ends[:-1])}
+        rows, final = ledger.years(dates, returns, targets, .00045, ends[-1])
+        daily = scorer.account(dates, returns, targets, .00045, ends[-1])
+        self.assertAlmostEqual(final, float(daily["value"][-1]), places=12)
+        np.testing.assert_allclose([r["traded"]/r["before"] for r in rows], daily["traded"])
+        np.testing.assert_allclose([r["after"]*(1 + r["result"]) for r in rows[:-1]], [r["before"] for r in rows[1:]])
+
+    def test_the_stored_book_reconciles(self):
+        decisions = json.loads((ROOT / DESIGN["decisions_file"]).read_text())["rebuilt_funds"]
+        stored = json.loads(scorer.OUTPUT.read_text(encoding="utf-8"))["accounts"]
+        rows = ledger.build(DESIGN, scorer.read_sealed(DESIGN)["funds"], decisions, stored)
+        self.assertEqual(ledger.LEDGER.read_text(), ledger.render(rows))
 
 
 class Rules(unittest.TestCase):
@@ -149,13 +167,19 @@ class Registration(unittest.TestCase):
         self.assertEqual(DESIGN["families"]["protocol_v1"]["other_p"], [round(v["one_sided_p"], 5) for v in other.values()])
 
     def test_stored_verdicts_follow_the_rules(self):
-        if not scorer.OUTPUT.exists():
-            self.skipTest("not computed yet")
         out = json.loads(scorer.OUTPUT.read_text(encoding="utf-8"))
         self.assertEqual(out["design_sha256"], scorer.sha256(scorer.DESIGN))
         self.assertEqual(out["decisions_sha256"], scorer.sha256(ROOT / DESIGN["decisions_file"]))
         result, _ = scorer.verdicts([out["primary"], out["with_the_credit_loss_of_the_engine"]], DESIGN)
         self.assertEqual({k: v for k, v in out["verdicts"].items() if k != "shown_loss"}, result)
+
+    def test_stored_final_verdicts_join_both_readings(self):
+        first, second = (json.loads(p.read_text(encoding="utf-8")) for p in (scorer.OUTPUT, amended.OUTPUT))
+        self.assertEqual(second["design_sha256"], scorer.sha256(scorer.DESIGN))
+        self.assertEqual(second["decisions_sha256"], scorer.sha256(amended.DECISIONS))
+        self.assertEqual(second["registered_reading_sha256"], scorer.sha256(scorer.OUTPUT))
+        final, worst = amended.combine(first, second, DESIGN)
+        self.assertEqual((second["final_verdicts"], second["final_least_favourable"]), (final, worst))
 
 
 if __name__ == "__main__":

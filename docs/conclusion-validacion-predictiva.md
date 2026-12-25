@@ -4,7 +4,7 @@
 
 ## Dictamen
 
-**La capacidad del motor completo para predecir y ganar más que una cartera simple no está acreditada.** Están respaldadas algunas piezas sueltas:
+**La capacidad del motor para predecir y ganar más que una cartera simple no está acreditada.** Seguir la propuesta automática de la web entre 1966 y 2022 habría rendido un 6,7 % al año; la mezcla del fondo, un 9,5 %. A igual riesgo, habrían quedado empatadas. Están respaldadas algunas piezas sueltas:
 
 - Lo que rinden los bonos a un año.
 - Lo que rinden las acciones a diez años, no a uno ni a cinco.
@@ -26,7 +26,9 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Los beneficios anticipan las acciones a un año | S&P 500, 1900–2018 | R² −3,9 %, p = 0,34 | [**No respaldada**](registro-anclas-valoracion.md) |
 | Los beneficios anticipan las acciones a cinco años | S&P 500, 1900–2018 | R² −3,1 % | [**No respaldada**](registro-laboratorio-fondo.md) |
 | Los beneficios anticipan las acciones a diez años | S&P 500, 1900–2018 | R² +37,2 %, 9 de 10 submuestras a favor | [**Respaldada**](registro-laboratorio-fondo.md) |
-| El motor ordena las acciones mejor que beneficio/precio | S&P 500, 2011–2022 | IC +0,003 (−0,035 a +0,040) | [**Inconclusa**](registro-orden-acciones-2011-2022.md) |
+| El motor ordena las acciones mejor que beneficio/precio a un mes | S&P 500, 2011–2022 | IC +0,003 (−0,035 a +0,040) | [**Inconclusa**](registro-orden-acciones-2011-2022.md) |
+| El motor ordena las acciones mejor que beneficio/precio a 3 y 12 meses | S&P 500, 2011–2022 | IC +0,009 (−0,052 a +0,070) y +0,015 (−0,094 a +0,125) | [**Inconclusa**](registro-horizontes-acciones-2011-2022.md) |
+| Lo que espera de cada acción acierta más que su media histórica, a 1, 3 y 12 meses | S&P 500, 2011–2022 | Error 1,2 %, 3,4 % y 10,1 % menor; p = 0,13, 0,13 y 0,054 | [**Inconclusa**](registro-horizontes-acciones-2011-2022.md) |
 | El orden del motor acierta sin contar el mercado | S&P 500, 2011–2022 | IC +0,009 (−0,017 a +0,035) | [**Inconclusa**](registro-orden-acciones-2011-2022.md) |
 | Un modelo publicado de la literatura ordena mejor | S&P 500, 2011–2022 | IC +0,001 (−0,018 a +0,021) | [**Inconclusa**](registro-orden-acciones-2011-2022.md) |
 
@@ -35,6 +37,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Afirmación | Datos | Resultado | Veredicto |
 |---|---|---|---|
 | La pérdida anual se cumple | EE. UU., 1928–2018 | 4 de 91 años y 3 de 55 peores que lo anunciado; se espera el 5 % | [**Respaldada**](registro-riesgo-fondo-1928-2018.md) |
+| La pérdida anual que la web muestra con su propuesta se cumple | EE. UU., 1966–2022, fondos reconstruidos | 5 de 54 años peores que lo anunciado; se espera el 5 % | [**Inconclusa**](resultados-economicos-integrales.md) |
 | La pérdida mensual original se cumple | EE. UU., 1928–2008 | 10,2 % de 763 meses y 8,6 % de 383; se espera el 5 % | [**No respaldada**](registro-riesgo-fondo-1928-2018.md) |
 | La pérdida mensual corregida se cumple | Europa, Japón y Asia-Pacífico, 1992–2021 | 14, 14 y 21 meses de 312; la regla admitía 20 | [**Inconclusa**](registro-perdida-mensual-v1.md) |
 | La corrección mejora a la original | Los mismos tres mercados | +6,0 %, p = 0,018 | [**Respaldada**](registro-perdida-mensual-v1.md) |
@@ -49,9 +52,14 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Ajustar las acciones por volatilidad mejora la mezcla | EE. UU., 1964–2018 | Sharpe +0,040, p = 0,033 | [**Respaldada**](registro-momento-riesgo.md) |
 | La misma regla mejora fuera de EE. UU. | Europa, Japón y Asia-Pacífico, 1995–2021 | Sharpe +0,015, p = 0,30 | [**Inconclusa**](registro-momento-riesgo-replica.md) |
 | Elegir la duración de los bonos según la curva mejora | Treasury, 1937–2018 | +0,31 puntos por año, p = 0,12 | [**Inconclusa**](registro-laboratorio-fondo.md) |
-| La cartera completa del motor gana a una simple | 48 cortes mensuales | Ninguno reúne todos los datos que se conocían entonces | **Sin evaluar** |
+| La propuesta automática de la web gana a la mezcla del fondo | EE. UU., 1966–2022, fondos reconstruidos | 6,7 % al año frente a 9,5 %; diferencia de −2,5 puntos (−5,4 a +0,4) en logaritmos | [**No respaldada**](resultados-economicos-integrales.md) |
+| La propuesta automática gana a la misma mezcla a igual riesgo | EE. UU., 1966–2022, fondos reconstruidos | 0,0 puntos al año (−1,7 a +1,7) | [**Inconclusa**](resultados-economicos-integrales.md) |
+| La propuesta automática gana a acciones y efectivo con la misma beta | EE. UU., 1966–2022, fondos reconstruidos | +1,5 puntos al año, p = 0,041; corregida, 0,29 | [**Inconclusa**](resultados-economicos-integrales.md) |
+| Una variante con más acciones gana a la mezcla del fondo | EE. UU., 1966–2022, fondos reconstruidos | −1,5 (−3,9 a +1,0) puntos al año; con el tope de la página, −1,6 (−4,0 a +0,8) | [**Inconclusa**](resultados-economicos-integrales.md) |
+| Esa variante gana a la misma mezcla a igual riesgo | EE. UU., 1966–2022, fondos reconstruidos | +0,8 (−0,5 a +2,1) puntos al año; con el tope de la página, +1,0 (−0,1 a +2,1) | [**Inconclusa**](resultados-economicos-integrales.md) |
+| La cartera del motor con acciones sueltas gana a una simple | 48 cortes mensuales | Ninguno reúne todos los datos que se conocían entonces | **Sin evaluar** |
 
-**Si se corrige por haber hecho muchas pruebas, queda menos.** Entre las once con valor p, solo el diferencial de plazos sigue siendo significativo (Holm, p < 0,01). El rendimiento de los bonos queda en el límite (0,064) y la regla de volatilidad en EE. UU. se aleja (0,26). Esta corrección se calculó después, como comprobación, y no cambia los veredictos registrados.
+**Si se corrige por haber hecho muchas pruebas, queda menos.** Entre las veintidós con valor p, solo el diferencial de plazos sigue siendo significativo (Holm, p = 0,011). El rendimiento de los bonos sube a 0,13 y la regla de volatilidad en EE. UU. a 0,63. Esta corrección se calculó después, como comprobación, y no cambia los veredictos registrados.
 
 ## En vivo: qué se está midiendo
 
@@ -69,7 +77,8 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Seguir `fondo-v2` como mezcla fija y diversificada | Sí. Sus pesos no dependen de ningún pronóstico; tampoco promete ganar al mercado |
 | Leer la pérdida anual del fondo | Sí, como orden de magnitud. En 2008 el mercado perdió un 37,5 % y lo anunciado era un 32,4 % |
 | Estimar bonos a un año y acciones a diez años | Sí, con datos de EE. UU. |
-| Elegir acciones con el orden del motor | No. En la web está apagado salvo que alguien lo active |
+| Seguir la propuesta automática de la web | Para explorar. Es una cartera de bonos: arriesga menos que `fondo-v2` y ha rendido menos. A igual riesgo, no mejora a una mezcla simple |
+| Elegir acciones con el orden del motor, o por lo que espera de cada una | No. En la web está apagado salvo que alguien lo active |
 | Mover la cartera por valoración a uno o cinco años | No |
 | Anunciar una pérdida mensual | No |
 | Reemplazar `fondo-v2` por `fondo-v3` | No, hasta cumplir su registro |
@@ -79,6 +88,6 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 - **Potencia.** «Inconclusa» no significa que no funcione. La prueba de volatilidad fuera de EE. UU. habría salido respaldada entre el 42 % y el 76 % de las veces aunque la regla funcionara igual que en EE. UU.
 - **Datos.** Son fuentes gratuitas en su revisión actual, no las cifras que se veían en cada fecha. Casi todo es EE. UU., con índices y bonos aproximados en lugar de los ETF.
 - **Independencia.** Las grandes caídas del siglo y varios de estos hallazgos ya eran conocidos antes de registrar.
-- **Cartera completa.** Evaluarla exige precios de empresas retiradas de la bolsa y versiones originales de los datos, que no están en fuentes gratuitas.
+- **Propuesta de la web.** Se midió con fondos reconstruidos y una decisión al año. Con acciones sueltas no se puede: exige precios de empresas retiradas de la bolsa y versiones originales de los datos, que no están en fuentes gratuitas.
 
 **Cierre.** H6 sigue abierto. Cambia si una lectura en vivo respalda o contradice una de estas afirmaciones.

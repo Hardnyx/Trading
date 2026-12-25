@@ -48,9 +48,9 @@ Registro publicado en [`34f45cb`](https://github.com/Hardnyx/Trading/commit/34f4
 
 | Plazo | Error frente a la media de cada acción | p | Error frente a un número único | Orden frente a beneficio/precio (IC) | p |
 |---|---|---:|---|---|---:|
-| 1 mes | 1,2 % menos (−1,0 a +3,3) | 0,13 | 0,3 % menos | +0,003 (−0,035 a +0,041) | 0,44 |
+| 1 mes | 1,2 % menos (−0,9 a +3,3) | 0,13 | 0,3 % menos | +0,003 (−0,035 a +0,041) | 0,44 |
 | 3 meses | 3,4 % menos (−2,9 a +9,7) | 0,13 | 0,4 % menos | +0,009 (−0,052 a +0,070) | 0,37 |
-| 12 meses | 10,1 % menos (−3,1 a +23,3) | 0,054 | 2,7 % más | +0,015 (−0,095 a +0,125) | 0,37 |
+| 12 meses | 10,1 % menos (−3,1 a +23,3) | 0,054 | 2,7 % más | +0,015 (−0,094 a +0,125) | 0,37 |
 
 **Descriptivo:**
 

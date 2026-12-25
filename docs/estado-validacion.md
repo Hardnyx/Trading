@@ -2,7 +2,7 @@
 
 **Plan de ejecución:** [resultados, hitos, dependencias y criterios de cierre](plan-validacion-predictiva.md), revisado el 8-nov-2026 UTC. Las cifras de este documento conservan las fechas de sus diagnósticos; para los contadores prospectivos posteriores consultar [señales](../dist/data/signal-validation.json) y [núcleo de precios](../dist/data/simulator-validation.json). No interpretar una entrega técnica como cierre de validación.
 
-**Dictamen vigente:** [qué está respaldado y qué no, por afirmación](conclusion-validacion-predictiva.md), 23-dic-2026 UTC.
+**Dictamen vigente:** [qué está respaldado y qué no, por afirmación](conclusion-validacion-predictiva.md), 24-dic-2026 UTC. Resultados [predictivos](resultados-predictivos-integrales.md) y [económicos](resultados-economicos-integrales.md) con datos históricos.
 
 **Actualizado:** 2 de noviembre de 2026 · motor 0.35.0 · diagnóstico del piloto con mercado congelado al 30-oct.
 **Estado:** escenarios condicionales de investigación; capacidad predictiva y
