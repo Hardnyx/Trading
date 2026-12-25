@@ -161,5 +161,22 @@ class CreditAnchorStatementTests(unittest.TestCase):
                       f"y {distinct} carteras distintas en {len(proposals)} días", self.text)
         self.assertEqual(Path(sorted(glob.glob(str(ROOT / "data/forecasts/2026-*.json")))[0]).stem, "2026-10-23")
 
+    def test_the_single_stocks_in_the_sealed_proposals(self):
+        # Funds and stocks as the universe defines them, not as today's snapshot lists them.
+        from scripts.refresh_data import ASSETS
+        from scripts.universe import expanded_universe
+        kind = {}
+        for spec in ASSETS + expanded_universe():
+            kind.setdefault(spec[0], "stock" if spec[3] else "etf")
+        weights = []
+        for path in sorted(glob.glob(str(ROOT / "data/forecasts/2026-*.json"))):
+            if Path(path).stem <= LAST_COUNTED:
+                positions = json.loads(Path(path).read_text(encoding="utf-8"))["positions"]
+                self.assertFalse([p["symbol"] for p in positions if p["symbol"] != "CASH" and p["symbol"] not in kind])
+                weights.append(sum(p["weight"] for p in positions if kind.get(p["symbol"]) == "stock"))
+        held = [w for w in weights if w > 0]
+        self.assertIn(f"{len(held)} de las {len(weights)} propuestas selladas entre el 23-oct y el 24-dic-2026 llevaron alguna, "
+                      f"con un {round(100 * sum(held) / len(held))} % de media esos días", self.text)
+
 if __name__ == "__main__":
     unittest.main()
