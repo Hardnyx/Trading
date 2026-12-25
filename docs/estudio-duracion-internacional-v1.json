@@ -1,0 +1,129 @@
+{
+ "schema": "international-duration-rule-registration-v1",
+ "registered_on_utc": "2026-12-25",
+ "role": "retrospective replication, in fifteen countries, of the US gate test of bond duration from the slope of the yield curve",
+ "question": "Outside the United States, would holding the long-term government bond in each calendar year only when the long-term rate exceeded the short-term rate in the previous year, and bills otherwise, have improved on always holding the long-term bond?",
+ "replicates": "docs/registro-laboratorio-fondo.md, 'Prueba de entrada · Duración según la curva' (docs/estudio-duracion-curva-v1.json): US 10-year Treasury against 3-month bills, monthly 1937-2018, +0.31 points per year, bootstrap p = 0.123, inconclusive",
+ "data": {
+  "path": "data/historical/international-bonds-v1/jst-r6-bonds.csv.gz",
+  "sha256": "38a994b4c3ddaec112ba60dd14b450dbf7ed7153754bbdd93b4705a323b41a0d",
+  "builder": "scripts/international_bond_inputs.py",
+  "source": "Jordà-Schularick-Taylor Macrohistory Database, release 6, JSTdatasetR6.xlsx, https://www.macrohistory.net/database/",
+  "source_sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d",
+  "downloaded_utc": "2026-12-24",
+  "licence": "CC BY-NC-SA 4.0; citations in data/historical/international-bonds-v1/README.md",
+  "variables": {
+   "ltrate": "long-term interest rate, nominal, percent per year (JST documentation)",
+   "stir": "short-term interest rate, nominal, percent per year",
+   "bond_tr": "government bond total return, nominal, r[t] = (p[t] + coupon[t]) / p[t-1] - 1",
+   "bill_rate": "bill rate, nominal, r[t] = coupon[t] / p[t-1]"
+  },
+  "original_vintages": false,
+  "inspection_before_registration": "The same archive and hash as docs/estudio-bonos-internacionales-v1.json. Beyond that study's registered inspection and its published result, nothing was computed for this question: no count of years with the long-term rate at or below the short-term rate, no rule or bond return, no difference and no drawdown, for any country including the United States."
+ },
+ "countries": [
+  "Australia",
+  "Belgium",
+  "Denmark",
+  "Finland",
+  "France",
+  "Germany",
+  "Italy",
+  "Japan",
+  "Netherlands",
+  "Norway",
+  "Portugal",
+  "Spain",
+  "Sweden",
+  "Switzerland",
+  "UK"
+ ],
+ "excluded": {
+  "USA": "already tested with other data; reported with the same rule only as a consistency check",
+  "Canada": "no bond or bill returns in release 6",
+  "Ireland": "no bond or bill returns in release 6"
+ },
+ "signal": "ltrate(t) > stir(t): the long-term interest rate of year t above the short-term interest rate of year t",
+ "rule": "for each country and origin year t, hold the long-term government bond in year t + 1 if the signal holds, otherwise bills",
+ "comparison": "always the long-term government bond",
+ "returns": {
+  "bond": "bond_tr(t + 1)",
+  "bills": "bill_rate(t + 1)"
+ },
+ "costs": {
+  "per_switch": 0.0005,
+  "applies": "whenever the holding differs from the country's previous admissible year; none in its first admissible year",
+  "same_as_us": true
+ },
+ "sample": {
+  "origin": "end of each calendar year",
+  "first_origin_year": 1959,
+  "last_origin_year": 2019,
+  "outcome_years": "1960-2020, the forecast years of the replication of the bond claims",
+  "overlap": "none",
+  "inclusion": "a country-year enters when ltrate(t), stir(t), bond_tr(t + 1) and bill_rate(t + 1) are all available; no benchmark history is needed"
+ },
+ "primary_metric": "mean over outcome years of the cross-country average of (rule return - always-bond return), as a fraction per year; countries hit by the same year count once",
+ "test": {
+  "method": "one-sided stationary-block bootstrap of the yearly cross-country mean differences with the US test's function (scripts/duration_curve_gate.py bootstrap_p): p = share of centred bootstrap means at least as large as the observed mean",
+  "draws": 10000,
+  "seed": 20261225,
+  "mean_block_years": 3,
+  "why_three_years": "The US test used 12-month blocks on monthly data. On yearly data a 1-year mean block would resample years independently; inverted curves and the bond returns after them can last two or three years, so 3-year mean blocks keep them together and leave about 20 blocks in 61 years."
+ },
+ "drawdown": "maximum drawdown of the cumulated cross-country mean return of each sleeve (scripts/fund_v2_acceptance.py drawdown_stats)",
+ "verdict_rule": {
+  "supported": "mean difference > 0, p < 0.05 and the rule's maximum drawdown is not worse than always-bond",
+  "not_supported": "mean difference <= 0",
+  "inconclusive": "otherwise",
+  "same_as_us": true
+ },
+ "descriptive_only": [
+  "each country: years, years in bills and mean difference",
+  "outcome years 1960-1989 and 1990-2020",
+  "number of countries with a positive mean difference",
+  "Sharpe ratio over bills of each sleeve's cross-country mean",
+  "pooled mean over country-years",
+  "the United States with the same annual rule and data, with its own bootstrap"
+ ],
+ "descriptive_periods": {
+  "1960-1989": [
+   1960,
+   1989
+  ],
+  "1990-2020": [
+   1990,
+   2020
+  ]
+ },
+ "sensitivity_assumptions": {
+  "outcome_years": 61,
+  "cross_country_correlations": [
+   1.0,
+   0.5,
+   0.2
+  ],
+  "method": "scripts/international_duration_rule.py sensitivity(): every country carries the US signal-to-noise per year (normal quantile of the published one-sided p over the square root of its 82 years), half of it or none; equal correlation between countries; normal approximation of the one-sided 5% test"
+ },
+ "sensitivity": {
+  "as_us/rho=1.0": 0.26,
+  "as_us/rho=0.5": 0.39,
+  "as_us/rho=0.2": 0.63,
+  "half_of_us/rho=1.0": 0.13,
+  "half_of_us/rho=0.5": 0.17,
+  "half_of_us/rho=0.2": 0.26,
+  "none/rho=1.0": 0.05,
+  "none/rho=0.5": 0.05,
+  "none/rho=0.2": 0.05
+ },
+ "consequences": {
+  "supported": "the verdict records that the rule improved the government bond sleeve in fifteen countries with yearly data; the engine and fondo-v2 do not use it, and a fund version that uses it needs its own registration, cohort and prospective confirmation",
+  "not_supported": "the verdict says the rule did not improve on always holding the long bond outside the United States; no fund version uses it",
+  "inconclusive": "the verdict says the rule stays unproven in the United States and abroad",
+  "always": "the engine, fondo-v2 and the fondo-v3 shadow do not change, and the US verdict of the monthly test stays as published"
+ },
+ "known_before_registration": "The US monthly test (+0.31 points per year, p = 0.123, curve flat or inverted in 67 of 984 months, smaller drawdown with the rule) and the published replication of the bond claims in these fifteen countries: the term spread forecast the bond return over bills with pooled R2_OS +6.7% (p < 0.001), better than the historical mean in 12 of 15 countries and worse in Germany, Japan and Norway; that run computed the spreads and excess returns internally but its published summary holds only scores. An inverted curve has long been studied as a recession signal (Estrella and Hardouvelis 1991; Estrella and Mishkin 1998), and long bonds often rise when central banks then cut rates, which works against the rule; the term spread is a known predictor of bond excess returns (Fama and Bliss 1987; Campbell and Shiller 1991). The test is not independent of that literature.",
+ "limits": "Yearly decisions with yearly rates, often annual averages, so the rule reacts later than the monthly US rule; some bond returns are estimated from yields. Local-currency government bonds of about ten years, not the ETFs of the fund. Costs of 5 basis points per switch, without taxes or bid-ask spreads of the 1960s and 1970s. The fifteen countries share global rate shocks, so the effective sample is closer to 61 years than to 900 country-years. Current revision of the data. The sample, costs, block length and rule were fixed before computing.",
+ "evaluation_script_sha256": "cbbc9e91e05522129be71a7717d540b2283a8aa6c12986ae093b43a783e442b7",
+ "post_hoc_changes_permitted": false
+}
