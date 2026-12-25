@@ -46,6 +46,8 @@ El [libro de efectivo](libro-efectivo-motor-integral.md) registra el derecho al 
 - Todas las fechas ex de Yahoo desde el comienzo de cada historia están en la del emisor.
 - Las 26 filas que solo tiene el emisor son importes cero o distribuciones de diciembre que Yahoo aún no lista.
 
+**En producción.** El refresco [51754181307](https://github.com/Hardnyx/Trading/actions/runs/51754181307) del 25-dic-2026 leyó los 56 fondos sin errores en 129 segundos. Guardó 56 historias y tres recibos en el commit de datos `3bab51dc`, y el sellado [51755390827](https://github.com/Hardnyx/Trading/actions/runs/51755390827) los cubrió con el manifiesto `2026-12-25T083048Z`.
+
 ## Cobertura medida (33 propuestas diarias selladas, 23-oct a 11-dic-2026)
 
 La captura mensual archiva la misma propuesta que el sello diario. Estas propuestas muestran, por tanto, qué podría mantener una captura.
