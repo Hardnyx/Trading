@@ -96,6 +96,9 @@ class CreditAnchorStatementTests(unittest.TestCase):
             self.assertTrue(held & {"SHY", "SGOV", "SHV", "IEI", "IEF", "TLT", "TIP"})
         self.assertIn("lleva un 60 % en LQD e IGSB con la pérdida del motor; con la de 2002–2022 no lleva ninguno", self.text)
         self.assertIn("auditorias/sensibilidad-perdida-credito-2026-12-24.json", self.text)
+        summary = self.text[self.text.index("## Dictamen"):self.text.index("## Historia")]
+        self.assertIn("**La propuesta de hoy descansa en un supuesto que no se puede comprobar.**", summary)
+        self.assertIn("con la pérdida de crédito que hizo falta en 2002–2022 no llevaría ninguno", summary)
 
     def test_the_share_of_credit_in_the_sealed_proposals(self):
         weights = []

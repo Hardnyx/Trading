@@ -13,6 +13,8 @@
 
 **Elegir acciones individuales no está respaldado.** `fondo-v2` no lo usa y, desde el 24-dic-2026, la propuesta por defecto de la web tampoco. Cuánto rendiría una cartera del motor que sí las llevara sigue sin saberse.
 
+**La propuesta de hoy descansa en un supuesto que no se puede comprobar.** Lleva sobre todo fondos de crédito corporativo; con la pérdida de crédito que hizo falta en 2002–2022 no llevaría ninguno. Además, cambia mucho de un día a otro (ver [límites](#límites)).
+
 De las 35 afirmaciones evaluadas, 8 están respaldadas, 9 no lo están y 18 quedan inconclusas.
 
 ## Historia: qué dice cada prueba
