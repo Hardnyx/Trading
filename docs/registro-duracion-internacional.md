@@ -50,3 +50,21 @@ Es decir: la prueba tiene poca potencia. Lo más probable es que salga inconclus
 - Con estos datos no se contó ningún año con la curva plana o invertida ni se calculó ningún rendimiento de la regla, diferencia o caída, tampoco de EE. UU.
 
 **Límites.** Las decisiones son anuales, con tipos anuales que muchas veces son medias del año: la regla reacciona más tarde que la mensual de EE. UU., y algunos retornos de bonos se estimaron a partir de rendimientos. Son bonos del Estado en moneda local, de unos diez años, no los ETF del fondo. Los costes son 5 puntos básicos por cambio, sin impuestos ni los diferenciales de compra y venta de los años sesenta y setenta. Los quince países comparten los golpes de tipos mundiales, así que la muestra efectiva se parece más a 61 años que a 900 países-año. Es la revisión actual de los datos. La muestra, los costes, la longitud de los bloques y la regla se fijaron antes de calcular, y no se permite cambiarlos después de ver el resultado.
+
+## Resultado (25-dic-2026 UTC)
+
+Registro publicado en [`cb53e2f0`](https://github.com/Hardnyx/Trading/commit/cb53e2f0e53b1e2736153a640344f321aea97e99) antes de calcular; una sola ejecución, a las 16:40 UTC. Resumen: [auditorias/duracion-internacional-1960-2020.json](auditorias/duracion-internacional-1960-2020.json).
+
+| 15 países, 1960–2020 | Con la regla | Siempre el bono |
+|---|---:|---:|
+| Diferencia media por año | **−0,07 puntos** (p = 0,63) | — |
+| Sharpe sobre letras | 0,43 | 0,36 |
+| Caída máxima del promedio entre países | −3,7 % | −8,8 % |
+
+**Veredicto: no respaldada.** En promedio, la regla rindió algo menos que mantener el bono largo. Son 913 países-año en 61 años; la regla estuvo en letras en 188 de ellos.
+
+**Por países y periodos.** Mejoró en 8 países y empeoró en 7: desde +1,11 puntos al año en España hasta −0,88 en Noruega y −1,04 en Suecia. Ganó en 1960–1989 (+0,35 puntos, con 108 países-año en letras) y perdió en 1990–2020 (−0,48, con 80). EE. UU., con la misma regla anual y estos datos: +0,21 puntos al año, p = 0,39.
+
+**Lectura.** Que el diferencial anticipe algo de lo que los bonos ganan a las letras ([pregunta 9](registro-bonos-internacionales.md)) no basta para que compense salirse de ellos cuando la curva se aplana o se invierte. La regla subió el Sharpe y redujo la caída porque pasó años en letras, pero rindió un poco menos. Sharpe y caída son descriptivos y no cambian el veredicto. Como estaba registrado, ningún fondo usa la regla y el motor no cambia.
+
+**Lo que no cambia.** El veredicto de la prueba mensual de EE. UU. sigue siendo «inconclusa». Son decisiones anuales con tipos que muchas veces son medias del año, bonos del Estado en moneda local y la revisión actual de los datos.

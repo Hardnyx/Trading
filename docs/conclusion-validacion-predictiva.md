@@ -13,7 +13,7 @@
 
 **Elegir acciones individuales no está respaldado.** `fondo-v2` no lo usa y, desde el 24-dic-2026, la propuesta por defecto de la web tampoco. Cuánto rendiría una cartera del motor que sí las llevara sigue sin saberse.
 
-De las 34 afirmaciones evaluadas, 8 están respaldadas, 8 no lo están y 18 quedan inconclusas.
+De las 35 afirmaciones evaluadas, 8 están respaldadas, 9 no lo están y 18 quedan inconclusas.
 
 ## Historia: qué dice cada prueba
 
@@ -58,6 +58,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Ajustar las acciones por volatilidad mejora la mezcla | EE. UU., 1964–2018 | Sharpe +0,040, p = 0,033 | [**Respaldada**](registro-momento-riesgo.md) |
 | La misma regla mejora fuera de EE. UU. | Europa, Japón y Asia-Pacífico, 1995–2021 | Sharpe +0,015, p = 0,30 | [**Inconclusa**](registro-momento-riesgo-replica.md) |
 | Elegir la duración de los bonos según la curva mejora | Treasury, 1937–2018 | +0,31 puntos por año, p = 0,12 | [**Inconclusa**](registro-laboratorio-fondo.md) |
+| Elegir la duración de los bonos según la curva mejora, fuera de EE. UU. | 15 países, 1960–2020 | −0,07 puntos por año, p = 0,63; mejora en 8 de 15 | [**No respaldada**](registro-duracion-internacional.md) |
 | La propuesta automática de la web gana a la mezcla del fondo | EE. UU., 1966–2022, fondos reconstruidos | 6,7 % al año frente a 9,5 %; diferencia de −2,5 puntos (−5,4 a +0,4) en logaritmos | [**No respaldada**](resultados-economicos-integrales.md) |
 | La propuesta automática gana a la misma mezcla a igual riesgo | EE. UU., 1966–2022, fondos reconstruidos | 0,0 puntos al año (−1,7 a +1,7) | [**Inconclusa**](resultados-economicos-integrales.md) |
 | La propuesta automática gana a acciones y efectivo con la misma beta | EE. UU., 1966–2022, fondos reconstruidos | +1,5 puntos al año, p = 0,041; corregida, 0,29 | [**Inconclusa**](resultados-economicos-integrales.md) |
@@ -68,7 +69,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Permitir acciones sueltas mejora la propuesta de la web | EE. UU., 2011–2022, 11 decisiones | 0,0 puntos: la propuesta fue la misma | [**No respaldada**](registro-cartera-acciones-2011-2022.md) |
 | El motor registrado, que también puede comprar acciones sueltas, gana a la mezcla del fondo, a esa mezcla a igual riesgo o a la web sin acciones | EE. UU., 2011–2022, 11 decisiones | −7,2, −0,7 y −1,4 puntos al año; no compró ninguna acción | [**No respaldada**](registro-cartera-acciones-2011-2022.md) |
 
-**Si se corrige por haber hecho muchas pruebas, queda menos.** Entre las treinta y una con valor p, siguen siendo significativas las dos de bonos fuera de EE. UU. (Holm, p < 0,002) y el diferencial de plazos en EE. UU. (p = 0,015). El rendimiento de los bonos en EE. UU. sube a 0,18 y la regla de volatilidad en EE. UU. a 0,86. Esta corrección se calculó después, como comprobación, y no cambia los veredictos registrados.
+**Si se corrige por haber hecho muchas pruebas, queda menos.** Entre las treinta y dos con valor p, siguen siendo significativas las dos de bonos fuera de EE. UU. (Holm, p < 0,002) y el diferencial de plazos en EE. UU. (p = 0,015). El rendimiento de los bonos en EE. UU. sube a 0,19 y la regla de volatilidad en EE. UU. a 0,89. Esta corrección se calculó después, como comprobación, y no cambia los veredictos registrados.
 
 ## En vivo: qué se está midiendo
 
@@ -90,6 +91,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Seguir la propuesta automática de la web | Para explorar. Es una cartera de bonos: arriesga menos que `fondo-v2` y ha rendido menos. A igual riesgo, no mejora a una mezcla simple |
 | Elegir acciones con el orden del motor, o por lo que espera de cada una | No. En la web está apagado salvo que alguien lo active, y al activarlo no compró ninguna en la prueba ni la compra hoy |
 | Mover la cartera por valoración a uno o cinco años | No |
+| Elegir la duración de los bonos por la curva | No. En EE. UU. quedó inconclusa y en otros 15 países no mejoró a mantener el bono largo |
 | Anunciar una pérdida mensual | No |
 | Leer la probabilidad de perder en un año | Solo como orden de magnitud: no mejora de forma demostrable a la historia |
 | Anunciar la caída máxima de un año | No. Se queda corta, y la web no la muestra |

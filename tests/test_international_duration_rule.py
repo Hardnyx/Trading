@@ -156,5 +156,27 @@ class SummaryTests(unittest.TestCase):
         self.assertTrue(all(table[f"half_of_us/rho={r}"] < table[f"as_us/rho={r}"] for r in (1.0, 0.5, 0.2)))
 
 
+class ResultTests(unittest.TestCase):
+    """Added with the result, after the single registered run of 25-dic-2026 16:40 UTC."""
+
+    def test_the_archived_result_is_the_registered_run(self):
+        stored = json.loads(d.OUTPUT.read_text(encoding="utf-8"))
+        self.assertEqual(json.loads(json.dumps(d.run(DESIGN))), stored)
+
+    def test_the_document_reports_the_archived_figures(self):
+        stored = json.loads(d.OUTPUT.read_text(encoding="utf-8"))
+        text = (ROOT / "docs/registro-duracion-internacional.md").read_text(encoding="utf-8")
+        p = stored["primary"]
+        self.assertEqual(stored["verdict"], "not-supported")
+        self.assertEqual((p["country_years"], p["years"], p["years_in_bills"]), (913, 61, 188))
+        self.assertIn(f"**{100 * p['mean_difference']:.2f} puntos**".replace(".", ",").replace("-", "\u2212"), text)
+        self.assertIn(f"(p = {p['bootstrap_p_one_sided']:.2f})".replace(".", ","), text)
+        self.assertEqual(stored["countries_with_positive_difference"], 8)
+        self.assertIn("Mejoró en 8 países y empeoró en 7", text)
+        for side, shown in (("rule", "\u22123,7 %"), ("always", "\u22128,8 %")):
+            self.assertEqual(f"{100 * p['max_drawdown'][side]:.1f} %".replace(".", ",").replace("-", "\u2212"), shown)
+            self.assertIn(shown, text)
+
+
 if __name__ == "__main__":
     unittest.main()

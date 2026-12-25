@@ -1,0 +1,143 @@
+{
+ "schema": "international-duration-rule-result-v1",
+ "design": "estudio-duracion-internacional-v1.json",
+ "data_sha256": "38a994b4c3ddaec112ba60dd14b450dbf7ed7153754bbdd93b4705a323b41a0d",
+ "verdict": "not-supported",
+ "primary": {
+  "country_years": 913,
+  "years": 61,
+  "first_year": 1960,
+  "last_year": 2020,
+  "years_in_bills": 188,
+  "mean_difference": -0.0006852244083298215,
+  "pooled_country_year_difference": -0.0006866863300504629,
+  "sharpe_over_bills": {
+   "rule": 0.42544884765809166,
+   "always": 0.3564506602861798
+  },
+  "max_drawdown": {
+   "rule": -0.036926484469572696,
+   "always": -0.08791373198231067
+  },
+  "bootstrap_p_one_sided": 0.6316
+ },
+ "subperiods": {
+  "1960-1989": {
+   "country_years": 449,
+   "years": 30,
+   "years_in_bills": 108,
+   "mean_difference": 0.0035,
+   "max_drawdown": {
+    "rule": 0.0,
+    "always": -0.0032
+   }
+  },
+  "1990-2020": {
+   "country_years": 464,
+   "years": 31,
+   "years_in_bills": 80,
+   "mean_difference": -0.0048,
+   "max_drawdown": {
+    "rule": -0.0369,
+    "always": -0.0879
+   }
+  }
+ },
+ "countries_with_positive_difference": 8,
+ "by_country": {
+  "Australia": {
+   "years": 61,
+   "years_in_bills": 11,
+   "mean_difference": -0.0039
+  },
+  "Belgium": {
+   "years": 61,
+   "years_in_bills": 11,
+   "mean_difference": -0.0035
+  },
+  "Denmark": {
+   "years": 61,
+   "years_in_bills": 13,
+   "mean_difference": 0.002
+  },
+  "Finland": {
+   "years": 61,
+   "years_in_bills": 21,
+   "mean_difference": 0.0039
+  },
+  "France": {
+   "years": 61,
+   "years_in_bills": 8,
+   "mean_difference": 0.0039
+  },
+  "Germany": {
+   "years": 61,
+   "years_in_bills": 7,
+   "mean_difference": -0.0015
+  },
+  "Italy": {
+   "years": 61,
+   "years_in_bills": 7,
+   "mean_difference": 0.0007
+  },
+  "Japan": {
+   "years": 61,
+   "years_in_bills": 14,
+   "mean_difference": -0.0021
+  },
+  "Netherlands": {
+   "years": 61,
+   "years_in_bills": 7,
+   "mean_difference": 0.0001
+  },
+  "Norway": {
+   "years": 60,
+   "years_in_bills": 27,
+   "mean_difference": -0.0088
+  },
+  "Portugal": {
+   "years": 61,
+   "years_in_bills": 9,
+   "mean_difference": 0.0011
+  },
+  "Spain": {
+   "years": 60,
+   "years_in_bills": 22,
+   "mean_difference": 0.0111
+  },
+  "Sweden": {
+   "years": 61,
+   "years_in_bills": 9,
+   "mean_difference": -0.0104
+  },
+  "Switzerland": {
+   "years": 61,
+   "years_in_bills": 8,
+   "mean_difference": 0.0004
+  },
+  "UK": {
+   "years": 61,
+   "years_in_bills": 14,
+   "mean_difference": -0.0033
+  }
+ },
+ "usa_same_rule": {
+  "country_years": 61,
+  "years": 61,
+  "first_year": 1960,
+  "last_year": 2020,
+  "years_in_bills": 14,
+  "mean_difference": 0.0021,
+  "pooled_country_year_difference": 0.0021,
+  "sharpe_over_bills": {
+   "rule": 0.2396,
+   "always": 0.1804
+  },
+  "max_drawdown": {
+   "rule": -0.1527,
+   "always": -0.1522
+  },
+  "bootstrap_p_one_sided": 0.3856
+ },
+ "limits": "Yearly decisions with yearly rates, often annual averages, so the rule reacts later than the monthly US rule; some bond returns are estimated from yields. Local-currency government bonds of about ten years, not the ETFs of the fund. Costs of 5 basis points per switch, without taxes or bid-ask spreads of the 1960s and 1970s. The fifteen countries share global rate shocks, so the effective sample is closer to 61 years than to 900 country-years. Current revision of the data. The sample, costs, block length and rule were fixed before computing."
+}

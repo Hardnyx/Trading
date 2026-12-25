@@ -9,7 +9,7 @@ AUDITS = ROOT / "docs/auditorias"
 WORDS = {"supported": "Respaldada", "not-supported": "No respaldada", "inconclusive": "Inconclusa"}
 STOCKS, WEB = "horizontes-acciones-2011-2022", "propuesta-web-1966-2022-enmienda-1"
 YEAR, SINGLE = "perdida-caida-1966-2022", "cartera-acciones-2011-2022-enmienda-1"
-ABROAD = "bonos-internacionales-1960-2020"
+ABROAD, DURATION_ABROAD = "bonos-internacionales-1960-2020", "duracion-internacional-1960-2020"
 # A row that joins several tests lists all of them: every one must have its verdict.
 CLAIMS = {
     "El rendimiento al vencimiento anticipa los bonos a un año": ("valuation-anchor-oos-1900-2018", "bond_anchor", "verdict"),
@@ -37,6 +37,7 @@ CLAIMS = {
     "Ajustar las acciones por volatilidad mejora la mezcla": ("momento-riesgo-costos", "us_1964_2018", "verdict"),
     "La misma regla mejora fuera de EE. UU.": ("momento-riesgo-costos", "abroad_1995_2021", "verdict"),
     "Elegir la duración de los bonos según la curva mejora": ("duracion-curva-1937-2018", "verdict"),
+    "Elegir la duración de los bonos según la curva mejora, fuera de EE. UU.": (DURATION_ABROAD, "verdict"),
     "La propuesta automática de la web gana a la mezcla del fondo": (WEB, "final_verdicts", "growth:deployed"),
     "La propuesta automática gana a la misma mezcla a igual riesgo": (WEB, "final_verdicts", "same_risk:deployed"),
     "La propuesta automática gana a acciones y efectivo con la misma beta": (WEB, "final_verdicts", "same_beta:deployed"),
@@ -89,6 +90,7 @@ class ValidationConclusionTests(unittest.TestCase):
             "carry": stored("valuation-anchor-oos-1900-2018", "bond_anchor", "primary", "p_one_sided"),
             "earnings": stored("valuation-anchor-oos-1900-2018", "equity_anchor", "primary", "p_one_sided"),
             "duration": stored("duracion-curva-1937-2018", "bootstrap_p_one_sided"),
+            "duration_abroad": stored(DURATION_ABROAD, "primary", "bootstrap_p_one_sided"),
             "timing": stored("momento-riesgo-costos", "us_1964_2018", "bootstrap_p_one_sided"),
             "abroad": stored("momento-riesgo-costos", "abroad_1995_2021", "bootstrap_p_one_sided"),
             "month": max(x["one_sided_p"] for x in stored("riesgo-fondo-1928-2018", "B")),
@@ -102,12 +104,12 @@ class ValidationConclusionTests(unittest.TestCase):
         for i, name in enumerate(sorted(values, key=values.get)):
             worst = max(worst, min(1, values[name] * (len(values) - i)))
             adjusted[name] = worst
-        self.assertEqual(len(values), 31)
+        self.assertEqual(len(values), 32)
         self.assertEqual([k for k, p in adjusted.items() if p < 0.05], ["carry_abroad", "spread_abroad", "spread"])
         self.assertLess(max(adjusted["carry_abroad"], adjusted["spread_abroad"]), 0.002)
-        self.assertIn("treinta y una con valor p", self.text)
+        self.assertIn("treinta y dos con valor p", self.text)
         self.assertIn("(Holm, p < 0,002)", self.text)
-        for name, shown in (("spread", "0,015"), ("carry", "0,18"), ("timing", "0,86")):
+        for name, shown in (("spread", "0,015"), ("carry", "0,19"), ("timing", "0,89")):
             self.assertEqual(f"{adjusted[name]:.{len(shown) - 2}f}".replace(".", ","), shown)
             self.assertIn(shown, self.text)
 
