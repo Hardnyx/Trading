@@ -86,7 +86,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 |---|---|
 | Seguir `fondo-v2` como mezcla fija y diversificada | Sí. Sus pesos no dependen de ningún pronóstico; tampoco promete ganar al mercado |
 | Leer la pérdida anual del fondo | Sí, como orden de magnitud. En 2008 el mercado perdió un 37,5 % y lo anunciado era un 32,4 % |
-| Estimar bonos del Estado a un año | Sí, en EE. UU. y en otros 15 países desarrollados, en su moneda. No cubre la divisa de BNDX ni el crédito de EMB |
+| Estimar bonos del Estado a un año | Sí, en EE. UU. y en otros 15 países desarrollados, en su moneda. El motor solo tiene ese dato para 12 fondos de iShares en dólares: no para BNDX, que no compra sin un retorno puesto a mano |
 | Estimar acciones a diez años | Sí, con datos de EE. UU. |
 | Seguir la propuesta automática de la web | Para explorar. Es una cartera de bonos: arriesga menos que `fondo-v2` y ha rendido menos. A igual riesgo, no mejora a una mezcla simple |
 | Elegir acciones con el orden del motor, o por lo que espera de cada una | No. En la web está apagado salvo que alguien lo active, y al activarlo no compró ninguna en la prueba ni la compra hoy |

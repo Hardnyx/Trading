@@ -6,6 +6,8 @@
 
 **Por qué.** El dictamen permite «estimar bonos a un año» solo con datos de EE. UU. El motor usa el mismo ancla, el rendimiento al vencimiento, para fondos de bonos de fuera, como BNDX. Y los límites del dictamen dicen que casi toda la evidencia es de EE. UU.
 
+**Corrección (25-dic-2026 UTC, después del resultado).** La segunda frase del párrafo anterior es falsa; se deja tal como se registró. El motor no ancla BNDX con su rendimiento: solo tiene la TIR y la duración de 12 fondos de iShares en dólares, y BNDX no está entre ellos. Con el mandato de referencia, limitado a EE. UU., BNDX y EMB quedan fuera de la propuesta. Con un mandato global, EMB se ancla con su TIR en dólares, y BNDX sigue sin poder comprarse salvo que se le ponga un retorno esperado a mano. El resultado es, por tanto, evidencia de que la relación entre rendimiento y retorno de los bonos no es solo de EE. UU.; no mide ningún fondo que el motor compre. La corrección no cambia el diseño, los datos, el evaluador ni el veredicto.
+
 **Qué se prueba.** Cada fin de año, en cada país, con datos anuales en su moneda:
 
 - **Ancla de rendimiento.** Pronóstico: el tipo de interés a largo plazo del año (`ltrate`). Resultado: el retorno total de los bonos del Estado del año siguiente (`bond_tr`). Replica la [prueba de EE. UU.](registro-anclas-valoracion.md): R² +27,9 %, p = 0,006.

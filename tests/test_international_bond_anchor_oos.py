@@ -173,5 +173,24 @@ class ResultTests(unittest.TestCase):
             self.assertIn(positive, text)
 
 
+class CorrectionTests(unittest.TestCase):
+    """Added with the correction of 25-dic-2026: the engine has no yield for BNDX."""
+
+    def test_the_correction_matches_the_funds_the_engine_can_anchor(self):
+        from scripts.distributions import DISTRIBUTION_URLS, PROFILE_FUNDS
+        research = (ROOT / "dist/assets/js/research-model.mjs").read_text(encoding="utf-8")
+        initial = research[research.index("INITIAL_BOND_PROFILES"):research.index("CREDIT_CONVENTIONS")]
+        self.assertEqual(len(PROFILE_FUNDS), 12)
+        self.assertTrue(all("ishares.com" in DISTRIBUTION_URLS[s] for s in PROFILE_FUNDS))
+        self.assertNotIn("BNDX", PROFILE_FUNDS)
+        self.assertNotIn("BNDX", initial)
+        registration = (ROOT / "docs/registro-bonos-internacionales.md").read_text(encoding="utf-8")
+        verdict = (ROOT / "docs/conclusion-validacion-predictiva.md").read_text(encoding="utf-8")
+        self.assertIn("**Corrección (25-dic-2026 UTC, después del resultado).**", registration)
+        for text in (registration, verdict):
+            self.assertIn("12 fondos de iShares en dólares", text)
+        self.assertNotIn("No cubre la divisa de BNDX", verdict)
+
+
 if __name__ == "__main__":
     unittest.main()
