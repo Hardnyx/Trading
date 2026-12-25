@@ -1,0 +1,184 @@
+{
+ "schema": "stock-proposal-history-registration-v1",
+ "registered_on_utc": "2026-12-25",
+ "role": "retrospective-test-of-the-proposal-of-the-web-with-single-stocks-net-of-costs",
+ "question": "Would following once a year the proposal of the web with single stocks allowed have beaten a simple mix, net of costs, and what do the stocks add to the proposal that only buys funds?",
+ "rules": {
+  "on": "proposal of the page with single stocks allowed: three searches and reconcileSession of dist/assets/js/session-selection.mjs, default mandate, limits, horizon of one year and costs, from cash",
+  "off": "the default proposal of the page, only funds, from the same data and with the same code; it is a reference here, not a claim"
+ },
+ "period": {
+  "first_decision": "2011-09-30",
+  "last_decision": "2021-09-30",
+  "last_day": "2022-09-30",
+  "decisions": 11,
+  "months": 132,
+  "schedule": "close of the last session of every September; orders at the close of the next session",
+  "why": "same schedule as the test of the default proposal; the sealed panel of members, statements and prices begins in March 2011 and the last year ends before the development period of the engine (2022-10-31)"
+ },
+ "engine": {
+  "version": "0.35.0",
+  "harness": "scripts/stock_proposal_history.mjs",
+  "parameters_changed": false
+ },
+ "universe": {
+  "stocks": "largest members of the S&P 500 at each close, one share class per issuer, until those with a forecast of their own cover 71 percent of the index: what the 160 companies of the page cover on 2026-12-23",
+  "stocks_per_decision": {
+   "2011-09-30": 171,
+   "2012-09-28": 183,
+   "2013-09-30": 207,
+   "2014-09-30": 260,
+   "2015-09-30": 288,
+   "2016-09-30": 245,
+   "2017-09-29": 226,
+   "2018-09-28": 224,
+   "2019-09-30": 190,
+   "2020-09-30": 274,
+   "2021-09-30": 187
+  },
+  "funds": [
+   "SPY",
+   "SHV",
+   "SHY",
+   "IEF",
+   "TLT",
+   "AGG",
+   "LQD",
+   "IGSB"
+  ],
+  "index_fund": "valued by its own companies, as on the page",
+  "statements": "filed on or before the close, built by the production reader; the same as-of inputs of docs/estudio-orden-acciones-2011-2022-v1.json",
+  "delisted_companies": "kept while they were members"
+ },
+ "sealed_files": {
+  "history": {
+   "path": "data/historical/stock-proposal-history-v1/history.csv.gz",
+   "sha256": "f1016bc53d4f9eaf8a2234deb6e4c78a15431d3e5ef1b8f50041890436642ded"
+  },
+  "members": {
+   "path": "data/historical/stock-proposal-history-v1/members.json.gz",
+   "sha256": "416de115a5e1716737b4956325443814ee13a9676f2a5af65b7567243e3d5544"
+  },
+  "outcomes": {
+   "path": "data/historical/stock-proposal-history-v1/outcomes.csv.gz",
+   "sha256": "7ddd84503f779644eb11e8c699ade573d56ed5bb878ad21eeb59d522a5c7d2ff"
+  },
+  "funds": {
+   "path": "data/historical/web-proposal-history-v1/etf.csv.gz",
+   "sha256": "d959585f945878040313bfa613a66aca2edafdfb25df6b6ae53a733d0a1f5196"
+  },
+  "cuts": {
+   "path": "data/historical/web-proposal-history-v1/cuts.json",
+   "sha256": "3950402601d99aeea83f1f1f3b5024b08a157cc55702cb2bf602fc98ba2845e5"
+  }
+ },
+ "decisions_file": "data/historical/stock-proposal-history-v1/decisions.json",
+ "ledger_file": "data/historical/stock-proposal-history-v1/ledger.csv",
+ "outcome_rule": {
+  "after_each_decision": "daily total returns that compound every month to the return already sealed in data/historical/holdout-ranking-v1",
+  "acquired_or_delisted": "counts until its last trade; the money then earns the three-month Treasury bill until the next decision",
+  "price_source_ends": {
+   "rule": "the holder earns the index fund from that day until the next decision",
+   "cases": {
+    "2020-09-30": {
+     "INFO": "2021-06-02",
+     "XLNX": "2021-06-02",
+     "ALXN": "2021-06-02"
+    }
+   }
+  }
+ },
+ "references": {
+  "mix": {
+   "SPY": 0.7,
+   "AGG": 0.25,
+   "CASH": 0.05
+  },
+  "same_risk": "the mix diluted with cash to the volatility of the proposal over the 252 sessions up to the decision, never leveraged",
+  "funds_only": "rule off",
+  "same_beta": "SPY plus cash with weight clip(beta of the proposal, 0, 1), beta fitted on the 252 sessions up to the decision",
+  "index_instead": "the same proposal with SPY in place of all its single stocks",
+  "hold": "first proposal, never traded again; a stock no longer in the data earns SPY",
+  "trading": "same days and costs as the proposal"
+ },
+ "costs": {
+  "commission": 0,
+  "spread_bps": 5,
+  "slippage_bps": 2,
+  "capital_gains_tax": 0,
+  "stress_multiple": 3,
+  "rule": "half the spread plus slippage on every dollar bought or sold, as tradePlan of the engine"
+ },
+ "primary_claims": {
+  "growth:stocks": {
+   "reference": "mix",
+   "useful_effect": 0.01
+  },
+  "same_risk:stocks": {
+   "reference": "same_risk",
+   "useful_effect": 0.005
+  },
+  "stocks_added:stocks": {
+   "reference": "funds_only",
+   "useful_effect": 0.005
+  }
+ },
+ "families": {
+  "stocks": {
+   "claims": [
+    "growth:stocks",
+    "same_risk:stocks",
+    "stocks_added:stocks"
+   ],
+   "other_p": []
+  }
+ },
+ "statistics": {
+  "effect": "twelve times the mean monthly difference of log growth",
+  "alpha": 0.05,
+  "bootstrap_blocks": [
+   12,
+   24
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261030,
+  "method": "circular block bootstrap of protocol v1; each contrast keeps the largest p-value and the widest interval over the two block lengths",
+  "loss_rate": 0.05,
+  "largest_loss_rate": 0.15
+ },
+ "verdict_rule": {
+  "supported": "p < 0.05 after Holm over the three claims",
+  "not_supported": "otherwise, if the upper end of every 95 percent interval is below the useful effect",
+  "inconclusive": "otherwise"
+ },
+ "consequences": {
+  "supported": "single stocks stay off by default; a prospective registration is proposed, because this period was already inspected for the ranking",
+  "not_supported": "the page is proposed to say it next to the option that allows single stocks",
+  "inconclusive": "single stocks stay off by default",
+  "always": "no parameter, weight or default of the page or of fondo-v2 changes because of this test, no result here supports the ranking of stocks, and this portfolio is not tested again in this period"
+ },
+ "secondary_descriptive": [
+  "triple costs",
+  "thirds of the period",
+  "same portfolio with the index in place of its stocks",
+  "stocks and cash with the same beta",
+  "first proposal never traded again",
+  "figures shown with each proposal against the year that followed",
+  "result of every year and of every stock"
+ ],
+ "power": {
+  "expected_standard_error": 0.02,
+  "detectable_with_80_percent": 0.05,
+  "basis": "eleven yearly portfolios of a few stocks and bond funds; a tracking error of 6 to 7 percent a year against the mix is assumed, not measured"
+ },
+ "declared_knowledge": [
+  "The ranking of stocks was already tested in this period and stayed inconclusive; its best fifth earned 0.5 points a year less than the average stock.",
+  "What the engine expected of each stock was lower than what stocks earned in this period.",
+  "The default proposal, only funds, had already been scored on 1966-2022 and, with real funds, on 2007-2021.",
+  "US stocks did very well in this period, so the mix with 70 percent in stocks was hard to beat with a proposal that may hold at most half in stocks.",
+  "The outcomes of the period existed before this registration; they were only used to compare price sources and to check that every path compounds to the sealed return.",
+  "The harness was timed on 2011-03-31, a close outside the test, and the expected return of the index fund was read at the eleven closes. No proposal had been asked for any of them."
+ ],
+ "limits": "The engine and its assumptions date from 2026. Prices and statements are current revisions, not original vintages. Only US companies and eight US funds: the page also offers foreign, sector and gold funds. The members and their weights come from filings published weeks after each close. One decision a year, eleven in total, without taxes. It is retrospective evidence, not a confirmation.",
+ "post_hoc_changes_permitted": false
+}
