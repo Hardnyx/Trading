@@ -1,0 +1,102 @@
+{
+ "schema": "international-bond-anchor-registration-v1",
+ "registered_on_utc": "2026-12-25",
+ "role": "retrospective out-of-sample replication, in fifteen countries, of the two US bond claims of the verdict",
+ "question": "Outside the United States, do the long-term government bond yield and the term spread known at the end of each year forecast the next calendar year's local-currency government bond return, and its excess over bills, better than the expanding historical mean?",
+ "claims": {
+  "yield_anchor": {
+   "replicates": "docs/registro-anclas-valoracion.md, bond anchor: US 10-year Treasury, origins 1900-2018, R2_OS +27.9%, Clark-West p = 0.006, supported",
+   "forecast": "ltrate(t) / 100, the long-term interest rate of year t, the engine's carry anchor",
+   "realized": "bond_tr(t + 1), the government bond total return of the next calendar year",
+   "benchmark": "mean of bond_tr(s) for every available s with 1950 <= s <= t"
+  },
+  "term_spread": {
+   "replicates": "docs/registro-laboratorio-fondo.md L2: US 10-year Treasury over 3-month bills, origins 1937-2018, R2_OS +14.6%, Clark-West p = 0.0005, supported",
+   "forecast": "(ltrate(t) - stir(t)) / 100",
+   "realized": "bond_tr(t + 1) - bill_rate(t + 1); the US test subtracted the bill rate known at the origin",
+   "benchmark": "mean of bond_tr(s) - bill_rate(s) for every available s with 1950 <= s <= t"
+  }
+ },
+ "data": {
+  "path": "data/historical/international-bonds-v1/jst-r6-bonds.csv.gz",
+  "sha256": "38a994b4c3ddaec112ba60dd14b450dbf7ed7153754bbdd93b4705a323b41a0d",
+  "builder": "scripts/international_bond_inputs.py",
+  "source": "Jordà-Schularick-Taylor Macrohistory Database, release 6, JSTdatasetR6.xlsx, https://www.macrohistory.net/database/",
+  "source_sha256": "c1bb91fe56ea50d4f27af5c0fc897d481e89ae38ce41eaecab62134c9354981d",
+  "downloaded_utc": "2026-12-24",
+  "licence": "CC BY-NC-SA 4.0; citations in data/historical/international-bonds-v1/README.md",
+  "variables": {
+   "ltrate": "long-term interest rate, nominal, percent per year (JST documentation)",
+   "stir": "short-term interest rate, nominal, percent per year",
+   "bond_tr": "government bond total return, nominal, r[t] = (p[t] + coupon[t]) / p[t-1] - 1",
+   "bill_rate": "bill rate, nominal, r[t] = coupon[t] / p[t-1]"
+  },
+  "original_vintages": false,
+  "inspection_before_registration": "file layout, the JST variable definitions, the years each country covers for the four variables, and their unit scale (share of absolute values above 1.5). No yield, spread, return, forecast or error was computed or viewed, for any country including the United States."
+ },
+ "countries": ["Australia", "Belgium", "Denmark", "Finland", "France", "Germany", "Italy", "Japan", "Netherlands", "Norway", "Portugal", "Spain", "Sweden", "Switzerland", "UK"],
+ "excluded": {
+  "USA": "already tested with other data; reported with the same rule only as a consistency check",
+  "Canada": "no bond or bill returns in release 6",
+  "Ireland": "no bond or bill returns in release 6"
+ },
+ "sample": {
+  "origin": "end of each calendar year",
+  "first_origin_year": 1959,
+  "last_origin_year": 2019,
+  "forecast_years": "1960-2020",
+  "overlap": "none",
+  "inclusion": "a country-year enters when its forecast, its realized value and at least 10 benchmark years are available"
+ },
+ "benchmark": {
+  "first_year": 1950,
+  "minimum_years": 10,
+  "why_1950": "Before 1950 these countries went through two world wars, capital controls, defaults and hyperinflations, and the file has gaps in exactly those years (Belgium 1913-1919, Germany 1922-1923 and 1944-1948, Finland 1939-1947, Spain 1937-1940, no Japanese short rate 1939-1956). Starting every country's mean in the same postwar regime keeps war losses out of the benchmark, where they would favour the forecasts. 1870-1949 is not tested."
+ },
+ "metric": "pooled R2_OS = 1 - sum over country-years of (R - forecast)^2 / sum over the same country-years of (R - benchmark)^2",
+ "test": "one-sided Clark-West: adjusted differences f = (R - b)^2 - [(R - a)^2 - (a - b)^2], averaged across the countries present in each forecast year; t statistic of the yearly means with ordinary standard error and n - 1 degrees of freedom, so that countries hit by the same year count once",
+ "verdict_rule": {
+  "supported": "R2_OS > 0 and Clark-West p < 0.05",
+  "not_supported": "R2_OS <= 0",
+  "inconclusive": "R2_OS > 0 and p >= 0.05",
+  "applied_separately_to": ["yield_anchor", "term_spread"]
+ },
+ "descriptive_only": ["each country, with its own Clark-West over its years", "forecast years 1960-1989 and 1990-2020", "number of countries with R2_OS > 0", "mean forecast errors", "the United States with the same rule and data"],
+ "descriptive_periods": {"1960-1989": [1960, 1989], "1990-2020": [1990, 2020]},
+ "sensitivity_assumptions": {
+  "forecast_years": 61,
+  "cross_country_correlations": [1.0, 0.5, 0.2],
+  "method": "scripts/international_bond_anchor_oos.py sensitivity(): every country carries the signal-to-noise of the published US Clark-West statistic (t / sqrt(n)), half of it or none; equal correlation between countries; noncentral t with 60 degrees of freedom"
+ },
+ "sensitivity": {
+  "yield_anchor/as_us/rho=1.0": 0.56,
+  "yield_anchor/as_us/rho=0.5": 0.79,
+  "yield_anchor/as_us/rho=0.2": 0.97,
+  "yield_anchor/half_of_us/rho=1.0": 0.23,
+  "yield_anchor/half_of_us/rho=0.5": 0.34,
+  "yield_anchor/half_of_us/rho=0.2": 0.55,
+  "yield_anchor/none/rho=1.0": 0.05,
+  "yield_anchor/none/rho=0.5": 0.05,
+  "yield_anchor/none/rho=0.2": 0.05,
+  "term_spread/as_us/rho=1.0": 0.9,
+  "term_spread/as_us/rho=0.5": 0.99,
+  "term_spread/as_us/rho=0.2": 1.0,
+  "term_spread/half_of_us/rho=1.0": 0.43,
+  "term_spread/half_of_us/rho=0.5": 0.64,
+  "term_spread/half_of_us/rho=0.2": 0.9,
+  "term_spread/none/rho=1.0": 0.05,
+  "term_spread/none/rho=0.5": 0.05,
+  "term_spread/none/rho=0.2": 0.05
+ },
+ "consequences": {
+  "yield_anchor_supported": "the verdict extends 'estimate bonds at one year' to the local-currency government bonds of these countries",
+  "yield_anchor_otherwise": "that use stays limited to US data and the verdict says the anchor was not confirmed abroad",
+  "term_spread_supported": "the claim holds in both; the duration rule stays disabled and a fund version that uses it still needs its own registration",
+  "term_spread_otherwise": "the verdict says the spread was only supported in US data",
+  "always": "the engine, fondo-v2 and the fondo-v3 shadow do not change"
+ },
+ "known_before_registration": "The project's US results: yield anchor R2_OS +27.9% (p = 0.006) and term spread +14.6% (p = 0.0005); after Holm over 22 p-values the first rises to 0.13 and the second stays at 0.011. Yields and term spreads have long been studied as predictors of bond returns, also across countries (Campbell and Shiller 1991; Ilmanen 1995), and the JST authors built and studied these return series (Jordà et al. 2019), so the test is not independent of that literature.",
+ "limits": "Local-currency government bonds of about ten years, not the ETFs the engine prices: BNDX is hedged to dollars and EMB holds emerging-market dollar debt. Annual data: the rates are yearly values, often averages, so the forecast is staler than a year-end yield, and some bond returns are estimated from yields. The fifteen countries share global rate shocks; averaging them by year makes the effective sample closer to 61 years than to 900 country-years. Current revision of the data, not the figures seen at each date. The 1950 start and the exclusion of 1870-1949 were chosen before computing; the US test used 1900-2018.",
+ "evaluation_script_sha256": "46bf68567ec2b2897b14a0ce4f2da4900e503c42e752a52fc6011a9048354354",
+ "post_hoc_changes_permitted": false
+}
