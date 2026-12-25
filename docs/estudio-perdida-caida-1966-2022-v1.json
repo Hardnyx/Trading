@@ -1,0 +1,109 @@
+{
+ "schema": "loss-drawdown-history-registration-v1",
+ "registered_on_utc": "2026-12-25",
+ "role": "retrospective-test-of-the-probability-of-loss-and-largest-fall-announced-by-the-simulation-of-the-page",
+ "question": "Does the probability of losing money in a year, as announced by the page, score better than the historical share of losing years, and is the largest fall it announces for one year in twenty exceeded no more often than that?",
+ "engine": {
+  "version": "0.35.0",
+  "harness": "scripts/loss_drawdown_history.mjs",
+  "model": "base model of the page with its default settings, 52 weekly steps, seed of the reference request",
+  "paths": 10000,
+  "paths_note": "the page confirms with 1000 paths; more paths only reduce the noise of the simulation",
+  "parameters_changed": false
+ },
+ "portfolios": {
+  "market": {
+   "SPY": 1
+  },
+  "fund_mix": {
+   "SPY": 0.7,
+   "AGG": 0.25,
+   "CASH": 0.05
+  },
+  "proposal": "default proposal of the page at each date, as archived in decisions-page-limit.json; two dates have none"
+ },
+ "period": {
+  "first_date": "1966-09-30",
+  "last_date": "2021-09-30",
+  "last_day": "2022-09-30",
+  "dates": 56,
+  "schedule": "announced at the last close of every September; the year runs from the next close to the close after the following announcement, without trades"
+ },
+ "sealed_files": {
+  "funds": {
+   "path": "data/historical/web-proposal-history-v1/funds.csv.gz",
+   "sha256": "036b37a6bbfefbfbbe3ee6daf439e693f35ed9309b3cbf9f58b0dfea89051aec"
+  },
+  "cuts": {
+   "path": "data/historical/web-proposal-history-v1/cuts.json",
+   "sha256": "3950402601d99aeea83f1f1f3b5024b08a157cc55702cb2bf602fc98ba2845e5"
+  },
+  "proposals": {
+   "path": "data/historical/web-proposal-history-v1/decisions-page-limit.json",
+   "sha256": "54f0a4464d1d03f8e8d7cae7e2c08db6ce0d44cf11671226b178c07ef647c62f"
+  }
+ },
+ "announced_file": "data/historical/loss-drawdown-history-v1/announced.json",
+ "costs": {
+  "spread_bps": 5,
+  "slippage_bps": 2
+ },
+ "primary_claims": {
+  "loss_probability": {
+   "portfolios": [
+    "fund_mix",
+    "proposal"
+   ],
+   "effect": "Brier score of the historical share minus Brier score of the announced probability",
+   "reference": "share of the 252-session periods finished at each date in which the same weights, rebalanced daily, lost money",
+   "supported": "one-sided p < 0.05 after Holm in both portfolios",
+   "not_supported": "mean gain of zero or less in any of them",
+   "inconclusive": "otherwise"
+  },
+  "largest_fall": {
+   "portfolios": [
+    "market",
+    "fund_mix",
+    "proposal"
+   ],
+   "effect": "share of years whose largest fall, at daily closes, is worse than the 5 percent quantile announced",
+   "not_supported": "more than 5 percent with exact one-sided p < 0.05 after Holm in any portfolio",
+   "supported": "no such rejection and exact 95 percent upper bound of at most 15 percent in the three",
+   "inconclusive": "otherwise"
+  }
+ },
+ "statistics": {
+  "alpha": 0.05,
+  "bootstrap_blocks": [
+   2,
+   4
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261030,
+  "method": "circular block bootstrap of protocol v1 over years; the largest p-value and the widest interval of the two block lengths",
+  "largest_rate": 0.15
+ },
+ "power": {
+  "largest_fall": "with 56 years, three or fewer worse years support the claim, seven or more reject it at p = 0.021 before Holm, and a true rate of 15 percent is rejected in about three of every four samples",
+  "loss_probability": "with 54 to 56 years only a large difference can be told apart"
+ },
+ "consequences": {
+  "loss_probability_not_supported_or_inconclusive": "the report of H4 says that the probability of loss of the page is an order of magnitude, not a forecast that beats history",
+  "largest_fall_not_supported": "the same report and the statement of validation say it, and any figure of largest fall shown in the future needs a corrected model with its own registration",
+  "always": "no weight, limit or parameter of the page or of fondo-v2 changes because of this test"
+ },
+ "secondary_descriptive": [
+  "same coverage at weekly closes, the step of the simulation",
+  "years with a fall beyond 25 percent against the probability announced",
+  "probability of loss of the stock fund",
+  "years with a loss announced and observed in each half of the period"
+ ],
+ "declared_knowledge": [
+  "The proposals announced 8.0 years with a loss and 8 happened; 5 of 54 years were worse than the 5 percent quantile of the yearly result.",
+  "The mix lost money in 12 of the 56 years, and its largest fall over the whole period was 37.6 percent; that of the proposals, 15.7 percent.",
+  "The great falls of the century are known: 1973-1974, 1987, 2000-2002, 2008-2009, 2020 and 2022.",
+  "The announced figures of four dates were computed to check that the program repeats the archived ones. No announced fall was compared with any realized one."
+ ],
+ "limits": "The engine dates from 2026 and is applied to data of other times. The bond funds are rebuilt from official yields and the stocks are the US market of the Kenneth French library, in their current revision. The simulation measures falls at weekly closes and the test at daily closes, as an investor would see them. 56 years are few for events of one year in twenty. It is history, not a confirmation.",
+ "post_hoc_changes_permitted": false
+}

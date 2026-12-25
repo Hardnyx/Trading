@@ -112,6 +112,21 @@
       "new_independent_holdout_required": true,
       "reuses_inspected_period": false,
       "claim_predictive_validation": false
+    },
+    {
+      "trial_id": "web-proposal-stocks-on-20261225",
+      "reason": "Single stocks are an option of the web that stays off by default. The registered 2011-2022 test scores the page's own proposal with that option on, against a simple mix, the same mix at equal risk and the default proposal built from the same data. It was registered before asking for any proposal at the tested dates. Evaluation only: production, its defaults and fondo-v2 do not change whatever the result.",
+      "recorded_at": "2026-12-25T08:54:36Z",
+      "result_data_used": "none",
+      "model_affecting": false,
+      "old_cohort": "web-session-composition-v1/0.35.0/unsealed",
+      "new_cohort": "stock-proposal-history-v1/evaluation-only",
+      "search_attempts": 1,
+      "all_search_attempts_logged": true,
+      "evidence_role": "research",
+      "new_independent_holdout_required": true,
+      "reuses_inspected_period": true,
+      "claim_predictive_validation": false
     }
   ]
 }
