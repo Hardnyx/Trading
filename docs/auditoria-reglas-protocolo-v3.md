@@ -18,7 +18,7 @@
 | Revisiones | Una mirada al daño cada 12 meses, diez como máximo, y se para si aparece. Ningún documento admite cambios después de ver resultados | Series inventadas con y sin daño |
 | Suficiencia muestral | 120 meses. Antes no se calcula nada y después no entra ningún mes más | Con 119 meses no hay ni media ni valor p; con 121 sale lo mismo que con 120 |
 
-**Cambiar un valor se nota.** Una prueba altera 23 valores del contrato, uno por uno, y exige que la comprobación correspondiente falle. Otra añade una regla sin clase y rompe una huella, y también se detectan.
+**Cambiar un valor se nota.** Una prueba altera 23 valores del contrato, uno por uno, y exige que la comprobación correspondiente falle. Otras añaden una regla sin clase, rompen una huella o dejan una enmienda sin auditar, y también se detectan.
 
 **Una imprecisión encontrada.** El contrato dice que los meses no se solapan «por construcción». No es exacto: en 40 de los 120 meses, la ventana de 21 sesiones pasa una o dos del corte siguiente, porque hay meses de 19 o 20 sesiones. Dos meses seguidos comparten como mucho un 10 % de sus días. No invalida la prueba, que se calibró con dependencias mayores entre meses (autocorrelación de 0,3). El contrato está congelado y no se edita; queda anotado aquí y la auditoría vigila que no pase de dos sesiones.
 

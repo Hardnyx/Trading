@@ -86,8 +86,10 @@ def load(root=ROOT):
     """Both registrations and the amendments, by short name, with the hash of every file."""
     paths = {"v1": "docs/protocolo-replay-integral-v1.json", "v2": f"{DOCS}v2.json", "v3": f"{DOCS}v3.json",
              **{a: f"{DOCS}v3-enmienda-{a}.json" for a in AMENDMENTS}}
+    found = {p.relative_to(root).as_posix() for p in root.glob(f"{DOCS}v3-enmienda-*.json")}
     return {"documents": {k: json.loads((root / p).read_text(encoding="utf-8")) for k, p in paths.items()},
-            "paths": paths, "sha256": {p: digest(root / p) for p in paths.values()}}
+            "paths": paths, "sha256": {p: digest(root / p) for p in paths.values()},
+            "unaudited": sorted(found - set(paths.values()))}
 
 
 def value(contract, name):
@@ -260,9 +262,9 @@ def audit(root=ROOT, contract=None, reference=None):
     unclassified, unknown = sorted(fields(c) - set(named)), sorted(set(named) - fields(c))
     broken = chain(c)
     return {"schema": "v3-contract-audit-v1", "documents": len(c["paths"]), "fields": len(named),
-            "complete": not (unclassified or unknown or broken) and len(named) == len(set(named))
+            "complete": not (unclassified or unknown or broken or c["unaudited"]) and len(named) == len(set(named))
             and all(r["holds"] for r in rows) and {r["kind"] for r in rows} == set(KINDS),
-            "broken_hashes": broken, "fields_without_kind": unclassified, "unknown_fields": unknown, "rules": rows}
+            "unaudited_amendments": c["unaudited"], "broken_hashes": broken, "fields_without_kind": unclassified, "unknown_fields": unknown, "rules": rows}
 
 
 def main(argv=None):

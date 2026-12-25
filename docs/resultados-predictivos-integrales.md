@@ -43,7 +43,7 @@ Los plazos de un día y una semana son descriptivos: su lectura no estaba regist
 
 ### Probabilidad de perder y caída máxima, a un año
 
-Un pronóstico por año, de septiembre de 1966 a septiembre de 2022, con los fondos reconstruidos y sin años que se solapen. [Registro y resultado](registro-perdida-caida-1966-2022.md), publicado antes de comparar.
+Un pronóstico por año, de septiembre de 1966 a septiembre de 2022, con los fondos reconstruidos y sin años que se solapen. El [registro](registro-perdida-caida-1966-2022.md) se publicó antes de comparar.
 
 | Cartera | Años con pérdida: anunciados y ocurridos | Error (Brier) frente a la historia | p | Caídas peores que la de 1 de cada 20 años | p |
 |---|---:|---|---:|---|---:|

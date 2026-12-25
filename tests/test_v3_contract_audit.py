@@ -1,6 +1,7 @@
 """Every rule of the v3 contract is classified, tied to its code and noticed when it changes."""
 import copy
 import unittest
+from unittest import mock
 
 from scripts import v3_confirmatory_analysis as analysis
 from scripts import v3_contract_audit as audit
@@ -65,6 +66,11 @@ class ContractAuditTests(unittest.TestCase):
         contract["sha256"]["docs/protocolo-confirmacion-integral-v2.json"] = "0"*64
         self.assertEqual(audit.chain(contract), ["docs/protocolo-confirmacion-integral-v2.json"])
         self.assertEqual(audit.fields(contract) - {n for g in audit.KINDS.values() for n in g}, {"sampling.new_rule"})
+
+    def test_an_amendment_that_was_not_audited_is_reported(self):
+        self.assertEqual(self.contract["unaudited"], [])
+        with mock.patch.object(audit, "AMENDMENTS", audit.AMENDMENTS[:-1]):
+            self.assertEqual(audit.load()["unaudited"], ["docs/protocolo-confirmacion-integral-v3-enmienda-analisis.json"])
 
 
 if __name__ == "__main__":
