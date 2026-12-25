@@ -1,0 +1,35 @@
+{
+ "schema": "fund-daily-risk-v1",
+ "cut": "2026-12-24",
+ "issued_at": "2026-12-25T02:06:57.871Z",
+ "policy": "fondo-v2",
+ "price_kernel_version": "1.0.0",
+ "market_sha256": "6cd1324c77860a5c0b662d675c66dd35adb63887c027da082e346f502b87bf09",
+ "forecast": {
+  "parts": [
+   {
+    "symbol": "VTI",
+    "weight": 0.42,
+    "expected": 0.01467674,
+    "average": 0.00986405,
+    "average_move": 0.00690237
+   },
+   {
+    "symbol": "VXUS",
+    "weight": 0.28,
+    "expected": 0.0126431,
+    "average": 0.00970987,
+    "average_move": 0.00706086
+   },
+   {
+    "symbol": "AGG",
+    "weight": 0.25,
+    "expected": 0.00253679,
+    "average": 0.00352501,
+    "average_move": 0.00272024
+   }
+  ],
+  "limit": 0.01502934
+ },
+ "outcomes": []
+}

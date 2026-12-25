@@ -1,0 +1,49 @@
+{
+ "schema": "simulated-fund-review-v2",
+ "date": "2026-12-24",
+ "policy": "fondo-v2",
+ "target": [
+  {
+   "symbol": "VTI",
+   "weight": 0.42
+  },
+  {
+   "symbol": "VXUS",
+   "weight": 0.27999999999999997
+  },
+  {
+   "symbol": "AGG",
+   "weight": 0.25000000000000006
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "status": "hold",
+ "reason": "Mantener: desviación máxima 0.6 pp, dentro del umbral de 5 pp.",
+ "drift": 0.005716,
+ "value": 98794.23,
+ "orders": [],
+ "current": [
+  {
+   "symbol": "VTI",
+   "weight": 0.419109
+  },
+  {
+   "symbol": "VXUS",
+   "weight": 0.274565
+  },
+  {
+   "symbol": "AGG",
+   "weight": 0.255716
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05061
+  }
+ ],
+ "engine_tilts": "disabled",
+ "research_only": true,
+ "market_sha256": "6cd1324c77860a5c0b662d675c66dd35adb63887c027da082e346f502b87bf09"
+}
