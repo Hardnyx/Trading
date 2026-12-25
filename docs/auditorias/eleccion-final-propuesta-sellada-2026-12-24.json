@@ -1,0 +1,1633 @@
+{
+ "schema": "seal-selection-audit-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "Does the engine's own final choice tell apart the portfolios the stability audit compared?",
+ "engine_version": "0.35.0",
+ "stability_audit": "docs/auditorias/estabilidad-propuesta-sellada-2026-12-24.json",
+ "final_choice": {
+  "function": "selectReliableCandidate",
+  "paths": 1000,
+  "decision_seeds": {
+   "screen": 834095525,
+   "selection": 625341585,
+   "confirmation": 2042491189
+  },
+  "candidates": 2,
+  "rule": "tie: regret upper bound within the indifference threshold; unresolved: lower bound within it; worse: lower bound above it"
+ },
+ "days": 38,
+ "first_date": "2026-10-28",
+ "last_date": "2026-12-24",
+ "identical_same_day": 18,
+ "identical_day_to_day": 11,
+ "same_day": {
+  "compared": 20,
+  "tie": 0,
+  "unresolved": 20,
+  "sealed_worse": 0,
+  "second_seed_worse": 0,
+  "sealed_infeasible": 0,
+  "second_seed_infeasible": 0,
+  "both_infeasible": 0,
+  "sealed_not_admissible": 0,
+  "second_seed_not_admissible": 0,
+  "not_admissible_reasons": {},
+  "second_regret_dollars": {
+   "median_gain": 102.22011416759779,
+   "median_lower": -923.1838366976735,
+   "median_upper": 1233.2658909834645
+  }
+ },
+ "day_to_day": {
+  "compared": 26,
+  "tie": 0,
+  "unresolved": 21,
+  "yesterday_worse": 0,
+  "today_worse": 0,
+  "yesterday_infeasible": 0,
+  "today_infeasible": 0,
+  "both_infeasible": 0,
+  "yesterday_not_admissible": 5,
+  "today_not_admissible": 0,
+  "not_admissible_reasons": {
+   "absent_from_universe": 4,
+   "not_buyable": 1
+  },
+  "second_regret_dollars": {
+   "median_gain": 87.02688182456768,
+   "median_lower": -959.7617319588899,
+   "median_upper": 1215.6847759396042
+  }
+ },
+ "rows": [
+  {
+   "date": "2026-10-28",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104220.72521210599,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104095.54347755945,
+    "regret": {
+     "gain": 125.18173454653879,
+     "lower": -874.4761281572573,
+     "upper": 1134.5209139439976
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 125.18173454653879,
+    "lower": -874.4761281572573,
+    "upper": 1134.5209139439976
+   }
+  },
+  {
+   "date": "2026-10-29",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104257.24602271119,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104086.35308238221,
+    "regret": {
+     "gain": 170.89294032895123,
+     "lower": -886.6059414364572,
+     "upper": 1239.2281266000937
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 170.89294032895123,
+    "lower": -886.6059414364572,
+    "upper": 1239.2281266000937
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104269.64095853845,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104062.5497721352,
+    "regret": {
+     "gain": 207.09118640325323,
+     "lower": -878.4441938105301,
+     "upper": 1304.0468047931936
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 207.09118640325323,
+    "lower": -878.4441938105301,
+    "upper": 1304.0468047931936
+   }
+  },
+  {
+   "date": "2026-11-05",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104019.2981749493,
+    "regret": {
+     "gain": 212.8599233720597,
+     "lower": -1310.1361427602387,
+     "upper": 1758.4393401184498
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104232.15809832136,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 212.8599233720597,
+    "lower": -1310.1361427602387,
+    "upper": 1758.4393401184498
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 103955.18937955565,
+    "regret": {
+     "gain": 205.84984875895316,
+     "lower": -970.0136338813609,
+     "upper": 1395.1390979700082
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104161.03922831464,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 205.84984875895316,
+    "lower": -970.0136338813609,
+    "upper": 1395.1390979700082
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104192.06187516723,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104184.7280656389,
+    "regret": {
+     "gain": 7.333809528325219,
+     "lower": -129.05726806358143,
+     "upper": 143.90366186555184
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 7.333809528325219,
+    "lower": -129.05726806358143,
+    "upper": 143.90366186555184
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104197.89502962264,
+    "regret": {
+     "gain": 134.35404616009328,
+     "lower": -1001.0847918632207,
+     "upper": 1282.285725308262
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104332.24907578276,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 134.35404616009328,
+    "lower": -1001.0847918632207,
+    "upper": 1282.285725308262
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104387.09509918283,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104377.14886894333,
+    "regret": {
+     "gain": 9.9462302394968,
+     "lower": -795.3737977225974,
+     "upper": 821.5274016024487
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 9.9462302394968,
+    "lower": -795.3737977225974,
+    "upper": 821.5274016024487
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104420.06324089359,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104383.61066868922,
+    "regret": {
+     "gain": 36.45257220437634,
+     "lower": -508.8027114309225,
+     "upper": 584.5699869971431
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 36.45257220437634,
+    "lower": -508.8027114309225,
+    "upper": 584.5699869971431
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104265.41844805519,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104143.91128474964,
+    "regret": {
+     "gain": 121.5071633055486,
+     "lower": -1107.729462274685,
+     "upper": 1365.408760500024
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 121.5071633055486,
+    "lower": -1107.729462274685,
+    "upper": 1365.408760500024
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104094.41336792333,
+    "regret": {
+     "gain": 76.28860159830947,
+     "lower": -1247.879817991241,
+     "upper": 1417.5059380829189
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104170.70196952164,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 76.28860159830947,
+    "lower": -1247.879817991241,
+    "upper": 1417.5059380829189
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104206.03817270353,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104191.34354719918,
+    "regret": {
+     "gain": 14.694625504344003,
+     "lower": -120.80310451266996,
+     "upper": 150.36877081394778
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 14.694625504344003,
+    "lower": -120.80310451266996,
+    "upper": 150.36877081394778
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104238.73582886922,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104169.34463639196,
+    "regret": {
+     "gain": 69.39119247728377,
+     "lower": -736.4508120591781,
+     "upper": 881.5114834685082
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 69.39119247728377,
+    "lower": -736.4508120591781,
+    "upper": 881.5114834685082
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104334.71378283015,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104237.1300401969,
+    "regret": {
+     "gain": 97.58374263324367,
+     "lower": -1444.0544327436073,
+     "upper": 1662.3426219070534
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 97.58374263324367,
+    "lower": -1444.0544327436073,
+    "upper": 1662.3426219070534
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104234.25969464761,
+    "regret": {
+     "gain": 106.8564857019519,
+     "lower": -984.1027526200342,
+     "upper": 1209.3429903732758
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104341.11618034958,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 106.8564857019519,
+    "lower": -984.1027526200342,
+    "upper": 1209.3429903732758
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104320.57208307927,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104189.06829709766,
+    "regret": {
+     "gain": 131.5037859816075,
+     "lower": -959.7617319588899,
+     "upper": 1234.3053731864493
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 131.5037859816075,
+    "lower": -959.7617319588899,
+    "upper": 1234.3053731864493
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104335.07647852556,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104323.7001254135,
+    "regret": {
+     "gain": 11.376353112063953,
+     "lower": -553.9945324027212,
+     "upper": 579.8275618903717
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 11.376353112063953,
+    "lower": -553.9945324027212,
+    "upper": 579.8275618903717
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104361.01782445828,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104222.44667308316,
+    "regret": {
+     "gain": 138.57115137511573,
+     "lower": -825.6597345741902,
+     "upper": 1111.7940111463104
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 138.57115137511573,
+    "lower": -825.6597345741902,
+    "upper": 1111.7940111463104
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104352.24186838057,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104271.71923197109,
+    "regret": {
+     "gain": 80.52263640948513,
+     "lower": -1339.5483406709973,
+     "upper": 1520.1851713331998
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 80.52263640948513,
+    "lower": -1339.5483406709973,
+    "upper": 1520.1851713331998
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "pair": "same-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104324.3579853129,
+    "regret": {
+     "gain": 57.482140574924415,
+     "lower": -1104.1883425740089,
+     "upper": 1232.2264087804797
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104381.84012588783,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 57.482140574924415,
+    "lower": -1104.1883425740089,
+    "upper": 1232.2264087804797
+   }
+  },
+  {
+   "previous_date": "2026-10-28",
+   "date": "2026-10-29",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104251.18479048918,
+    "regret": {
+     "gain": 6.061232221982209,
+     "lower": -124.64995218106196,
+     "upper": 136.93649981242197
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104257.24602271119,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 6.061232221982209,
+    "lower": -124.64995218106196,
+    "upper": 136.93649981242197
+   }
+  },
+  {
+   "previous_date": "2026-11-04",
+   "date": "2026-11-05",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104208.12226486989,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104019.2981749493,
+    "regret": {
+     "gain": 188.8240899205848,
+     "lower": -994.2733561100176,
+     "upper": 1385.5077454111306
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 188.8240899205848,
+    "lower": -994.2733561100176,
+    "upper": 1385.5077454111306
+   }
+  },
+  {
+   "previous_date": "2026-11-06",
+   "date": "2026-11-09",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 103983.97732268253,
+    "regret": {
+     "gain": 208.08455248469545,
+     "lower": -934.8302337855712,
+     "upper": 1363.6753700039117
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104192.06187516723,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 208.08455248469545,
+    "lower": -934.8302337855712,
+    "upper": 1363.6753700039117
+   }
+  },
+  {
+   "previous_date": "2026-11-09",
+   "date": "2026-11-10",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104220.72027843479,
+    "regret": {
+     "gain": 4.661895442390232,
+     "lower": -130.94841565731622,
+     "upper": 140.44888246469782
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104225.38217387718,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 4.661895442390232,
+    "lower": -130.94841565731622,
+    "upper": 140.44888246469782
+   }
+  },
+  {
+   "previous_date": "2026-11-10",
+   "date": "2026-11-11",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104292.37924956904,
+    "regret": {
+     "gain": 9.276113166677533,
+     "lower": -122.44326268120494,
+     "upper": 141.1620437293168
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104301.65536273572,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 9.276113166677533,
+    "lower": -122.44326268120494,
+    "upper": 141.1620437293168
+   }
+  },
+  {
+   "previous_date": "2026-11-12",
+   "date": "2026-11-13",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104332.24907578276,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104197.89502962264,
+    "regret": {
+     "gain": 134.35404616009328,
+     "lower": -1001.0847918632207,
+     "upper": 1282.285725308262
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 134.35404616009328,
+    "lower": -1001.0847918632207,
+    "upper": 1282.285725308262
+   }
+  },
+  {
+   "previous_date": "2026-11-13",
+   "date": "2026-11-16",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104200.8183124903,
+    "regret": {
+     "gain": 186.27678669252782,
+     "lower": -1319.065129034294,
+     "upper": 1713.6445156770496
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104387.09509918283,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 186.27678669252782,
+    "lower": -1319.065129034294,
+    "upper": 1713.6445156770496
+   }
+  },
+  {
+   "previous_date": "2026-11-16",
+   "date": "2026-11-17",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104330.68853117147,
+    "regret": {
+     "gain": 16.10776199272368,
+     "lower": -754.0669118104852,
+     "upper": 792.0092978898465
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104346.7962931642,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 16.10776199272368,
+    "lower": -754.0669118104852,
+    "upper": 792.0092978898465
+   }
+  },
+  {
+   "previous_date": "2026-11-17",
+   "date": "2026-11-18",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104320.78232827604,
+    "regret": {
+     "gain": 0.020003260957309976,
+     "lower": -135.27141004092118,
+     "upper": 135.48710093920818
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104320.80233153698,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 0.020003260957309976,
+    "lower": -135.27141004092118,
+    "upper": 135.48710093920818
+   }
+  },
+  {
+   "previous_date": "2026-11-18",
+   "date": "2026-11-19",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "excluded": {
+     "reason": "not_buyable",
+     "symbols": [
+      "SPY"
+     ]
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104420.06324089359,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "not_comparable",
+   "missing": [
+    "a"
+   ]
+  },
+  {
+   "previous_date": "2026-11-19",
+   "date": "2026-11-20",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "excluded": {
+     "reason": "absent_from_universe",
+     "symbols": [
+      "EOG",
+      "SCHD"
+     ]
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104265.41844805519,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "not_comparable",
+   "missing": [
+    "a"
+   ]
+  },
+  {
+   "previous_date": "2026-11-20",
+   "date": "2026-11-23",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104151.92156406457,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104064.89468224,
+    "regret": {
+     "gain": 87.02688182456768,
+     "lower": -1252.3378930796316,
+     "upper": 1443.839895117897
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 87.02688182456768,
+    "lower": -1252.3378930796316,
+    "upper": 1443.839895117897
+   }
+  },
+  {
+   "previous_date": "2026-11-24",
+   "date": "2026-11-25",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104108.96094542413,
+    "regret": {
+     "gain": 97.07722727939836,
+     "lower": -1143.9111905447644,
+     "upper": 1353.0226839904353
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104206.03817270353,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 97.07722727939836,
+    "lower": -1143.9111905447644,
+    "upper": 1353.0226839904353
+   }
+  },
+  {
+   "previous_date": "2026-11-27",
+   "date": "2026-11-30",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104169.34463639196,
+    "regret": {
+     "gain": 69.39119247728377,
+     "lower": -736.4508120591781,
+     "upper": 881.5114834685082
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104238.73582886922,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 69.39119247728377,
+    "lower": -736.4508120591781,
+    "upper": 881.5114834685082
+   }
+  },
+  {
+   "previous_date": "2026-11-30",
+   "date": "2026-12-03",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104446.52177186038,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104334.71378283015,
+    "regret": {
+     "gain": 111.80798903024697,
+     "lower": -444.0741343529953,
+     "upper": 670.6644413438044
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 111.80798903024697,
+    "lower": -444.0741343529953,
+    "upper": 670.6644413438044
+   }
+  },
+  {
+   "previous_date": "2026-12-03",
+   "date": "2026-12-04",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "excluded": {
+     "reason": "absent_from_universe",
+     "symbols": [
+      "HON"
+     ]
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104234.25969464761,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "not_comparable",
+   "missing": [
+    "a"
+   ]
+  },
+  {
+   "previous_date": "2026-12-04",
+   "date": "2026-12-07",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104189.06829709766,
+    "regret": {
+     "gain": 131.5037859816075,
+     "lower": -959.7617319588899,
+     "upper": 1234.3053731864493
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104320.57208307927,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 131.5037859816075,
+    "lower": -959.7617319588899,
+    "upper": 1234.3053731864493
+   }
+  },
+  {
+   "previous_date": "2026-12-07",
+   "date": "2026-12-08",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104326.16836724209,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104194.441328568,
+    "regret": {
+     "gain": 131.72703867408563,
+     "lower": -953.7345672825613,
+     "upper": 1228.6010703585926
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 131.72703867408563,
+    "lower": -953.7345672825613,
+    "upper": 1228.6010703585926
+   }
+  },
+  {
+   "previous_date": "2026-12-08",
+   "date": "2026-12-09",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104208.96699267255,
+    "regret": {
+     "gain": 126.1094858530123,
+     "lower": -1210.270903179582,
+     "upper": 1479.829051127599
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104335.07647852556,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 126.1094858530123,
+    "lower": -1210.270903179582,
+    "upper": 1479.829051127599
+   }
+  },
+  {
+   "previous_date": "2026-12-09",
+   "date": "2026-12-10",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104245.82464901397,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104208.83198863271,
+    "regret": {
+     "gain": 36.992660381263704,
+     "lower": -1379.776940929849,
+     "upper": 1473.2823876166221
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "a",
+   "second_regret": {
+    "gain": 36.992660381263704,
+    "lower": -1379.776940929849,
+    "upper": 1473.2823876166221
+   }
+  },
+  {
+   "previous_date": "2026-12-10",
+   "date": "2026-12-11",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104150.71846842601,
+    "regret": {
+     "gain": 57.74463494216616,
+     "lower": -1087.470146463922,
+     "upper": 1215.6847759396042
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104208.46310336818,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 57.74463494216616,
+    "lower": -1087.470146463922,
+    "upper": 1215.6847759396042
+   }
+  },
+  {
+   "previous_date": "2026-12-15",
+   "date": "2026-12-16",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104222.44667308316,
+    "regret": {
+     "gain": 138.57115137511573,
+     "lower": -825.6597345741902,
+     "upper": 1111.7940111463104
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104361.01782445828,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 138.57115137511573,
+    "lower": -825.6597345741902,
+    "upper": 1111.7940111463104
+   }
+  },
+  {
+   "previous_date": "2026-12-16",
+   "date": "2026-12-17",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "excluded": {
+     "reason": "absent_from_universe",
+     "symbols": [
+      "META",
+      "XLE"
+     ]
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104352.24186838057,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "not_comparable",
+   "missing": [
+    "a"
+   ]
+  },
+  {
+   "previous_date": "2026-12-17",
+   "date": "2026-12-18",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "excluded": {
+     "reason": "absent_from_universe",
+     "symbols": [
+      "NEM"
+     ]
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104330.18159884094,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "not_comparable",
+   "missing": [
+    "a"
+   ]
+  },
+  {
+   "previous_date": "2026-12-18",
+   "date": "2026-12-21",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104283.48682271075,
+    "regret": {
+     "gain": 40.87116260215407,
+     "lower": -1092.919807659462,
+     "upper": 1187.119492111131
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104324.3579853129,
+    "regret": {
+     "gain": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 40.87116260215407,
+    "lower": -1092.919807659462,
+    "upper": 1187.119492111131
+   }
+  },
+  {
+   "previous_date": "2026-12-23",
+   "date": "2026-12-24",
+   "pair": "day-to-day",
+   "capital": 100000,
+   "indifference_dollars": 100,
+   "simulated_assets": 40,
+   "a": {
+    "feasible": true,
+    "leader": false,
+    "worst_certainty_equivalent": 104323.53933238093,
+    "regret": {
+     "gain": 28.442190075686085,
+     "lower": -1090.5991471727757,
+     "upper": 1159.6138949395827
+    }
+   },
+   "b": {
+    "feasible": true,
+    "leader": true,
+    "worst_certainty_equivalent": 104351.9815224566,
+    "regret": {
+     "gain": 0,
+     "lower": -13.382188913135906,
+     "upper": 0
+    }
+   },
+   "verdict": "unresolved",
+   "leader": "b",
+   "second_regret": {
+    "gain": 28.442190075686085,
+    "lower": -1090.5991471727757,
+    "upper": 1159.6138949395827
+   }
+  }
+ ],
+ "limits": "One second seed per day. The verdicts rest on the engine's own model and Monte Carlo bounds, not on outcomes; a tie means the engine cannot tell the portfolios apart, not that they would earn the same. With two candidates the multiplicity correction is smaller than in the seal's pool."
+}

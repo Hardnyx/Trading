@@ -79,8 +79,7 @@ class SealStabilityAudit(unittest.TestCase):
                       f"{same['at_least_half']} de {same['days']} días y solo sale igual en {same['identical']}", self.verdict)
         self.assertIn("auditorias/estabilidad-propuesta-sellada-2026-12-24.json", self.verdict)
         summary = self.verdict[self.verdict.index("## Dictamen"):self.verdict.index("## Historia")]
-        self.assertIn("la sellada cambia mucho de un día a otro, en buena parte por el azar de la búsqueda; la de la web, con su código de "
-                      "hoy, habría sido la misma del 28-oct al 24-dic", summary)
+        self.assertIn("la de la web, con su código de hoy, habría sido la misma del 28-oct al 24-dic", summary)
 
     def test_the_stock_purchases_depend_on_the_seed(self):
         from scripts.refresh_data import ASSETS
