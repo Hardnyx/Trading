@@ -139,6 +139,16 @@ would have stopped at the 30 December close, and every later push would have
 failed, until someone changed the test. The test now counts the archived
 origins. Repeat the rehearsal before a month-end whenever this chain changes.
 
+A second run on 25 December, on commit 356689c2, failed before the capture:
+"Reference request uses future information or an unregistered account". The
+cause was the rehearsal, not the capture. The published snapshot had been
+refreshed after midnight in New York on 25 December, so it requested that
+holiday, and the rehearsal kept the date. On the cut evening `refresh_data.py`
+requests the New York date of its run, which is the cut. The rehearsal now
+does the same. Run again, it archived the capture, stamped and admitted it,
+and wrote the activation record with first eligible cut 2027-01-29. It sealed
+160 stock signals: 149 eligible, 149 scored and 18 simulated.
+
 None of this has been observed in CI yet. The first test is the 31-dec-2026
 close, with v3 stamp deadline 2027-01-01T13:30Z. A month can still be lost if
 GitHub does not start any run between 16:30 and 23:00 New York on the cut day,

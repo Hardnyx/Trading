@@ -29,8 +29,10 @@ from pathlib import Path
 
 try:
     from .exchange_calendar import month_end_cut, sessions
+    from .refresh_data import new_york_date
 except ImportError:
     from exchange_calendar import month_end_cut, sessions
+    from refresh_data import new_york_date
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURES = "data/confirmatory/full-engine-v2"
@@ -82,6 +84,9 @@ def extend_snapshot(market, cut, collected):
         if series["date"] in moved:
             series["history"].append({**series["history"][-1], "date": moved[series["date"]]})
     shift(market)
+    # refresh_data.py requests the New York date of its run; a snapshot refreshed after
+    # midnight of a holiday carries that holiday, which no shift of sessions can move.
+    market["requested_as_of"] = new_york_date(collected)
     return market
 
 

@@ -49,6 +49,18 @@ class MonthEndRehearsal(unittest.TestCase):
         with self.assertRaises(ValueError):
             extend_snapshot(original, date(2026, 12, 24), collected)
 
+    def test_the_requested_cut_is_the_new_york_date_of_the_collection(self):
+        # The snapshot published on 25-dic-2026 was refreshed after midnight in New York,
+        # so it requested a holiday; refresh_data.py on the cut evening requests the cut.
+        original = snapshot()
+        original["generated_at"], original["requested_as_of"] = "2026-12-25T08:49:07+00:00", "2026-12-25"
+        evening = datetime(2026, 12, 31, 21, 36, tzinfo=timezone.utc)
+        self.assertEqual(extend_snapshot(original, date(2026, 12, 31), evening)["requested_as_of"], "2026-12-31")
+        late = datetime(2027, 1, 1, 4, 30, tzinfo=timezone.utc)
+        self.assertEqual(extend_snapshot(original, date(2026, 12, 31), late)["requested_as_of"], "2026-12-31")
+        after_midnight = datetime(2027, 1, 1, 5, 30, tzinfo=timezone.utc)
+        self.assertEqual(extend_snapshot(original, date(2026, 12, 31), after_midnight)["requested_as_of"], "2027-01-01")
+
     def test_workflow_conditions(self):
         context = {"steps.seal.outcome": "failure", "steps.seal.outputs.new_seal": "false"}
         self.assertTrue(evaluate("steps.seal.outcome == 'failure'", context))
