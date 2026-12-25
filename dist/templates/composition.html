@@ -109,6 +109,10 @@
       <div class="notice">{{message}}</div>
     </template>
 
+    <template id="evidence-notice">
+      <div class="notice neutral evidence-notice"><span><strong>{{title}}</strong> {{message}}</span><a class="text-button" href="{{url}}" target="_blank" rel="noopener noreferrer">Ver la prueba ↗</a></div>
+    </template>
+
     <template id="financial-coverage">
       <details class="panel financial-coverage">
         <summary>VIGENCIA DE FUNDAMENTALES · {{gaps}} CON INFORME POSTERIOR · {{missing}} SIN BPA · {{total}} EMPRESAS</summary>
@@ -205,7 +209,7 @@
           <h2 class="panel-title">PROPUESTA EX ANTE</h2>
           <span class="panel-meta">CORTE {{asOf}}</span>
         </div>
-        {{{notice}}}
+        {{{notice}}}{{{evidence}}}
         <p class="composition-source">{{sourceNotice}}</p>
         <div class="composition-metrics">{{{metrics}}}</div>
         <div class="composition-brief">

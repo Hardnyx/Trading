@@ -102,7 +102,7 @@ Las 15 decisiones de 2007 a 2021 se repitieron con los precios de los fondos de 
 
 Lo que el registro fijó antes de ver el resultado:
 
-- Se **propone** que la página diga, junto a la propuesta automática, que en esta historia no ganó a una mezcla simple, y que muestre la mezcla del fondo como cartera de referencia. Espera la aprobación del propietario.
+- Se **propone** que la página diga, junto a la propuesta automática, que en esta historia no ganó a una mezcla simple, y que muestre la mezcla del fondo como cartera de referencia. **Aprobado por el propietario y aplicado el 25-dic-2026.**
 - El compositor queda como herramienta para explorar, y estas dos reglas no se vuelven a probar en este periodo.
 - `fondo-v2` y los pronósticos sellados no cambian.
 

@@ -501,3 +501,49 @@ test("a holdings-anchored ETF is described as a diversified fund, not an explici
   assert.match(compositionRole({symbol:"SPY",holdingsCoverage:.72}), /Fondo de acciones · 72% del peso con ancla de sus constituyentes/);
   assert.equal(compositionRole({symbol:"GLD"}), "Supuesto de retorno explícito");
 });
+
+test("the notices of the page repeat the registered figures and verdicts", async () => {
+  const { proposalEvidence, stockReturnEvidence, PROPOSAL_HISTORY } = await import("../dist/assets/js/ui/evidence-notices.mjs?v=0.35.0");
+  const audit = async (name) => JSON.parse(await readFile(new URL(`../docs/auditorias/${name}.json`, import.meta.url), "utf8"));
+  const [first, final, stocks, design] = [await audit("propuesta-web-1966-2022"), await audit("propuesta-web-1966-2022-enmienda-1"),
+    await audit("horizontes-acciones-2011-2022"),
+    JSON.parse(await readFile(new URL("../docs/estudio-propuesta-web-1966-2022-v1.json", import.meta.url), "utf8"))];
+  const shown = (x) => (100 * x).toFixed(1).replace(".", ",");
+  assert.equal(PROPOSAL_HISTORY.proposal, shown(first.accounts.deployed.own.yearly_growth));
+  assert.equal(PROPOSAL_HISTORY.mix, shown(first.accounts.deployed.mix.yearly_growth));
+  assert.equal(String(PROPOSAL_HISTORY.from), design.period.first_decision.slice(0, 4));
+  assert.equal(String(PROPOSAL_HISTORY.to), design.period.last_day.slice(0, 4));
+  assert.equal(final.final_verdicts["growth:deployed"], "not-supported");
+  assert.equal(final.final_verdicts["same_risk:deployed"], "inconclusive");
+  assert.ok(Math.abs(first.primary["same_risk:deployed"].yearly) < 0.001 && Math.abs(final.primary["same_risk:deployed"].yearly) < 0.001);
+  assert.deepEqual([...new Set(Object.values(stocks.verdicts))], ["inconclusive"]);
+  assert.deepEqual(Object.keys(stocks.verdicts).sort(), ["ic:1", "ic:12", "ic:3", "mse:1", "mse:12", "mse:3"]);
+
+  const fund = JSON.parse(await readFile(new URL("../dist/data/fund.json", import.meta.url), "utf8"));
+  const funds = proposalEvidence({ settings: { purchaseTypes: ["etf"] } }, fund);
+  assert.match(funds, /La propuesta automática no ganó a una mezcla simple/);
+  for (const t of fund.target) assert.ok(funds.includes(`${t.symbol === "CASH" ? "efectivo" : t.symbol} ${Math.round(100 * t.weight)} %`), t.symbol);
+  assert.match(proposalEvidence({ settings: {} }, null), /Con acciones sueltas no se ha podido medir/);
+  assert.doesNotMatch(proposalEvidence({ settings: {} }, null), /Cartera de referencia/);
+  for (const html of [funds, stockReturnEvidence()]) {
+    const file = html.match(/blob\/main\/(docs\/[^"]+)/)[1];
+    assert.ok((await readFile(new URL("../" + file, import.meta.url), "utf8")).length > 0);
+  }
+});
+
+test("a single stock carries the notice about its expected return and a fund does not", () => {
+  const view = (symbol, driftMode = "fundamental") => {
+    const state = { view: "valuation", positions: [], capital: 100000, lookback: 252, selected: symbol, method: "pe", overrides: {},
+      settings: { model: "merton", horizon: 1, paths: 100, seed: 1, driftMode, manualReturn: 0.06, lambda: 0.94,
+        jumpIntensity: 0.35, jumpMean: -0.12, jumpVol: 0.08 } };
+    state.forecast = simulateForecast(data.assets, [{ symbol, weight: 1 }], state.settings);
+    return createViews({ state, data, asset: (s) => data.assets.find((a) => a.symbol === s), override: () => ({}),
+      model: (a, method) => valuation(a, {}, method), analyze: () => null, assetStats: () => ({}) });
+  };
+  const notice = /Lo que la página espera de una acción suelta no tiene respaldo/;
+  assert.match(view("MSFT").valuation(), notice);
+  assert.doesNotMatch(view("SPY").valuation(), notice);
+  assert.match(view("MSFT").forecasts(), notice);
+  assert.doesNotMatch(view("MSFT", "manual").forecasts(), notice);
+  assert.doesNotMatch(view("SPY").forecasts(), notice);
+});

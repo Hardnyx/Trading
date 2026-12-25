@@ -39,6 +39,7 @@ import { priceMonitor } from '../price-monitor.mjs?v=0.35.0';
 import { createDecisionViews } from "./decision-views.mjs?v=0.35.0";
 import {validationReviewPanel,reviewDecisionWarning} from './validation-review.mjs?v=0.35.0';
 import {fundPanel} from './fund-view.mjs?v=0.35.0';
+import {proposalEvidence, stockReturnEvidence} from './evidence-notices.mjs?v=0.35.0';
 
 /**
  * Describes the process the Monte Carlo actually runs. Jumps and the GBM /
@@ -871,6 +872,8 @@ export function createViews(context) {
           "SUPUESTOS DE RETORNO POR ACTIVO",
           "05",
           template("forecasts-view-5", {
+            evidence: state.settings.driftMode !== "manual" &&
+              f?.drifts.some((d) => asset(d.symbol)?.type === "stock") ? stockReturnEvidence() : "",
             value1:
               f?.drifts
                 .map((d) =>
@@ -1141,6 +1144,7 @@ export function createViews(context) {
               "Pesos, límites o supuestos modificados. Las cifras de esta sección corresponden a la propuesta original.",
           })
         : "",
+      evidence: proposalEvidence(p, data.fund),
       metrics: metrics
         .map(([label, value, tone, detail]) =>
           template("composition-metric", { label, value, tone, detail }),
@@ -1547,6 +1551,7 @@ export function createViews(context) {
         price: money(a.price),
         price_date: dateLabel(a.price_date),
         value4: ass.horizon || 3,
+        evidence: a.type === "stock" && v ? stockReturnEvidence() : "",
         panel: panel(
           "SUPUESTOS",
           "01",

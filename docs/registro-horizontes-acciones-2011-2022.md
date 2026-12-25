@@ -61,4 +61,4 @@ Registro publicado en [`34f45cb`](https://github.com/Hardnyx/Trading/commit/34f4
 
 **La potencia era la esperada.** A un año, el error estándar del orden fue de 0,033: haría falta una ventaja cercana a 0,09 para detectarla. No haberla visto no demuestra que sea cero.
 
-**Consecuencias fijadas antes del resultado:** las acciones siguen apagadas por defecto, este orden no se vuelve a probar en 2011–2022 y se propone que la web avise de que el rendimiento esperado de una acción suelta no tiene respaldo histórico.
+**Consecuencias fijadas antes del resultado:** las acciones siguen apagadas por defecto, este orden no se vuelve a probar en 2011–2022 y se propone que la web avise de que el rendimiento esperado de una acción suelta no tiene respaldo histórico. Aprobado por el propietario y aplicado el 25-dic-2026.

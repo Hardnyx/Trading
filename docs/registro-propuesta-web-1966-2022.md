@@ -83,6 +83,6 @@ Registro publicado en [`ca49125`](https://github.com/Hardnyx/Trading/commit/ca49
 
 **Consecuencias que se aplican, fijadas antes del resultado:**
 
-- Se propone que la página diga, junto a la propuesta automática, que en esta historia no ganó a una mezcla simple, y que muestre la mezcla del fondo como referencia. La decisión es del propietario.
+- Se propone que la página diga, junto a la propuesta automática, que en esta historia no ganó a una mezcla simple, y que muestre la mezcla del fondo como referencia. Aprobado por el propietario y aplicado el 25-dic-2026.
 - El compositor queda como herramienta para explorar y estas dos reglas no se vuelven a probar en este periodo.
 - `fondo-v2` y los pronósticos sellados no cambian.

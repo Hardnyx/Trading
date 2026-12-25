@@ -158,7 +158,7 @@ Este archivo lista **solo lo que falta**. Para el funcionamiento, consultar
 - **Medido con historia reconstruida (24-dic-2026):** la propuesta por
   defecto de la web, seguida entre 1966 y 2022, no gana a la mezcla del fondo
   y empata a igual riesgo ([resultado](resultados-economicos-integrales.md)).
-  Falta la aprobación del propietario para que la página lo diga.
+  La página lo dice junto a la propuesta desde el 25-dic-2026.
 - **Cuenta histórica de señal incorporada (v2):** 48 revisiones con seis cuentas,
   costes base/triples, NAV y composiciones diarios e interrupción ante
   resultados ausentes. USD 141.394 frente a USD 139.741 de BPA/precio sobre
