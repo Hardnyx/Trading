@@ -98,7 +98,35 @@ class CreditAnchorStatementTests(unittest.TestCase):
         self.assertIn("auditorias/sensibilidad-perdida-credito-2026-12-24.json", self.text)
         summary = self.text[self.text.index("## Dictamen"):self.text.index("## Historia")]
         self.assertIn("**La propuesta de hoy descansa en un supuesto que no se puede comprobar.**", summary)
-        self.assertIn("con la pérdida de crédito que hizo falta en 2002–2022 no llevaría ninguno", summary)
+        self.assertIn("llevan un 60 % en fondos de crédito corporativo; con la pérdida de crédito que hizo falta en 2002–2022 no llevarían ninguno", summary)
+
+    def test_the_web_default_sensitivity_is_the_archived_run(self):
+        archived = json.loads((ROOT / "docs/auditorias/sensibilidad-perdida-credito-web-2026-12-24.json").read_text(encoding="utf-8"))
+        reference = json.loads((ROOT / "docs/auditorias/sensibilidad-perdida-credito-2026-12-24.json").read_text(encoding="utf-8"))
+        script = (ROOT / "scripts/credit_loss_sensitivity.mjs").read_text(encoding="utf-8")
+        app = (ROOT / "dist/assets/js/app.mjs").read_text(encoding="utf-8")
+        # The page's own request and search, as the script replicates them.
+        self.assertIn('...(forComposition ? compositionSettings(state.settings) : settings),', app)
+        self.assertIn('state.settings.stockSelection ??= "off";', app)
+        self.assertIn('(registered ? reconcileStarts : reconcileSession)', (ROOT / "dist/assets/js/composer-worker.mjs").read_text(encoding="utf-8"))
+        self.assertIn('effectiveRegimes(regimes(structuredClone(DEFAULT_REGIMES)), "curve"', script)
+        self.assertEqual(archived["search"], {"starts": 3, "per_start": "composePortfolio defaults", "final_choice": "reconcileSession"})
+        self.assertIn("funds only, information coefficient 0, curve-conditioned scenarios", archived["request"])
+        self.assertNotIn("reference_request", archived)
+        for key in ("price_as_of", "market_generated_at", "market_sha256", "volatility_sha256", "extra_credit_loss", "engine_credit_loss", "seeds"):
+            self.assertEqual(archived[key], reference[key], key)
+        runs = {(r["convention"], r["seed"]): r for r in archived["runs"]}
+        self.assertEqual(set(runs), {(c, s) for c in ("engine", "sealed-2002-2022") for s in archived["seeds"]})
+        weights = lambda run: {p["symbol"]: round(100 * p["weight"]) for p in run["positions"]}
+        for seed in archived["seeds"]:
+            engine, sealed = runs[("engine", seed)], runs[("sealed-2002-2022", seed)]
+            self.assertEqual(weights(engine), {"AGG": 35, "LQD": 35, "IGSB": 25, "CASH": 5})
+            self.assertEqual(weights(sealed), {"AGG": 35, "SHY": 35, "TIP": 25, "CASH": 5})
+            self.assertAlmostEqual(engine["corporate_credit_share"], 0.60, places=9)
+            self.assertEqual(sealed["corporate_credit_share"], 0)
+        self.assertIn("AGG 35 %, LQD 35 %, IGSB 25 % y efectivo 5 % con la pérdida del motor; "
+                      "AGG 35 %, SHY 35 %, TIP 25 % y efectivo 5 % con la de 2002–2022", self.text)
+        self.assertIn("auditorias/sensibilidad-perdida-credito-web-2026-12-24.json", self.text)
 
     def test_the_share_of_credit_in_the_sealed_proposals(self):
         weights = []
