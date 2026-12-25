@@ -1,0 +1,73 @@
+{
+ "schema": "issuer-distribution-history-v1",
+ "symbol": "VWO",
+ "cusip": "922042858",
+ "fund_names": [],
+ "currency": "USD",
+ "publisher": "Vanguard",
+ "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vwo",
+ "source_layer": "issuer",
+ "basis": "issuer-reported-per-share",
+ "observed_at": "2026-12-25T08:25:12.501178+00:00",
+ "source_sha256": "aae2e9cb3229e020281377f90ca80e0d55b5cd0eea3598f701ca65cc2a22c2f8",
+ "source_last_modified": null,
+ "records_sha256": "c8d2c3ce682e880b7a878cbff005f30e5ded12535a2ecee174315b8279232168",
+ "records": [
+  {
+   "ex_date": "2025-09-19",
+   "record_date": "2025-09-19",
+   "pay_date": "2025-09-23",
+   "parts_by_type": {
+    "Dividend": 0.2795
+   },
+   "amount_per_share": 0.2795,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2025-12-19",
+   "record_date": "2025-12-19",
+   "pay_date": "2025-12-23",
+   "parts_by_type": {
+    "Dividend": 1.0325
+   },
+   "amount_per_share": 1.0325,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-06-18",
+   "record_date": "2026-06-18",
+   "pay_date": "2026-06-23",
+   "parts_by_type": {
+    "Dividend": 0.071
+   },
+   "amount_per_share": 0.071,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-09-18",
+   "record_date": "2026-09-18",
+   "pay_date": "2026-09-22",
+   "parts_by_type": {
+    "Dividend": 0.1137
+   },
+   "amount_per_share": 0.1137,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-12-18",
+   "record_date": "2026-12-18",
+   "pay_date": "2026-12-22",
+   "parts_by_type": {
+    "Dividend": 1.0648
+   },
+   "amount_per_share": 1.0648,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  }
+ ],
+ "engine_input": false
+}

@@ -1,0 +1,95 @@
+{
+ "schema": "issuer-distribution-history-v1",
+ "symbol": "VV",
+ "cusip": "922908637",
+ "fund_names": [],
+ "currency": "USD",
+ "publisher": "Vanguard",
+ "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vv",
+ "source_layer": "issuer",
+ "basis": "issuer-reported-per-share",
+ "observed_at": "2026-12-25T08:25:12.501178+00:00",
+ "source_sha256": "869a8705d5490472b947116802578be9aaff4e27ab81b3c69cdab0e5bb1855f6",
+ "source_last_modified": null,
+ "records_sha256": "9931c68550cbe8a678d0a7aa4e81924212870c334f21e8041d308b748c384a1f",
+ "records": [
+  {
+   "ex_date": "2025-06-30",
+   "record_date": "2025-06-30",
+   "pay_date": "2025-07-02",
+   "parts_by_type": {
+    "Dividend": 0.8484
+   },
+   "amount_per_share": 0.8484,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2025-09-29",
+   "record_date": "2025-09-29",
+   "pay_date": "2025-10-01",
+   "parts_by_type": {
+    "Dividend": 0.8178
+   },
+   "amount_per_share": 0.8178,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2025-12-22",
+   "record_date": "2025-12-22",
+   "pay_date": "2025-12-24",
+   "parts_by_type": {
+    "Dividend": 0.8594
+   },
+   "amount_per_share": 0.8594,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-03-27",
+   "record_date": "2026-03-27",
+   "pay_date": "2026-03-31",
+   "parts_by_type": {
+    "Dividend": 0.8631
+   },
+   "amount_per_share": 0.8631,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-06-26",
+   "record_date": "2026-06-26",
+   "pay_date": "2026-06-30",
+   "parts_by_type": {
+    "Dividend": 0.9742
+   },
+   "amount_per_share": 0.9742,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-09-28",
+   "record_date": "2026-09-28",
+   "pay_date": "2026-09-30",
+   "parts_by_type": {
+    "Dividend": 0.9003
+   },
+   "amount_per_share": 0.9003,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-12-22",
+   "record_date": "2026-12-22",
+   "pay_date": "2026-12-24",
+   "parts_by_type": {
+    "Dividend": 0.9887
+   },
+   "amount_per_share": 0.9887,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  }
+ ],
+ "engine_input": false
+}

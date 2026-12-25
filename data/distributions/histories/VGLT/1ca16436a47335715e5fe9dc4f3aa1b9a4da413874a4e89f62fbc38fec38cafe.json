@@ -1,0 +1,227 @@
+{
+ "schema": "issuer-distribution-history-v1",
+ "symbol": "VGLT",
+ "cusip": "92206C847",
+ "fund_names": [],
+ "currency": "USD",
+ "publisher": "Vanguard",
+ "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vglt",
+ "source_layer": "issuer",
+ "basis": "issuer-reported-per-share",
+ "observed_at": "2026-12-25T08:25:12.501178+00:00",
+ "source_sha256": "efbe4829603e05fd139a2630927f7e7813fee176bab62fd3423864d4bb80a0af",
+ "source_last_modified": null,
+ "records_sha256": "1ca16436a47335715e5fe9dc4f3aa1b9a4da413874a4e89f62fbc38fec38cafe",
+ "records": [
+  {
+   "ex_date": "2025-07-01",
+   "record_date": "2025-07-01",
+   "pay_date": "2025-07-03",
+   "parts_by_type": {
+    "Dividend": 0.2039
+   },
+   "amount_per_share": 0.2039,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2025-08-01",
+   "record_date": "2025-08-01",
+   "pay_date": "2025-08-05",
+   "parts_by_type": {
+    "Dividend": 0.2094
+   },
+   "amount_per_share": 0.2094,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2025-09-02",
+   "record_date": "2025-09-02",
+   "pay_date": "2025-09-04",
+   "parts_by_type": {
+    "Dividend": 0.2115
+   },
+   "amount_per_share": 0.2115,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2025-10-01",
+   "record_date": "2025-10-01",
+   "pay_date": "2025-10-03",
+   "parts_by_type": {
+    "Dividend": 0.2065
+   },
+   "amount_per_share": 0.2065,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2025-11-03",
+   "record_date": "2025-11-03",
+   "pay_date": "2025-11-05",
+   "parts_by_type": {
+    "Dividend": 0.2126
+   },
+   "amount_per_share": 0.2126,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2025-12-01",
+   "record_date": "2025-12-01",
+   "pay_date": "2025-12-03",
+   "parts_by_type": {
+    "Dividend": 0.2039
+   },
+   "amount_per_share": 0.2039,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2025-12-18",
+   "record_date": "2025-12-18",
+   "pay_date": "2025-12-22",
+   "parts_by_type": {
+    "Dividend": 0.214
+   },
+   "amount_per_share": 0.214,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-02-02",
+   "record_date": "2026-02-02",
+   "pay_date": "2026-02-04",
+   "parts_by_type": {
+    "Dividend": 0.2145
+   },
+   "amount_per_share": 0.2145,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-03-02",
+   "record_date": "2026-03-02",
+   "pay_date": "2026-03-04",
+   "parts_by_type": {
+    "Dividend": 0.1874
+   },
+   "amount_per_share": 0.1874,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-04-01",
+   "record_date": "2026-04-01",
+   "pay_date": "2026-04-06",
+   "parts_by_type": {
+    "Dividend": 0.2258
+   },
+   "amount_per_share": 0.2258,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-05-01",
+   "record_date": "2026-05-01",
+   "pay_date": "2026-05-05",
+   "parts_by_type": {
+    "Dividend": 0.2099
+   },
+   "amount_per_share": 0.2099,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-06-01",
+   "record_date": "2026-06-01",
+   "pay_date": "2026-06-03",
+   "parts_by_type": {
+    "Dividend": 0.2141
+   },
+   "amount_per_share": 0.2141,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-07-01",
+   "record_date": "2026-07-01",
+   "pay_date": "2026-07-06",
+   "parts_by_type": {
+    "Dividend": 0.2076
+   },
+   "amount_per_share": 0.2076,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-08-03",
+   "record_date": "2026-08-03",
+   "pay_date": "2026-08-05",
+   "parts_by_type": {
+    "Dividend": 0.2145
+   },
+   "amount_per_share": 0.2145,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-09-01",
+   "record_date": "2026-09-01",
+   "pay_date": "2026-09-03",
+   "parts_by_type": {
+    "Dividend": 0.2153
+   },
+   "amount_per_share": 0.2153,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-10-01",
+   "record_date": "2026-10-01",
+   "pay_date": "2026-10-05",
+   "parts_by_type": {
+    "Dividend": 0.2052
+   },
+   "amount_per_share": 0.2052,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-11-02",
+   "record_date": "2026-11-02",
+   "pay_date": "2026-11-04",
+   "parts_by_type": {
+    "Dividend": 0.2115
+   },
+   "amount_per_share": 0.2115,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-12-01",
+   "record_date": "2026-12-01",
+   "pay_date": "2026-12-03",
+   "parts_by_type": {
+    "Dividend": 0.2114
+   },
+   "amount_per_share": 0.2114,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-12-17",
+   "record_date": "2026-12-17",
+   "pay_date": "2026-12-21",
+   "parts_by_type": {
+    "Dividend": 0.2206
+   },
+   "amount_per_share": 0.2206,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  }
+ ],
+ "engine_input": false
+}

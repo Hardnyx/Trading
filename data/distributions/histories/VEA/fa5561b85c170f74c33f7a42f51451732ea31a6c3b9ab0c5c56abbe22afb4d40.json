@@ -1,0 +1,84 @@
+{
+ "schema": "issuer-distribution-history-v1",
+ "symbol": "VEA",
+ "cusip": "921943858",
+ "fund_names": [],
+ "currency": "USD",
+ "publisher": "Vanguard",
+ "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vea",
+ "source_layer": "issuer",
+ "basis": "issuer-reported-per-share",
+ "observed_at": "2026-12-25T08:25:12.501178+00:00",
+ "source_sha256": "35a146237b13d7f18092485967e765e5ee4955f08b484a8400a4d6696713af51",
+ "source_last_modified": null,
+ "records_sha256": "fa5561b85c170f74c33f7a42f51451732ea31a6c3b9ab0c5c56abbe22afb4d40",
+ "records": [
+  {
+   "ex_date": "2025-09-19",
+   "record_date": "2025-09-19",
+   "pay_date": "2025-09-23",
+   "parts_by_type": {
+    "Dividend": 0.2865
+   },
+   "amount_per_share": 0.2865,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2025-12-19",
+   "record_date": "2025-12-19",
+   "pay_date": "2025-12-23",
+   "parts_by_type": {
+    "Dividend": 1.04
+   },
+   "amount_per_share": 1.04,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-03-20",
+   "record_date": "2026-03-20",
+   "pay_date": "2026-03-24",
+   "parts_by_type": {
+    "Dividend": 0.109
+   },
+   "amount_per_share": 0.109,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-06-18",
+   "record_date": "2026-06-18",
+   "pay_date": "2026-06-23",
+   "parts_by_type": {
+    "Dividend": 0.3772
+   },
+   "amount_per_share": 0.3772,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-09-18",
+   "record_date": "2026-09-18",
+   "pay_date": "2026-09-22",
+   "parts_by_type": {
+    "Dividend": 0.1775
+   },
+   "amount_per_share": 0.1775,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  },
+  {
+   "ex_date": "2026-12-18",
+   "record_date": "2026-12-18",
+   "pay_date": "2026-12-22",
+   "parts_by_type": {
+    "Dividend": 1.2198
+   },
+   "amount_per_share": 1.2198,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:25:12.501178+00:00"
+  }
+ ],
+ "engine_input": false
+}

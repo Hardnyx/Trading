@@ -1,0 +1,183 @@
+{
+ "schema": "issuer-distribution-history-v1",
+ "symbol": "KWEB",
+ "cusip": "500767306",
+ "fund_names": [],
+ "currency": "USD",
+ "publisher": "KraneShares",
+ "source_url": "https://kraneshares.com/etf/kweb/",
+ "source_layer": "issuer",
+ "basis": "issuer-reported-per-share",
+ "observed_at": "2026-12-25T08:26:04.281441+00:00",
+ "source_sha256": "66efe48aad515187f463120b8942c14ad90885673e741244ec4383eade25245c",
+ "source_last_modified": null,
+ "records_sha256": "5a15e24310c128abeeb709c6eea1ee828ddebd381e655fedc47f4e53c1507319",
+ "records": [
+  {
+   "ex_date": "2013-12-30",
+   "record_date": "2013-12-26",
+   "pay_date": "2013-12-31",
+   "amount_per_share": 0.104704,
+   "currency": "USD",
+   "flags": [
+    "dates_out_of_order"
+   ],
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2014-06-27",
+   "record_date": "2014-06-25",
+   "pay_date": "2014-06-30",
+   "amount_per_share": 0.291013,
+   "currency": "USD",
+   "flags": [
+    "dates_out_of_order"
+   ],
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2014-12-30",
+   "record_date": "2014-12-26",
+   "pay_date": "2014-12-31",
+   "amount_per_share": 0.0,
+   "currency": "USD",
+   "flags": [
+    "dates_out_of_order"
+   ],
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2015-06-27",
+   "record_date": "2015-06-25",
+   "pay_date": "2015-06-30",
+   "amount_per_share": 0.291013,
+   "currency": "USD",
+   "flags": [
+    "dates_out_of_order"
+   ],
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2015-12-30",
+   "record_date": "2015-12-26",
+   "pay_date": "2015-12-31",
+   "amount_per_share": 0.0557,
+   "currency": "USD",
+   "flags": [
+    "dates_out_of_order"
+   ],
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2016-12-22",
+   "record_date": "2016-12-20",
+   "pay_date": "2016-12-23",
+   "amount_per_share": 0.413573,
+   "currency": "USD",
+   "flags": [
+    "dates_out_of_order"
+   ],
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2017-12-20",
+   "record_date": "2017-12-19",
+   "pay_date": "2017-12-22",
+   "amount_per_share": 0.338221,
+   "currency": "USD",
+   "flags": [
+    "dates_out_of_order"
+   ],
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2018-12-26",
+   "record_date": "2018-12-27",
+   "pay_date": "2018-12-28",
+   "amount_per_share": 0.014981,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2018-12-27",
+   "record_date": "2018-12-27",
+   "pay_date": "2018-12-28",
+   "amount_per_share": 1.2598,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2019-12-27",
+   "record_date": "2019-12-30",
+   "pay_date": "2019-12-31",
+   "amount_per_share": 0.041258,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2020-12-29",
+   "record_date": "2020-12-30",
+   "pay_date": "2020-12-31",
+   "amount_per_share": 0.221385,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2021-12-29",
+   "record_date": "2021-12-30",
+   "pay_date": "2021-12-31",
+   "amount_per_share": 2.580389,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2022-12-28",
+   "record_date": "2022-12-29",
+   "pay_date": "2022-12-30",
+   "amount_per_share": 0.0,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2023-12-18",
+   "record_date": "2023-12-19",
+   "pay_date": "2023-12-20",
+   "amount_per_share": 0.41927,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2023-12-27",
+   "record_date": "2023-12-28",
+   "pay_date": "2023-12-29",
+   "amount_per_share": 0.041919,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2024-12-17",
+   "record_date": "2024-12-17",
+   "pay_date": "2024-12-18",
+   "amount_per_share": 1.024945,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2025-12-22",
+   "record_date": "2025-12-22",
+   "pay_date": "2025-12-23",
+   "amount_per_share": 2.096231,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  },
+  {
+   "ex_date": "2026-12-22",
+   "record_date": "2026-12-22",
+   "pay_date": "2026-12-23",
+   "amount_per_share": 0.011176,
+   "currency": "USD",
+   "observed_at": "2026-12-25T08:26:04.281441+00:00"
+  }
+ ],
+ "engine_input": false
+}
