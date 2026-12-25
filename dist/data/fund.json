@@ -19,7 +19,7 @@
    "class": "us-equity",
    "shares": 113.5269,
    "whole_shares": 113,
-   "price": 364.72,
+   "price": 364.720001,
    "value": 41405.53,
    "weight": 0.419109,
    "target_weight": 0.42
@@ -41,8 +41,8 @@
    "class": "mixed-bond",
    "shares": 264.842,
    "whole_shares": 264,
-   "price": 95.39,
-   "value": 25263.27,
+   "price": 95.389999,
+   "value": 25263.28,
    "weight": 0.255716,
    "target_weight": 0.25
   }
@@ -79,9 +79,9 @@
  },
  "threshold": 0.05,
  "prices": {
-  "VTI": 364.72,
+  "VTI": 364.720001,
   "VXUS": 78.5,
-  "AGG": 95.39
+  "AGG": 95.389999
  },
  "names": {
   "VTI": "Vanguard Total Stock Market",
@@ -163,7 +163,7 @@
   {
    "date": "2026-12-03",
    "status": "hold",
-   "value": 98962.26
+   "value": 98962.27
   },
   {
    "date": "2026-12-04",
@@ -183,17 +183,17 @@
   {
    "date": "2026-12-09",
    "status": "hold",
-   "value": 98157.48
+   "value": 98157.49
   },
   {
    "date": "2026-12-10",
    "status": "hold",
-   "value": 96151.53
+   "value": 96151.54
   },
   {
    "date": "2026-12-11",
    "status": "hold",
-   "value": 96322.69
+   "value": 96322.7
   },
   {
    "date": "2026-12-14",
@@ -297,7 +297,7 @@
     "class": "us-equity",
     "shares": 97.539,
     "whole_shares": 97,
-    "price": 364.72,
+    "price": 364.720001,
     "value": 35574.44,
     "weight": 0.360969,
     "target_weight": 0.36
@@ -308,7 +308,7 @@
     "class": "mixed-bond",
     "shares": 363.128,
     "whole_shares": 363,
-    "price": 95.39,
+    "price": 95.389999,
     "value": 34638.78,
     "weight": 0.351475,
     "target_weight": 0.35
@@ -457,7 +457,7 @@
    {
     "date": "2026-12-09",
     "status": "hold",
-    "value": 98028.02
+    "value": 98028.03
    },
    {
     "date": "2026-12-10",
@@ -502,7 +502,7 @@
    {
     "date": "2026-12-22",
     "status": "hold",
-    "value": 97702.27
+    "value": 97702.28
    },
    {
     "date": "2026-12-23",
