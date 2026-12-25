@@ -12,12 +12,14 @@ import { compositionSettings } from "../dist/assets/js/stock-selection.mjs?v=0.3
 import { DEFAULT_MANDATE, DEFAULT_EXECUTION, DEFAULT_REGIMES, informationDate, mandate, execution, regimes,
   effectiveRegimes } from "../dist/assets/js/policy.mjs?v=0.35.0";
 
-/** The settings, overrides and rules the page sends with its first search on a fresh workspace. */
-export function pageDefaultRequest(market, volatility) {
+/** The settings, overrides and rules the page sends with its first search on a fresh workspace,
+ * or with single stocks allowed when the user turns them on in the proposal limits. */
+export function pageDefaultRequest(market, volatility, { stockSelection = "off" } = {}) {
+  if (!["off", "on"].includes(stockSelection)) throw Error(`unknown stockSelection ${stockSelection}`);
   const data = { ...market, volatility }, info = informationDate(data);
   const settings = { model: "merton", horizon: 1, paths: 3000, seed: 20261024, driftMode: "fundamental",
     manualReturn: 0.06, lambda: 0.94, jumpIntensity: 0.35, jumpMean: -0.12, jumpVol: 0.08,
-    uncertainFundamentals: true, volatilityMode: "hybrid", stockSelection: "off" };
+    uncertainFundamentals: true, volatilityMode: "hybrid", stockSelection };
   return {
     settings: { ...compositionSettings(settings), asOf: data.price_as_of, informationAsOf: info,
       mandate: mandate({ ...DEFAULT_MANDATE, horizon: settings.horizon }), execution: execution({ ...DEFAULT_EXECUTION }),

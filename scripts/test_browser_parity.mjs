@@ -138,6 +138,12 @@ try {
   const withStocks=await requestedSettings();
   if('purchaseTypes' in withStocks||'informationCoefficient' in withStocks)
     throw Error('The user cannot bring individual stocks back');
+  {
+    const {seed:pageSeed,...asked}=comparableRequest(withStocks),
+      {seed,...replica}=comparableRequest(pageDefaultRequest(market,volatility,{stockSelection:'on'}).settings);
+    if(!startSeeds(seed).includes(pageSeed)||JSON.stringify(asked)!==JSON.stringify(replica))
+      throw Error('scripts/page_default_request.mjs no longer asks what the page asks with stocks on');
+  }
   if(!(await page.locator('details.composition-controls > summary').innerText()).includes('CON ACCIONES'))
     throw Error('The controls do not say that stocks are on');
 

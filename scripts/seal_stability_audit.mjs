@@ -10,8 +10,9 @@
  * With kind web-default, the same days and inputs go through what the page proposes by default
  * today (scripts/page_default_request.mjs). That proposal was not sealed, so there is nothing
  * to reproduce: the audit measures how it would have moved from day to day and between seeds.
+ * Kind web-stocks does the same with single stocks allowed, as the page's proposal limits offer.
  *
- *   node scripts/seal_stability_audit.mjs <output.json> [last-date] [workers] [reference|web-default]
+ *   node scripts/seal_stability_audit.mjs <output.json> [last-date] [workers] [reference|web-default|web-stocks]
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -52,7 +53,8 @@ function versions(path, since) {
 function compute({ date, seed, marketCommit, volatilityCommit, kind = "reference" }) {
   const market = JSON.parse(execFileSync("git", ["show", `${marketCommit}:dist/data/market.json`], { cwd: ROOT, maxBuffer: 1 << 30 }));
   const volatility = JSON.parse(execFileSync("git", ["show", `${volatilityCommit}:dist/data/volatility.json`], { cwd: ROOT, maxBuffer: 1 << 30 }));
-  const preset = kind === "reference" ? referenceRequest({ ...market, volatility }) : pageDefaultRequest(market, volatility);
+  const preset = kind === "reference" ? referenceRequest({ ...market, volatility })
+    : pageDefaultRequest(market, volatility, { stockSelection: kind === "web-stocks" ? "on" : "off" });
   preset.settings.seed = seed;
   const model = kind === "reference"
     ? composeMultiStart(market, preset.settings, preset.overrides, preset.rules, SEARCH)
@@ -62,7 +64,7 @@ function compute({ date, seed, marketCommit, volatilityCommit, kind = "reference
 }
 
 async function main(output, last = "9999-12-31", workers = "4", kind = "reference") {
-  if (!["reference", "web-default"].includes(kind)) throw Error(`unknown kind ${kind}`);
+  if (!["reference", "web-default", "web-stocks"].includes(kind)) throw Error(`unknown kind ${kind}`);
   const sealed = readdirSync(resolve(ROOT, "data/forecasts")).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) <= last)
     .sort().map(f => ({ date: f.slice(0, 10), ...JSON.parse(readFileSync(resolve(ROOT, "data/forecasts", f), "utf8")) }));
   const current = sealed.filter(s => s.engine_version === MODEL_VERSION);
@@ -97,9 +99,10 @@ async function main(output, last = "9999-12-31", workers = "4", kind = "referenc
   const seedTurnover = rows.map(r => r.same_day_seed_turnover);
   const result = {
     schema: "seal-stability-audit-v1", research_only: true, frozen_inputs: true,
-    question: `How much of the day-to-day change of the ${kind === "reference" ? "sealed proposal" : "page's default proposal"} comes from the search's random draws?`,
+    question: `How much of the day-to-day change of the ${kind === "reference" ? "sealed proposal"
+      : kind === "web-stocks" ? "page's proposal with single stocks allowed" : "page's default proposal"} comes from the search's random draws?`,
     engine_version: MODEL_VERSION, ...(kind === "reference" ? { reference_request: REFERENCE_ID, search: SEARCH }
-      : { request: "scripts/page_default_request.mjs: what the page proposes by default today, on each day's sealed inputs",
+      : { request: `scripts/page_default_request.mjs: what the page proposes today${kind === "web-stocks" ? " with single stocks allowed" : " by default"}, on each day's sealed inputs`,
           search: { starts: 3, per_start: "composePortfolio defaults", final_choice: "reconcileSession" } }),
     second_seed: SECOND_SEED, first_date: rows[0].date, last_date: rows.at(-1).date, days: rows.length,
     ...(kind === "reference" ? { reproduced: rows.filter(r => r.reproduced).length } : {}),
