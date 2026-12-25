@@ -100,7 +100,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 ## Límites
 
 - **Potencia.** «Inconclusa» no significa que no funcione. La prueba de volatilidad fuera de EE. UU. habría salido respaldada entre el 42 % y el 76 % de las veces aunque la regla funcionara igual que en EE. UU.
-- **Datos.** Son fuentes gratuitas en su revisión actual, no las cifras que se veían en cada fecha. Casi todo es EE. UU.: fuera solo se probaron los bonos, la pérdida mensual y la regla de volatilidad. Son índices y bonos aproximados, no los ETF.
+- **Datos.** Son fuentes gratuitas en su revisión actual, no las cifras que se veían en cada fecha. Casi todo es EE. UU.: fuera solo se probaron las dos anclas de bonos, la regla de duración, la pérdida mensual y la regla de volatilidad. Las anclas de bonos de fuera son bonos del Estado en su moneda: el motor no compra ningún fondo de ese tipo. Son índices y bonos aproximados, no los ETF.
 - **Independencia.** Las grandes caídas del siglo y varios de estos hallazgos ya eran conocidos antes de registrar.
 - **Propuesta de la web.** Se midió con fondos reconstruidos y una decisión al año. Con acciones sueltas permitidas, solo en 11 fechas de 2011 a 2021, con datos gratuitos en su revisión actual. Como el motor no compró ninguna, esa prueba no dice cuánto rendiría una cartera que las llevara.
 

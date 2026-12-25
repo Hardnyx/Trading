@@ -190,6 +190,8 @@ class CorrectionTests(unittest.TestCase):
         for text in (registration, verdict):
             self.assertIn("12 fondos de iShares en dólares", text)
         self.assertNotIn("No cubre la divisa de BNDX", verdict)
+        self.assertIn("la regla de duración, la pérdida mensual", verdict)
+        self.assertIn("el motor no compra ningún fondo de ese tipo", verdict)
 
 
 if __name__ == "__main__":
