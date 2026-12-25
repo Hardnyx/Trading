@@ -1,0 +1,62 @@
+"""The rehearsal builds a month-end evening without touching the published snapshot."""
+import copy
+import unittest
+from datetime import date, datetime, timezone
+
+from scripts.exchange_calendar import sessions
+from scripts.month_end_rehearsal import evaluate, extend_snapshot, next_cut
+
+
+def snapshot():
+    days = sessions(date(2026, 12, 1), date(2026, 12, 24))
+    rows = [{"date": d, "close": 100.0 + i, "adj_close": 90.0 + i, "volume": 10} for i, d in enumerate(days)]
+    return {"generated_at": "2026-12-25T02:01:16+00:00", "requested_as_of": "2026-12-24", "price_as_of": "2026-12-24",
+            "assets": [{"symbol": "SPY", "history": rows, "price": rows[-1]["close"], "price_date": "2026-12-24",
+                        "price_observed_at": "2026-12-25T01:57:00+00:00", "change": 0.0,
+                        "distribution_index": {"coverage_end": "2026-12-24", "observed_at": "2026-12-25T01:57:00+00:00",
+                                               "records": [{"ex_date": "2026-12-23"}]},
+                        "issuer_distributions": {"observed_at": "2026-12-18T01:00:00+00:00"}}],
+            "macro": [{"id": "DGS10", "date": "2026-12-24", "observed_at": "2026-12-25T01:57:00+00:00",
+                       "history": [{"date": "2026-12-24", "value": 4.0}]},
+                      {"id": "CPI", "date": "2026-11-01", "history": [{"date": "2026-11-01", "value": 1.0}]}]}
+
+
+class MonthEndRehearsal(unittest.TestCase):
+    def test_the_next_cut_follows_the_registered_calendar(self):
+        self.assertEqual(next_cut(date(2026, 12, 24)), date(2026, 12, 31))
+        self.assertEqual(next_cut(date(2026, 12, 31)), date(2027, 1, 29))
+        self.assertEqual(next_cut(date(2027, 5, 3)), date(2027, 5, 28))
+
+    def test_the_snapshot_reaches_the_cut_with_sessions_only(self):
+        original = snapshot()
+        before = copy.deepcopy(original)
+        collected = datetime(2026, 12, 31, 21, 36, tzinfo=timezone.utc)
+        market = extend_snapshot(original, date(2026, 12, 31), collected)
+        self.assertEqual(original, before)
+        asset = market["assets"][0]
+        self.assertEqual([r["date"] for r in asset["history"][-5:]],
+                         ["2026-12-24", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"])
+        self.assertEqual((market["price_as_of"], market["requested_as_of"], asset["price_date"],
+                          asset["distribution_index"]["coverage_end"], market["macro"][0]["date"]), ("2026-12-31",) * 5)
+        self.assertEqual((asset["price"], market["macro"][0]["history"][-1]["date"]),
+                         (asset["history"][-1]["close"], "2026-12-31"))
+        self.assertEqual(datetime.fromisoformat(market["generated_at"]), collected)
+        self.assertLess(datetime.fromisoformat(asset["price_observed_at"]), collected)
+        # What the providers had already published keeps its own dates.
+        self.assertEqual(asset["distribution_index"]["records"], [{"ex_date": "2026-12-23"}])
+        self.assertEqual(asset["issuer_distributions"]["observed_at"], "2026-12-18T01:00:00+00:00")
+        self.assertEqual(market["macro"][1]["date"], "2026-11-01")
+        with self.assertRaises(ValueError):
+            extend_snapshot(original, date(2026, 12, 24), collected)
+
+    def test_workflow_conditions(self):
+        context = {"steps.seal.outcome": "failure", "steps.seal.outputs.new_seal": "false"}
+        self.assertTrue(evaluate("steps.seal.outcome == 'failure'", context))
+        self.assertFalse(evaluate("${{ steps.seal.outcome == 'failure' && steps.seal.outputs.new_seal == 'true' }}", context))
+        self.assertTrue(evaluate("steps.seal.outputs.new_seal != ''", context))
+        with self.assertRaises(KeyError):
+            evaluate("steps.unknown.outcome == 'failure'", context)
+
+
+if __name__ == "__main__":
+    unittest.main()
