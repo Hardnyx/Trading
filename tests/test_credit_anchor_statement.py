@@ -110,5 +110,19 @@ class CreditAnchorStatementTests(unittest.TestCase):
                       self.text)
 
 
+    def test_the_stability_figures_of_the_sealed_proposals(self):
+        proposals = []
+        for path in sorted(glob.glob(str(ROOT / "data/forecasts/2026-*.json"))):
+            if Path(path).stem <= LAST_COUNTED:
+                positions = json.loads(Path(path).read_text(encoding="utf-8"))["positions"]
+                proposals.append({p["symbol"]: p["weight"] for p in positions})
+        turnover = [0.5 * sum(abs(a.get(k, 0) - b.get(k, 0)) for k in set(a) | set(b)) for a, b in zip(proposals, proposals[1:])]
+        half = sum(t >= 0.5 - 1e-9 for t in turnover)
+        distinct = len({tuple(sorted(p.items())) for p in proposals})
+        mean = round(100 * sum(turnover) / len(turnover))
+        self.assertIn(f"cambió al menos la mitad de la cartera en {half} de {len(turnover)} días, con una rotación media del {mean} % "
+                      f"y {distinct} carteras distintas en {len(proposals)} días", self.text)
+        self.assertEqual(Path(sorted(glob.glob(str(ROOT / "data/forecasts/2026-*.json")))[0]).stem, "2026-10-23")
+
 if __name__ == "__main__":
     unittest.main()
