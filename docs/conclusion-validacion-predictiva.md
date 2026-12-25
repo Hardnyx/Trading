@@ -1,12 +1,12 @@
 # Dictamen de validación predictiva
 
-**Versión:** 24-dic-2026 UTC. Es el entregable H6.3 del [plan](plan-validacion-predictiva.md). Se actualiza cuando cambia un veredicto.
+**Versión:** 25-dic-2026 UTC. Es el entregable H6.3 del [plan](plan-validacion-predictiva.md). Se actualiza cuando cambia un veredicto.
 
 ## Dictamen
 
 **La capacidad del motor para predecir y ganar más que una cartera simple no está acreditada.** Seguir la propuesta automática de la web entre 1966 y 2022 habría rendido un 6,7 % al año; la mezcla del fondo, un 9,5 %. A igual riesgo, habrían quedado empatadas. Están respaldadas algunas piezas sueltas:
 
-- Lo que rinden los bonos a un año.
+- Lo que rinden los bonos del Estado a un año, en EE. UU. y en otros 15 países.
 - Lo que rinden las acciones a diez años, no a uno ni a cinco.
 - La pérdida anual que muestra el fondo.
 - Ajustar las acciones por volatilidad, pero solo en EE. UU.
@@ -22,7 +22,9 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Afirmación | Datos | Resultado | Veredicto |
 |---|---|---|---|
 | El rendimiento al vencimiento anticipa los bonos a un año | Treasury a 10 años, 1900–2018 | R² +27,9 % frente a la media histórica, p = 0,006 | [**Respaldada**](registro-anclas-valoracion.md) |
+| El rendimiento al vencimiento anticipa los bonos a un año, fuera de EE. UU. | 15 países, 1960–2020 | R² +21,5 %, p < 0,001; mejora en los 15 | [**Respaldada**](registro-bonos-internacionales.md) |
 | El diferencial de plazos anticipa los bonos largos | Treasury, 1937–2018 | R² +14,6 %, p = 0,0005 | [**Respaldada**](registro-laboratorio-fondo.md) |
+| El diferencial de plazos anticipa los bonos largos, fuera de EE. UU. | 15 países, 1960–2020 | R² +6,7 %, p < 0,001; mejora en 12 de 15 | [**Respaldada**](registro-bonos-internacionales.md) |
 | Los beneficios anticipan las acciones a un año | S&P 500, 1900–2018 | R² −3,9 %, p = 0,34 | [**No respaldada**](registro-anclas-valoracion.md) |
 | Los beneficios anticipan las acciones a cinco años | S&P 500, 1900–2018 | R² −3,1 % | [**No respaldada**](registro-laboratorio-fondo.md) |
 | Los beneficios anticipan las acciones a diez años | S&P 500, 1900–2018 | R² +37,2 %, 9 de 10 submuestras a favor | [**Respaldada**](registro-laboratorio-fondo.md) |
@@ -59,7 +61,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Esa variante gana a la misma mezcla a igual riesgo | EE. UU., 1966–2022, fondos reconstruidos | +0,8 (−0,5 a +2,1) puntos al año; con el tope de la página, +1,0 (−0,1 a +2,1) | [**Inconclusa**](resultados-economicos-integrales.md) |
 | La cartera del motor con acciones sueltas gana a una simple | 48 cortes mensuales | Ninguno reúne todos los datos que se conocían entonces | **Sin evaluar** |
 
-**Si se corrige por haber hecho muchas pruebas, queda menos.** Entre las veintidós con valor p, solo el diferencial de plazos sigue siendo significativo (Holm, p = 0,011). El rendimiento de los bonos sube a 0,13 y la regla de volatilidad en EE. UU. a 0,63. Esta corrección se calculó después, como comprobación, y no cambia los veredictos registrados.
+**Si se corrige por haber hecho muchas pruebas, queda menos.** Entre las veinticuatro con valor p, siguen siendo significativas las dos de bonos fuera de EE. UU. (Holm, p < 0,001) y el diferencial de plazos en EE. UU. (p = 0,011). El rendimiento de los bonos en EE. UU. sube a 0,13 y la regla de volatilidad en EE. UU. a 0,63. Esta corrección se calculó después, como comprobación, y no cambia los veredictos registrados.
 
 ## En vivo: qué se está midiendo
 
@@ -76,7 +78,8 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 |---|---|
 | Seguir `fondo-v2` como mezcla fija y diversificada | Sí. Sus pesos no dependen de ningún pronóstico; tampoco promete ganar al mercado |
 | Leer la pérdida anual del fondo | Sí, como orden de magnitud. En 2008 el mercado perdió un 37,5 % y lo anunciado era un 32,4 % |
-| Estimar bonos a un año y acciones a diez años | Sí, con datos de EE. UU. |
+| Estimar bonos del Estado a un año | Sí, en EE. UU. y en otros 15 países desarrollados, en su moneda. No cubre la divisa de BNDX ni el crédito de EMB |
+| Estimar acciones a diez años | Sí, con datos de EE. UU. |
 | Seguir la propuesta automática de la web | Para explorar. Es una cartera de bonos: arriesga menos que `fondo-v2` y ha rendido menos. A igual riesgo, no mejora a una mezcla simple |
 | Elegir acciones con el orden del motor, o por lo que espera de cada una | No. En la web está apagado salvo que alguien lo active |
 | Mover la cartera por valoración a uno o cinco años | No |
@@ -86,7 +89,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 ## Límites
 
 - **Potencia.** «Inconclusa» no significa que no funcione. La prueba de volatilidad fuera de EE. UU. habría salido respaldada entre el 42 % y el 76 % de las veces aunque la regla funcionara igual que en EE. UU.
-- **Datos.** Son fuentes gratuitas en su revisión actual, no las cifras que se veían en cada fecha. Casi todo es EE. UU., con índices y bonos aproximados en lugar de los ETF.
+- **Datos.** Son fuentes gratuitas en su revisión actual, no las cifras que se veían en cada fecha. Casi todo es EE. UU.: fuera solo se probaron los bonos, la pérdida mensual y la regla de volatilidad. Son índices y bonos aproximados, no los ETF.
 - **Independencia.** Las grandes caídas del siglo y varios de estos hallazgos ya eran conocidos antes de registrar.
 - **Propuesta de la web.** Se midió con fondos reconstruidos y una decisión al año. Con acciones sueltas no se puede: exige precios de empresas retiradas de la bolsa y versiones originales de los datos, que no están en fuentes gratuitas.
 

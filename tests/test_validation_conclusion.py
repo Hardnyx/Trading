@@ -8,10 +8,13 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDITS = ROOT / "docs/auditorias"
 WORDS = {"supported": "Respaldada", "not-supported": "No respaldada", "inconclusive": "Inconclusa"}
 STOCKS, WEB = "horizontes-acciones-2011-2022", "propuesta-web-1966-2022-enmienda-1"
+ABROAD = "bonos-internacionales-1960-2020"
 # A row that joins several tests lists all of them: every one must have its verdict.
 CLAIMS = {
     "El rendimiento al vencimiento anticipa los bonos a un año": ("valuation-anchor-oos-1900-2018", "bond_anchor", "verdict"),
+    "El rendimiento al vencimiento anticipa los bonos a un año, fuera de EE. UU.": (ABROAD, "yield_anchor", "verdict"),
     "El diferencial de plazos anticipa los bonos largos": ("laboratorio-fondo-v1", "L2", "verdict"),
+    "El diferencial de plazos anticipa los bonos largos, fuera de EE. UU.": (ABROAD, "term_spread", "verdict"),
     "Los beneficios anticipan las acciones a un año": ("valuation-anchor-oos-1900-2018", "equity_anchor", "verdict"),
     "Los beneficios anticipan las acciones a cinco años": ("laboratorio-fondo-v1", "L1", "5_years", "engine_trailing_earnings", "verdict"),
     "Los beneficios anticipan las acciones a diez años": ("laboratorio-fondo-v1", "L1", "10_years", "engine_trailing_earnings", "verdict"),
@@ -71,6 +74,8 @@ class ValidationConclusionTests(unittest.TestCase):
         ranking = stored("orden-acciones-2011-2022", "primary")
         values = {
             "spread": stored("laboratorio-fondo-v1", "L2", "p_one_sided"),
+            "carry_abroad": stored(ABROAD, "yield_anchor", "primary", "p_one_sided"),
+            "spread_abroad": stored(ABROAD, "term_spread", "primary", "p_one_sided"),
             "carry": stored("valuation-anchor-oos-1900-2018", "bond_anchor", "primary", "p_one_sided"),
             "earnings": stored("valuation-anchor-oos-1900-2018", "equity_anchor", "primary", "p_one_sided"),
             "duration": stored("duracion-curva-1937-2018", "bootstrap_p_one_sided"),
@@ -85,8 +90,11 @@ class ValidationConclusionTests(unittest.TestCase):
         for i, name in enumerate(sorted(values, key=values.get)):
             worst = max(worst, min(1, values[name] * (len(values) - i)))
             adjusted[name] = worst
-        self.assertEqual(len(values), 22)
-        self.assertEqual([k for k, p in adjusted.items() if p < 0.05], ["spread"])
+        self.assertEqual(len(values), 24)
+        self.assertEqual([k for k, p in adjusted.items() if p < 0.05], ["carry_abroad", "spread_abroad", "spread"])
+        self.assertLess(max(adjusted["carry_abroad"], adjusted["spread_abroad"]), 0.001)
+        self.assertIn("veinticuatro", self.text)
+        self.assertIn("(Holm, p < 0,001)", self.text)
         for name, shown in (("spread", "0,011"), ("carry", "0,13"), ("timing", "0,63")):
             self.assertEqual(f"{adjusted[name]:.{len(shown) - 2}f}".replace(".", ","), shown)
             self.assertIn(shown, self.text)

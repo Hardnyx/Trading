@@ -152,5 +152,26 @@ class PooledTests(unittest.TestCase):
         self.assertEqual(list(DESIGN["claims"]), DESIGN["verdict_rule"]["applied_separately_to"])
 
 
+class ResultTests(unittest.TestCase):
+    """Added with the result, after the single registered run of 25-dic-2026 07:43 UTC."""
+
+    def test_the_archived_result_is_the_registered_run(self):
+        stored = json.loads(b.OUTPUT.read_text(encoding="utf-8"))
+        self.assertEqual(json.loads(json.dumps(b.run(DESIGN))), stored)
+
+    def test_the_document_reports_the_archived_figures(self):
+        stored = json.loads(b.OUTPUT.read_text(encoding="utf-8"))
+        text = (ROOT / "docs/registro-bonos-internacionales.md").read_text(encoding="utf-8")
+        for claim, positive in (("yield_anchor", "15 de 15"), ("term_spread", "12 de 15")):
+            p = stored[claim]["primary"]
+            self.assertEqual(stored[claim]["verdict"], "supported")
+            self.assertEqual((p["country_years"] > 900, p["years"]), (True, 61))
+            self.assertIn(f"**+{100 * p['r2_os']:.1f} %**".replace(".", ","), text)
+            self.assertIn(f"t = {p['clark_west_t']:.2f}".replace(".", ","), text)
+            self.assertLess(p["p_one_sided"], 0.001)
+            self.assertEqual(f"{stored[claim]['countries_with_positive_r2']} de 15", positive)
+            self.assertIn(positive, text)
+
+
 if __name__ == "__main__":
     unittest.main()

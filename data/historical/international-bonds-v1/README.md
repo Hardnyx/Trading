@@ -11,4 +11,4 @@
 - Òscar Jordà, Moritz Schularick y Alan M. Taylor. 2017. «Macrofinancial History and the New Business Cycle Facts». En *NBER Macroeconomics Annual 2016*, vol. 31, ed. Martin Eichenbaum y Jonathan A. Parker. Chicago: University of Chicago Press.
 - Para los retornos: Òscar Jordà, Katharina Knoll, Dmitry Kuvshinov, Moritz Schularick y Alan M. Taylor. 2019. «The Rate of Return on Everything, 1870–2015». *Quarterly Journal of Economics* 134(3): 1225–1298.
 
-**Uso:** [registro de la pregunta 7](../../../docs/registro-bonos-internacionales.md). No es una entrada del motor ni de los fondos.
+**Uso:** [registro de la pregunta 9](../../../docs/registro-bonos-internacionales.md). No es una entrada del motor ni de los fondos.

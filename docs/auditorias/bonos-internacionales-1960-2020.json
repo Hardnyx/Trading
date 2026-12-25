@@ -1,0 +1,258 @@
+{
+ "schema": "international-bond-anchor-result-v1",
+ "design": "estudio-bonos-internacionales-v1.json",
+ "data_sha256": "38a994b4c3ddaec112ba60dd14b450dbf7ed7153754bbdd93b4705a323b41a0d",
+ "yield_anchor": {
+  "verdict": "supported",
+  "primary": {
+   "country_years": 915,
+   "years": 61,
+   "first_year": "1960",
+   "last_year": "2020",
+   "r2_os": 0.2153139756672594,
+   "clark_west_t": 5.389718699892651,
+   "p_one_sided": 6.244160529233601e-07,
+   "mean_error_forecast": 0.009531288597367552,
+   "mean_error_benchmark": 0.015263270343023062
+  },
+  "subperiods": {
+   "1960-1989": {
+    "country_years": 450,
+    "years": 30,
+    "r2_os": 0.3087,
+    "p_one_sided": 0.0002
+   },
+   "1990-2020": {
+    "country_years": 465,
+    "years": 31,
+    "r2_os": 0.1286,
+    "p_one_sided": 0.0002
+   }
+  },
+  "countries_with_positive_r2": 15,
+  "by_country": {
+   "Australia": {
+    "n": 61,
+    "r2_os": 0.2502,
+    "p_one_sided": 0.0001,
+    "mean_error_anchor": 0.0073
+   },
+   "Belgium": {
+    "n": 61,
+    "r2_os": 0.1816,
+    "p_one_sided": 0.0029,
+    "mean_error_anchor": 0.0096
+   },
+   "Denmark": {
+    "n": 61,
+    "r2_os": 0.2356,
+    "p_one_sided": 0.0108,
+    "mean_error_anchor": 0.0075
+   },
+   "Finland": {
+    "n": 61,
+    "r2_os": 0.2756,
+    "p_one_sided": 0.001,
+    "mean_error_anchor": 0.0158
+   },
+   "France": {
+    "n": 61,
+    "r2_os": 0.0998,
+    "p_one_sided": 0.0131,
+    "mean_error_anchor": 0.0097
+   },
+   "Germany": {
+    "n": 61,
+    "r2_os": 0.2434,
+    "p_one_sided": 0.0,
+    "mean_error_anchor": 0.0054
+   },
+   "Italy": {
+    "n": 61,
+    "r2_os": 0.1662,
+    "p_one_sided": 0.001,
+    "mean_error_anchor": 0.0065
+   },
+   "Japan": {
+    "n": 61,
+    "r2_os": 0.06,
+    "p_one_sided": 0.0001,
+    "mean_error_anchor": 0.011
+   },
+   "Netherlands": {
+    "n": 61,
+    "r2_os": 0.1776,
+    "p_one_sided": 0.0058,
+    "mean_error_anchor": 0.0074
+   },
+   "Norway": {
+    "n": 61,
+    "r2_os": 0.3089,
+    "p_one_sided": 0.0002,
+    "mean_error_anchor": 0.0073
+   },
+   "Portugal": {
+    "n": 61,
+    "r2_os": 0.2434,
+    "p_one_sided": 0.0002,
+    "mean_error_anchor": 0.0046
+   },
+   "Spain": {
+    "n": 61,
+    "r2_os": 0.1868,
+    "p_one_sided": 0.0003,
+    "mean_error_anchor": 0.0136
+   },
+   "Sweden": {
+    "n": 61,
+    "r2_os": 0.2541,
+    "p_one_sided": 0.0,
+    "mean_error_anchor": 0.0135
+   },
+   "Switzerland": {
+    "n": 61,
+    "r2_os": 0.15,
+    "p_one_sided": 0.0017,
+    "mean_error_anchor": 0.0111
+   },
+   "UK": {
+    "n": 61,
+    "r2_os": 0.2163,
+    "p_one_sided": 0.0109,
+    "mean_error_anchor": 0.0127
+   }
+  },
+  "usa_same_rule": {
+   "n": 61,
+   "r2_os": 0.1648,
+   "p_one_sided": 0.0126
+  }
+ },
+ "term_spread": {
+  "verdict": "supported",
+  "primary": {
+   "country_years": 913,
+   "years": 61,
+   "first_year": "1960",
+   "last_year": "2020",
+   "r2_os": 0.06692273883854105,
+   "clark_west_t": 4.224445922951473,
+   "p_one_sided": 4.1331064730900606e-05,
+   "mean_error_forecast": 0.012264227974594439,
+   "mean_error_benchmark": 0.016289418905239564
+  },
+  "subperiods": {
+   "1960-1989": {
+    "country_years": 449,
+    "years": 30,
+    "r2_os": 0.0494,
+    "p_one_sided": 0.0008
+   },
+   "1990-2020": {
+    "country_years": 464,
+    "years": 31,
+    "r2_os": 0.0819,
+    "p_one_sided": 0.0087
+   }
+  },
+  "countries_with_positive_r2": 12,
+  "by_country": {
+   "Australia": {
+    "n": 61,
+    "r2_os": 0.0195,
+    "p_one_sided": 0.16,
+    "mean_error_anchor": 0.0078
+   },
+   "Belgium": {
+    "n": 61,
+    "r2_os": 0.0264,
+    "p_one_sided": 0.0903,
+    "mean_error_anchor": 0.0111
+   },
+   "Denmark": {
+    "n": 61,
+    "r2_os": 0.0515,
+    "p_one_sided": 0.1322,
+    "mean_error_anchor": 0.0084
+   },
+   "Finland": {
+    "n": 61,
+    "r2_os": 0.2259,
+    "p_one_sided": 0.0005,
+    "mean_error_anchor": 0.0263
+   },
+   "France": {
+    "n": 61,
+    "r2_os": 0.0385,
+    "p_one_sided": 0.0613,
+    "mean_error_anchor": 0.0103
+   },
+   "Germany": {
+    "n": 61,
+    "r2_os": -0.0201,
+    "p_one_sided": 0.2525,
+    "mean_error_anchor": 0.0059
+   },
+   "Italy": {
+    "n": 61,
+    "r2_os": 0.0435,
+    "p_one_sided": 0.0236,
+    "mean_error_anchor": 0.0071
+   },
+   "Japan": {
+    "n": 61,
+    "r2_os": -0.074,
+    "p_one_sided": 0.536,
+    "mean_error_anchor": 0.0124
+   },
+   "Netherlands": {
+    "n": 61,
+    "r2_os": 0.0523,
+    "p_one_sided": 0.0308,
+    "mean_error_anchor": 0.008
+   },
+   "Norway": {
+    "n": 60,
+    "r2_os": -0.0616,
+    "p_one_sided": 0.5404,
+    "mean_error_anchor": 0.0257
+   },
+   "Portugal": {
+    "n": 61,
+    "r2_os": 0.09,
+    "p_one_sided": 0.116,
+    "mean_error_anchor": 0.0028
+   },
+   "Spain": {
+    "n": 60,
+    "r2_os": 0.2237,
+    "p_one_sided": 0.0016,
+    "mean_error_anchor": 0.0167
+   },
+   "Sweden": {
+    "n": 61,
+    "r2_os": 0.0063,
+    "p_one_sided": 0.0528,
+    "mean_error_anchor": 0.0179
+   },
+   "Switzerland": {
+    "n": 61,
+    "r2_os": 0.0496,
+    "p_one_sided": 0.0794,
+    "mean_error_anchor": 0.0107
+   },
+   "UK": {
+    "n": 61,
+    "r2_os": 0.0326,
+    "p_one_sided": 0.16,
+    "mean_error_anchor": 0.0131
+   }
+  },
+  "usa_same_rule": {
+   "n": 61,
+   "r2_os": 0.072,
+   "p_one_sided": 0.0214
+  }
+ },
+ "limits": "Local-currency government bonds of about ten years, not the ETFs the engine prices: BNDX is hedged to dollars and EMB holds emerging-market dollar debt. Annual data: the rates are yearly values, often averages, so the forecast is staler than a year-end yield, and some bond returns are estimated from yields. The fifteen countries share global rate shocks; averaging them by year makes the effective sample closer to 61 years than to 900 country-years. Current revision of the data, not the figures seen at each date. The 1950 start and the exclusion of 1870-1949 were chosen before computing; the US test used 1900-2018."
+}
