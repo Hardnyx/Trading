@@ -87,6 +87,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Seguir `fondo-v2` como mezcla fija y diversificada | Sí. Sus pesos no dependen de ningún pronóstico; tampoco promete ganar al mercado |
 | Leer la pérdida anual del fondo | Sí, como orden de magnitud. En 2008 el mercado perdió un 37,5 % y lo anunciado era un 32,4 % |
 | Estimar bonos del Estado a un año | Sí, en EE. UU. y en otros 15 países desarrollados, en su moneda. El motor solo tiene ese dato para 12 fondos de iShares en dólares: no para BNDX, que no compra sin un retorno puesto a mano |
+| Estimar fondos de crédito corporativo a un año (LQD, IGSB, HYG) | Sin probar, y son lo que más lleva la propuesta: 39 de las 41 propuestas selladas hasta el 24-dic-2026, con un 44 % de media. Para reproducir lo que rindieron AGG, LQD e IGSB hasta 2022 hizo falta restarles entre 0,7 y 0,9 puntos al año más de lo que el motor supone que pierden por crédito |
 | Estimar acciones a diez años | Sí, con datos de EE. UU. |
 | Seguir la propuesta automática de la web | Para explorar. Es una cartera de bonos: arriesga menos que `fondo-v2` y ha rendido menos. A igual riesgo, no mejora a una mezcla simple |
 | Elegir acciones con el orden del motor, o por lo que espera de cada una | No. En la web está apagado salvo que alguien lo active, y al activarlo no compró ninguna en la prueba ni la compra hoy |
@@ -101,6 +102,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 
 - **Potencia.** «Inconclusa» no significa que no funcione. La prueba de volatilidad fuera de EE. UU. habría salido respaldada entre el 42 % y el 76 % de las veces aunque la regla funcionara igual que en EE. UU.
 - **Datos.** Son fuentes gratuitas en su revisión actual, no las cifras que se veían en cada fecha. Casi todo es EE. UU.: fuera solo se probaron las dos anclas de bonos, la regla de duración, la pérdida mensual y la regla de volatilidad. Las anclas de bonos de fuera son bonos del Estado en su moneda: el motor no compra ningún fondo de ese tipo. Son índices y bonos aproximados, no los ETF.
+- **Crédito.** El ancla de los fondos de crédito es su TIR menos gastos y una pérdida esperada fija: 0,08 % al año en AGG, 0,25 % en LQD e IGSB y 2 % en HYG. No se ha probado. En la reconstrucción de la [pregunta 8](registro-propuesta-web-1966-2022.md), para que AGG, LQD e IGSB rindieran como los fondos reales desde su inicio hasta septiembre de 2022 hizo falta restarles 0,82 %, 1,07 % y 1,16 % al año. La diferencia no es solo crédito: el diferencial de Moody's no es el de cada fondo, e IGSB tuvo un plazo más corto hasta 2018. Es una descripción, no una prueba registrada, y no cambia el motor.
 - **Independencia.** Las grandes caídas del siglo y varios de estos hallazgos ya eran conocidos antes de registrar.
 - **Propuesta de la web.** Se midió con fondos reconstruidos y una decisión al año. Con acciones sueltas permitidas, solo en 11 fechas de 2011 a 2021, con datos gratuitos en su revisión actual. Como el motor no compró ninguna, esa prueba no dice cuánto rendiría una cartera que las llevara.
 
