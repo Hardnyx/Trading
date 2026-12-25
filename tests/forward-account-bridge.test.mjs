@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {existsSync,mkdtempSync,mkdirSync,readdirSync,writeFileSync,rmSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
@@ -147,12 +147,19 @@ test('a sell-off cannot make an unverified issuer or session calendar admissible
   sessionEvidence:sessions,issuerEvidence:{...evidence,AAA:{...evidence.AAA,
     original_source_verified:false}}}),/verified issuer/);
 });
-test('current repo has zero original monthly full-engine origins, not fabricated account returns',()=>{
+test('the audit of this repository counts its archived origins and certifies no account return',()=>{
+ // Each month end adds an origin that same evening, and the Pages deployment runs this
+ // suite before publishing: the test must hold with and without one.
+ const folder=new URL('../data/confirmatory/full-engine-v2/origins/',import.meta.url);
+ const archived=existsSync(folder)?readdirSync(folder).filter(name=>name.endsWith('.json.gz')).length:0;
+ process.env.PYTHON??='python3';
  const status=auditForwardAccount();
- assert.equal(status.status,'blocked-no-original-full-engine-capture');
- assert.equal(status.original_months,0);
+ assert.equal(status.original_months,archived);
+ assert.equal(status.accounts.length,archived);
+ assert.equal(status.status==='blocked-no-original-full-engine-capture',archived===0);
  assert.equal(status.causally_certified_origins,0);
  assert.equal(status.formal_validation,false);
+ assert.equal(status.predictive_validation,'not-established');
 });
 
 // Account amendment of 24-dic-2026: one independent account per origin over
