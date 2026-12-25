@@ -8,6 +8,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import stock_proposal_history_amended as amended
 import stock_proposal_history_score as scorer
 import web_proposal_history_score as web
 
@@ -75,6 +76,25 @@ class Score(unittest.TestCase):
         lines[900] = ",".join([cells[0], "", cells[2]])
         with self.assertRaisesRegex(ValueError, "AAA has no return"):
             scorer.score(design, decisions, {**files, "outcomes": gzip.compress("\n".join(lines).encode())})
+
+
+class Amendment(unittest.TestCase):
+    def test_the_six_claims_are_corrected_together(self):
+        text = json.loads(amended.AMENDMENT.read_text(encoding="utf-8"))
+        row = lambda p, upper: {"one_sided_p": p, "interval95": [upper - .03, upper]}
+        first = {k: row(.5, .02) for k in DESIGN["primary_claims"]}
+        second = {"growth:stocks": row(.02, .06), "same_risk:stocks": row(.6, .004), "stocks_added:stocks": row(.005, .05)}
+        final, worst = amended.combine(first, second, text, DESIGN)
+        self.assertEqual(list(worst), text["final_family"]["claims"])
+        self.assertEqual(final["stocks_added:reference"], "supported")       # .005 < .05/6
+        self.assertEqual(final["growth:reference"], "inconclusive")          # .02 > .05/5
+        self.assertEqual(final["same_risk:reference"], "not-supported")      # upper end below half a point
+        self.assertEqual({final[k] for k in first}, {"inconclusive"})
+        with self.assertRaises(ValueError):
+            amended.combine(first, second, {"final_family": {"claims": ["growth:stocks"], "other_p": []}}, DESIGN)
+        self.assertEqual({k: v["useful_effect"] for k, v in text["added_claims"].items()},
+                         {k.replace("stocks", "reference") if not k.startswith("stocks_added") else "stocks_added:reference": v["useful_effect"]
+                          for k, v in DESIGN["primary_claims"].items()})
 
 
 class Sealed(unittest.TestCase):

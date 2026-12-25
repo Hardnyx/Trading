@@ -127,6 +127,21 @@
       "new_independent_holdout_required": true,
       "reuses_inspected_period": true,
       "claim_predictive_validation": false
+    },
+    {
+      "trial_id": "registered-engine-stocks-2011-2022-20261225",
+      "reason": "Amendment 1 of the registered 2011-2022 test of the web with single stocks. With the option on, the page bought no stock at the eleven dates, so the reading did not measure single stocks. The portfolio of the registered engine 0.35.0, the one sealed daily and monthly, is added with the same data, costs and references, and the six claims are corrected together. Written after seeing the proposals of the page and before computing any account or asking for any portfolio of the added rule at those dates. Evaluation only: production does not change.",
+      "recorded_at": "2026-12-25T12:44:57Z",
+      "result_data_used": "none",
+      "model_affecting": false,
+      "old_cohort": "stock-proposal-history-v1/evaluation-only",
+      "new_cohort": "stock-proposal-history-v1-amendment-1/evaluation-only",
+      "search_attempts": 2,
+      "all_search_attempts_logged": true,
+      "evidence_role": "research",
+      "new_independent_holdout_required": true,
+      "reuses_inspected_period": true,
+      "claim_predictive_validation": false
     }
   ]
 }

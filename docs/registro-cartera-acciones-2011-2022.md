@@ -47,3 +47,23 @@ Cada una queda *respaldada* si p < 0,05 tras corregir por las tres pruebas (Holm
 **Sensibilidad.** Con 11 decisiones solo se detectaría, con 80 % de probabilidad, una ventaja de unos 5 puntos al año. Lo más probable es que alguna afirmación quede inconclusa.
 
 **Límites.** El motor y sus supuestos son de 2026. Los precios y las cuentas son su revisión actual, no la versión original de cada día. Solo hay empresas y fondos de EE. UU.; la página ofrece además fondos de otros países, de sectores y de oro. Sin impuestos y con una decisión al año. Es evidencia retrospectiva, no una confirmación. No se permite cambiar el diseño después de ver el resultado.
+
+## Enmienda 1 (25-dic-2026 UTC), antes de calcular ningún resultado
+
+Contrato: [estudio-cartera-acciones-2011-2022-v1-enmienda-1.json](estudio-cartera-acciones-2011-2022-v1-enmienda-1.json).
+
+**Qué se había visto.** Las 22 propuestas, sin calcular ninguna cuenta ni leer ninguna ganancia. **Con las acciones permitidas, la página no compró ninguna acción en ninguna de las 11 fechas.** Propuso los mismos fondos de bonos que sin ellas y, en 2020 y 2021, no propuso nada. Con los datos del 24-dic-2026 hace lo mismo, comprobado también en la propia página.
+
+**Por qué pasa.** La página elige la cartera que mejor resiste en el peor de sus cinco modelos, y el peor supone que las acciones rinden como una letra del Tesoro. Es la misma regla que hace que la propuesta por defecto casi nunca compre el fondo de acciones.
+
+**Qué problema crea.** La prueba registrada responde qué ocurre al activar la opción, pero no mide ninguna cartera con acciones sueltas.
+
+**Qué se añade.** La cartera que calcula el motor registrado con su propia elección final. Es la «base limpia» que la página ofrece para comparar, la que se sella cada día y la que seguirá el [protocolo v3](protocolo-confirmacion-integral-v3.md), y sí puede comprar acciones. Se calcula en las mismas 11 fechas, con los mismos datos, costos y referencias. No se había pedido ninguna en esas fechas.
+
+**Tres afirmaciones más, con la misma regla de veredicto:** gana a la mezcla del fondo, gana a la mezcla a igual riesgo y gana a la página sin acciones. **Las seis se corrigen juntas** (Holm), así que las tres primeras pasan a ser más exigentes. Ninguna se retira.
+
+**Qué se puede prever.** Las dos primeras afirmaciones registradas comparan una cartera de bonos con otra que tiene un 70 % en acciones durante una subida de la bolsa: la primera está perdida de antemano. La tercera da exactamente cero. De la cartera añadida no se sabe nada en estas fechas. Sí se sabe que cambia mucho de un día a otro: en ocho días de diciembre de 2026 llevó acciones sueltas en dos.
+
+**Consecuencias.** Las del registro, para las dos carteras. Además, se propone que la página diga que activar las acciones no las compra.
+
+**Cómo se calcula:** `node scripts/stock_reference_history.mjs` y `python scripts/stock_proposal_history_amended.py`.

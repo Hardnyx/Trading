@@ -1,0 +1,70 @@
+{
+ "schema": "stock-proposal-history-amendment-v1",
+ "amendment": 1,
+ "amends": {
+  "path": "docs/estudio-cartera-acciones-2011-2022-v1.json",
+  "sha256": "cfdb54bce006cd5d3d3c5fa95855ff2a173ef0937610360278e78c68263dcc32"
+ },
+ "registered_on_utc": "2026-12-25",
+ "state_at_registration": {
+  "proposals_seen": 22,
+  "accounts_computed": 0,
+  "returns_read": 0,
+  "portfolios_of_the_added_rule_requested_at_the_tested_dates": 0
+ },
+ "what_was_seen": "With single stocks allowed, the page bought none at the eleven dates: its proposals have the same weights as without them, and no proposal in 2020 and 2021. The page does the same with the data of 2026-12-24. Its final choice keeps the portfolio that resists best in the worst of five models, and the worst one assumes that stocks earn no more than a Treasury bill.",
+ "why": "The registered reading answers what happens when someone turns the option on, but it holds no single stock, so it does not measure a portfolio with them.",
+ "added_rule": {
+  "reference": "portfolio of the registered engine 0.35.0 from cash: composeMultiStart with the settings of referenceRequest, 300 candidates, 600 paths and 3000 final paths. It is the clean reference of the page, the one sealed every day by scripts/seal_forecast.mjs and every month by protocol v3, and it may buy single stocks",
+  "harness": "scripts/stock_reference_history.mjs",
+  "parameters_changed": false
+ },
+ "unchanged": [
+  "period",
+  "sealed_files",
+  "universe",
+  "references",
+  "costs",
+  "statistics",
+  "outcome_rule",
+  "primary_claims",
+  "useful effects",
+  "verdict_rule",
+  "limits"
+ ],
+ "added_claims": {
+  "growth:reference": {
+   "reference": "mix",
+   "useful_effect": 0.01
+  },
+  "same_risk:reference": {
+   "reference": "same_risk",
+   "useful_effect": 0.005
+  },
+  "stocks_added:reference": {
+   "reference": "funds_only",
+   "useful_effect": 0.005
+  }
+ },
+ "final_family": {
+  "claims": [
+   "growth:stocks",
+   "same_risk:stocks",
+   "stocks_added:stocks",
+   "growth:reference",
+   "same_risk:reference",
+   "stocks_added:reference"
+  ],
+  "other_p": []
+ },
+ "effect_on_the_registered_claims": "stricter: they are corrected for six claims instead of three",
+ "decisions_file": "data/historical/stock-proposal-history-v1/decisions-reference.json",
+ "ledger_file": "data/historical/stock-proposal-history-v1/ledger-reference.csv",
+ "foreseeable": "The first two registered claims compare a portfolio of bonds with one that holds 70 percent in stocks during a rise of the market, so the first is almost certainly lost. The difference made by the option is exactly zero. For the added rule nothing is known at these dates: its portfolio changes a lot from one day to the next, and in december 2026 it held single stocks on two of eight days.",
+ "consequences": {
+  "always": "nothing changes in the page or in fondo-v2, single stocks stay off by default, no result here supports the ranking of stocks, and neither portfolio is tested again in this period",
+  "supported": "a prospective registration is proposed",
+  "option_buys_nothing": "it is proposed that the page says so next to the option"
+ },
+ "post_hoc_changes_permitted": false
+}
