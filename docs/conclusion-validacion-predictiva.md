@@ -88,7 +88,7 @@ Cada regla de veredicto se publicó antes de calcular. Son datos del pasado: nin
 | Leer la pérdida anual del fondo | Sí, como orden de magnitud. En 2008 el mercado perdió un 37,5 % y lo anunciado era un 32,4 % |
 | Estimar bonos del Estado a un año | Sí, en EE. UU. y en otros 15 países desarrollados, en su moneda. El motor solo tiene ese dato para 12 fondos de iShares en dólares: no para BNDX, que no compra sin un retorno puesto a mano |
 | Estimar fondos de crédito corporativo a un año (LQD, IGSB, HYG) | Sin probar, y son lo que más lleva la propuesta: 39 de las 41 propuestas selladas hasta el 24-dic-2026, con un 44 % de media. Para reproducir lo que rindieron AGG, LQD e IGSB hasta 2022 hizo falta restarles entre 0,7 y 0,9 puntos al año más de lo que el motor supone que pierden por crédito. Con esa pérdida, la propuesta del 24-dic no llevaría ninguno |
-| Estimar acciones a diez años | Sí, con datos de EE. UU. |
+| Estimar acciones a diez años | Sí, con datos de EE. UU. El motor no da esa cifra: estima a cinco años como mucho, y a uno y a cinco no está respaldado |
 | Seguir la propuesta automática de la web | Para explorar. Es una cartera de bonos: arriesga menos que `fondo-v2` y ha rendido menos. A igual riesgo, no mejora a una mezcla simple |
 | Elegir acciones con el orden del motor, o por lo que espera de cada una | No. En la web está apagado salvo que alguien lo active, y al activarlo no compró ninguna en la prueba ni la compra hoy |
 | Mover la cartera por valoración a uno o cinco años | No |
