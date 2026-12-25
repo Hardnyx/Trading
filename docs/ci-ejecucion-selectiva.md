@@ -185,6 +185,12 @@ Fuera del repositorio, se ejecutaron los pasos bash del workflow con un `gh` y u
 - Sellos diarios del cierre: riesgo a las 22:13:54 y propuesta a las 22:16:27 UTC, elegible hasta la apertura del 16-dic. A las 22:19:48, DigiCert, Sectigo, FreeTSA y SSL.com firmaron los 24 archivos nuevos ([`d9b19f4`](https://github.com/Hardnyx/Trading/commit/d9b19f41)).
 - Queda comprobado en CI el camino de los sucesores. La espera de fin de mes sigue sin probar hasta el 30 y el 31-dic.
 
+**Preparación del 31-dic (25-dic-2026).**
+
+- **Arranques.** Desde el 15-dic a las 15:00 UTC, GitHub arrancó 30 ejecuciones programadas del vigilante, todas correctas. El hueco mayor fue de 11,5 horas. La espera de fin de mes necesita una sola en 27 horas.
+- **Ensayo.** `python scripts/month_end_rehearsal.py --work <carpeta nueva>` ejecuta la tarde del corte en una copia desechable del repositorio, con los comandos escritos en estos workflows y el reloj adelantado ([detalle](primera-captura-motor-integral.md)). No prueba el planificador de GitHub, los proveedores ni las autoridades de sellado reales.
+- **Fallo encontrado.** Una prueba de JavaScript exigía cero capturas de fin de mes en el repositorio. Pages ejecuta esa batería antes de publicar. Desde el 31-dic, la página se habría quedado en el cierre anterior y cada push posterior habría fallado. Ahora cuenta las capturas archivadas.
+
 ## Historias de distribuciones de State Street en el refresh (13-dic-2026)
 
 **Cambio.** `refresh-data.yml` ejecuta `scripts/ssga_distributions.py` después de todos los sellados y antes del commit de datos, con `continue-on-error` y un límite de 3 minutos. Descarga el libro público de distribuciones de los ETF SPDR, guarda en `data/distributions/` las historias de 21 fondos del universo y un recibo por día de observación, y no toca `market.json`. El commit existente ya incluye `data/distributions`, y el sellado de `timestamp-evidence.yml` cubre esa carpeta. Motivo y cobertura: [fuentes de distribuciones del emisor](fuentes-distribuciones-emisor.md).

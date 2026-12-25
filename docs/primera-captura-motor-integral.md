@@ -122,6 +122,23 @@ check, `prospective_study_registry.py` reconciled the archives, and
 stamp at 12:30Z and refusing one at 13:31Z. Real stamping and Git publication
 were not exercised.
 
+25 December 2026: `scripts/month_end_rehearsal.py` runs the whole evening
+beforehand in a throwaway clone, with the committed code and the commands
+written in the workflow files: the watchdog decision, the refresh, the fund
+review, the signal ledger, the timestamps, the v3 admission, the activation
+record and the suites the Pages deployment runs. The clock is shifted with
+faketime. The market is the published snapshot plus the missing sessions, each
+repeating a recent return. Pushes go to a local remote and two local
+authorities sign. It is never evidence, and it does not exercise GitHub's
+scheduler, the data providers or the real authorities.
+
+The first run, for the 31 December cut, reached an activation record with
+first eligible cut 2027-01-29. It also found that a test required zero
+archived origins. `pages.yml` runs that suite before publishing, so the site
+would have stopped at the 30 December close, and every later push would have
+failed, until someone changed the test. The test now counts the archived
+origins. Repeat the rehearsal before a month-end whenever this chain changes.
+
 None of this has been observed in CI yet. The first test is the 31-dec-2026
 close, with v3 stamp deadline 2027-01-01T13:30Z. A month can still be lost if
 GitHub does not start any run between 16:30 and 23:00 New York on the cut day,
