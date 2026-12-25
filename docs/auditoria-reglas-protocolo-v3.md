@@ -24,6 +24,6 @@
 
 **Potencia, ya registrada.** Con 120 meses hay un 80 % de probabilidad de detectar una mejora de 0,03 solo en los casos favorables. Con la dispersión medida en 2011–2022 sería de un 45 % ([detalle](conclusion-validacion-predictiva.md#en-vivo-qué-se-está-midiendo)). El umbral no se cambia por eso.
 
-**Decisiones que aún puede cambiar el propietario.** La forma de la cuenta mensual y la del análisis final se delegaron. Puede sustituirlas hasta las 21:00 UTC del 31-dic-2026; sería otra enmienda y esta auditoría se repetiría.
+**Decisiones que aún puede cambiar el propietario.** Siete de las ocho enmiendas se decidieron por delegación suya: el orden de las acciones, su rendimiento, la serie, los cierres de precio (dos), la cuenta mensual y el análisis final. Puede sustituirlas hasta las 21:00 UTC del 31-dic-2026. Sería otra enmienda, y esta auditoría se repetiría.
 
 **Reproducir:** `python scripts/v3_contract_audit.py --verify`. No lee ganancias ni pronósticos.
