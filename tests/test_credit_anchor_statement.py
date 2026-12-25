@@ -45,6 +45,58 @@ class CreditAnchorStatementTests(unittest.TestCase):
         self.assertEqual(points, "entre 0,7 y 0,9 puntos al año más")
         self.assertIn(points, self.text)
 
+    def test_the_power_statement_comes_from_the_archived_funds(self):
+        """Credit return of LQD over Treasuries matched by regression on IEF and TLT, 2002-2022."""
+        import csv
+        import gzip
+        import io
+        import numpy as np
+        from scipy.stats import norm
+        raw = (ROOT / "data/historical/web-proposal-history-v1/etf.csv.gz").read_bytes()
+        monthly = {}
+        for row in csv.DictReader(io.StringIO(gzip.decompress(raw).decode("utf-8"))):
+            if row["LQD"] and row["IEF"] and row["TLT"]:
+                m = monthly.setdefault(row["date"][:7], {"LQD": 1.0, "IEF": 1.0, "TLT": 1.0})
+                for k in m:
+                    m[k] *= 1 + float(row[k]) / 100
+        months = sorted(monthly)[1:-1]  # first and last months are partial
+        self.assertEqual((months[0], months[-1]), ("2002-11", "2022-09"))
+        lqd, ief, tlt = (np.array([monthly[m][k] - 1 for m in months]) for k in ("LQD", "IEF", "TLT"))
+        x = np.column_stack([np.ones_like(ief), ief, tlt])
+        beta = np.linalg.lstsq(x, lqd, rcond=None)[0]
+        sigma = float((lqd - x[:, 1:] @ beta[1:]).std(ddof=1) * np.sqrt(12))
+        years = ((norm.ppf(0.95) + norm.ppf(0.80)) * sigma / 0.008) ** 2
+        self.assertEqual((round(100 * sigma), 50 * round(years / 50)), (6, 350))
+        self.assertIn("varió en torno a un 6 % al año entre 2002 y 2022", self.text)
+        self.assertIn("distinguir 0,8 puntos al año con un 80 % de probabilidad exigiría unos 350 años", self.text)
+
+    def test_the_sensitivity_is_the_archived_run(self):
+        archived = json.loads((ROOT / "docs/auditorias/sensibilidad-perdida-credito-2026-12-24.json").read_text(encoding="utf-8"))
+        script = (ROOT / "scripts/credit_loss_sensitivity.mjs").read_text(encoding="utf-8")
+        seal = (ROOT / "scripts/seal_forecast.mjs").read_text(encoding="utf-8")
+        self.assertIn("search={candidates:300,paths:600,finalPaths:3000}", seal)
+        self.assertEqual(archived["search"], {"candidates": 300, "paths": 600, "finalPaths": 3000})
+        self.assertIn("export const SEARCH = { candidates: 300, paths: 600, finalPaths: 3000 };", script)
+        self.assertTrue(archived["research_only"])
+        self.assertEqual(archived["price_as_of"], "2026-12-24")
+        self.assertEqual(archived["extra_credit_loss"], self.design["engine_credit_loss_extra_return"])
+        conventions = engine_conventions()
+        self.assertEqual(archived["engine_credit_loss"], {s: conventions[s] for s in ("AGG", "LQD", "IGSB", "HYG")})
+        runs = {(r["convention"], r["seed"]): r for r in archived["runs"]}
+        self.assertEqual(set(runs), {(c, s) for c in ("engine", "sealed-2002-2022") for s in archived["seeds"]})
+        self.assertEqual(len(archived["seeds"]), 2)
+        for seed in archived["seeds"]:
+            engine, sealed = runs[("engine", seed)], runs[("sealed-2002-2022", seed)]
+            self.assertAlmostEqual(engine["corporate_credit_share"], 0.60, places=9)
+            self.assertEqual({p["symbol"] for p in engine["positions"]} & CORPORATE, {"LQD", "IGSB"})
+            self.assertEqual(sealed["corporate_credit_share"], 0)
+            self.assertFalse({p["symbol"] for p in sealed["positions"]} & (CORPORATE | {"AGG"}))
+            held = {p["symbol"] for p in sealed["positions"]}
+            self.assertLessEqual({"C", "MDT"}, held)
+            self.assertTrue(held & {"SHY", "SGOV", "SHV", "IEI", "IEF", "TLT", "TIP"})
+        self.assertIn("lleva un 60 % en LQD e IGSB con la pérdida del motor; con la de 2002–2022 no lleva ninguno", self.text)
+        self.assertIn("auditorias/sensibilidad-perdida-credito-2026-12-24.json", self.text)
+
     def test_the_share_of_credit_in_the_sealed_proposals(self):
         weights = []
         for path in sorted(glob.glob(str(ROOT / "data/forecasts/2026-*.json"))):

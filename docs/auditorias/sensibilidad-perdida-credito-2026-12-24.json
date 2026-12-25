@@ -1,0 +1,162 @@
+{
+ "schema": "credit-loss-sensitivity-v1",
+ "research_only": true,
+ "question": "Does the reference proposal keep its credit funds if they lose what reproduced them in 2002-2022?",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "seeds": [
+  20261024,
+  20261025
+ ],
+ "price_as_of": "2026-12-24",
+ "market_generated_at": "2026-12-25T08:49:07.882619+00:00",
+ "market_sha256": "1a16f5d30c9853cca5b241e0af410d759ab4dda3294d548386b833d09b7f28a1",
+ "volatility_sha256": "e13d1d6dbf4bf4eb217baacc458197da973b44e3a60cd88b8c6aeb4362b20e19",
+ "study": "docs/estudio-propuesta-web-1966-2022-v1.json",
+ "engine_credit_loss": {
+  "AGG": 0.0008,
+  "LQD": 0.0025,
+  "IGSB": 0.0025,
+  "HYG": 0.02
+ },
+ "extra_credit_loss": {
+  "AGG": 0.0074,
+  "LQD": 0.0082,
+  "IGSB": 0.0091
+ },
+ "runs": [
+  {
+   "convention": "engine",
+   "seed": 20261024,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "corporate_credit_share": 0.6,
+   "expected_return": 0.0562256397823256,
+   "probability_loss": 0.237
+  },
+  {
+   "convention": "engine",
+   "seed": 20261025,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "corporate_credit_share": 0.6,
+   "expected_return": 0.0562256397823256,
+   "probability_loss": 0.237
+  },
+  {
+   "convention": "sealed-2002-2022",
+   "seed": 20261024,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "SHY",
+     "weight": 0.3
+    },
+    {
+     "symbol": "C",
+     "weight": 0.15
+    },
+    {
+     "symbol": "HON",
+     "weight": 0.15
+    },
+    {
+     "symbol": "MDT",
+     "weight": 0.15
+    },
+    {
+     "symbol": "SGOV",
+     "weight": 0.15
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "IJH",
+     "weight": 0.05
+    }
+   ],
+   "corporate_credit_share": 0,
+   "expected_return": 0.053796957204773,
+   "probability_loss": 0.35
+  },
+  {
+   "convention": "sealed-2002-2022",
+   "seed": 20261025,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "TIP",
+     "weight": 0.35
+    },
+    {
+     "symbol": "C",
+     "weight": 0.15
+    },
+    {
+     "symbol": "MDT",
+     "weight": 0.15
+    },
+    {
+     "symbol": "VIG",
+     "weight": 0.15
+    },
+    {
+     "symbol": "IEI",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "QQQ",
+     "weight": 0.05
+    }
+   ],
+   "corporate_credit_share": 0,
+   "expected_return": 0.05466774813222609,
+   "probability_loss": 0.316
+  }
+ ],
+ "limits": "One snapshot. The sealed losses come from one period with two crises and also absorb the mismatch between Moody's spreads and each fund; they are not a better estimate, only a plausible alternative that no available data can rule out."
+}
