@@ -2,12 +2,14 @@
 
 These are the universe ETFs that neither the engine's iShares reader
 (distributions.py) nor the State Street workbook (ssga_distributions.py)
-covers: 32 iShares funds, 23 Vanguard funds and KWEB (KraneShares). Each
-product page states the ex, record and payable dates and the amount of every
-recent distribution:
+covers: 32 iShares funds and the iShares gold and silver trusts, 23 Vanguard
+funds and KWEB (KraneShares). Each product page states the ex, record and
+payable dates and the amount of every recent distribution:
 
 - iShares: the distribution table among the page components, with income,
-  short and long term gains, return of capital and their total.
+  short and long term gains, return of capital and their total. For the gold
+  and silver trusts IAU and SLV, which make no distributions, the page
+  publishes the table empty and the history is empty.
 - Vanguard: distributions.incomeCapitalGains in the data-vgn-funds-profile
   attribute, one row per type (Dividend, ROC). For an ETF the page shows the
   field reInvestDate under the heading "Ex-dividend date", so it is the
@@ -98,6 +100,10 @@ ISHARES_FUNDS = {
     "URTH": "239696/ishares-msci-world-etf",
     "USMV": "239695/ishares-msci-usa-min-vol-factor-etf",
 }
+# iShares grantor trusts that make no distributions. Their page publishes the
+# distribution table empty; only for them is an empty table kept, as an empty
+# history. A row, if one ever appears, is read like any other.
+ISHARES_TRUSTS = {"IAU": "239561/ishares-gold-trust", "SLV": "239855/ishares-silver-trust"}
 # Vanguard ETFs with the CUSIP their page gave on 24-dic-2026. The same ticker
 # under another CUSIP is another security and is refused.
 VANGUARD = "https://investor.vanguard.com/investment-products/etfs/profile/"
@@ -181,6 +187,8 @@ def ishares_records(page, symbol, product):
               if isinstance(c.get("distributionTableData"), list)]
     if len(tables) != 1:
         raise ValueError("distribution table missing or ambiguous")
+    if not tables[0] and symbol in ISHARES_TRUSTS:
+        return [], []
     columns = {c.get("name"): c for c in tables[0]}
     for key, label in ISHARES_COLUMNS.items():
         if columns.get(key, {}).get("label") != label:
@@ -283,7 +291,8 @@ SOURCES = {
     "kraneshares": {"publisher": "KraneShares", "label": "kraneshares-product-page", "reader": kraneshares_records,
                     "funds": dict(KRANESHARES_FUNDS), "identity": "cusip"},
     "ishares": {"publisher": "BlackRock (iShares)", "label": "ishares-product-page", "reader": ishares_records,
-                "funds": {s: (ISHARES + p, p) for s, p in ISHARES_FUNDS.items()}, "identity": "product"},
+                "funds": {s: (ISHARES + p, p) for s, p in {**ISHARES_FUNDS, **ISHARES_TRUSTS}.items()},
+                "identity": "product"},
 }
 
 
@@ -379,7 +388,7 @@ def collect(name, fetch, observed_at, root=ROOT, funds=None, clock=time.monotoni
             path.write_text(json.dumps(document, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             written.append(path.relative_to(root).as_posix())
         entries[symbol] = {"history": path.relative_to(root).as_posix(), "sha256": ssga.sha(path.read_bytes()),
-                           "records": len(records), "last_ex_date": records[-1]["ex_date"],
+                           "records": len(records), "last_ex_date": records[-1]["ex_date"] if records else None,
                            "source_url": url, "source_sha256": ssga.sha(raw), "source_bytes": len(raw)}
     receipt = {"schema": "issuer-distribution-receipt-v1", "publisher": source["publisher"],
                "observed_at": observed_at, "funds": entries, "errors": errors, "engine_input": False}

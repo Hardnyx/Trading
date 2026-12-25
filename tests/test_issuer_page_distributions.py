@@ -25,6 +25,14 @@ def ishares_page(rows, ticker="QUAL", product="256101", currency="USD", tables=1
     return f"<html><body>{tags}</body></html>"
 
 
+def trust_page(ticker="IAU", product="239561"):
+    """A trust page as iShares publishes it: the distribution table with no rows."""
+    parts = [{"ticker": ticker, "currencyCode": "USD", "productId": product}, {"distributionTableData": []}]
+    tags = "".join(f'<walrus-render-on-client componentprops="{html.escape(json.dumps(p))}">'
+                   "</walrus-render-on-client>" for p in parts)
+    return f"<html><body>{tags}</body></html>"
+
+
 def vanguard_page(rows, ticker="VNQ", cusip="922908553", etf=True):
     data = {"overview": {"cusip": cusip}, "dashboard": {"ticker": ticker}, "fundFlags": {"isEtf": etf},
             "distributions": {"incomeCapitalGains": rows, "distributionSchedule": "Quarterly"}}
@@ -90,6 +98,17 @@ class ReaderTests(unittest.TestCase):
                      ishares_page([])):
             with self.assertRaises(ValueError):
                 ipd.ishares_records(page, "QUAL", QUAL)
+
+    def test_an_empty_table_is_an_empty_history_only_for_the_registered_trusts(self):
+        empty = trust_page()
+        self.assertEqual(ipd.ishares_records(empty, "IAU", ipd.ISHARES_TRUSTS["IAU"]), ([], []))
+        for page in (trust_page("QUAL", "256101"), ishares_page([])):  # a fund that distributes
+            with self.assertRaisesRegex(ValueError, "column changed|no distribution rows"):
+                ipd.ishares_records(page, "QUAL", QUAL)
+        with self.assertRaisesRegex(ValueError, "identity"):  # the trust's identity is still checked
+            ipd.ishares_records(empty, "SLV", ipd.ISHARES_TRUSTS["SLV"])
+        rows = ipd.ishares_records(ishares_page(ROWS, ticker="IAU", product="239561"), "IAU", ipd.ISHARES_TRUSTS["IAU"])
+        self.assertEqual(len(rows[0]), 3)  # a row, if one ever appears, is read like any other
 
     def test_vanguard_joins_the_types_of_one_distribution_and_takes_the_ex_dividend_field(self):
         page = vanguard_page([vanguard_row("12/21/2026", "12/21/2026", "12/23/2026", "$0.7949000000"),
@@ -247,19 +266,39 @@ class CollectTests(unittest.TestCase):
                                    "amount_per_share": 0.8}])
         self.assertEqual(paths[1], late["receipt"])
 
+    def test_a_trust_with_an_empty_table_is_held_with_no_cash_flows(self):
+        from scripts import v3_admission as va
+        from scripts import v3_cashflow_evidence as ce
+        url = ipd.ISHARES + ipd.ISHARES_TRUSTS["IAU"]
+        funds, fetch = {"IAU": (url, ipd.ISHARES_TRUSTS["IAU"])}, Fetcher({url: trust_page()})
+        early = ipd.collect("ishares", fetch, "2026-12-25T02:05:00+00:00", self.root, funds, pause=self.pauses.append)
+        late = ipd.collect("ishares", fetch, "2027-02-14T02:00:00+00:00", self.root, funds, pause=self.pauses.append)
+        self.assertEqual(len(early["histories_written"]), 1)
+        self.assertEqual(late["histories_written"], [])  # the same empty history, named again by a new receipt
+        history = json.loads((self.root / early["histories_written"][0]).read_text(encoding="utf-8"))
+        self.assertEqual((history["records"], history["product"]), ([], ipd.ISHARES_TRUSTS["IAU"]))
+        self.assertEqual(ipd.verify(self.root), {"histories": 1, "receipts": 2})
+        stamps = [(datetime(2027, 2, 14, 3, 0, tzinfo=timezone.utc),
+                   {p.relative_to(self.root).as_posix(): ssga.sha(p.read_bytes()) for p in self.root.rglob("*.json")})]
+        result = va.cashflows_ready(self.root, {"cut": "2026-12-31", "held_symbols": ["IAU"]}, stamps,
+                                    today=date(2027, 2, 16))
+        self.assertEqual(result["evidence"]["IAU"], late["receipt"])
+        self.assertEqual(result["missing_distribution_sources"], ["SPY"])
+        self.assertEqual(ce.etf_events(self.root, "IAU", late["receipt"], "2026-12-31", "2027-02-13")[0], [])
+
 
 class RegistrationTests(unittest.TestCase):
     def test_registered_funds_and_their_sources(self):
         self.assertEqual({k: len(v["funds"]) for k, v in ipd.SOURCES.items()},
-                         {"vanguard": 23, "kraneshares": 1, "ishares": 32})
+                         {"vanguard": 23, "kraneshares": 1, "ishares": 34})
         self.assertTrue(all(len(c) == 9 for c in ipd.VANGUARD_FUNDS.values()))
         self.assertTrue(all(p.split("/")[0].isdigit() for p in ipd.ISHARES_FUNDS.values()))
         from scripts.distributions import DISTRIBUTION_URLS
         registry = ipd.registered()
         self.assertFalse(set(registry) & set(DISTRIBUTION_URLS))  # engine sources stay as they are
         self.assertFalse(set(registry) & set(ssga.FUNDS))
-        for trust in ("GLD", "IAU", "SLV"):  # no distributions: they need another kind of record
-            self.assertNotIn(trust, registry)
+        self.assertNotIn("GLD", registry)  # no issuer list of distributions to read
+        self.assertEqual(registry["IAU"], registry["SLV"], "ishares-product-page")
         from scripts import v3_admission as va
         sources = va.distribution_sources()
         self.assertEqual((sources["VTI"], sources["KWEB"], sources["QUAL"], sources["IGSB"], sources["SPY"]),
@@ -273,7 +312,7 @@ class RegistrationTests(unittest.TestCase):
         etfs = {a["symbol"] for a in market["assets"] if a.get("type") == "etf"}
         from scripts import v3_admission as va
         self.assertEqual(sorted(etfs - set(va.distribution_sources())),
-                         ["BKLN", "GLD", "IAU", "QQQ", "RSP", "SCHB", "SCHD", "SCHX", "SLV", "SMH", "SPLV"])
+                         ["BKLN", "GLD", "QQQ", "RSP", "SCHB", "SCHD", "SCHX", "SMH", "SPLV"])
 
     def test_stored_files_verify(self):
         ipd.verify()  # histories and receipts already committed, if any
