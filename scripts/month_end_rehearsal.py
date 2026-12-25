@@ -36,7 +36,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CAPTURES = "data/confirmatory/full-engine-v2"
 CLOCK_KEYS = {"generated_at", "observed_at", "price_observed_at", "checked_at", "first_seen_at"}
 KEEP = {"history", "records", "financials", "filings", "splits", "distribution_calendar", "issuer_distributions"}
-PROVIDER_STEPS = ("refresh_data.py", "pip install", "ssga_distributions.py", "sec_dividend_declarations.py")
+PROVIDER_STEPS = ("refresh_data.py", "pip install", "ssga_distributions.py", "sec_dividend_declarations.py",
+                  "issuer_page_distributions.py")
 
 
 def next_cut(day):

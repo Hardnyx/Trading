@@ -319,12 +319,17 @@ AUDIT_ONLY_COLLECTORS = (
      "        env:\n"
      "          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}\n"
      "        run: python scripts/sec_dividend_declarations.py collect\n"),
+    ("scripts/issuer_page_distributions.py",
+     "      - name: Record iShares, Vanguard and KraneShares distribution histories for v3 cash flows (audit only)\n"
+     "        continue-on-error: true\n"
+     "        timeout-minutes: 5\n"
+     "        run: python scripts/issuer_page_distributions.py\n"),
 )
 
 
 def validate_audit_only_distributions(refresh):
     """The audit-only distribution collectors run after every seal, in order,
-    and cannot fail the refresh or delay its commit by more than 9 minutes."""
+    and cannot fail the refresh or delay its commit by more than 14 minutes."""
     seals = ("        run: node scripts/seal_forecast.mjs --skip-ineligible\n",
              "        run: node scripts/simulator_validation.mjs --skip-ineligible\n")
     commit = "      - name: Commit the updated snapshot\n"

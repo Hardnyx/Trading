@@ -92,10 +92,13 @@ def distribution_sources():
     try:
         from .distributions import DISTRIBUTION_URLS
         from .ssga_distributions import FUNDS
+        from .issuer_page_distributions import registered
     except ImportError:
         from distributions import DISTRIBUTION_URLS
         from ssga_distributions import FUNDS
-    return {**{s: "ishares-product-page" for s in DISTRIBUTION_URLS}, **{s: "ssga-workbook" for s in FUNDS}}
+        from issuer_page_distributions import registered
+    return {**{s: "ishares-product-page" for s in DISTRIBUTION_URLS}, **{s: "ssga-workbook" for s in FUNDS},
+            **registered()}
 
 
 def admit_origin(root, origin_path, stamps):
