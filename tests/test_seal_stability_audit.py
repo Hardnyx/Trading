@@ -79,7 +79,8 @@ class SealStabilityAudit(unittest.TestCase):
                       f"{same['at_least_half']} de {same['days']} días y solo sale igual en {same['identical']}", self.verdict)
         self.assertIn("auditorias/estabilidad-propuesta-sellada-2026-12-24.json", self.verdict)
         summary = self.verdict[self.verdict.index("## Dictamen"):self.verdict.index("## Historia")]
-        self.assertIn("y en buena parte por el azar de la búsqueda", summary)
+        self.assertIn("la sellada cambia mucho de un día a otro, en buena parte por el azar de la búsqueda; la de la web, con su código de "
+                      "hoy, habría sido la misma del 28-oct al 24-dic", summary)
 
     def test_the_stock_purchases_depend_on_the_seed(self):
         from scripts.refresh_data import ASSETS
@@ -91,6 +92,51 @@ class SealStabilityAudit(unittest.TestCase):
         sealed = [r for r in self.audit["rows"] if holds(r["rerun_sealed_seed"])]
         kept = [r for r in sealed if holds(r["second_seed"])]
         self.assertIn(f"de los {len(sealed)} días con acciones de la versión actual, con otra semilla solo {len(kept)} las mantiene", self.verdict)
+
+
+class PageDefaultStability(unittest.TestCase):
+    """The same days and inputs through what the page proposes by default today."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.audit = json.loads((ROOT / "docs/auditorias/estabilidad-propuesta-web-2026-12-24.json").read_text(encoding="utf-8"))
+        cls.sealed = json.loads(AUDIT.read_text(encoding="utf-8"))
+        cls.verdict = (ROOT / "docs/conclusion-validacion-predictiva.md").read_text(encoding="utf-8")
+
+    def test_it_is_the_page_request_on_the_sealed_inputs(self):
+        script = (ROOT / "scripts/seal_stability_audit.mjs").read_text(encoding="utf-8")
+        self.assertIn(": pageDefaultRequest(market, volatility);", script)
+        self.assertIn(": pageDefaultProposal(market, volatility, preset);", script)
+        self.assertIn("scripts/page_default_request.mjs", self.audit["request"])
+        self.assertEqual(self.audit["search"], {"starts": 3, "per_start": "composePortfolio defaults", "final_choice": "reconcileSession"})
+        self.assertNotIn("reproduced", self.audit)
+        self.assertEqual((self.audit["engine_version"], self.audit["second_seed"]), (self.sealed["engine_version"], 20261025))
+        self.assertEqual([(r["date"], r["market_commit"], r["volatility_commit"]) for r in self.audit["rows"]],
+                         [(r["date"], r["market_commit"], r["volatility_commit"]) for r in self.sealed["rows"]])
+
+    def test_the_summary_follows_from_the_rows(self):
+        rows = self.audit["rows"]
+        for row in rows:
+            self.assertAlmostEqual(row["same_day_seed_turnover"], turnover(row["first_seed"], row["second_seed"]), places=12)
+        pairs = [turnover(a["first_seed"], b["first_seed"]) for a, b in zip(rows, rows[1:])]
+        seeds = [r["same_day_seed_turnover"] for r in rows]
+        self.assertAlmostEqual(self.audit["day_to_day"]["mean_turnover"], sum(pairs) / len(pairs), places=12)
+        self.assertEqual(self.audit["day_to_day"]["at_least_half"], sum(t >= 0.5 - 1e-9 for t in pairs))
+        self.assertAlmostEqual(self.audit["same_day_other_seed"]["mean_turnover"], sum(seeds) / len(seeds), places=12)
+        self.assertEqual(self.audit["same_day_other_seed"]["at_least_half"], sum(t >= 0.5 - 1e-9 for t in seeds))
+        self.assertEqual(self.audit["same_day_other_seed"]["identical"], sum(t < 1e-9 for t in seeds))
+
+    def test_the_verdict_quotes_the_page_default(self):
+        fmt = lambda positions: ", ".join(f"{p['symbol']} {round(100 * p['weight'])} %" for p in positions)
+        proposals = {fmt(r[k]) for r in self.audit["rows"] for k in ("first_seed", "second_seed")}
+        self.assertEqual(len(proposals), 1)
+        self.assertEqual((self.audit["day_to_day"]["mean_turnover"], self.audit["same_day_other_seed"]["identical"]), (0, self.audit["days"]))
+        only = proposals.pop().replace(", CASH 5 %", " y efectivo 5 %")
+        self.assertEqual(only, "AGG 35 %, LQD 35 %, IGSB 25 % y efectivo 5 %")
+        self.assertIn(f"habría sido {only} los {self.audit['days']} días, con las dos semillas", self.verdict)
+        self.assertIn("auditorias/estabilidad-propuesta-web-2026-12-24.json", self.verdict)
+        self.assertIn("del 28-oct al 24-dic habría sido siempre AGG, LQD, IGSB y efectivo", self.verdict)
+        self.assertEqual((self.audit["first_date"], self.audit["last_date"]), ("2026-10-28", "2026-12-24"))
 
 if __name__ == "__main__":
     unittest.main()

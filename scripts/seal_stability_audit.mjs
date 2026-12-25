@@ -7,7 +7,11 @@
  * reproduces the sealed proposal; the second measures how much the proposal of the same day
  * depends on the search's random draws alone. Nothing is sealed, scored or changed.
  *
- *   node scripts/seal_stability_audit.mjs <output.json> [last-date] [workers]
+ * With kind web-default, the same days and inputs go through what the page proposes by default
+ * today (scripts/page_default_request.mjs). That proposal was not sealed, so there is nothing
+ * to reproduce: the audit measures how it would have moved from day to day and between seeds.
+ *
+ *   node scripts/seal_stability_audit.mjs <output.json> [last-date] [workers] [reference|web-default]
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -18,6 +22,7 @@ import { Worker, isMainThread, parentPort, workerData } from "node:worker_thread
 import { referenceRequest, REFERENCE_ID } from "../dist/assets/js/reference-preset.mjs?v=0.35.0";
 import { composeMultiStart } from "../dist/assets/js/composer.mjs?v=0.35.0";
 import { MODEL_VERSION } from "../dist/assets/js/policy.mjs?v=0.35.0";
+import { pageDefaultRequest, pageDefaultProposal } from "./page_default_request.mjs";
 
 const HERE = fileURLToPath(import.meta.url);
 const ROOT = resolve(HERE, "../..");
@@ -44,17 +49,20 @@ function versions(path, since) {
   return found;
 }
 
-function compute({ date, seed, marketCommit, volatilityCommit }) {
+function compute({ date, seed, marketCommit, volatilityCommit, kind = "reference" }) {
   const market = JSON.parse(execFileSync("git", ["show", `${marketCommit}:dist/data/market.json`], { cwd: ROOT, maxBuffer: 1 << 30 }));
   const volatility = JSON.parse(execFileSync("git", ["show", `${volatilityCommit}:dist/data/volatility.json`], { cwd: ROOT, maxBuffer: 1 << 30 }));
-  const preset = referenceRequest({ ...market, volatility });
+  const preset = kind === "reference" ? referenceRequest({ ...market, volatility }) : pageDefaultRequest(market, volatility);
   preset.settings.seed = seed;
-  const model = composeMultiStart(market, preset.settings, preset.overrides, preset.rules, SEARCH);
+  const model = kind === "reference"
+    ? composeMultiStart(market, preset.settings, preset.overrides, preset.rules, SEARCH)
+    : pageDefaultProposal(market, volatility, preset);
   return { date, seed, status: model.status, model_version: model.model_version,
     positions: (model.positions || []).map(p => ({ symbol: p.symbol, weight: p.weight })) };
 }
 
-async function main(output, last = "9999-12-31", workers = "4") {
+async function main(output, last = "9999-12-31", workers = "4", kind = "reference") {
+  if (!["reference", "web-default"].includes(kind)) throw Error(`unknown kind ${kind}`);
   const sealed = readdirSync(resolve(ROOT, "data/forecasts")).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) <= last)
     .sort().map(f => ({ date: f.slice(0, 10), ...JSON.parse(readFileSync(resolve(ROOT, "data/forecasts", f), "utf8")) }));
   const current = sealed.filter(s => s.engine_version === MODEL_VERSION);
@@ -64,7 +72,7 @@ async function main(output, last = "9999-12-31", workers = "4") {
     marketCommit: markets.get(s.market_sha256), volatilityCommit: vols.get(s.volatility_sha256) }));
   const missing = days.filter(d => !d.marketCommit || !d.volatilityCommit).map(d => d.date);
   if (missing.length) throw Error(`inputs not found in Git for ${missing.join(", ")}`);
-  const jobs = days.flatMap(d => [d.seed, SECOND_SEED].map(seed => ({ date: d.date, seed, marketCommit: d.marketCommit, volatilityCommit: d.volatilityCommit })));
+  const jobs = days.flatMap(d => [d.seed, SECOND_SEED].map(seed => ({ date: d.date, seed, kind, marketCommit: d.marketCommit, volatilityCommit: d.volatilityCommit })));
   const results = [];
   let next = 0;
   await Promise.all(Array.from({ length: Number(workers) }, () => new Promise((done, fail) => {
@@ -76,19 +84,25 @@ async function main(output, last = "9999-12-31", workers = "4") {
   const run = (date, seed) => results.find(r => r.date === date && r.seed === seed);
   const rows = days.map(d => {
     const first = run(d.date, d.seed), second = run(d.date, SECOND_SEED);
-    return { date: d.date, market_commit: d.marketCommit, volatility_commit: d.volatilityCommit, sealed: d.sealed,
-      rerun_sealed_seed: first.positions, reproduced: turnover(d.sealed, first.positions) < 1e-9,
-      second_seed: second.positions, same_day_seed_turnover: turnover(first.positions, second.positions) };
+    const common = { date: d.date, market_commit: d.marketCommit, volatility_commit: d.volatilityCommit };
+    return kind === "reference"
+      ? { ...common, sealed: d.sealed, rerun_sealed_seed: first.positions, reproduced: turnover(d.sealed, first.positions) < 1e-9,
+          second_seed: second.positions, same_day_seed_turnover: turnover(first.positions, second.positions) }
+      : { ...common, first_seed: first.positions, second_seed: second.positions,
+          same_day_seed_turnover: turnover(first.positions, second.positions) };
   });
   const mean = values => values.reduce((s, v) => s + v, 0) / values.length;
-  const sealedPairs = rows.slice(1).map((r, i) => turnover(rows[i].sealed, r.sealed));
+  const daily = r => kind === "reference" ? r.sealed : r.first_seed;
+  const sealedPairs = rows.slice(1).map((r, i) => turnover(daily(rows[i]), daily(r)));
   const seedTurnover = rows.map(r => r.same_day_seed_turnover);
   const result = {
     schema: "seal-stability-audit-v1", research_only: true, frozen_inputs: true,
-    question: "How much of the day-to-day change of the sealed proposal comes from the search's random draws?",
-    engine_version: MODEL_VERSION, reference_request: REFERENCE_ID, search: SEARCH, second_seed: SECOND_SEED,
-    first_date: rows[0].date, last_date: rows.at(-1).date, days: rows.length,
-    reproduced: rows.filter(r => r.reproduced).length,
+    question: `How much of the day-to-day change of the ${kind === "reference" ? "sealed proposal" : "page's default proposal"} comes from the search's random draws?`,
+    engine_version: MODEL_VERSION, ...(kind === "reference" ? { reference_request: REFERENCE_ID, search: SEARCH }
+      : { request: "scripts/page_default_request.mjs: what the page proposes by default today, on each day's sealed inputs",
+          search: { starts: 3, per_start: "composePortfolio defaults", final_choice: "reconcileSession" } }),
+    second_seed: SECOND_SEED, first_date: rows[0].date, last_date: rows.at(-1).date, days: rows.length,
+    ...(kind === "reference" ? { reproduced: rows.filter(r => r.reproduced).length } : {}),
     day_to_day: { pairs: sealedPairs.length, mean_turnover: mean(sealedPairs), at_least_half: sealedPairs.filter(t => t >= 0.5 - 1e-9).length },
     same_day_other_seed: { days: seedTurnover.length, mean_turnover: mean(seedTurnover), at_least_half: seedTurnover.filter(t => t >= 0.5 - 1e-9).length,
       identical: seedTurnover.filter(t => t < 1e-9).length },
