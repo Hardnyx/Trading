@@ -14,13 +14,9 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { referenceRequest, REFERENCE_ID } from "../dist/assets/js/reference-preset.mjs?v=0.35.0";
-import { composeMultiStart, composePortfolio, startSeeds, DEFAULT_COMPOSITION_RULES, MULTI_START_COUNT }
-  from "../dist/assets/js/composer.mjs?v=0.35.0";
-import { reconcileSession } from "../dist/assets/js/session-selection.mjs?v=0.35.0";
-import { DEFAULT_MANDATE, DEFAULT_EXECUTION, DEFAULT_REGIMES, informationDate, mandate, execution, regimes,
-  effectiveRegimes } from "../dist/assets/js/policy.mjs?v=0.35.0";
+import { composeMultiStart, MULTI_START_COUNT } from "../dist/assets/js/composer.mjs?v=0.35.0";
+import { pageDefaultRequest, pageDefaultProposal } from "./page_default_request.mjs";
 import { CREDIT_CONVENTIONS } from "../dist/assets/js/research-model.mjs?v=0.35.0";
-import { compositionSettings } from "../dist/assets/js/stock-selection.mjs?v=0.35.0";
 
 const HERE = fileURLToPath(import.meta.url);
 const ROOT = resolve(HERE, "../..");
@@ -39,26 +35,10 @@ export function conventions(study) {
 /** Which proposal: the one the daily seal computes, or the page's default, which buys funds only. */
 export const REQUESTS = ["reference", "web-default"];
 
-/** What the page asks for on a fresh workspace: app.mjs calculationOptions(true) with its default state. */
-export function webDefaultRequest(market, volatility) {
-  const data = { ...market, volatility }, info = informationDate(data);
-  const settings = { model: "merton", horizon: 1, paths: 3000, seed: 20261024, driftMode: "fundamental",
-    manualReturn: 0.06, lambda: 0.94, jumpIntensity: 0.35, jumpMean: -0.12, jumpVol: 0.08,
-    uncertainFundamentals: true, volatilityMode: "hybrid", stockSelection: "off" };
-  return {
-    settings: { ...compositionSettings(settings), asOf: data.price_as_of, informationAsOf: info,
-      mandate: mandate({ ...DEFAULT_MANDATE, horizon: settings.horizon }), execution: execution({ ...DEFAULT_EXECUTION }),
-      macroRegimes: effectiveRegimes(regimes(structuredClone(DEFAULT_REGIMES)), "curve", data.macro || [], info).rows,
-      regimeProbabilities: "curve", capital: 100000, research: {}, assetAssumptions: {},
-      yieldCurve: Object.fromEntries((data.macro || []).map(r => [r.id, r.value])), volatilityData: volatility ?? null,
-      account: { enabled: false, cash: 0, positions: [] }, baseline: null },
-    overrides: {}, rules: { ...DEFAULT_COMPOSITION_RULES } };
-}
-
 /** The request with the extra loss taken out of each fund's published yield. */
 export function request(market, volatility, extra, seed, kind = "reference") {
   if (!REQUESTS.includes(kind)) throw Error(`unknown request ${kind}`);
-  const preset = kind === "reference" ? referenceRequest({ ...market, volatility }) : webDefaultRequest(market, volatility);
+  const preset = kind === "reference" ? referenceRequest({ ...market, volatility }) : pageDefaultRequest(market, volatility);
   preset.settings.seed = seed;
   for (const [symbol, add] of Object.entries(extra)) {
     const profile = market.assets.find(a => a.symbol === symbol)?.bond_profile;
@@ -81,10 +61,7 @@ function compute({ label, extra, seed, kind, marketPath, volatilityPath }) {
   const market = JSON.parse(readFileSync(marketPath, "utf8")), volatility = JSON.parse(readFileSync(volatilityPath, "utf8"));
   const preset = request(market, volatility, extra, seed, kind), { settings, overrides, rules } = preset;
   if (kind === "reference") return { convention: label, seed, ...summary(composeMultiStart(market, settings, overrides, rules, SEARCH)) };
-  // As the page: independent starts with the default search, then the final choice without sampling luck.
-  const data = { ...market, volatility }, proposals = startSeeds(seed >>> 0).map(start =>
-    composePortfolio(data, { ...settings, seed: start }, overrides, rules, { deferRobustDecision: true }));
-  return { convention: label, seed, ...summary(reconcileSession(data, settings, overrides, rules, proposals)) };
+  return { convention: label, seed, ...summary(pageDefaultProposal(market, volatility, preset)) };
 }
 
 async function main(output = "docs/auditorias/sensibilidad-perdida-credito.json",

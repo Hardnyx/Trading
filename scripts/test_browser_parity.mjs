@@ -1,7 +1,8 @@
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { readFileSync, mkdirSync } from "node:fs";
-import { composeMultiStart } from "../dist/assets/js/composer.mjs?v=0.35.0";
+import { composeMultiStart, startSeeds } from "../dist/assets/js/composer.mjs?v=0.35.0";
+import { pageDefaultRequest, comparableRequest } from "./page_default_request.mjs";
 import { referenceRequest } from "../dist/assets/js/reference-preset.mjs?v=0.35.0";
 import { exposureReport } from "../dist/assets/js/economic-exposure.mjs?v=0.35.0";
 import { MODEL_VERSION } from "../dist/assets/js/policy.mjs?v=0.35.0";
@@ -125,6 +126,13 @@ try {
   const fundsOnly=await requestedSettings();
   if(JSON.stringify(fundsOnly.purchaseTypes)!=='["etf"]'||fundsOnly.informationCoefficient!==0)
     throw Error('The default proposal still uses the unsupported stock ranking');
+  // Research outside the browser measures this request: it must still be the page's.
+  {
+    const {seed:pageSeed,...asked}=comparableRequest(fundsOnly),
+      {seed,...replica}=comparableRequest(pageDefaultRequest(market,volatility).settings);
+    if(!startSeeds(seed).includes(pageSeed)||JSON.stringify(asked)!==JSON.stringify(replica))
+      throw Error('scripts/page_default_request.mjs no longer asks what the page asks by default');
+  }
   await page.locator('details.composition-controls > summary').click();
   await page.locator('#composition-stocks').selectOption('on');
   const withStocks=await requestedSettings();

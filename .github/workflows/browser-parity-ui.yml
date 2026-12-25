@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'scripts/test_browser_parity.mjs'
+      - 'scripts/page_default_request.mjs'
       - 'dist/**'
       - 'package.json'
       - '.github/workflows/browser-parity-ui.yml'
@@ -11,6 +12,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/test_browser_parity.mjs'
+      - 'scripts/page_default_request.mjs'
       - 'dist/**'
       - 'package.json'
       - '.github/workflows/browser-parity-ui.yml'

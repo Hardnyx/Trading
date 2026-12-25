@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/diagnose_browser_defaults.mjs'
+      - 'scripts/page_default_request.mjs'
       - 'dist/assets/js/composer.mjs'
       - 'dist/assets/js/session-selection.mjs'
       - 'dist/assets/js/stock-selection.mjs'
@@ -19,7 +20,7 @@ permissions:
 jobs:
   reproduce:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

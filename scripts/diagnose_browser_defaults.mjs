@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { composePortfolio, DEFAULT_COMPOSITION_RULES } from "../dist/assets/js/composer.mjs?v=0.35.0";
-import { reconcileSession } from "../dist/assets/js/session-selection.mjs?v=0.35.0";
-import { compositionSettings } from "../dist/assets/js/stock-selection.mjs?v=0.35.0";
+import { pageDefaultRequest, pageDefaultProposal } from "./page_default_request.mjs";
 import { informationDate, DEFAULT_MANDATE, DEFAULT_EXECUTION,
   DEFAULT_REGIMES } from "../dist/assets/js/policy.mjs?v=0.35.0";
 import { referenceRequest, REFERENCE_ID, resultFingerprint } from "../dist/assets/js/reference-preset.mjs?v=0.35.0";
@@ -73,18 +72,18 @@ for(const test of tests){
     elapsed_s:Math.round((Date.now()-started)/1000),
   }));
 }
-// What the page proposes by default: one search among funds only, and the
-// final choice that discounts the luck of the samples.
-const session=compositionSettings({...common,seed:20261024,macroRegimes:structuredClone(DEFAULT_REGIMES)}),
-  started=Date.now(),
-  search=composePortfolio(snapshot,session,{},DEFAULT_COMPOSITION_RULES,
-    {candidates:300,paths:600,finalPaths:3000,deferRobustDecision:true}),
-  proposal=reconcileSession(snapshot,session,{},DEFAULT_COMPOSITION_RULES,[search]),
+// What the page proposes by default: funds only, scenarios conditioned on the
+// curve, independent searches and the final choice that discounts the luck of
+// the samples (scripts/test_browser_parity.mjs checks the request).
+const started=Date.now(),
+  pageRequest=pageDefaultRequest(snapshot,volatility),
+  proposal=pageDefaultProposal(snapshot,volatility,pageRequest),
   stocks=new Set(snapshot.assets.filter(a=>a.type==="stock").map(a=>a.symbol));
 if(proposal.positions.some(p=>stocks.has(p.symbol)))
   throw Error("La propuesta por defecto de la web compra acciones individuales.");
 console.log(JSON.stringify({
   check:"default-web-proposal",price_as_of:proposal.as_of,result:proposal.status,
+  regimes:pageRequest.settings.macroRegimes.map(r=>({id:r.id,probability:r.probability})),
   proposed:proposal.positions,median:proposal.metrics?.medianReturn,cvar95:proposal.metrics?.cvar95,
   unresolved:proposal.diagnostics?.stability?.unresolved,
   registered_choice:canonical.positions,
