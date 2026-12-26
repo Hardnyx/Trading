@@ -253,6 +253,34 @@ class ShareBasisChange(unittest.TestCase):
         stock = two_basis_stock()
         self.assertIsNone(module.eps_share_basis_problem(stock, "2026-10-21"))
 
+    def test_without_cover_page_shares_the_implied_counts_block(self):
+        # Issuers with several share classes report cover-page shares by class.
+        stock = two_basis_stock()
+        stock["financials"]["history"] = []
+        message = module.eps_share_basis_problem(stock, "2026-12-24")
+        self.assertIn("sin acciones de portada", message)
+        self.assertIn("642,527,174 acciones en el informe del 2026-02-17", message)
+        self.assertIn("322,074,468 en el del 2026-10-22", message)
+
+    def test_without_cover_page_shares_unrestated_comparatives_keep_eps(self):
+        stock = two_basis_stock()
+        stock["financials"]["history"] = []
+        stock["financials"]["eps"]["components"][2]["val"] = 7.52
+        self.assertIsNone(module.eps_share_basis_problem(stock, "2026-12-24"))
+
+    def test_without_cover_page_shares_a_listed_split_is_left_to_the_split_guard(self):
+        stock = two_basis_stock()
+        stock["financials"]["history"] = []
+        stock["splits"] = [{"date": "2026-06-29", "ratio": 0.5}]
+        self.assertIsNone(module.eps_share_basis_problem(stock, "2026-12-24"))
+        self.assertIn("split 2026-06-29", module.eps_split_basis_problem(stock, "2026-12-24"))
+
+    def test_a_cover_page_report_in_the_window_decides(self):
+        stock = two_basis_stock()
+        for row in stock["financials"]["history"]:
+            row["shares_unadjusted"] = 317_358_518
+        self.assertIsNone(module.eps_share_basis_problem(stock, "2026-12-24"))
+
     def test_split_like_sizes_and_shapes(self):
         for ratio in (316_940_010 / 633_653_119, 2, 1.5, 2 / 3, 10, 0.04):
             self.assertTrue(module.split_like(ratio), ratio)

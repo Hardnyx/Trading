@@ -766,14 +766,19 @@ def split_like(ratio, tolerance=0.01, smallest=1.4, largest=50):
         round(big * q) >= 1 and abs(big * q / round(big * q) - 1) <= tolerance for q in (1, 2, 3))
 
 
+def share_history(asset):
+    """Cover-page shares of the periodic reports, by period and filing."""
+    return sorted((row for row in ((asset.get("financials") or {}).get("history") or [])
+                   if number(row.get("shares_unadjusted")) and row.get("period_end") and row.get("filed")),
+                  key=lambda row: (row["period_end"], row["filed"]))
+
+
 def unlisted_share_change(asset, first, last):
     """The change of cover-page shares between two consecutive reports, the
     later one filed after `first` and no later than `last`, that the
     provider's listed splits do not explain and that has a split's size and
     shape. Returns (ratio, earlier row, later row) or None."""
-    history = sorted((row for row in ((asset.get("financials") or {}).get("history") or [])
-                      if number(row.get("shares_unadjusted")) and row.get("period_end") and row.get("filed")),
-                     key=lambda row: (row["period_end"], row["filed"]))
+    history = share_history(asset)
     splits = [split for split in asset.get("splits") or []
               if split.get("date") and (number(split.get("ratio")) or 0) > 0]
     for before, after in zip(history, history[1:]):
@@ -787,12 +792,11 @@ def unlisted_share_change(asset, first, last):
     return None
 
 
-def implied_share_ratio(facts, components, boundary):
+def implied_share_counts(facts, components, boundary):
     """Net income over EPS gives the share count behind each EPS component.
-    For two components of overlapping periods, one filed before `boundary`
-    and one from it on, return the later count over the earlier one: about 1
-    when the later report kept the per-share basis, the basis change when it
-    restated its comparatives. None without positive values for both."""
+    For the first two components of overlapping periods, one filed before
+    `boundary` and one from it on, return (earlier count, later count,
+    earlier component, later component). None without positive values."""
     income = {(row.get("start"), row.get("end")): number(row.get("val"))
               for row in ((facts.get("net_income") or {}).get("components") or [])}
 
@@ -806,8 +810,16 @@ def implied_share_ratio(facts, components, boundary):
                     and old["start"] <= new["end"] and new["start"] <= old["end"]):
                 earlier, later = count(old), count(new)
                 if earlier and later:
-                    return later / earlier
+                    return earlier, later, old, new
     return None
+
+
+def implied_share_ratio(facts, components, boundary):
+    """The later implied count over the earlier one: about 1 when the later
+    report kept the per-share basis, the basis change when it restated its
+    comparatives. None without positive values for both."""
+    counts = implied_share_counts(facts, components, boundary)
+    return counts[1] / counts[0] if counts else None
 
 
 def eps_share_basis_problem(asset, cutoff):
@@ -820,7 +832,10 @@ def eps_share_basis_problem(asset, cutoff):
     values the next 10-Qs restated to the new one: 7.36 + 22.46 - 15.04.
     When net income gives the share counts behind the components, the
     restated comparative must move with the cover page; without them the
-    cover page alone blocks, as a split does."""
+    cover page alone blocks, as a split does. Issuers with several share
+    classes report cover-page shares by class, so some stocks have no
+    cover-page report filed in the window: then the counts implied by net
+    income decide alone, with the same split-like test."""
     facts = asset.get("financials") or {}
     eps = facts.get("eps")
     components = eps.get("components") if isinstance(eps, dict) else None
@@ -830,7 +845,20 @@ def eps_share_basis_problem(asset, cutoff):
     filed = sorted(row["filed"] for row in components)
     change = unlisted_share_change(asset, filed[0], filed[-1])
     if change is None:
-        return None
+        if any(filed[0] < row["filed"] <= filed[-1] for row in share_history(asset)[1:]):
+            return None
+        counts = implied_share_counts(facts, components, filed[-1])
+        if not counts:
+            return None
+        earlier, later, old, new = counts
+        listed = math.prod(split["ratio"] for split in asset.get("splits") or []
+                           if split.get("date") and (number(split.get("ratio")) or 0) > 0
+                           and old["filed"] < split["date"] <= new["filed"])
+        if not split_like(later / earlier / listed):
+            return None
+        return (f"{asset['symbol']}: BPA sin base por acción conciliada: sin acciones de portada, el beneficio "
+                f"neto implica {earlier:,.0f} acciones en el informe del {old['filed']} y {later:,.0f} en el "
+                f"del {new['filed']}, sin split del proveedor")
     ratio, before, after = change
     implied = implied_share_ratio(facts, components, after["filed"])
     if implied is not None and abs(math.log(implied / ratio)) > math.log(1.1):

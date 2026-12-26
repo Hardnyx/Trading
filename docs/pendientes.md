@@ -243,7 +243,9 @@ actualizó el de flujos.
     lo valora ([auditoría](auditorias/base-por-accion-2026-12-26.json)).
     Volverá a valorarse con el 10-K de 2026, cuyo anual ya estará en la
     nueva base. Sigue faltando el documento para tratar el evento como
-    contrasplit.
+    contrasplit. Desde el mismo día la regla cubre también las 15 acciones
+    sin acciones de portada en la ventana (varias clases: GOOGL, META, V,
+    MA…), con las acciones implícitas; hoy no bloquea ninguna.
 17. **Precios de fuente única.** Yahoo es un endpoint no oficial y no hay
     respaldo. Falta una segunda fuente y su conciliación.
 18. **Holdings:** 49 de 100 ETF sin composición. Falta cobertura oficial del
