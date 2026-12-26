@@ -39,7 +39,7 @@ import { priceMonitor } from '../price-monitor.mjs?v=0.35.0';
 import { createDecisionViews } from "./decision-views.mjs?v=0.35.0";
 import {validationReviewPanel,reviewDecisionWarning} from './validation-review.mjs?v=0.35.0';
 import {fundPanel} from './fund-view.mjs?v=0.35.0';
-import {proposalEvidence, stockReturnEvidence} from './evidence-notices.mjs?v=0.35.0';
+import {proposalEvidence, stockReturnEvidence, stockSelectionEvidence} from './evidence-notices.mjs?v=0.35.0';
 
 /**
  * Describes the process the Monte Carlo actually runs. Jumps and the GBM /
@@ -1038,6 +1038,7 @@ export function createViews(context) {
       })).join(''),
       budget: pct(rules.cvarBudget, 0),
       scope: state.settings.stockSelection === "on" ? "CON ACCIONES" : "SOLO FONDOS",
+      stocksEvidence: stockSelectionEvidence(),
       stocksOffSelected: state.settings.stockSelection === "on" ? "" : "selected",
       stocksOnSelected: state.settings.stockSelection === "on" ? "selected" : "",
       volatilityHybridSelected: !["ewma", "legacy"].includes(state.settings.volatilityMode) ? "selected" : "",

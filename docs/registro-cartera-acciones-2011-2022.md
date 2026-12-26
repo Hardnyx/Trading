@@ -96,5 +96,5 @@ Registro publicado en [`eb288d9`](https://github.com/Hardnyx/Trading/commit/eb28
 **Consecuencias que se aplican, fijadas antes del resultado:**
 
 - Las acciones sueltas siguen desactivadas por defecto y `fondo-v2` no cambia.
-- Se propone que la página diga, junto a la opción de permitir acciones, que en esta prueba activarla no compró ninguna y que no hay ventaja demostrada. Espera la aprobación del propietario.
+- Se propone que la página diga, junto a la opción de permitir acciones, que en esta prueba activarla no compró ninguna y que no hay ventaja demostrada. Aprobado por el propietario y aplicado el 26-dic-2026.
 - Ninguna de las dos carteras se vuelve a probar en este periodo.

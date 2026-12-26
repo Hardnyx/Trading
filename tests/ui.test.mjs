@@ -503,7 +503,7 @@ test("a holdings-anchored ETF is described as a diversified fund, not an explici
 });
 
 test("the notices of the page repeat the registered figures and verdicts", async () => {
-  const { proposalEvidence, stockReturnEvidence, PROPOSAL_HISTORY } = await import("../dist/assets/js/ui/evidence-notices.mjs?v=0.35.0");
+  const { proposalEvidence, stockReturnEvidence, stockSelectionEvidence, PROPOSAL_HISTORY, STOCKS_HISTORY } = await import("../dist/assets/js/ui/evidence-notices.mjs?v=0.35.0");
   const audit = async (name) => JSON.parse(await readFile(new URL(`../docs/auditorias/${name}.json`, import.meta.url), "utf8"));
   const [first, final, stocks, design] = [await audit("propuesta-web-1966-2022"), await audit("propuesta-web-1966-2022-enmienda-1"),
     await audit("horizontes-acciones-2011-2022"),
@@ -518,16 +518,44 @@ test("the notices of the page repeat the registered figures and verdicts", async
   assert.ok(Math.abs(first.primary["same_risk:deployed"].yearly) < 0.001 && Math.abs(final.primary["same_risk:deployed"].yearly) < 0.001);
   assert.deepEqual([...new Set(Object.values(stocks.verdicts))], ["inconclusive"]);
   assert.deepEqual(Object.keys(stocks.verdicts).sort(), ["ic:1", "ic:12", "ic:3", "mse:1", "mse:12", "mse:3"]);
+  const [page, engine] = [await audit("cartera-acciones-2011-2022"), await audit("cartera-acciones-2011-2022-enmienda-1")];
+  for (const { stocks_per_decision } of [page, engine]) {
+    const dates = Object.keys(stocks_per_decision).sort();
+    assert.deepEqual({ from: +dates[0].slice(0, 4), to: +dates.at(-1).slice(0, 4), dates: dates.length }, STOCKS_HISTORY);
+    assert.ok(Object.values(stocks_per_decision).every((bought) => bought === 0));
+  }
+  assert.equal(Object.keys(engine.final_verdicts).length, 6);
+  assert.ok(!Object.values(engine.final_verdicts).includes("supported"));
 
   const fund = JSON.parse(await readFile(new URL("../dist/data/fund.json", import.meta.url), "utf8"));
   const funds = proposalEvidence({ settings: { purchaseTypes: ["etf"] } }, fund);
   assert.match(funds, /La propuesta automática no ganó a una mezcla simple/);
   for (const t of fund.target) assert.ok(funds.includes(`${t.symbol === "CASH" ? "efectivo" : t.symbol} ${Math.round(100 * t.weight)} %`), t.symbol);
-  assert.match(proposalEvidence({ settings: {} }, null), /Con acciones sueltas no se ha podido medir/);
-  assert.doesNotMatch(proposalEvidence({ settings: {} }, null), /Cartera de referencia/);
-  for (const html of [funds, stockReturnEvidence()]) {
-    const file = html.match(/blob\/main\/(docs\/[^"]+)/)[1];
-    assert.ok((await readFile(new URL("../" + file, import.meta.url), "utf8")).length > 0);
+  const withStocks = proposalEvidence({ settings: {} }, null), option = stockSelectionEvidence();
+  for (const html of [withStocks, option]) {
+    assert.match(html, /no tiene ventaja demostrada/);
+    assert.match(html, /no compró ninguna en las 11 fechas de la prueba, de 2011 a 2021/);
+  }
+  assert.match(withStocks, /no se sabe cuánto rendiría una cartera que las lleve/);
+  assert.doesNotMatch(withStocks, /Cartera de referencia/);
+  const slug = (heading) => heading.toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, "").replaceAll(" ", "-");
+  for (const html of [funds, withStocks, option, stockReturnEvidence()]) {
+    const [file, anchor] = html.match(/blob\/main\/(docs\/[^"]+)/)[1].split("#");
+    const text = await readFile(new URL("../" + file, import.meta.url), "utf8");
+    if (anchor) assert.ok(text.match(/^#+ .+$/gm).some((h) => slug(h.replace(/^#+ /, "")) === anchor), anchor);
+  }
+});
+
+test("the option of single stocks says next to it, on or off, that it has no proven advantage", () => {
+  for (const stockSelection of ["off", "on"]) {
+    const state = { view: "portfolio", positions: [], capital: 100000, lookback: 252, selected: "MSFT", overrides: {},
+      settings: { model: "merton", horizon: 1, paths: 100, seed: 1, driftMode: "fundamental", stockSelection } };
+    const html = createViews({ state, data, asset: (s) => data.assets.find((a) => a.symbol === s), override: () => ({}),
+      model: () => null, analyze: () => null, assetStats: () => ({}), filteredAssets: () => data.assets }).portfolio();
+    const panel = html.slice(html.indexOf('<details class="composition-controls">'), html.indexOf('id="composition-stocks"'));
+    assert.match(panel, /class="notice neutral evidence-notice"/);
+    assert.match(panel, /Permitir acciones individuales no tiene ventaja demostrada/);
+    assert.equal(html.split("Permitir acciones individuales").length, 2);
   }
 });
 
