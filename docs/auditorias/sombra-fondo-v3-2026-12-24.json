@@ -1,0 +1,754 @@
+{
+ "schema": "fund-shadow-reproduction-audit-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "policy": "fondo-v3",
+ "registration": "docs/fondo-v3-registro.json",
+ "question": "Does today's code give every fondo-v3 review again from its own inputs, and how much do revisions of the factor archive move its target?",
+ "code_commit": "c721385481e55a4ff2b6cabfcac15e65b00f78b5",
+ "node": "v22.23.5",
+ "reviews": 27,
+ "first_date": "2026-11-13",
+ "last_date": "2026-12-24",
+ "code_reproduces": 27,
+ "data_changes_target": 10,
+ "by_month_end": {
+  "2026-10-30": {
+   "reviews": 10,
+   "first": "2026-11-13",
+   "last": "2026-11-27",
+   "sealed_equity": [
+    0.821072
+   ],
+   "todays_archive_equity": [
+    0.764566
+   ]
+  },
+  "2026-11-30": {
+   "reviews": 17,
+   "first": "2026-12-01",
+   "last": "2026-12-24",
+   "sealed_equity": [
+    0.6
+   ],
+   "todays_archive_equity": [
+    0.6
+   ]
+  }
+ },
+ "source_switch": {
+  "from_exclusive": "2026-09-30",
+  "to": "2026-10-30",
+  "days": 22,
+  "mean_abs_difference": 0.000759,
+  "max_abs_difference": 0.002091,
+  "days_over_0_001": 6,
+  "sum_squares_vti": 0.001119,
+  "sum_squares_archive": 0.001333
+ },
+ "rows": [
+  {
+   "date": "2026-11-13",
+   "review_commit": "e40d3ba172683596f78d6b010d9cb3ca9db47172",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "own_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "todays_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.127937,
+    "sigma_bar": 0.139738,
+    "equity": 0.764566
+   },
+   "code_reproduces": true,
+   "data_changes_target": true
+  },
+  {
+   "date": "2026-11-16",
+   "review_commit": "c79d1b3836cf2f2428a9d6a5fb5801989df70927",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "own_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "todays_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.127937,
+    "sigma_bar": 0.139738,
+    "equity": 0.764566
+   },
+   "code_reproduces": true,
+   "data_changes_target": true
+  },
+  {
+   "date": "2026-11-17",
+   "review_commit": "c9d7ba8a99a656984beeba059e5f9df54dd90c5a",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "own_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "todays_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.127937,
+    "sigma_bar": 0.139738,
+    "equity": 0.764566
+   },
+   "code_reproduces": true,
+   "data_changes_target": true
+  },
+  {
+   "date": "2026-11-18",
+   "review_commit": "05d072035cb3b79b0e49513792597e5dc6cf0c3e",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "own_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "todays_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.127937,
+    "sigma_bar": 0.139738,
+    "equity": 0.764566
+   },
+   "code_reproduces": true,
+   "data_changes_target": true
+  },
+  {
+   "date": "2026-11-19",
+   "review_commit": "585476621c3d1de31fdbe4a5e6f124639761472a",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "own_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "todays_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.127937,
+    "sigma_bar": 0.139738,
+    "equity": 0.764566
+   },
+   "code_reproduces": true,
+   "data_changes_target": true
+  },
+  {
+   "date": "2026-11-20",
+   "review_commit": "1fa98bba4495d8c8466518125e84a0781edfecdb",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "own_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "todays_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.127937,
+    "sigma_bar": 0.139738,
+    "equity": 0.764566
+   },
+   "code_reproduces": true,
+   "data_changes_target": true
+  },
+  {
+   "date": "2026-11-23",
+   "review_commit": "3be4b13718c573b4c7ba8d3d588b0106750768de",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "own_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "todays_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.127937,
+    "sigma_bar": 0.139738,
+    "equity": 0.764566
+   },
+   "code_reproduces": true,
+   "data_changes_target": true
+  },
+  {
+   "date": "2026-11-24",
+   "review_commit": "f2d86d3869448bfd804a1bf75697edbb7a27d7ab",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "own_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "todays_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.127937,
+    "sigma_bar": 0.139738,
+    "equity": 0.764566
+   },
+   "code_reproduces": true,
+   "data_changes_target": true
+  },
+  {
+   "date": "2026-11-25",
+   "review_commit": "09069f319a9f21c2268154683a977fe3f1814e89",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "own_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "todays_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.127937,
+    "sigma_bar": 0.139738,
+    "equity": 0.764566
+   },
+   "code_reproduces": true,
+   "data_changes_target": true
+  },
+  {
+   "date": "2026-11-27",
+   "review_commit": "8721173bebc2735152315f8e8d71f404226282e9",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "own_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.119094,
+    "sigma_bar": 0.139693,
+    "equity": 0.821072
+   },
+   "todays_archive": {
+    "month_end": "2026-10-30",
+    "sigma": 0.127937,
+    "sigma_bar": 0.139738,
+    "equity": 0.764566
+   },
+   "code_reproduces": true,
+   "data_changes_target": true
+  },
+  {
+   "date": "2026-12-01",
+   "review_commit": "dee471d1fa89e16179ae92cd0c604eab546e4e94",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-03",
+   "review_commit": "c2d1d31a34b7837da2022a20ab33ccebc3b59201",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-04",
+   "review_commit": "83107531fdc60da4c852ce608bbfb6013810281d",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-07",
+   "review_commit": "9e9f314f6eae1262ce6aa77076ab3ab2f8191951",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-08",
+   "review_commit": "706ce1c05dedafc420420aeddd17686cb72217a6",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-09",
+   "review_commit": "c60740408f698b2d38524d0802384b6efbea7dd5",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-10",
+   "review_commit": "44663ff12304000ae2398354eb16d45432df5c90",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-11",
+   "review_commit": "a33bddc69e014b634b291f53778c9256ddb2ef6f",
+   "own_archive_last_day": "2026-09-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.268792,
+    "sigma_bar": 0.139666,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-14",
+   "review_commit": "d177599b6534cd079f7ebfc7dc3f23c35d263a01",
+   "own_archive_last_day": "2026-10-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-15",
+   "review_commit": "27e897a18d8c2062e7e92e2b1f4ff7dc4794c297",
+   "own_archive_last_day": "2026-10-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-16",
+   "review_commit": "3eac395ca99e3465dd18782b496bbb5717fd10b8",
+   "own_archive_last_day": "2026-10-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-17",
+   "review_commit": "8f051284bce8f0426fd76d51dfb592be4c7c309c",
+   "own_archive_last_day": "2026-10-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-18",
+   "review_commit": "91e4b96d3bb03d408a9904ab9eafa0b3c491a5a6",
+   "own_archive_last_day": "2026-10-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-21",
+   "review_commit": "f0f067175ecb1c5be533d9084057be9ed266c1d5",
+   "own_archive_last_day": "2026-10-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-22",
+   "review_commit": "1c7b626c1567c24bde8a7281ba21fd41edfb5702",
+   "own_archive_last_day": "2026-10-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-23",
+   "review_commit": "5c406e08ef726a45ce6994f98f5fc428206d23ed",
+   "own_archive_last_day": "2026-10-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  },
+  {
+   "date": "2026-12-24",
+   "review_commit": "c4519af6606974768a3b93e55325e37ab0be31d2",
+   "own_archive_last_day": "2026-10-30",
+   "todays_archive_last_day": "2026-10-30",
+   "sealed": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "own_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "todays_archive": {
+    "month_end": "2026-11-30",
+    "sigma": 0.269968,
+    "sigma_bar": 0.139722,
+    "equity": 0.6
+   },
+   "code_reproduces": true,
+   "data_changes_target": false
+  }
+ ],
+ "limits": "Sealed reviews are never redone: the shadow keeps the targets it published. The archive's sensitivity is part of the registered procedure, which uses the archive until its last day and VTI after it. Nothing here says whether either target is better."
+}
