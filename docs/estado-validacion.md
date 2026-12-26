@@ -496,3 +496,7 @@ cero al mantener, mandato completo, anclas ausentes, constituyentes fuera de
 la muestra, fechas e identidad de VTI y parámetros congelados con unidades
 de porcentaje correctas. CI conserva los diagnósticos como artefactos. La
 aprobación del software no acredita las hipótesis H1, H2 o H3 del documento.
+
+## Pendientes cerrados (26-dic-2026)
+
+- **Calendario bursátil** (antiguo punto 16 de [pendientes](pendientes.md)). Desde el 13-dic-2026 hay un [calendario verificado](calendario-sesiones-nyse.md) derivado de la Regla 7.2 de NYSE publicada en el Federal Register, con su texto guardado por hash. Reproduce los feriados de 2026 y 2027 que publica la bolsa y las 1241 sesiones con cierre de SPY, AAPL e IGSB de 2022 a 2026. Lo usan las sesiones de la cuenta v3, el corte de fin de mes y el vigilante. Dos usos siguen con días laborables a propósito, porque así son conservadores: el plazo de emisión de los sellos, que con un festivo solo se adelanta, y el margen de 10 días hábiles de la segunda fase de v3, que cubre los festivos del horizonte. Es una entrega técnica: no aporta evidencia predictiva.

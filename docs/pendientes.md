@@ -10,6 +10,8 @@ conciliados ni validez predictiva: BKNG volvió a mezclar bases tras su split
 en 0.17.0 sin generar una incidencia. La protección se restaura en 0.18.0.
 Este archivo lista **solo lo que falta**. Para el funcionamiento, consultar
 `README.md` y `docs/`.
+El 26-dic-2026 se cerró el antiguo punto 16 (calendario bursátil) y se
+actualizó el de flujos.
 
 ## Cómo usar y mantener este archivo
 
@@ -234,16 +236,18 @@ Este archivo lista **solo lo que falta**. Para el funcionamiento, consultar
 15. **HON:** acciones declaradas 633,7 M (31-mar-2026) → 316,9 M
     (30-jun-2026), frente a un ajuste del proveedor de 0,9535. Falta un
     documento que lo explique antes de tratarlo como contrasplit.
-16. **Calendario bursátil.** Sellos y vencimientos usan una regla de días
-    laborables que no certifica festivos de NYSE. Falta un calendario oficial
-    fechado.
 17. **Precios de fuente única.** Yahoo es un endpoint no oficial y no hay
     respaldo. Falta una segunda fuente y su conciliación.
 18. **Holdings:** 49 de 100 ETF sin composición. Falta cobertura oficial del
     emisor y auditoría de clasificación sectorial.
-19. **Flujos y fiscalidad:** pagos declarados solo para 12 ETF iShares; sin
-    fiscalidad por instrumento ni jurisdicción. La retención del 0 % es un
-    supuesto pendiente, no una exención.
+19. **Flujos y fiscalidad:** desde el 23-dic-2026 los cierres ajustados
+    descuentan los pagos que ya publica el emisor y Yahoo aún no lista en 12
+    ETF de renta fija de iShares y 21 SPDR; los demás dependen del índice de
+    Yahoo. Para verificar los flujos de v3 hay fuente del emisor registrada en
+    91 de los 100 ETF, solo como auditoría
+    ([fuentes](fuentes-distribuciones-emisor.md)). Sigue sin haber fiscalidad
+    por instrumento ni jurisdicción. La retención del 0 % es un supuesto
+    pendiente, no una exención.
 
 ## P2 · Optimización y operativa
 
