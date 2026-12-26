@@ -236,6 +236,14 @@ actualizó el de flujos.
 15. **HON:** acciones declaradas 633,7 M (31-mar-2026) → 316,9 M
     (30-jun-2026), frente a un ajuste del proveedor de 0,9535. Falta un
     documento que lo explique antes de tratarlo como contrasplit.
+    **Avance 26-dic-2026:** su BPA de 12 meses (14,78) sumaba el anual 2025
+    del 10-K, en la base anterior (7,36; 642 M de acciones implícitas), a
+    nueve meses que los 10-Q reexpresaron en la nueva (22,46 − 15,04;
+    322 M). Desde el 26-dic el colector lo aparta como `eps_unverified` y no
+    lo valora ([auditoría](auditorias/base-por-accion-2026-12-26.json)).
+    Volverá a valorarse con el 10-K de 2026, cuyo anual ya estará en la
+    nueva base. Sigue faltando el documento para tratar el evento como
+    contrasplit.
 17. **Precios de fuente única.** Yahoo es un endpoint no oficial y no hay
     respaldo. Falta una segunda fuente y su conciliación.
 18. **Holdings:** 49 de 100 ETF sin composición. Falta cobertura oficial del

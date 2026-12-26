@@ -756,6 +756,90 @@ def eps_split_basis_problem(asset, cutoff):
     return None
 
 
+def split_like(ratio, tolerance=0.01, smallest=1.4, largest=50):
+    """A share change of a split's size and shape: by 40% or more, by at most
+    50 times, and within 1% of p:q with q from 1 to 3 (2:1, 3:2, 1:2...)."""
+    if ratio is None or ratio <= 0:
+        return False
+    big = max(ratio, 1 / ratio)
+    return smallest <= big <= largest and any(
+        round(big * q) >= 1 and abs(big * q / round(big * q) - 1) <= tolerance for q in (1, 2, 3))
+
+
+def unlisted_share_change(asset, first, last):
+    """The change of cover-page shares between two consecutive reports, the
+    later one filed after `first` and no later than `last`, that the
+    provider's listed splits do not explain and that has a split's size and
+    shape. Returns (ratio, earlier row, later row) or None."""
+    history = sorted((row for row in ((asset.get("financials") or {}).get("history") or [])
+                      if number(row.get("shares_unadjusted")) and row.get("period_end") and row.get("filed")),
+                     key=lambda row: (row["period_end"], row["filed"]))
+    splits = [split for split in asset.get("splits") or []
+              if split.get("date") and (number(split.get("ratio")) or 0) > 0]
+    for before, after in zip(history, history[1:]):
+        if not first < after["filed"] <= last:
+            continue
+        listed = math.prod(split["ratio"] for split in splits
+                           if before["period_end"] < split["date"] <= after["period_end"])
+        ratio = after["shares_unadjusted"] / before["shares_unadjusted"] / listed
+        if split_like(ratio):
+            return ratio, before, after
+    return None
+
+
+def implied_share_ratio(facts, components, boundary):
+    """Net income over EPS gives the share count behind each EPS component.
+    For two components of overlapping periods, one filed before `boundary`
+    and one from it on, return the later count over the earlier one: about 1
+    when the later report kept the per-share basis, the basis change when it
+    restated its comparatives. None without positive values for both."""
+    income = {(row.get("start"), row.get("end")): number(row.get("val"))
+              for row in ((facts.get("net_income") or {}).get("components") or [])}
+
+    def count(row):
+        profit, per_share = income.get((row.get("start"), row.get("end"))), number(row.get("val"))
+        return profit / per_share if profit and per_share and profit > 0 and per_share > 0 else None
+
+    for old in (row for row in components if row["filed"] < boundary):
+        for new in (row for row in components if row["filed"] >= boundary):
+            if (old.get("start") and new.get("start") and old.get("end") and new.get("end")
+                    and old["start"] <= new["end"] and new["start"] <= old["end"]):
+                earlier, later = count(old), count(new)
+                if earlier and later:
+                    return later / earlier
+    return None
+
+
+def eps_share_basis_problem(asset, cutoff):
+    """Require one per-share basis in a TTM EPS when the provider lists no split.
+
+    In 2026 HON's cover-page shares fell from 633.7 M (31-mar report) to
+    316.9 M (30-jun report). The provider recorded the event as a 0.9535
+    price adjustment, not a split, so `eps_split_basis_problem` saw nothing.
+    The TTM added the FY2025 EPS of the 10-K, on the old basis, to nine-month
+    values the next 10-Qs restated to the new one: 7.36 + 22.46 - 15.04.
+    When net income gives the share counts behind the components, the
+    restated comparative must move with the cover page; without them the
+    cover page alone blocks, as a split does."""
+    facts = asset.get("financials") or {}
+    eps = facts.get("eps")
+    components = eps.get("components") if isinstance(eps, dict) else None
+    if (not isinstance(components, list) or len(components) < 2
+            or any(not row.get("filed") or row["filed"] > cutoff for row in components)):
+        return None
+    filed = sorted(row["filed"] for row in components)
+    change = unlisted_share_change(asset, filed[0], filed[-1])
+    if change is None:
+        return None
+    ratio, before, after = change
+    implied = implied_share_ratio(facts, components, after["filed"])
+    if implied is not None and abs(math.log(implied / ratio)) > math.log(1.1):
+        return None
+    return (f"{asset['symbol']}: BPA sin base por acción conciliada: las acciones declaradas pasan de "
+            f"{before['shares_unadjusted']:,.0f} a {after['shares_unadjusted']:,.0f} en el informe del "
+            f"{after['filed']} sin split del proveedor")
+
+
 def flag_inconsistent_eps(asset, cutoff):
     """Do not value an apparent pre-split or mismatched EPS as a current share."""
     facts = asset.get("financials")
@@ -859,11 +943,13 @@ def build_asset(spec, cutoff, previous):
                 row["shares"] = row["shares_unadjusted"] * factor
                 row["shares_split_adjusted"] = True
                 row["split_source"] = asset["source_url"]
-    basis_problem = eps_split_basis_problem(asset, cutoff)
+    basis_problem, flag = eps_split_basis_problem(asset, cutoff), "original_eps_split_vintage_unverified"
+    if not basis_problem and asset.get("financials"):
+        basis_problem, flag = eps_share_basis_problem(asset, cutoff), "eps_share_basis_change_unlisted"
     if basis_problem:
         asset["financials"]["eps_unverified"] = asset["financials"]["eps"]
         asset["financials"]["eps"] = None
-        asset.setdefault("quality_flags", []).append("original_eps_split_vintage_unverified")
+        asset.setdefault("quality_flags", []).append(flag)
         errors.append(basis_problem)
     inconsistent_eps = flag_inconsistent_eps(asset, cutoff)
     if inconsistent_eps:

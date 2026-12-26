@@ -1,0 +1,3277 @@
+{
+ "schema": "share-basis-data-change-audit-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "change": "scripts/refresh_data.py eps_share_basis_problem, 26-dic-2026: a TTM EPS whose components were filed on both sides of an unlisted split-like change of cover-page shares is kept aside as eps_unverified and not valued",
+ "question": "With code, seeds and the rest of each frozen snapshot unchanged, what does the rule change in the sealed daily proposals and in the monthly stock signals?",
+ "engine_version": "0.35.0",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "proposals": {
+  "first_date": "2026-10-28",
+  "last_date": "2026-12-24",
+  "days": 38,
+  "reproduced": 38,
+  "days_with_a_blocked_stock": 38,
+  "blocked_symbols": [
+   "HON"
+  ],
+  "days_the_rule_moves": 13,
+  "mean_turnover_from_the_rule": 0.20789473684210527,
+  "for_comparison_same_day_other_seed": {
+   "days": 38,
+   "mean_turnover": 0.3368421052631579,
+   "at_least_half": 17,
+   "identical": 18
+  },
+  "rows": [
+   {
+    "date": "2026-10-28",
+    "market_commit": "2c4754405f8bb4f57b5c154b7528b798eff0fe20",
+    "volatility_commit": "2c4754405f8bb4f57b5c154b7528b798eff0fe20",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-10-29",
+    "market_commit": "c1d2e5073de0a584d3ec10edff756c47d807f4ab",
+    "volatility_commit": "c1d2e5073de0a584d3ec10edff756c47d807f4ab",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-10-30",
+    "market_commit": "f0f9eedf5009b68876ee260920251ba08e183793",
+    "volatility_commit": "f0f9eedf5009b68876ee260920251ba08e183793",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-11-02",
+    "market_commit": "e4774d746ada11a5fedea73baa0674cb943bfa84",
+    "volatility_commit": "e4774d746ada11a5fedea73baa0674cb943bfa84",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-11-03",
+    "market_commit": "2252bbefef7f3a7b010f59e67b48b2415bd794d9",
+    "volatility_commit": "2252bbefef7f3a7b010f59e67b48b2415bd794d9",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-11-04",
+    "market_commit": "043f3e2eda9b29fe455d97684d6a123b81226b6e",
+    "volatility_commit": "043f3e2eda9b29fe455d97684d6a123b81226b6e",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-11-05",
+    "market_commit": "664f0225a58902150fc4129e82a5564d562b33b5",
+    "volatility_commit": "664f0225a58902150fc4129e82a5564d562b33b5",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "AGG",
+      "weight": 0.2
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IJR",
+      "weight": 0.1
+     },
+     {
+      "symbol": "META",
+      "weight": 0.1
+     },
+     {
+      "symbol": "UPS",
+      "weight": 0.1
+     },
+     {
+      "symbol": "EOG",
+      "weight": 0.1
+     }
+    ],
+    "turnover_from_the_rule": 0.9500000000000002
+   },
+   {
+    "date": "2026-11-06",
+    "market_commit": "70a2f02f9aeb93d76a59b1d90c842c46393bfbd3",
+    "volatility_commit": "70a2f02f9aeb93d76a59b1d90c842c46393bfbd3",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0.7
+   },
+   {
+    "date": "2026-11-09",
+    "market_commit": "012d488ef32cb686bc1571a91b7b63c507c20e2e",
+    "volatility_commit": "012d488ef32cb686bc1571a91b7b63c507c20e2e",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-11-10",
+    "market_commit": "9a22b75d5af520d3ca4181ee680ab86fd9aa36de",
+    "volatility_commit": "9a22b75d5af520d3ca4181ee680ab86fd9aa36de",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.15
+     },
+     {
+      "symbol": "SHY",
+      "weight": 0.3
+     },
+     {
+      "symbol": "AGG",
+      "weight": 0.3
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "CI",
+      "weight": 0.05
+     }
+    ],
+    "turnover_from_the_rule": 0.7999999999999999
+   },
+   {
+    "date": "2026-11-11",
+    "market_commit": "da40ae4e73781a78d45f300c22766fcc0509f5ea",
+    "volatility_commit": "da40ae4e73781a78d45f300c22766fcc0509f5ea",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-11-12",
+    "market_commit": "193bd7e6ce6a8c43b1a9710333c7c1631b0fea39",
+    "volatility_commit": "193bd7e6ce6a8c43b1a9710333c7c1631b0fea39",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-11-13",
+    "market_commit": "163df7cb8b848c75bdd3a3e8975430c9861f3dd7",
+    "volatility_commit": "163df7cb8b848c75bdd3a3e8975430c9861f3dd7",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0.95
+   },
+   {
+    "date": "2026-11-16",
+    "market_commit": "f47e377d89d9cfec3fd04191bd7f3852f25b4f3d",
+    "volatility_commit": "f47e377d89d9cfec3fd04191bd7f3852f25b4f3d",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "HYG",
+      "weight": 0.1
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.1
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "DIA",
+      "weight": 0.15
+     },
+     {
+      "symbol": "CI",
+      "weight": 0.05
+     },
+     {
+      "symbol": "HON",
+      "weight": 0.05
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "HYG",
+      "weight": 0.1
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.1
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "DIA",
+      "weight": 0.15
+     },
+     {
+      "symbol": "CI",
+      "weight": 0.05
+     },
+     {
+      "symbol": "HON",
+      "weight": 0.05
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "IEF",
+      "weight": 0.05
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.2
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.15
+     },
+     {
+      "symbol": "IEI",
+      "weight": 0.2
+     },
+     {
+      "symbol": "AMZN",
+      "weight": 0.05
+     },
+     {
+      "symbol": "META",
+      "weight": 0.15
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     }
+    ],
+    "turnover_from_the_rule": 0.5
+   },
+   {
+    "date": "2026-11-17",
+    "market_commit": "4a4c5d55ada07ce182582f0875ee8b2894c94614",
+    "volatility_commit": "4a4c5d55ada07ce182582f0875ee8b2894c94614",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0.25
+   },
+   {
+    "date": "2026-11-18",
+    "market_commit": "024d11baac85cf17248f286e73244a17340e92ac",
+    "volatility_commit": "024d11baac85cf17248f286e73244a17340e92ac",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0.25
+   },
+   {
+    "date": "2026-11-19",
+    "market_commit": "19a3a59fe05465e916c9e16690490f02bf738836",
+    "volatility_commit": "19a3a59fe05465e916c9e16690490f02bf738836",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "VTI",
+      "weight": 0.05
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "IEI",
+      "weight": 0.2
+     },
+     {
+      "symbol": "C",
+      "weight": 0.1
+     },
+     {
+      "symbol": "VIG",
+      "weight": 0.15
+     },
+     {
+      "symbol": "EOG",
+      "weight": 0.1
+     },
+     {
+      "symbol": "SCHD",
+      "weight": 0.1
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "VTI",
+      "weight": 0.05
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "IEI",
+      "weight": 0.2
+     },
+     {
+      "symbol": "C",
+      "weight": 0.1
+     },
+     {
+      "symbol": "VIG",
+      "weight": 0.15
+     },
+     {
+      "symbol": "EOG",
+      "weight": 0.1
+     },
+     {
+      "symbol": "SCHD",
+      "weight": 0.1
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "CASH",
+      "weight": 1
+     }
+    ],
+    "turnover_from_the_rule": 0.9500000000000001
+   },
+   {
+    "date": "2026-11-20",
+    "market_commit": "ba8db7ff0275f64030a39d9ca4a61f60f0277584",
+    "volatility_commit": "ba8db7ff0275f64030a39d9ca4a61f60f0277584",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-11-23",
+    "market_commit": "537173be1f6932e452300e8e86008d064479d4d6",
+    "volatility_commit": "537173be1f6932e452300e8e86008d064479d4d6",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-11-24",
+    "market_commit": "7d2f374bb48c739d88351e2ad7a3e7f737e451c1",
+    "volatility_commit": "7d2f374bb48c739d88351e2ad7a3e7f737e451c1",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-11-25",
+    "market_commit": "179a0205bf47799d3e425fb653bf97409c70bffb",
+    "volatility_commit": "179a0205bf47799d3e425fb653bf97409c70bffb",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-11-27",
+    "market_commit": "fa24fe4b31a1025e3a3c358cf971aded1ea4509c",
+    "volatility_commit": "fa24fe4b31a1025e3a3c358cf971aded1ea4509c",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-11-30",
+    "market_commit": "6ca832e69702f0d6317092f9c838898289bad342",
+    "volatility_commit": "6ca832e69702f0d6317092f9c838898289bad342",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.1
+     },
+     {
+      "symbol": "QQQ",
+      "weight": 0.1
+     },
+     {
+      "symbol": "AGG",
+      "weight": 0.15
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "XLE",
+      "weight": 0.1
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.1
+     },
+     {
+      "symbol": "QQQ",
+      "weight": 0.1
+     },
+     {
+      "symbol": "AGG",
+      "weight": 0.15
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "XLE",
+      "weight": 0.1
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.1
+     },
+     {
+      "symbol": "QQQ",
+      "weight": 0.1
+     },
+     {
+      "symbol": "AGG",
+      "weight": 0.15
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "XLE",
+      "weight": 0.1
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-12-03",
+    "market_commit": "583aa31a698f8d38e862946260ab3aa8c1ef2887",
+    "volatility_commit": "583aa31a698f8d38e862946260ab3aa8c1ef2887",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "LQD",
+      "weight": 0.15
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "QUAL",
+      "weight": 0.05
+     },
+     {
+      "symbol": "USB",
+      "weight": 0.1
+     },
+     {
+      "symbol": "XLE",
+      "weight": 0.05
+     },
+     {
+      "symbol": "HON",
+      "weight": 0.1
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "LQD",
+      "weight": 0.15
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "QUAL",
+      "weight": 0.05
+     },
+     {
+      "symbol": "USB",
+      "weight": 0.1
+     },
+     {
+      "symbol": "XLE",
+      "weight": 0.05
+     },
+     {
+      "symbol": "HON",
+      "weight": 0.1
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "LQD",
+      "weight": 0.2
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "USB",
+      "weight": 0.05
+     },
+     {
+      "symbol": "XLE",
+      "weight": 0.1
+     },
+     {
+      "symbol": "CMI",
+      "weight": 0.1
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     }
+    ],
+    "turnover_from_the_rule": 0.2
+   },
+   {
+    "date": "2026-12-04",
+    "market_commit": "824c97fc11e36b78cd7e1fa61736768ed65602de",
+    "volatility_commit": "824c97fc11e36b78cd7e1fa61736768ed65602de",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-12-07",
+    "market_commit": "de6d90ad9501b3037f8c87bdf00a92f36310e886",
+    "volatility_commit": "de6d90ad9501b3037f8c87bdf00a92f36310e886",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0.7
+   },
+   {
+    "date": "2026-12-08",
+    "market_commit": "97ccb072aa8b473c219e50f641a4beec14cc55bb",
+    "volatility_commit": "97ccb072aa8b473c219e50f641a4beec14cc55bb",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-12-09",
+    "market_commit": "a0918903da41ca2e36aed2e266f245d5ad723fdd",
+    "volatility_commit": "a0918903da41ca2e36aed2e266f245d5ad723fdd",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.25
+     },
+     {
+      "symbol": "SGOV",
+      "weight": 0.1
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.2
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.25
+     },
+     {
+      "symbol": "SGOV",
+      "weight": 0.1
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.2
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.25
+     },
+     {
+      "symbol": "SGOV",
+      "weight": 0.1
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.2
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-12-10",
+    "market_commit": "92878a3724a1b36dba2bcee35d0ceea4789fda46",
+    "volatility_commit": "92878a3724a1b36dba2bcee35d0ceea4789fda46",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SGOV",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SGOV",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SGOV",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-12-11",
+    "market_commit": "7d27ac7372722cfa6c37609182b5559082d0959d",
+    "volatility_commit": "7d27ac7372722cfa6c37609182b5559082d0959d",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-12-14",
+    "market_commit": "d9e69db50d926019b87c87cd1ae004d315fa22a2",
+    "volatility_commit": "d9e69db50d926019b87c87cd1ae004d315fa22a2",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-12-15",
+    "market_commit": "c3bb5a35bc9e72a0111c9f3e1c7fcb88841490f5",
+    "volatility_commit": "c3bb5a35bc9e72a0111c9f3e1c7fcb88841490f5",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-12-16",
+    "market_commit": "74935755e6682730ac2af4e310709ca9090780c4",
+    "volatility_commit": "74935755e6682730ac2af4e310709ca9090780c4",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "LQD",
+      "weight": 0.2
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "META",
+      "weight": 0.1
+     },
+     {
+      "symbol": "NUE",
+      "weight": 0.05
+     },
+     {
+      "symbol": "XLE",
+      "weight": 0.05
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "NFLX",
+      "weight": 0.05
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "LQD",
+      "weight": 0.2
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "META",
+      "weight": 0.1
+     },
+     {
+      "symbol": "NUE",
+      "weight": 0.05
+     },
+     {
+      "symbol": "XLE",
+      "weight": 0.05
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "NFLX",
+      "weight": 0.05
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0.5
+   },
+   {
+    "date": "2026-12-17",
+    "market_commit": "f534f20ab85fe3a4b212918cf1296948c149737d",
+    "volatility_commit": "f534f20ab85fe3a4b212918cf1296948c149737d",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "HYG",
+      "weight": 0.15
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.15
+     },
+     {
+      "symbol": "AEP",
+      "weight": 0.1
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "NEM",
+      "weight": 0.05
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "HYG",
+      "weight": 0.15
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.15
+     },
+     {
+      "symbol": "AEP",
+      "weight": 0.1
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "NEM",
+      "weight": 0.05
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0.8
+   },
+   {
+    "date": "2026-12-18",
+    "market_commit": "76ed99541ebda3667e91d6ba6f6849638ef80532",
+    "volatility_commit": "76ed99541ebda3667e91d6ba6f6849638ef80532",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-12-21",
+    "market_commit": "7ea2f9e3698b9e7ce8d9ad67902dab998090d2e1",
+    "volatility_commit": "7ea2f9e3698b9e7ce8d9ad67902dab998090d2e1",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0.35
+   },
+   {
+    "date": "2026-12-23",
+    "market_commit": "d37f16d89e20633c0283f452ffde9a8743dceb59",
+    "volatility_commit": "d37f16d89e20633c0283f452ffde9a8743dceb59",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   },
+   {
+    "date": "2026-12-24",
+    "market_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+    "volatility_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+    "blocked": [
+     "HON"
+    ],
+    "sealed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "rerun_sealed_seed": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "reproduced": true,
+    "with_rule": [
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     }
+    ],
+    "turnover_from_the_rule": 0
+   }
+  ]
+ },
+ "signals": [
+  {
+   "month": "2026-10",
+   "issued_at": "2026-10-29T17:20:30.816Z",
+   "cohort_id": "8f9ae829a773397f8311d7b4a71ec86f13fa31cbed288331a39e6b469e9b8b21",
+   "market_commit": "72c273b59242fecc665248d34cc0c42eed6c9056",
+   "sealed_stocks": 147,
+   "reproduced_with_current_code": true,
+   "blocked": [
+    "HON"
+   ],
+   "rows_changed": [
+    "AAPL",
+    "ABBV",
+    "ABT",
+    "ACN",
+    "ADBE",
+    "ADP",
+    "ADSK",
+    "AEP",
+    "AJG",
+    "AMAT",
+    "AMD",
+    "AMGN",
+    "AMZN",
+    "ANET",
+    "AON",
+    "AVGO",
+    "AXP",
+    "AZO",
+    "BAC",
+    "BDX",
+    "BLK",
+    "BSX",
+    "C",
+    "CAT",
+    "CB",
+    "CDNS",
+    "CI",
+    "CL",
+    "CMCSA",
+    "CME",
+    "CMG",
+    "CMI",
+    "COP",
+    "COST",
+    "CRM",
+    "CSCO",
+    "CTAS",
+    "CVX",
+    "DDOG",
+    "DE",
+    "DELL",
+    "DG",
+    "DHR",
+    "DIS",
+    "DLTR",
+    "DTE",
+    "DUK",
+    "ED",
+    "EMR",
+    "EOG",
+    "ETN",
+    "FAST",
+    "FDX",
+    "FTNT",
+    "GE",
+    "GOOGL",
+    "GS",
+    "HCA",
+    "HD",
+    "HON",
+    "HPE",
+    "HPQ",
+    "HUM",
+    "IBM",
+    "ICE",
+    "INTU",
+    "ISRG",
+    "ITW",
+    "JNJ",
+    "JPM",
+    "KLAC",
+    "KMB",
+    "KO",
+    "LIN",
+    "LLY",
+    "LMT",
+    "LOW",
+    "LRCX",
+    "MA",
+    "MCD",
+    "MCHP",
+    "MCO",
+    "MDLZ",
+    "MDT",
+    "META",
+    "MPC",
+    "MPWR",
+    "MRK",
+    "MRSH",
+    "MS",
+    "MSFT",
+    "MU",
+    "NEE",
+    "NEM",
+    "NFLX",
+    "NKE",
+    "NOW",
+    "NUE",
+    "NVDA",
+    "ON",
+    "ORCL",
+    "ORLY",
+    "OXY",
+    "PANW",
+    "PCAR",
+    "PEP",
+    "PFE",
+    "PG",
+    "PGR",
+    "PH",
+    "PNC",
+    "PSX",
+    "QCOM",
+    "REGN",
+    "ROK",
+    "ROST",
+    "RTX",
+    "SBUX",
+    "SCHW",
+    "SHW",
+    "SLB",
+    "SNPS",
+    "SO",
+    "SPGI",
+    "SYK",
+    "TFC",
+    "TGT",
+    "TJX",
+    "TMO",
+    "TMUS",
+    "TRV",
+    "TSLA",
+    "TXN",
+    "UBER",
+    "UNH",
+    "UNP",
+    "UPS",
+    "USB",
+    "VLO",
+    "VRTX",
+    "VZ",
+    "WDAY",
+    "WFC",
+    "WM",
+    "WMT",
+    "XOM",
+    "YUM"
+   ],
+   "largest_change_of_the_other_stocks": {
+    "raw_signal": 0,
+    "score": 0.007602360378875517,
+    "annual_return_anchor": 0.00014230219627606178,
+    "zero_ic_annual_anchor": 0.00004346721228963568
+   },
+   "rank_correlation_of_the_other_stocks": {
+    "stocks": 146,
+    "score": 1,
+    "annual_return_anchor": 0.999984575785912
+   },
+   "blocked_rows": {
+    "HON": {
+     "sealed": {
+      "status": "sealed",
+      "raw_signal": 0.08392098467423104,
+      "score": 0.8233832314723961,
+      "earnings_yield": 0.0674085575893587,
+      "effective_eps": 14.780000000000001
+     },
+     "with_rule": {
+      "status": "unavailable-at-issue",
+      "reason": "Sin BPA publicado positivo y supuestos comparables al corte"
+     }
+    }
+   }
+  },
+  {
+   "month": "2026-11",
+   "issued_at": "2026-11-01T07:38:30.076Z",
+   "cohort_id": "c467d5840cf3d4ca39d6acf36605983e4b6b1f830d183ac43ffcfba7530c0946",
+   "market_commit": "7f1a0ef34f7a44bd3e3c4cfd359b17a80b5f5f05",
+   "sealed_stocks": 147,
+   "reproduced_with_current_code": true,
+   "blocked": [
+    "HON"
+   ],
+   "rows_changed": [
+    "AAPL",
+    "ABBV",
+    "ABT",
+    "ACN",
+    "ADBE",
+    "ADP",
+    "ADSK",
+    "AEP",
+    "AJG",
+    "AMAT",
+    "AMD",
+    "AMGN",
+    "AMZN",
+    "ANET",
+    "AON",
+    "AVGO",
+    "AXP",
+    "AZO",
+    "BAC",
+    "BDX",
+    "BLK",
+    "BSX",
+    "C",
+    "CAT",
+    "CB",
+    "CDNS",
+    "CI",
+    "CL",
+    "CMCSA",
+    "CME",
+    "CMG",
+    "CMI",
+    "COP",
+    "COST",
+    "CRM",
+    "CSCO",
+    "CTAS",
+    "CVX",
+    "DDOG",
+    "DE",
+    "DELL",
+    "DG",
+    "DHR",
+    "DIS",
+    "DLTR",
+    "DTE",
+    "DUK",
+    "ED",
+    "EMR",
+    "EOG",
+    "ETN",
+    "FAST",
+    "FDX",
+    "FTNT",
+    "GE",
+    "GOOGL",
+    "GS",
+    "HCA",
+    "HD",
+    "HON",
+    "HPE",
+    "HPQ",
+    "HUM",
+    "IBM",
+    "ICE",
+    "INTU",
+    "ISRG",
+    "ITW",
+    "JNJ",
+    "JPM",
+    "KLAC",
+    "KMB",
+    "KO",
+    "LIN",
+    "LLY",
+    "LMT",
+    "LOW",
+    "LRCX",
+    "MA",
+    "MCD",
+    "MCHP",
+    "MCO",
+    "MDLZ",
+    "MDT",
+    "META",
+    "MPC",
+    "MPWR",
+    "MRK",
+    "MRSH",
+    "MS",
+    "MSFT",
+    "MU",
+    "NEE",
+    "NEM",
+    "NFLX",
+    "NKE",
+    "NOW",
+    "NUE",
+    "NVDA",
+    "ON",
+    "ORCL",
+    "ORLY",
+    "OXY",
+    "PANW",
+    "PCAR",
+    "PEP",
+    "PFE",
+    "PG",
+    "PGR",
+    "PH",
+    "PNC",
+    "PSX",
+    "QCOM",
+    "REGN",
+    "ROK",
+    "ROST",
+    "RTX",
+    "SBUX",
+    "SCHW",
+    "SHW",
+    "SLB",
+    "SNPS",
+    "SO",
+    "SPGI",
+    "SYK",
+    "TFC",
+    "TGT",
+    "TJX",
+    "TMO",
+    "TMUS",
+    "TRV",
+    "TSLA",
+    "TXN",
+    "UBER",
+    "UNH",
+    "UNP",
+    "UPS",
+    "USB",
+    "VLO",
+    "VRTX",
+    "VZ",
+    "WDAY",
+    "WFC",
+    "WM",
+    "WMT",
+    "XOM",
+    "YUM"
+   ],
+   "largest_change_of_the_other_stocks": {
+    "raw_signal": 0,
+    "score": 0.007700333718260177,
+    "annual_return_anchor": 0.00014336002146420057,
+    "zero_ic_annual_anchor": 0.0000419817249039528
+   },
+   "rank_correlation_of_the_other_stocks": {
+    "stocks": 146,
+    "score": 1,
+    "annual_return_anchor": 0.99998071973239
+   },
+   "blocked_rows": {
+    "HON": {
+     "sealed": {
+      "status": "sealed",
+      "raw_signal": 0.08426903231286431,
+      "score": 0.8334597238684492,
+      "earnings_yield": 0.06769568939041186,
+      "effective_eps": 14.780000000000001
+     },
+     "with_rule": {
+      "status": "unavailable-at-issue",
+      "reason": "Sin BPA publicado positivo y supuestos comparables al corte"
+     }
+    }
+   }
+  },
+  {
+   "month": "2026-12",
+   "issued_at": "2026-12-02T18:33:24.421Z",
+   "cohort_id": "ed3bc0efebd31acc4d08b92dfd1f35638a1eb0cbe488a3c0b6ad2f4d31a34025",
+   "market_commit": "3f092bd259265fea7f4e66298c6115b7e0b8b799",
+   "sealed_stocks": 149,
+   "reproduced_with_current_code": true,
+   "blocked": [
+    "HON"
+   ],
+   "rows_changed": [
+    "AAPL",
+    "ABBV",
+    "ABT",
+    "ACN",
+    "ADBE",
+    "ADP",
+    "ADSK",
+    "AEP",
+    "AJG",
+    "AMAT",
+    "AMD",
+    "AMGN",
+    "AMZN",
+    "ANET",
+    "AON",
+    "APD",
+    "AVGO",
+    "AXP",
+    "AZO",
+    "BAC",
+    "BDX",
+    "BLK",
+    "BSX",
+    "C",
+    "CAT",
+    "CB",
+    "CDNS",
+    "CI",
+    "CL",
+    "CMCSA",
+    "CME",
+    "CMG",
+    "CMI",
+    "COP",
+    "COST",
+    "CRM",
+    "CSCO",
+    "CTAS",
+    "CVX",
+    "DDOG",
+    "DE",
+    "DELL",
+    "DG",
+    "DHR",
+    "DIS",
+    "DLTR",
+    "DTE",
+    "DUK",
+    "ED",
+    "EMR",
+    "EOG",
+    "ETN",
+    "FAST",
+    "FDX",
+    "FTNT",
+    "GE",
+    "GOOGL",
+    "GS",
+    "HCA",
+    "HD",
+    "HON",
+    "HPE",
+    "HPQ",
+    "HUM",
+    "IBM",
+    "ICE",
+    "INTU",
+    "ISRG",
+    "ITW",
+    "JNJ",
+    "JPM",
+    "KLAC",
+    "KMB",
+    "KO",
+    "LIN",
+    "LLY",
+    "LMT",
+    "LOW",
+    "LRCX",
+    "MA",
+    "MCD",
+    "MCHP",
+    "MCO",
+    "MDLZ",
+    "MDT",
+    "META",
+    "MPC",
+    "MPWR",
+    "MRK",
+    "MRSH",
+    "MS",
+    "MSFT",
+    "MU",
+    "NEE",
+    "NEM",
+    "NFLX",
+    "NKE",
+    "NOW",
+    "NUE",
+    "NVDA",
+    "ON",
+    "ORCL",
+    "ORLY",
+    "OXY",
+    "PANW",
+    "PCAR",
+    "PEP",
+    "PFE",
+    "PG",
+    "PGR",
+    "PH",
+    "PNC",
+    "PSX",
+    "QCOM",
+    "REGN",
+    "ROK",
+    "ROST",
+    "RTX",
+    "SBUX",
+    "SCHW",
+    "SHW",
+    "SLB",
+    "SNPS",
+    "SO",
+    "SPGI",
+    "SYK",
+    "TEAM",
+    "TFC",
+    "TGT",
+    "TJX",
+    "TMO",
+    "TMUS",
+    "TRV",
+    "TSLA",
+    "TXN",
+    "UBER",
+    "UNH",
+    "UNP",
+    "UPS",
+    "USB",
+    "VLO",
+    "VRTX",
+    "VZ",
+    "WDAY",
+    "WFC",
+    "WM",
+    "WMT",
+    "XOM",
+    "YUM"
+   ],
+   "largest_change_of_the_other_stocks": {
+    "raw_signal": 0,
+    "score": 0.010135587434864313,
+    "annual_return_anchor": 0.00018439064465983201,
+    "zero_ic_annual_anchor": 0.000031781557731216936
+   },
+   "rank_correlation_of_the_other_stocks": {
+    "stocks": 148,
+    "score": 1,
+    "annual_return_anchor": 0.9999851926985195
+   },
+   "blocked_rows": {
+    "HON": {
+     "sealed": {
+      "status": "sealed",
+      "raw_signal": 0.07666182953527434,
+      "score": 0.6016994895456259,
+      "earnings_yield": 0.06320020498075685,
+      "effective_eps": 14.780000000000001
+     },
+     "with_rule": {
+      "status": "unavailable-at-issue",
+      "reason": "Sin BPA publicado positivo y supuestos comparables al corte"
+     }
+    }
+   }
+  }
+ ],
+ "limits": "Each blocked list comes from the Python rule applied to the committed snapshot; the snapshot is otherwise the one the seal read. A proposal that moves under the rule moves through a different search path as well as a different HON input, so this run does not separate the two; the other-seed figures show how far the search alone moves the same days. The rule's own evidence (filed components, cover-page shares, net income) is the provider's current response, not a verified vintage. Software checks do not show that blocking improves any forecast."
+}

@@ -183,6 +183,15 @@ evening the close watchdog drives a single stamp run, so the record is stamped
 by a later one, which comes with another refresh, before the close of 29
 January.
 
+Since 26 December the collector also keeps HON's twelve-month EPS aside
+(`eps_unverified`, flag `eps_share_basis_change_unlisted`). It added the
+FY2025 value of the 10-K, filed before HON halved its shares, to nine-month
+values the later 10-Qs restated to the new basis, and the price provider
+lists no split. The capture of 31 December will therefore list HON as
+unavailable at issue instead of scoring it. The collector is not in the
+capture's code cohort: this is a data correction, audited with frozen
+inputs in [base-por-accion-2026-12-26.json](auditorias/base-por-accion-2026-12-26.json).
+
 None of this has been observed in CI yet. The first test is the 31-dec-2026
 close, with v3 stamp deadline 2027-01-01T13:30Z. A month can still be lost if
 GitHub does not start any run between 16:30 and 23:00 New York on the cut day,
