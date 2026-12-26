@@ -37,6 +37,13 @@ distinta; no se agregan sus resultados automáticamente. Las anteriores siguen
 esperando sus propios vencimientos. Una compatibilidad entre versiones tendría
 que justificarse por separado.
 
+Desde el 26-dic-2026, `npm test` falla si el código que carga el registro
+difiere del del último sello, y nombra los archivos que cambiaron
+([guarda](../tests/signal-cohort-guard.test.mjs)). Así, un cambio que abra
+otra cohorte solo entra como cambio de modelo registrado en el
+[plan](plan-validacion-predictiva.md), con la cohorte nueva aceptada en la
+guarda. La guarda no dice si el cambio es correcto.
+
 ## Inicio real y primera publicación
 
 El retorno comienza en el cierre de la **segunda sesión observada de SPY
