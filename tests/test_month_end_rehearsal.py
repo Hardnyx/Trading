@@ -1,10 +1,13 @@
 """The rehearsal builds a month-end evening without touching the published snapshot."""
 import copy
+import subprocess
+import tempfile
 import unittest
 from datetime import date, datetime, timezone
+from pathlib import Path
 
 from scripts.exchange_calendar import sessions
-from scripts.month_end_rehearsal import evaluate, extend_snapshot, next_cut
+from scripts.month_end_rehearsal import evaluate, extend_snapshot, next_cut, stale_main
 
 
 def snapshot():
@@ -72,3 +75,45 @@ class MonthEndRehearsal(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StaleMain(unittest.TestCase):
+    """The rehearsal clones the local main branch, so it refuses one behind origin/main."""
+
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = Path(self.folder.name)
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.email", "test@example.invalid")
+        self.git("config", "user.name", "test")
+        self.first = self.commit("first")
+        self.second = self.commit("second")
+
+    def tearDown(self):
+        self.folder.cleanup()
+
+    def git(self, *args):
+        return subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(self, name):
+        (self.root / name).write_text(name)
+        self.git("add", name)
+        self.git("commit", "-q", "-m", name)
+        return self.git("rev-parse", "HEAD")
+
+    def test_a_main_behind_origin_main_is_refused(self):
+        self.git("update-ref", "refs/remotes/origin/main", self.second)
+        self.git("update-ref", "refs/heads/main", self.first)
+        reason = stale_main(self.root)
+        self.assertIn(f"local main {self.first[:8]} lacks origin/main {self.second[:8]}", reason)
+
+    def test_a_main_equal_to_or_ahead_of_origin_main_is_rehearsed(self):
+        self.git("update-ref", "refs/remotes/origin/main", self.second)
+        self.assertIsNone(stale_main(self.root))
+        self.git("update-ref", "refs/remotes/origin/main", self.first)
+        self.assertIsNone(stale_main(self.root))
+
+    def test_without_origin_main_the_local_main_is_rehearsed_and_without_main_nothing(self):
+        self.assertIsNone(stale_main(self.root))
+        self.git("branch", "-m", "main", "other")
+        self.assertEqual(stale_main(self.root), "there is no local main branch")

@@ -244,7 +244,33 @@ class Rehearsal:
         return json.loads(self.shell("python scripts/close_watchdog.py").stdout)
 
 
+def stale_main(root=ROOT):
+    """Why the local main branch would rehearse old code, or None.
+
+    The rehearsal clones the local main branch, not origin/main. On 26 December 2026 a
+    local main left behind origin/main rehearsed code without the last four commits. A
+    local main ahead of origin/main is allowed: it is how a fix is rehearsed before it
+    is published."""
+    def commit(ref):
+        done = subprocess.run(["git", "rev-parse", "--verify", "-q", ref + "^{commit}"], cwd=root,
+                              capture_output=True, text=True)
+        return done.stdout.strip() or None
+    local, published = commit("refs/heads/main"), commit("refs/remotes/origin/main")
+    if local is None:
+        return "there is no local main branch"
+    if published is None or subprocess.run(["git", "merge-base", "--is-ancestor", published, local],
+                                           cwd=root).returncode == 0:
+        return None
+    return (f"local main {local[:8]} lacks origin/main {published[:8]}; "
+            "run git fetch origin main && git branch -f main origin/main")
+
+
 def run(work, cut=None):
+    reason = stale_main()
+    if reason:
+        raise SystemExit("rehearsal refused: " + reason)
+    origin_main = subprocess.run(["git", "rev-parse", "--verify", "-q", "refs/remotes/origin/main^{commit}"], cwd=ROOT,
+                                 capture_output=True, text=True).stdout.strip() or None
     published = json.loads((ROOT / "dist/data/market.json").read_text(encoding="utf-8"))
     cut = cut or next_cut(date.fromisoformat(published["price_as_of"]))
     day, evening = cut.isoformat(), datetime(cut.year, cut.month, cut.day, 21, 31, tzinfo=timezone.utc)
@@ -307,7 +333,7 @@ def run(work, cut=None):
     origin = json.loads(gzip.decompress((r.repo / wanted[0]).read_bytes()))
     signals = json.loads(origin["stock_signals_json"])
     summary = {"schema": "month-end-rehearsal-v1", "evidence": False, "cut": day,
-               "commit": r.commit, "issued_at": origin["issued_at"], "stamped_utc": row.get("stamped_utc"),
+               "commit": r.commit, "origin_main": origin_main, "issued_at": origin["issued_at"], "stamped_utc": row.get("stamped_utc"),
                "runtime": origin["runtime"],
                "code_modules": len(json.loads(origin["source_hashes_json"])),
                "stock_signals": {k: signals.get(k) for k in ("stocks", "eligible", "scored", "simulated")},

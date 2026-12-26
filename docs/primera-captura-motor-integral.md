@@ -158,6 +158,18 @@ commit named in the test and in the plan. From the activation on,
 run this code too; `npm test` does not recompute them (197 s each), and the
 audit of 24 December reproduced all 38.
 
+A third run on 26 December first rehearsed c7213854, not the published code:
+the script clones the local main branch, which had stayed behind
+origin/main and lacked four commits. It now refuses a local main behind
+origin/main (one ahead is allowed, to rehearse a fix before publishing it)
+and records origin/main in its summary. Run again on ecc11422, the
+published code, it passed the 14 checks in 7.5 minutes: capture issued at
+21:40:49 and stamped at 21:41:19 UTC, 160 stock signals (149 eligible, 149
+scored, 18 simulated), activation with first eligible cut 2027-01-29, and
+both suites passing with the capture in place, the reproduction tests of
+26 December included. The freeze test skipped there, as it should once the
+activation record exists.
+
 None of this has been observed in CI yet. The first test is the 31-dec-2026
 close, with v3 stamp deadline 2027-01-01T13:30Z. A month can still be lost if
 GitHub does not start any run between 16:30 and 23:00 New York on the cut day,
