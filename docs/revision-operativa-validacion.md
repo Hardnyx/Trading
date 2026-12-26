@@ -55,6 +55,22 @@ términos relativos: un cambio así exige otra versión del núcleo, que deja
 aparte la cohorte anterior. La prueba dice que el cálculo no cambió, no que
 acierte.
 
+**El riesgo a una sesión, también (26-dic-2026).** `scripts/risk_ledger.py`
+agrupa sus sellos por versión del modelo de riesgo, y cada uno guarda el
+hash de su mercado y de su calibración GJR. Con ellos, recuperados de Git,
+el código de hoy da otra vez las cifras de los 40 sellos de la versión
+1.0.0, del 26-oct al 24-dic-2026: 26 idénticas y 14 con diferencias de
+hasta 1,7·10⁻¹⁴ en términos relativos, del orden del redondeo
+([auditoría](auditorias/reproduccion-riesgo-una-sesion-2026-12-24.json),
+`scripts/risk_ledger_reproduction_audit.py`). El del 26-oct se escribió
+antes de que el campo `production` pasara a llamarse `selected_reference`
+y se añadiera `model_scope` ([`60cff10b`](https://github.com/Hardnyx/Trading/commit/60cff10b));
+con los nombres de hoy coincide en todo. Desde ese día, la batería de
+Python recalcula el primer sello con el formato actual y el último de la
+versión vigente, y falla si alguna cifra se aparta más de 10⁻⁹ en términos
+relativos: un cambio así exige otra versión del modelo de riesgo. La prueba
+dice que el cálculo no cambió, no que acierte.
+
 Las pruebas se hacen **por activo o cesta y horizonte**, nunca juntando
 activos correlacionados para aumentar artificialmente n. Se selecciona un
 subconjunto cronológico sin solapamiento. Los datos faltantes y los huecos
