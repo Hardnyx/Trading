@@ -149,6 +149,15 @@ does the same. Run again, it archived the capture, stamped and admitted it,
 and wrote the activation record with first eligible cut 2027-01-29. It sealed
 160 stock signals: 149 eligible, 149 scored and 18 simulated.
 
+Since 26 December, while the activation record does not exist, `npm test`
+fails if any module the capture loads differs from commit 356689c2, the one
+rehearsed (`tests/capture-code-freeze.test.mjs`). On 26 December the 29 files
+were identical. A change before the capture needs a new rehearsal and that
+commit named in the test and in the plan. From the activation on,
+`v3_activation.py --verify` guards the same files. The daily sealed proposals
+run this code too; `npm test` does not recompute them (197 s each), and the
+audit of 24 December reproduced all 38.
+
 None of this has been observed in CI yet. The first test is the 31-dec-2026
 close, with v3 stamp deadline 2027-01-01T13:30Z. A month can still be lost if
 GitHub does not start any run between 16:30 and 23:00 New York on the cut day,
