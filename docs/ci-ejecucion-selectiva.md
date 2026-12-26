@@ -2,7 +2,7 @@
 
 **Fecha:** 9-nov-2026. **Propósito:** conservar todas las pruebas sin repetir diagnósticos estadísticos y despliegues de Pages después de cada cambio del repositorio.
 
-**Validar aplicación** (`.github/workflows/check.yml`) se ejecuta al modificar scripts, tests, datos, JSON de protocolos, dependencias o workflows. Mantiene `npm run check`, `npm test`, la batería Python completa y los guards de fuente histórica, registro prospectivo y sobreajuste. Los cambios que solo afectan a documentación Markdown no disparan una ejecución automática.
+**Validar aplicación** (`.github/workflows/check.yml`) se ejecuta al modificar scripts, tests, datos, JSON de protocolos, dependencias o workflows. Mantiene `npm run check`, `npm test`, la batería Python completa y los guards de fuente histórica, registro prospectivo y sobreajuste. Los cambios que solo afectan a documentación Markdown no disparan una ejecución automática, salvo los de `docs/*.md` desde el 26-dic-2026: las pruebas comprueban cifras y frases del dictamen, del plan y de los registros, y un cambio de texto que las rompa tiene que fallar en su propio commit.
 
 **Auditoría integral de investigación (manual)** (`.github/workflows/research-full.yml`) conserva los comandos de la validación extensa anterior: bootstrap, control de error familiar y Holm, potencia, HAC, auditorías de fuentes, reproducción EWMA y publicación de artefactos. Ahora responde únicamente a `workflow_dispatch`. Antes de aceptar un nuevo hito metodológico, ejecutar este workflow manualmente y citar el SHA del commit verificado; un check rápido en verde no sustituye su resultado.
 

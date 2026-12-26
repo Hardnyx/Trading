@@ -9,6 +9,8 @@ on:
       - 'data/**'
       - 'docs/*.json'
       - 'docs/**/*.json'
+      # Tests check figures and sentences of the verdict, the plan and the registers.
+      - 'docs/*.md'
       - '.github/workflows/**'
       - 'requirements-research.txt'
       - 'package.json'

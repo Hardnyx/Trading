@@ -46,7 +46,7 @@ HEAVY_FORBIDDEN_FAST = (
 )
 SOURCE_PATH_FILTERS = (
     "'dist/**'", "'scripts/**'", "'tests/**'", "'data/**'",
-    "'docs/*.json'", "'docs/**/*.json'",
+    "'docs/*.json'", "'docs/**/*.json'", "'docs/*.md'",
     "'.github/workflows/**'", "'requirements-research.txt'",
     "'package.json'", "'AGENTS.md'",
 )
