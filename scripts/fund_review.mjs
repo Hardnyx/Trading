@@ -359,7 +359,7 @@ export function replayFund(reviews, market, policy = FUND_V2) {
 }
 
 /** Stored state of a fund with every distribution known today. */
-function currentState(dir, market, policy) {
+export function currentState(dir, market, policy) {
   const path = dir + "/state.json", stored = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : emptyStrategicState(policy);
   if (!stored.as_of) return stored;
   try {

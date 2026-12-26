@@ -1,0 +1,658 @@
+{
+ "schema": "fund-account-reproduction-audit-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "Does today's review code write every fondo-v2 and fondo-v3 review again from the inputs it was written from?",
+ "code_commit": "410d27dd03bf285bcf6b07c62df6862318f41d91",
+ "node": "v22.23.5",
+ "inputs": "fund folder in the parent of the commit that added the review; market by the review's SHA-256; factor archive of that commit (fondo-v3)",
+ "funds": {
+  "fondo-v2": {
+   "reviews": 27,
+   "first_date": "2026-11-13",
+   "last_date": "2026-12-24",
+   "reproduce": 18,
+   "differ": 9,
+   "differing_dates": [
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21"
+   ],
+   "largest_value_gap": 706.31,
+   "rows": [
+    {
+     "date": "2026-11-13",
+     "review_commit": "8b138a8ab3c165b335a81cd4d71e6e08299641fc",
+     "status": "rebalance",
+     "reproduces": true,
+     "sealed_value": 100000,
+     "todays_value": 100000,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-16",
+     "review_commit": "c79d1b3836cf2f2428a9d6a5fb5801989df70927",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 98686.01,
+     "todays_value": 98686.01,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-17",
+     "review_commit": "c9d7ba8a99a656984beeba059e5f9df54dd90c5a",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97951.63,
+     "todays_value": 97951.63,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-18",
+     "review_commit": "05d072035cb3b79b0e49513792597e5dc6cf0c3e",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97647.49,
+     "todays_value": 97647.49,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-19",
+     "review_commit": "585476621c3d1de31fdbe4a5e6f124639761472a",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 96411.38,
+     "todays_value": 96411.38,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-20",
+     "review_commit": "1fa98bba4495d8c8466518125e84a0781edfecdb",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 94300.28,
+     "todays_value": 94300.28,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-23",
+     "review_commit": "3be4b13718c573b4c7ba8d3d588b0106750768de",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97022.26,
+     "todays_value": 97022.26,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-24",
+     "review_commit": "f2d86d3869448bfd804a1bf75697edbb7a27d7ab",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 96739.61,
+     "todays_value": 96739.61,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-25",
+     "review_commit": "09069f319a9f21c2268154683a977fe3f1814e89",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 96791.56,
+     "todays_value": 96791.56,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-27",
+     "review_commit": "8721173bebc2735152315f8e8d71f404226282e9",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97919.96,
+     "todays_value": 97919.96,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-01",
+     "review_commit": "dee471d1fa89e16179ae92cd0c604eab546e4e94",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 98642.7,
+     "todays_value": 98642.7,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-03",
+     "review_commit": "c2d1d31a34b7837da2022a20ab33ccebc3b59201",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 98873.2,
+     "todays_value": 98873.2,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-04",
+     "review_commit": "83107531fdc60da4c852ce608bbfb6013810281d",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 98145.24,
+     "todays_value": 98145.24,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-07",
+     "review_commit": "9e9f314f6eae1262ce6aa77076ab3ab2f8191951",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97566.45,
+     "todays_value": 97566.45,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-08",
+     "review_commit": "706ce1c05dedafc420420aeddd17686cb72217a6",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97813.08,
+     "todays_value": 97813.08,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-09",
+     "review_commit": "c60740408f698b2d38524d0802384b6efbea7dd5",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 98067.79,
+     "todays_value": 98157.49,
+     "value_gap": 89.7,
+     "differing_fields": [
+      "current[].weight",
+      "drift",
+      "reason",
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "review_commit": "44663ff12304000ae2398354eb16d45432df5c90",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 96061.67,
+     "todays_value": 96151.53,
+     "value_gap": 89.86,
+     "differing_fields": [
+      "current[].weight",
+      "drift",
+      "reason",
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "review_commit": "a33bddc69e014b634b291f53778c9256ddb2ef6f",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 96232.73,
+     "todays_value": 96322.69,
+     "value_gap": 89.96,
+     "differing_fields": [
+      "current[].weight",
+      "drift",
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-14",
+     "review_commit": "d177599b6534cd079f7ebfc7dc3f23c35d263a01",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 95575.13,
+     "todays_value": 95665.31,
+     "value_gap": 90.18,
+     "differing_fields": [
+      "current[].weight",
+      "drift",
+      "reason",
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-15",
+     "review_commit": "27e897a18d8c2062e7e92e2b1f4ff7dc4794c297",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 94821.54,
+     "todays_value": 94911.77,
+     "value_gap": 90.23,
+     "differing_fields": [
+      "current[].weight",
+      "drift",
+      "reason",
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-16",
+     "review_commit": "3eac395ca99e3465dd18782b496bbb5717fd10b8",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 95259.25,
+     "todays_value": 95349.22,
+     "value_gap": 89.97,
+     "differing_fields": [
+      "current[].weight",
+      "drift",
+      "reason",
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "review_commit": "8f051284bce8f0426fd76d51dfb592be4c7c309c",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 96940.7,
+     "todays_value": 97030.3,
+     "value_gap": 89.6,
+     "differing_fields": [
+      "current[].weight",
+      "drift",
+      "reason",
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-18",
+     "review_commit": "91e4b96d3bb03d408a9904ab9eafa0b3c491a5a6",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 96900.27,
+     "todays_value": 96989.62,
+     "value_gap": 89.35,
+     "differing_fields": [
+      "current[].weight",
+      "drift",
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "review_commit": "f0f067175ecb1c5be533d9084057be9ed266c1d5",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 97310.86,
+     "todays_value": 98017.17,
+     "value_gap": 706.31,
+     "differing_fields": [
+      "current[].weight",
+      "drift",
+      "reason",
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-22",
+     "review_commit": "1c7b626c1567c24bde8a7281ba21fd41edfb5702",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97688.72,
+     "todays_value": 97688.72,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-23",
+     "review_commit": "5c406e08ef726a45ce6994f98f5fc428206d23ed",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 98308.69,
+     "todays_value": 98308.69,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-24",
+     "review_commit": "c4519af6606974768a3b93e55325e37ab0be31d2",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 98794.23,
+     "todays_value": 98794.23,
+     "value_gap": 0,
+     "differing_fields": []
+    }
+   ]
+  },
+  "fondo-v3": {
+   "reviews": 27,
+   "first_date": "2026-11-13",
+   "last_date": "2026-12-24",
+   "reproduce": 18,
+   "differ": 9,
+   "differing_dates": [
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21"
+   ],
+   "largest_value_gap": 626.5,
+   "rows": [
+    {
+     "date": "2026-11-13",
+     "review_commit": "e40d3ba172683596f78d6b010d9cb3ca9db47172",
+     "status": "rebalance",
+     "reproduces": true,
+     "sealed_value": 100000,
+     "todays_value": 100000,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-16",
+     "review_commit": "c79d1b3836cf2f2428a9d6a5fb5801989df70927",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 98448.37,
+     "todays_value": 98448.37,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-17",
+     "review_commit": "c9d7ba8a99a656984beeba059e5f9df54dd90c5a",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97567.96,
+     "todays_value": 97567.96,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-18",
+     "review_commit": "05d072035cb3b79b0e49513792597e5dc6cf0c3e",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97164.56,
+     "todays_value": 97164.56,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-19",
+     "review_commit": "585476621c3d1de31fdbe4a5e6f124639761472a",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 95709.47,
+     "todays_value": 95709.47,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-20",
+     "review_commit": "1fa98bba4495d8c8466518125e84a0781edfecdb",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 93131.29,
+     "todays_value": 93131.29,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-23",
+     "review_commit": "3be4b13718c573b4c7ba8d3d588b0106750768de",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 96308.51,
+     "todays_value": 96308.51,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-24",
+     "review_commit": "f2d86d3869448bfd804a1bf75697edbb7a27d7ab",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 95987.34,
+     "todays_value": 95987.34,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-25",
+     "review_commit": "09069f319a9f21c2268154683a977fe3f1814e89",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 95984.34,
+     "todays_value": 95984.34,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-11-27",
+     "review_commit": "8721173bebc2735152315f8e8d71f404226282e9",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97361.48,
+     "todays_value": 97361.48,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-01",
+     "review_commit": "dee471d1fa89e16179ae92cd0c604eab546e4e94",
+     "status": "rebalance",
+     "reproduces": true,
+     "sealed_value": 98383.75,
+     "todays_value": 98383.75,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-03",
+     "review_commit": "c2d1d31a34b7837da2022a20ab33ccebc3b59201",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 98582.44,
+     "todays_value": 98582.44,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-04",
+     "review_commit": "83107531fdc60da4c852ce608bbfb6013810281d",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 98003.75,
+     "todays_value": 98003.75,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-07",
+     "review_commit": "9e9f314f6eae1262ce6aa77076ab3ab2f8191951",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97511.48,
+     "todays_value": 97511.48,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-08",
+     "review_commit": "706ce1c05dedafc420420aeddd17686cb72217a6",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97715.44,
+     "todays_value": 97715.44,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-09",
+     "review_commit": "c60740408f698b2d38524d0802384b6efbea7dd5",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 97982.28,
+     "todays_value": 98028.03,
+     "value_gap": 45.75,
+     "differing_fields": [
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "review_commit": "44663ff12304000ae2398354eb16d45432df5c90",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 96280.33,
+     "todays_value": 96325.28,
+     "value_gap": 44.95,
+     "differing_fields": [
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "review_commit": "a33bddc69e014b634b291f53778c9256ddb2ef6f",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 96441,
+     "todays_value": 96486.03,
+     "value_gap": 45.03,
+     "differing_fields": [
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-14",
+     "review_commit": "d177599b6534cd079f7ebfc7dc3f23c35d263a01",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 95906.33,
+     "todays_value": 95951.11,
+     "value_gap": 44.78,
+     "differing_fields": [
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-15",
+     "review_commit": "27e897a18d8c2062e7e92e2b1f4ff7dc4794c297",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 95264.8,
+     "todays_value": 95309.27,
+     "value_gap": 44.47,
+     "differing_fields": [
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-16",
+     "review_commit": "3eac395ca99e3465dd18782b496bbb5717fd10b8",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 95603.11,
+     "todays_value": 95647.75,
+     "value_gap": 44.64,
+     "differing_fields": [
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "review_commit": "8f051284bce8f0426fd76d51dfb592be4c7c309c",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 96997.75,
+     "todays_value": 97043.04,
+     "value_gap": 45.29,
+     "differing_fields": [
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-18",
+     "review_commit": "91e4b96d3bb03d408a9904ab9eafa0b3c491a5a6",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 96924.1,
+     "todays_value": 96969.35,
+     "value_gap": 45.25,
+     "differing_fields": [
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-21",
+     "review_commit": "f0f067175ecb1c5be533d9084057be9ed266c1d5",
+     "status": "hold",
+     "reproduces": false,
+     "sealed_value": 97249.13,
+     "todays_value": 97875.63,
+     "value_gap": 626.5,
+     "differing_fields": [
+      "current[].weight",
+      "drift",
+      "reason",
+      "value"
+     ]
+    },
+    {
+     "date": "2026-12-22",
+     "review_commit": "1c7b626c1567c24bde8a7281ba21fd41edfb5702",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 97593.38,
+     "todays_value": 97593.38,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-23",
+     "review_commit": "5c406e08ef726a45ce6994f98f5fc428206d23ed",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 98133.41,
+     "todays_value": 98133.41,
+     "value_gap": 0,
+     "differing_fields": []
+    },
+    {
+     "date": "2026-12-24",
+     "review_commit": "c4519af6606974768a3b93e55325e37ab0be31d2",
+     "status": "hold",
+     "reproduces": true,
+     "sealed_value": 98552.71,
+     "todays_value": 98552.71,
+     "value_gap": 0,
+     "differing_fields": []
+    }
+   ]
+  }
+ },
+ "limits": "Published reviews are never redone. A review that differs was written by earlier code; the audit says where and by how much, not which figure is right."
+}
