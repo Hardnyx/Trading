@@ -243,6 +243,9 @@
   font: var(--fs-sm) var(--mono);
   color: var(--soft);
 }
+.composition-controls .notice {
+  margin: 12px 0 0;
+}
 .composition-fields {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
