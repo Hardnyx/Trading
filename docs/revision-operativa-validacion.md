@@ -38,6 +38,23 @@ compatibilidad entre sello y resultado. Un resultado vencido que no está
 guardado se marca incompleto; no se presenta como un pronóstico que aún no
 ha vencido. Tampoco se rellenan activos desaparecidos con cero.
 
+**Un solo cálculo por versión del núcleo (26-dic-2026).** Cada sello guarda
+el hash de su mercado y de su volatilidad, la versión del motor y
+`source_kernel_sha256`, una huella de cinco archivos del núcleo. Esa huella
+cambia también con ediciones que no mueven ninguna cifra, como el número de
+versión en las importaciones, y no cubre el código del motor que fija las
+anclas. Los 41 sellos del núcleo 1.0.0, del 27-oct al 24-dic-2026, tienen
+3 huellas y 2 versiones del motor (0.34.0 y 0.35.0). Aun así, el código
+de hoy los da otra vez todos, cifra a cifra, con su propio mercado, su
+volatilidad y su cesta de referencia, recuperados de Git por su hash
+([auditoría](auditorias/reproduccion-nucleo-2026-12-24.json),
+`scripts/kernel_reproduction_audit.mjs`). Son un solo cálculo, y agruparlos
+es correcto. Desde ese día, `npm test` recalcula el primer y el último sello
+de la versión vigente y falla si alguna cifra se aparta más de 10⁻⁹ en
+términos relativos: un cambio así exige otra versión del núcleo, que deja
+aparte la cohorte anterior. La prueba dice que el cálculo no cambió, no que
+acierte.
+
 Las pruebas se hacen **por activo o cesta y horizonte**, nunca juntando
 activos correlacionados para aumentar artificialmente n. Se selecciona un
 subconjunto cronológico sin solapamiento. Los datos faltantes y los huecos
