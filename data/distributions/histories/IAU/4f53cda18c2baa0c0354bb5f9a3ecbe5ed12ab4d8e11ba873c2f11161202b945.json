@@ -1,0 +1,17 @@
+{
+ "schema": "issuer-distribution-history-v1",
+ "symbol": "IAU",
+ "product": "239561/ishares-gold-trust",
+ "fund_names": [],
+ "currency": "USD",
+ "publisher": "BlackRock (iShares)",
+ "source_url": "https://www.ishares.com/us/products/239561/ishares-gold-trust",
+ "source_layer": "issuer",
+ "basis": "issuer-reported-per-share",
+ "observed_at": "2026-12-26T11:52:09.113984+00:00",
+ "source_sha256": "36d79d25f3e0257bd98e1afa055af73f370411e1936c9d6c7e4154cff80cd275",
+ "source_last_modified": null,
+ "records_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+ "records": [],
+ "engine_input": false
+}

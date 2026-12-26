@@ -1,0 +1,17 @@
+{
+ "schema": "issuer-distribution-history-v1",
+ "symbol": "SLV",
+ "product": "239855/ishares-silver-trust",
+ "fund_names": [],
+ "currency": "USD",
+ "publisher": "BlackRock (iShares)",
+ "source_url": "https://www.ishares.com/us/products/239855/ishares-silver-trust",
+ "source_layer": "issuer",
+ "basis": "issuer-reported-per-share",
+ "observed_at": "2026-12-26T11:52:09.113984+00:00",
+ "source_sha256": "e318e5e9ed2517de725ce4e5c9405a0091d495daa15c8eb1c96ab5d189a360c3",
+ "source_last_modified": null,
+ "records_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+ "records": [],
+ "engine_input": false
+}
