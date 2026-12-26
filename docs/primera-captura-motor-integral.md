@@ -170,6 +170,16 @@ both suites passing with the capture in place, the reproduction tests of
 26 December included. The freeze test skipped there, as it should once the
 activation record exists.
 
+Since 26 December the activation record no longer waits for anyone: the stamp
+run that first admits a capture writes it with
+`v3_activation.py record --once-admitted`, after committing its tokens, in a
+commit of its own, and keeps it only if it verifies at once. Until then it
+was written by hand, and a record written on or after 29 January would have
+left January out. Rehearsed on b26496c8: the capture was issued at
+21:40:50, the record was committed at 21:41:32 with recording day 31 December
+and first eligible cut 2027-01-29, and the next stamp run stamped it at
+21:41:41. All 15 checks passed in 8 minutes, both suites included.
+
 None of this has been observed in CI yet. The first test is the 31-dec-2026
 close, with v3 stamp deadline 2027-01-01T13:30Z. A month can still be lost if
 GitHub does not start any run between 16:30 and 23:00 New York on the cut day,

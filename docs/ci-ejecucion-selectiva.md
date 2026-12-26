@@ -221,6 +221,12 @@ Fuera del repositorio, se ejecutaron los pasos bash del workflow con un `gh` y u
 
 **Guard.** `ci_workflow_policy.py --verify` exige, en este orden y una sola vez cada uno: el sellado sin `continue-on-error`, la auditoría tolerante que escribe en el temporal, el commit de `data/timestamps` y el paso final con `exit 1`, que debe ser el último. Las pruebas de `tests/test_ci_workflow_policy.py` rechazan diez variantes: sin tolerancia, escritura directa, condición o salida cambiadas, paso final ausente, movido o seguido de otro, auditoría ausente, duplicada o movida tras el commit.
 
+## Registro de activación en el sellado (26-dic-2026)
+
+**Cambio.** En `timestamp-evidence.yml`, después del commit de los tokens y antes del paso final, un paso corre `v3_activation.py record --once-admitted` cuando la auditoría de admisión terminó bien. Mientras ninguna captura esté admitida, o si el registro ya existe, no escribe nada. Si escribe el registro y este verifica, lo confirma solo en su propio commit y lo publica en `main`. Si no verifica, lo borra y falla. Motivo: hasta ese día el registro se escribía a mano, y uno escrito a partir del 29-ene-2027 habría dejado fuera enero ([protocolo](protocolo-confirmacion-integral-v3.md#preparación-de-la-activación-15-dic-2026)). El sellado que sigue al otro workflow de la misma tarde sella el registro.
+
+**Guard.** `ci_workflow_policy.py --verify` exige que el paso aparezca una sola vez, entre el commit de los tokens y el paso final, solo tras una auditoría correcta, sin `continue-on-error`, añadiendo solo `data/confirmatory/v3-activation.json`, y que un push fallido haga fallar la ejecución. Las pruebas de `tests/test_ci_workflow_policy.py` rechazan once variantes.
+
 ## Cierres que el refresh dejaba atrás y refresh duplicado (23-dic-2026)
 
 **Observado del 15 al 23-dic.** Varias recogidas hechas después del cierre trajeron la sesión anterior en los 260 activos a la vez (`stale_market_close`): el 17-dic a las 20:07, el 18-dic a las 21:29, el 21-dic a las 20:08 y el 22-dic a las 20:54 y a las 22:32, siempre en horario de Nueva York. Otras recogidas a horas parecidas sí trajeron el día. El vigilante tomaba una sesión que seguía faltando 4 horas después del cierre por festivo o caída del proveedor y dejaba de lanzar el refresh. Así se perdió el sello diario del 22-dic, aunque fue un día con sesión. El 17 y el 21-dic los salvó el cron duplicado del refresh, que llegó 2–3 horas después.
