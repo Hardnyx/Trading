@@ -306,6 +306,36 @@ def validate_timestamp_persistence(stamper):
     return {"timestamp_tokens_committed_before_audit_failure": True}
 
 
+# The v3 cohort opens with a dated commit recording the first admitted capture.
+# The stamp run that first admits one writes it, after its own tokens are
+# committed and before the step that fails a run whose audit failed; it adds
+# the record alone and a failure here must fail the run.
+ACTIVATION_STEP = (
+    "      - name: Record the v3 activation when a capture is first admitted\n"
+    "        if: steps.admission.outcome == 'success'\n"
+    "        run: |\n"
+    "          python scripts/v3_activation.py record --once-admitted\n"
+)
+ACTIVATION_ADD = "          git add data/confirmatory/v3-activation.json\n"
+
+
+def validate_activation_record(stamper):
+    """The first stamp run that admits a capture records the activation, alone and loudly."""
+    commit, fail = stamper.find(STAMPER_STEPS[2]), stamper.find(STAMPER_STEPS[3])
+    start = stamper.find(ACTIVATION_STEP)
+    block = stamper[start:fail] if 0 <= start < fail else ""
+    tail = block.rstrip("\n").rsplit("\n", 1)[-1].strip()
+    require(stamper.count(ACTIVATION_STEP) == 1 and 0 <= commit < start < fail
+            and stamper.count("scripts/v3_activation.py") == 1
+            and "\n      - " not in block[len("      - "):]
+            and "continue-on-error" not in block
+            and re.findall(r"git add .*", block) == [ACTIVATION_ADD.strip()]
+            and "git push origin HEAD:main" in block and tail == "exit 1",
+            "The stamp run that first admits a capture must record the v3 activation alone, "
+            "after committing its tokens and without hiding a failure")
+    return {"v3_activation_recorded_by_the_admitting_stamp_run": True}
+
+
 AUDIT_ONLY_COLLECTORS = (
     ("scripts/ssga_distributions.py",
      "      - name: Record State Street distribution histories for v3 cash flows (audit only)\n"
@@ -476,6 +506,7 @@ def main():
     result.update(validate_audit_only_distributions(
         REFRESH.read_text(encoding="utf-8")))
     result.update(validate_timestamp_persistence(STAMPER.read_text(encoding="utf-8")))
+    result.update(validate_activation_record(STAMPER.read_text(encoding="utf-8")))
     result.update(validate_close_watchdog(WATCHDOG.read_text(encoding="utf-8")))
     result.update(validate_edgar_research_queue({
         name: (WORKFLOW_DIR / name).read_text(encoding="utf-8") for name in EDGAR_RESEARCH}))

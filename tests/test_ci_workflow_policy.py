@@ -4,7 +4,7 @@ from scripts.ci_workflow_policy import (
     EDGAR_RESEARCH, FAST, FULL, GATE, PAGES, REFRESH, STAMPER, STAMPER_STEPS, WATCHDOG, WORKFLOW_DIR, validate,
     validate_actions_budget, validate_audit_only_distributions,
     validate_close_watchdog, validate_edgar_research_queue, validate_release_gate,
-    validate_timestamp_persistence,
+    validate_timestamp_persistence, validate_activation_record, ACTIVATION_STEP, ACTIVATION_ADD,
 )
 
 
@@ -269,6 +269,35 @@ class SelectiveCiPolicyTests(unittest.TestCase):
                 self.assertIn(old, stamper)
                 with self.assertRaisesRegex(ValueError, "Timestamp tokens"):
                     validate_timestamp_persistence(stamper.replace(old, new, 1))
+
+    def test_the_admitting_stamp_run_records_the_activation_alone_and_loudly(self):
+        stamper = STAMPER.read_text(encoding="utf-8")
+        self.assertTrue(all(validate_activation_record(stamper).values()))
+        audit, commit, fail = STAMPER_STEPS[1:]
+        start = stamper.index(ACTIVATION_STEP)
+        step = stamper[start:stamper.index(fail)]
+        mutations = (
+            (step, ""),
+            (commit, step + commit),
+            (step, step + step),
+            ("        if: steps.admission.outcome == 'success'\n        run", "        if: always()\n        run"),
+            (ACTIVATION_STEP, ACTIVATION_STEP.replace("        run: |\n", "        continue-on-error: true\n        run: |\n")),
+            (ACTIVATION_ADD, "          git add data/confirmatory\n"),
+            (ACTIVATION_ADD, ACTIVATION_ADD + "          git add data/timestamps\n"),
+            ("record --once-admitted", "record"),
+            ('          echo "Activation push failed after 4 attempts" >&2\n          exit 1\n',
+             '          echo "Activation push failed after 4 attempts" >&2\n          exit 0\n'),
+            ("            if git push origin HEAD:main; then\n              exit 0\n            fi\n            sleep 3\n          done\n"
+             '          echo "Activation push failed',
+             "            sleep 3\n          done\n"
+             '          echo "Activation push failed'),
+            (step, step + "      - run: python scripts/v3_activation.py verify\n"),
+        )
+        for old, new in mutations:
+            with self.subTest(new=new[:70]):
+                self.assertIn(old, stamper)
+                with self.assertRaisesRegex(ValueError, "record the v3 activation alone"):
+                    validate_activation_record(stamper.replace(old, new, 1))
 
     def test_sec_declaration_collector_follows_state_street_with_its_own_limits(self):
         refresh = REFRESH.read_text(encoding="utf-8")

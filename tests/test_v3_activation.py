@@ -196,6 +196,48 @@ class ActivationTests(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(json.loads(run.stdout), act.tree_source_hashes(ROOT))
 
+    def test_the_stamp_run_writes_nothing_until_a_capture_is_admitted(self):
+        now = at("2027-01-01T00:00:00Z")
+        self.assertEqual(act.record_once_admitted(self.root, date(2027, 1, 1), stamps=[], now=now, tree=SOURCES),
+                         {"recorded": False,
+                          "reason": "no monthly capture is admitted at stage 1; the cohort stays closed"})
+        late = [(at("2027-01-01T14:00:00Z"), capture(self.root, "2026-12-31"))]
+        self.assertFalse(act.record_once_admitted(self.root, date(2027, 1, 1), stamps=late, now=now,
+                                                  tree=SOURCES)["recorded"])
+        self.assertFalse((self.root / act.RECORD).exists())
+
+    def test_the_stamp_run_that_first_admits_a_capture_writes_the_record_once(self):
+        stamps, now = self.admitted_december(), at("2027-01-01T00:00:00Z")
+        written = act.record_once_admitted(self.root, date(2026, 12, 31), stamps=stamps, now=now, tree=SOURCES)
+        self.assertTrue(written["recorded"])
+        stored = json.loads((self.root / act.RECORD).read_text(encoding="utf-8"))
+        self.assertEqual(stored, written["record"])
+        self.assertEqual((stored["recorded_day_utc"], stored["first_eligible_cut"]), ("2026-12-31", "2027-01-29"))
+        before = (self.root / act.RECORD).read_bytes()
+        later = stamps + [(at("2027-01-29T23:00:00Z"), capture(self.root, "2027-01-29"))]
+        self.assertEqual(act.record_once_admitted(self.root, date(2027, 2, 1), stamps=later, now=now, tree=SOURCES),
+                         {"recorded": False, "reason": "an activation record already exists and is never rewritten"})
+        self.assertEqual((self.root / act.RECORD).read_bytes(), before)
+
+    def test_the_stamp_run_keeps_no_record_that_does_not_verify(self):
+        stamps, now = self.admitted_december(), at("2027-01-01T00:00:00Z")
+        changed = {**SOURCES, "dist/assets/js/a.mjs": "2" * 64}
+        with self.assertRaisesRegex(ValueError, "files of the activated code cohort changed"):
+            act.record_once_admitted(self.root, date(2027, 1, 1), stamps=stamps, now=now, tree=changed)
+        self.assertFalse((self.root / act.RECORD).exists())
+        contract = self.root / act.CONTRACT
+        contract.write_bytes(contract.read_bytes() + b"\n")
+        self.assertFalse(act.record_once_admitted(self.root, date(2027, 1, 1), stamps=[], now=now,
+                                                  tree=SOURCES)["recorded"])
+        with self.assertRaisesRegex(ValueError, "frozen v3 contract"):
+            act.record_once_admitted(self.root, date(2027, 1, 1), stamps=stamps, now=now, tree=SOURCES)
+        self.assertFalse((self.root / act.RECORD).exists())
+
+    def test_once_admitted_only_goes_with_a_real_record(self):
+        for argv in (["verify", "--once-admitted"], ["record", "--once-admitted", "--dry-run"]):
+            with self.subTest(argv=argv), self.assertRaises(SystemExit):
+                act.main(argv)
+
     def test_the_repository_record_verifies(self):
         # Closed until a record exists; afterwards this guards the record and the cohort code.
         result = act.verify(ROOT)

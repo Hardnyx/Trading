@@ -244,6 +244,9 @@ class Rehearsal:
         return json.loads(self.shell("python scripts/close_watchdog.py").stdout)
 
 
+ACTIVATION = "data/confirmatory/v3-activation.json"
+
+
 def stale_main(root=ROOT):
     """Why the local main branch would rehearse old code, or None.
 
@@ -277,6 +280,7 @@ def run(work, cut=None):
     r = Rehearsal(work, cut)
     r.set_clock(evening)
     r.clone()
+    activated_before = (r.repo / ACTIVATION).exists()
     r.local_authorities()
     state = r.watchdog()
     r.expect("the watchdog dispatches the refresh of the cut evening",
@@ -317,17 +321,21 @@ def run(work, cut=None):
     registry = r.shell("python scripts/prospective_study_registry.py --verify", check=False)
     r.expect("the prospective registry verifies the capture", registry.returncode == 0, registry.stderr[-300:])
 
-    if (r.repo / "data/confirmatory/v3-activation.json").exists():
+    if activated_before:
         r.expect("the activation record still verifies", r.shell("python scripts/v3_activation.py verify",
                                                                   check=False).returncode == 0)
     else:
-        r.shell("python scripts/v3_activation.py record && git add data/confirmatory/v3-activation.json && "
-                "git commit -qm 'rehearsal: activation' && git push -q origin main")
+        # Since 26-dic-2026 the stamp run that first admits a capture writes the record.
+        added = r.shell(f"git log --diff-filter=A --format=%H -- {ACTIVATION}").stdout.split()
+        alone = bool(added) and r.shell(f"git show --name-only --format= {added[-1]}").stdout.split() == [ACTIVATION]
+        r.expect("the stamp run that admits the capture records the activation in a commit of its own",
+                 (r.repo / ACTIVATION).exists() and alone)
+        # The stamp run that follows the other of the two workflows of the evening.
         failed = r.workflow("timestamp-evidence.yml", "stamp")
         r.checkout()
         active = json.loads(r.shell("python scripts/v3_activation.py verify").stdout)
         r.expect("the activation record is written, stamped and verified",
-                 not failed and active["activated"] and active["record_stamped_utc"],
+                 not failed and active.get("activated") and active.get("record_stamped_utc"),
                  "first eligible cut " + str(active.get("first_eligible_cut")))
     r.suites()
     origin = json.loads(gzip.decompress((r.repo / wanted[0]).read_bytes()))

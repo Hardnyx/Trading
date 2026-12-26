@@ -55,6 +55,32 @@ jobs:
           done
           echo "Timestamp push failed after 4 attempts" >&2
           exit 1
+      # v3 opens with a dated commit recording the first admitted capture. The
+      # stamp run that first admits one writes it, alone in its commit, and the
+      # stamp run that follows the other workflow of the same evening stamps
+      # it. It is never rewritten and is kept only if it verifies at once, so a
+      # failure here fails the run after the tokens are safe.
+      - name: Record the v3 activation when a capture is first admitted
+        if: steps.admission.outcome == 'success'
+        run: |
+          python scripts/v3_activation.py record --once-admitted
+          if [ -z "$(git status --porcelain -- data/confirmatory/v3-activation.json)" ]; then
+            exit 0
+          fi
+          git add data/confirmatory/v3-activation.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(confirmatory): record the v3 activation"
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Activation push failed after 4 attempts" >&2
+          exit 1
       - name: Fail after committing the tokens when the admission audit failed
         if: steps.admission.outcome == 'failure'
         run: |

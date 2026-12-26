@@ -22,6 +22,13 @@ files starts a different cohort. Since 24-dic-2026, before the first capture,
 those files are the modules the capture loads (capture_cohort.py), not the
 whole engine tree. With no record the cohort stays closed and verify only
 reports that. Nothing here reads returns or scores.
+
+Since 26-dic-2026 `record --once-admitted` is what timestamp-evidence.yml runs
+after committing its tokens: it writes nothing while no capture is admitted or
+once a record exists, and it keeps a record it writes only if verify passes at
+once. So the stamp run that first admits a capture writes the record, and the
+stamp run that follows the other workflow of the same evening stamps it; the
+activation waits for no one.
 """
 import argparse
 import gzip
@@ -156,6 +163,27 @@ def record(root=ROOT, recorded_day=None, stamps=None, dry_run=False):
     return result
 
 
+def record_once_admitted(root=ROOT, recorded_day=None, stamps=None, now=None, tree=None):
+    """The record written by the stamp run that first admits a capture, or why nothing was written.
+
+    Nothing is written while no capture is admitted or once a record exists. A record that
+    does not verify at once (for instance, the code of the admitted capture has changed since)
+    is removed and the error raised, so the run fails instead of opening a cohort it cannot keep."""
+    path = root / RECORD
+    if path.exists():
+        return {"recorded": False, "reason": "an activation record already exists and is never rewritten"}
+    stamps = va.token_times(root) if stamps is None else stamps
+    if not admitted_captures(root, stamps):
+        return {"recorded": False, "reason": "no monthly capture is admitted at stage 1; the cohort stays closed"}
+    result = record(root, recorded_day, stamps)
+    try:
+        verify(root, stamps, now, tree)
+    except ValueError:
+        path.unlink()
+        raise
+    return {"recorded": True, "record": result}
+
+
 def cohort_changes(root, capture_sources, tree):
     current = tree_source_hashes(root) if tree is None else tree
     return sorted(path for path in set(capture_sources) | set(current)
@@ -196,9 +224,16 @@ def main(argv=None):
     parser.add_argument("command", choices=("record", "verify"))
     parser.add_argument("--day", help="recording day (UTC), default today; record only")
     parser.add_argument("--dry-run", action="store_true", help="print the record without writing it")
+    parser.add_argument("--once-admitted", action="store_true",
+                        help="record only: write nothing, and succeed, while no capture is admitted or once a "
+                             "record exists; keep a new record only if it verifies (the stamp workflow)")
     options = parser.parse_args(argv)
+    if options.once_admitted and (options.command != "record" or options.dry_run):
+        parser.error("--once-admitted goes with record and without --dry-run")
     try:
-        if options.command == "record":
+        if options.once_admitted:
+            result = record_once_admitted(recorded_day=date.fromisoformat(options.day) if options.day else None)
+        elif options.command == "record":
             result = record(recorded_day=date.fromisoformat(options.day) if options.day else None,
                             dry_run=options.dry_run)
         else:
