@@ -330,7 +330,7 @@ def run(work, cut=None):
         alone = bool(added) and r.shell(f"git show --name-only --format= {added[-1]}").stdout.split() == [ACTIVATION]
         r.expect("the stamp run that admits the capture records the activation in a commit of its own",
                  (r.repo / ACTIVATION).exists() and alone)
-        # The stamp run that follows the other of the two workflows of the evening.
+        # The next stamp run, which stamps the record.
         failed = r.workflow("timestamp-evidence.yml", "stamp")
         r.checkout()
         active = json.loads(r.shell("python scripts/v3_activation.py verify").stdout)

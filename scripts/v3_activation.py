@@ -26,9 +26,10 @@ reports that. Nothing here reads returns or scores.
 Since 26-dic-2026 `record --once-admitted` is what timestamp-evidence.yml runs
 after committing its tokens: it writes nothing while no capture is admitted or
 once a record exists, and it keeps a record it writes only if verify passes at
-once. So the stamp run that first admits a capture writes the record, and the
-stamp run that follows the other workflow of the same evening stamps it; the
-activation waits for no one.
+once. So the stamp run that first admits a capture writes the record and the
+next stamp run stamps it; the activation waits for no one. On an evening the
+close watchdog drives there is one stamp run, so the next one comes with a
+later refresh, well before the close of the first eligible cut.
 """
 import argparse
 import gzip

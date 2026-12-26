@@ -178,7 +178,10 @@ was written by hand, and a record written on or after 29 January would have
 left January out. Rehearsed on b26496c8: the capture was issued at
 21:40:50, the record was committed at 21:41:32 with recording day 31 December
 and first eligible cut 2027-01-29, and the next stamp run stamped it at
-21:41:41. All 15 checks passed in 8 minutes, both suites included.
+21:41:41. All 15 checks passed in 8 minutes, both suites included. On a real
+evening the close watchdog drives a single stamp run, so the record is stamped
+by a later one, which comes with another refresh, before the close of 29
+January.
 
 None of this has been observed in CI yet. The first test is the 31-dec-2026
 close, with v3 stamp deadline 2027-01-01T13:30Z. A month can still be lost if

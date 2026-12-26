@@ -57,8 +57,8 @@ jobs:
           exit 1
       # v3 opens with a dated commit recording the first admitted capture. The
       # stamp run that first admits one writes it, alone in its commit, and the
-      # stamp run that follows the other workflow of the same evening stamps
-      # it. It is never rewritten and is kept only if it verifies at once, so a
+      # next stamp run stamps it, before the close of its first eligible cut.
+      # It is never rewritten and is kept only if it verifies at once, so a
       # failure here fails the run after the tokens are safe.
       - name: Record the v3 activation when a capture is first admitted
         if: steps.admission.outcome == 'success'
