@@ -366,8 +366,11 @@ export function runMonthlyAccount(built){
 
 function gitFirstAdd(root,path,original){
  const rel=relative(root,path).replaceAll('\\','/');
+ // A daily snapshot is about 5.4 MB and execFileSync keeps 1 MiB of output by
+ // default: without maxBuffer, `git show` of the first one failed with ENOBUFS
+ // (rehearsal of 27-dic-2026, docs/protocolo-confirmacion-integral-v3-enmienda-cuenta.json).
  const command=(args,encoding='utf8')=>execFileSync('git',args,
-  {cwd:root,encoding,stdio:['ignore','pipe','ignore']});
+  {cwd:root,encoding,stdio:['ignore','pipe','ignore'],maxBuffer:1<<30});
  requireEvidence(command(['rev-parse','--is-shallow-repository']).trim()==='false',
   'Full Git history is required for independent first-add verification');
  const shaCommit=command(['log','--reverse','--diff-filter=A','--format=%H','--',rel])

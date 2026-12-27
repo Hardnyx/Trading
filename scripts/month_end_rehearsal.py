@@ -44,6 +44,12 @@ CLOCK_KEYS = {"generated_at", "observed_at", "price_observed_at", "checked_at", 
 KEEP = {"history", "records", "financials", "filings", "splits", "distribution_calendar", "issuer_distributions"}
 PROVIDER_STEPS = ("refresh_data.py", "pip install", "ssga_distributions.py", "sec_dividend_declarations.py",
                   "issuer_page_distributions.py")
+# What refresh_data.main does with the market it collected, in the clone: archive it in
+# data/snapshots, then write dist/data. Until 27-dic-2026 the rehearsal only wrote it, so
+# it archived no daily snapshot and nothing that reads them was rehearsed.
+PUBLISH = ("import json, sys; sys.path.insert(0, 'scripts'); import refresh_data; "
+           "snapshot = json.load(open(sys.argv[1])); "
+           "refresh_data.archive_observation(snapshot); refresh_data.write_snapshot(snapshot)")
 
 
 def next_cut(day):
@@ -252,8 +258,7 @@ class Rehearsal:
         snapshot = extend_snapshot(published, self.cut, self.now() + timedelta(minutes=5))
         self.set_clock(self.now() + timedelta(minutes=6))
         (self.work / "snapshot.json").write_text(json.dumps(snapshot), encoding="utf-8")
-        self.shell("python -c \"import json, sys; sys.path.insert(0, 'scripts'); import refresh_data; "
-                   f"refresh_data.write_snapshot(json.load(open('{self.work}/snapshot.json')))\"")
+        self.shell(f"python -c \"{PUBLISH}\" {self.work}/snapshot.json")
         return self.workflow("refresh-data.yml", "refresh")
 
     def published(self, paths):

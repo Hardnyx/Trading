@@ -1,5 +1,7 @@
 """The rehearsal builds a month-end evening without touching the published snapshot."""
 import copy
+import inspect
+import json
 import subprocess
 import tempfile
 import unittest
@@ -7,7 +9,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from scripts.exchange_calendar import sessions
-from scripts.month_end_rehearsal import evaluate, extend_snapshot, next_cut, stale_main
+from scripts import refresh_data
+from scripts.month_end_rehearsal import PUBLISH, evaluate, extend_snapshot, next_cut, stale_main
 
 
 def snapshot():
@@ -71,6 +74,25 @@ class MonthEndRehearsal(unittest.TestCase):
         self.assertTrue(evaluate("steps.seal.outputs.new_seal != ''", context))
         with self.assertRaises(KeyError):
             evaluate("steps.unknown.outcome == 'failure'", context)
+
+    def test_the_market_is_archived_and_written_as_the_refresh_does(self):
+        # refresh_data.main archives the collected market in data/snapshots, then writes
+        # dist/data. Until 27-dic-2026 the rehearsal only wrote it and archived nothing.
+        main = inspect.getsource(refresh_data.main)
+        self.assertLess(main.index("archive_observation(snapshot)"), main.index("write_snapshot(snapshot)"))
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "scripts").mkdir()
+            (Path(tmp) / "scripts/refresh_data.py").write_text(
+                "import json\n"
+                "def archive_observation(s):\n    open('calls', 'a').write('archive ' + json.dumps(s) + '\\n')\n"
+                "def write_snapshot(s):\n    open('calls', 'a').write('write ' + json.dumps(s) + '\\n')\n",
+                encoding="utf-8")
+            market = Path(tmp) / "market.json"
+            market.write_text(json.dumps({"price_as_of": "2026-12-31"}), encoding="utf-8")
+            # The command Rehearsal.refresh runs in the clone, through bash.
+            subprocess.run(["bash", "-e", "-c", f"python3 -c \"{PUBLISH}\" {market}"], cwd=tmp, check=True)
+            calls = (Path(tmp) / "calls").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(calls, ['archive {"price_as_of": "2026-12-31"}', 'write {"price_as_of": "2026-12-31"}'])
 
 
 if __name__ == "__main__":

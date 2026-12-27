@@ -330,6 +330,22 @@ test('the audit reads one immutable record set per origin',()=>withRepo(({root,p
   assert.throws(()=>auditMonthlyAccount(root,capture),/overwritten after its first published commit/);
  }
 }));
+test('a daily snapshot larger than 1 MiB is verified like any other',()=>withRepo(({root,put,commit})=>{
+ // Real snapshots are about 5.4 MB; execFileSync keeps 1 MiB of output by default.
+ const base='data/confirmatory/full-engine-v2';
+ monthlyDaily().forEach((row,i)=>{
+  const bytes=i===1?Buffer.from(JSON.stringify({...JSON.parse(row.bytes),padding:'x'.repeat(2<<20)})):row.bytes;
+  put('data/snapshots/'+row.path.slice(0,7)+'/'+row.path+'.json',bytes);
+  commit(row.path+'T23:00:00Z');
+ });
+ put(base+'/exchange-sessions/'+monthCut+'.json',JSON.stringify(monthlySessions));
+ for(const symbol of ['AAA','SPY'])
+  put(base+'/cashflow-evidence/'+monthCut+'/'+symbol+'.json',JSON.stringify(monthlyIssuer[symbol]));
+ commit();
+ const row=auditMonthlyAccount(root,monthlyOrigin());
+ assert.equal(row.status,'complete',JSON.stringify(row.blockers));
+ assert.equal(row.observed_sessions,21);
+}));
 test('a missing first-published close leaves only its origin unscored',()=>withRepo(({root,put,commit,archiveDays})=>{
  const base='data/confirmatory/full-engine-v2';
  archiveDays(window[7]);

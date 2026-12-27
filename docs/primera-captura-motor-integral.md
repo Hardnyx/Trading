@@ -208,6 +208,32 @@ after its successors the capture was still admitted. The capture was issued
 at 21:42:09 and stamped at 21:42:45 UTC, with 160 stock signals (148
 eligible, 148 scored, 18 simulated).
 
+27 December 2026: a longer rehearsal went past the cut. After the 31
+December evening it ran every NYSE session through 2 April 2027 in the same
+clone: each evening's refresh, fund review, signal ledger and stamps, the
+captures of 29 January, 26 February and 31 March, and after the decision days
+the v3 record builder, the account, ranking_ic:21 and the confirmatory
+analysis. The issuer histories and SEC declarations observed after each
+margin are copies of the latest real files with a later observation time.
+It found two defects. The rehearsal wrote the market without archiving it in
+`data/snapshots`, as `refresh_data.py` does, so nothing that reads the daily
+archives was exercised; it now archives first. Then the account failed:
+`forward_account_bridge.mjs` reads each archived snapshot through `git show`,
+Node keeps 1 MiB of a command's output unless told otherwise, and a snapshot
+is 5.4 MB. From the first record set, which `v3_cashflow_evidence.py` can
+write for 31 December from 2 March 2027, `npm test` would have failed in CI,
+in the Pages deployment and in the research run, and so would
+`v3_confirmatory_analysis.py`. The bridge now allows 1 GiB, and a new test
+with a snapshot over 2 MiB fails with the old code. With the fix the clone
+gave two complete accounts, 31 December outside the harm monitor and 29
+January inside; both origins scored for ranking_ic:21, with 148 stocks each
+and no fallback close; and one month for each registered test (ranking_ic:21
+waiting for 120, net_economic_value:21 monitoring until its first look after
+12). In the clone `npm test` passed; the Python suite failed only in two
+tests that check how issuer histories are named, because the rehearsal's
+copies are not named by their hash. The markets after the cut repeat recent
+real returns, so these values say nothing about the engine.
+
 None of this has been observed in CI yet. The first test is the 31-dec-2026
 close, with v3 stamp deadline 2027-01-01T13:30Z. A month can still be lost if
 GitHub does not start any run between 16:30 and 23:00 New York on the cut day,
