@@ -401,6 +401,15 @@ actualizó el de flujos.
     trae cada archivo al pedirlo. Eso evitaría el límite de disco de los
     ejecutores en los trabajos que no leen versiones antiguas, pero no el
     de GitHub.
+    **Las fotos diarias, medidas igual:** las 43 de diciembre hasta el
+    27-dic suman 234,5 MB y este clon las guarda en 21,5 MB, 11 de ellas
+    sin delta. Reempaquetadas caben en 3,6 MB (−83 %): entre dos refrescos
+    del mismo cierre solo cambian unas 950 horas de observación y huellas.
+    Si GitHub las guardara así, lo que queda tras los pasos 1 y 2 bajaría a
+    unos 82–92 MiB al mes, unos 12–13 GB en marzo de 2037. Cómo guarda
+    GitHub los objetos no depende del repositorio: la cifra que manda es el
+    `size` de su API
+    ([medida](auditorias/paquete-fotos-2026-12-hasta-2026-12-27.json)).
     **Terminado cuando:** el crecimiento medido en un mes sin cambios de
     código deje la historia completa por debajo de 10 GB hasta el último
     mes que v3 necesita, sin cambiar ninguna entrada sin su auditoría.

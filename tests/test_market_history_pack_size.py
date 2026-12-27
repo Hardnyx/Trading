@@ -104,5 +104,30 @@ class ArchivedMeasurement(unittest.TestCase):
         self.assertIn(f"ocupan {mb(asis)} MB tal como se guardaron, {mb(stab)} MB sin el redondeo (−{cut(stab, asis)} %)", self.plan)
 
 
+
+class ArchivedSnapshotMeasurement(unittest.TestCase):
+    """The backlog quotes the archived measurement of December's daily snapshots."""
+    ARCHIVE = "docs/auditorias/paquete-fotos-2026-12-hasta-2026-12-27.json"
+
+    def test_the_backlog_quotes_the_run(self):
+        import subprocess
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        run = json.loads((root / self.ARCHIVE).read_text(encoding="utf-8"))
+        backlog = " ".join((root / "docs/pendientes.md").read_text(encoding="utf-8").split())
+        self.assertEqual((run["schema"], run["research_only"], run["folder"]), ("snapshot-pack-size-v1", True, "data/snapshots/2026-12"))
+        listed = subprocess.run(["git", "ls-tree", "--name-only", f"{run['head']}:{run['folder']}"], cwd=root,
+                                capture_output=True, text=True, check=True).stdout.split()
+        self.assertEqual(run["files"], sorted(n for n in listed if n.endswith(".json")))
+        mb = lambda n: f"{n / 1e6:.1f}".replace(".", ",")
+        n = len(run["files"])
+        for phrase in (
+            f"las {n} de diciembre hasta el 27-dic suman {mb(run['raw_bytes'])} MB y este clon las guarda en "
+            f"{mb(run['stored_bytes_in_this_checkout'])} MB, {n - run['stored_as_delta_in_this_checkout']} de ellas sin delta",
+            f"Reempaquetadas caben en {mb(run['repacked_bytes'])} MB "
+            f"(−{round(100 * (1 - run['repacked_bytes'] / run['stored_bytes_in_this_checkout']))} %)",
+        ):
+            self.assertIn(phrase, backlog)
+
 if __name__ == "__main__":
     unittest.main()
