@@ -94,7 +94,7 @@ export function census(sealed, typeOf, rules = DEFAULT_COMPOSITION_RULES) {
   return { ...tally, days };
 }
 
-const sorted = positions => positions.map(p => ({ symbol: p.symbol, weight: p.weight }))
+export const sorted = positions => positions.map(p => ({ symbol: p.symbol, weight: p.weight }))
   .sort((a, b) => b.weight - a.weight || (a.symbol < b.symbol ? -1 : 1));
 
 function compute({ kind, rule, value, rules, mandate = {}, seed, marketCommit, volatilityCommit }) {
@@ -130,7 +130,7 @@ function commitWith(path, digest, since) {
 }
 
 /** The sealed proposal of a date (default: the latest) and the commits of its inputs. */
-function sealedInputs(date) {
+export function sealedInputs(date) {
   const sealed = readdirSync(resolve(ROOT, "data/forecasts")).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
     .map(f => ({ date: f.slice(0, 10), ...JSON.parse(readFileSync(resolve(ROOT, "data/forecasts", f), "utf8")) }))
     .filter(s => s.engine_version === MODEL_VERSION);
@@ -144,11 +144,12 @@ function sealedInputs(date) {
   return { sealed, seal, marketCommit, volatilityCommit, typeOf: symbol => types.get(symbol), seed: seal.model_settings.seed };
 }
 
-async function runJobs(jobs, workers) {
+/** Run jobs in worker threads of a module that answers each job message with its result. */
+export async function runJobs(jobs, workers, module = HERE) {
   const results = [];
   let next = 0;
   await Promise.all(Array.from({ length: Number(workers) }, () => new Promise((done, fail) => {
-    const worker = new Worker(HERE, { workerData: { module: HERE } });
+    const worker = new Worker(module, { workerData: { module } });
     const feed = () => next < jobs.length ? worker.postMessage(jobs[next++]) : worker.terminate().then(done);
     worker.on("message", result => { results.push(result); feed(); }).on("error", fail);
     feed();
@@ -156,7 +157,7 @@ async function runJobs(jobs, workers) {
   return (kind, rule, value) => results.find(r => r.kind === kind && r.rule === rule && r.value === value);
 }
 
-const inputFields = (seal, seed, marketCommit, volatilityCommit) => ({
+export const inputFields = (seal, seed, marketCommit, volatilityCommit) => ({
   engine_version: MODEL_VERSION, date: seal.date, sealed: sorted(seal.positions), seed,
   market_commit: marketCommit, market_sha256: seal.market_sha256,
   volatility_commit: volatilityCommit, volatility_sha256: seal.volatility_sha256,

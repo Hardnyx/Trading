@@ -217,9 +217,27 @@ actualizó el de flujos.
     fijas a mano. También falta contrastar la dispersión generada con la
     historia.
 12. **Convenciones sin calibrar.** La vida media de 10 años del re-rating,
-    el prior del 6 % y la confianza subjetiva por empresa. Falta medir su
+    el prior del 6 % y la confianza subjetiva por empresa. Faltaba medir su
     error con vintages, o al menos mostrar la sensibilidad de la propuesta a
     cada una.
+    **Medida (27-dic-2026, entradas congeladas):** las tres llegan también a
+    los fondos de acciones, cuya ancla sale de las de sus acciones. Con
+    [`convention_sensitivity_audit.mjs`](../scripts/convention_sensitivity_audit.mjs)
+    se movió cada una sola, para todos los activos, sobre la propuesta
+    sellada del 24-dic, con su semilla y su búsqueda: el prior al 4 %, 5 %,
+    7 % y 8 %, la confianza a 0,4, 0,5, 0,7 y 0,8, y la vida media a 5, 7,
+    14 y 20 años, rejilla fijada antes de correr. La sellada (LQD 35 %,
+    SPY 35 %, IGSB 25 % y efectivo 5 %) cambia en 8 de los 12 casos: en 7
+    pasa a IGSB 35 %, TIP 35 %, SHV 25 % y efectivo 5 %, un cambio del
+    70 %, y con la vida media de 5 años cambia un 45 %, a siete posiciones.
+    No responde en un solo sentido: con el prior al 8 %, que sube el ancla
+    de SPY del 6,22 % al 7,42 %, la propuesta deja SPY, igual que con el
+    4 %, que la baja al 5,02 %. Lo que cambia en los 12 casos es la muestra:
+    entre 2 y 7 de los 40 activos que el motor estudia ese día. La de la
+    web sale igual en los 12
+    ([auditoría](auditorias/sensibilidad-convenciones-2026-12-24.json)).
+    **Falta:** medir el error de cada convención con datos fechados, y la
+    sensibilidad en otros días.
 13. **Acciones con BPA negativo sin valoración.** INTC, GILD, APD, CRWD,
     TEAM y NET quedan excluidas. Falta una ruta por ventas, margen objetivo y
     dilución con su incertidumbre.
