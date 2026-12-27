@@ -1,8 +1,9 @@
 {
- "schema": "assumption-seed-v1",
+ "schema": "assumption-seed-v2",
  "research_only": true,
  "frozen_inputs": true,
  "question": "Of the changes that one unvalidated assumption made to the sealed proposal under its seed, which also appear under the other three seeds the convergence audit fixed, with the same inputs and budget?",
+ "compared_with": "each seed's run of the unchanged assumptions; those runs with the sealed proposal",
  "engine_version": "0.35.0",
  "date": "2026-12-24",
  "sealed": [
@@ -68,7 +69,8 @@
    "moved_some_seeds": 7,
    "kept_by_sealed_seed": 16,
    "kept_moved_by_another_seed": 5,
-   "one_portfolio_every_seed": 16
+   "one_portfolio_every_seed": 16,
+   "moved_only_to_base_portfolios": 0
   },
   "by_mode": {
    "caps": {
@@ -78,7 +80,8 @@
     "moved_some_seeds": 6,
     "kept_by_sealed_seed": 8,
     "kept_moved_by_another_seed": 2,
-    "one_portfolio_every_seed": 6
+    "one_portfolio_every_seed": 6,
+    "moved_only_to_base_portfolios": 0
    },
    "cash": {
     "variants": 4,
@@ -87,7 +90,8 @@
     "moved_some_seeds": 0,
     "kept_by_sealed_seed": 2,
     "kept_moved_by_another_seed": 0,
-    "one_portfolio_every_seed": 4
+    "one_portfolio_every_seed": 4,
+    "moved_only_to_base_portfolios": 0
    },
    "withholding": {
     "variants": 4,
@@ -96,7 +100,8 @@
     "moved_some_seeds": 0,
     "kept_by_sealed_seed": 1,
     "kept_moved_by_another_seed": 0,
-    "one_portfolio_every_seed": 2
+    "one_portfolio_every_seed": 2,
+    "moved_only_to_base_portfolios": 0
    },
    "universe": {
     "variants": 4,
@@ -105,7 +110,8 @@
     "moved_some_seeds": 0,
     "kept_by_sealed_seed": 1,
     "kept_moved_by_another_seed": 1,
-    "one_portfolio_every_seed": 1
+    "one_portfolio_every_seed": 1,
+    "moved_only_to_base_portfolios": 0
    },
    "conventions": {
     "variants": 12,
@@ -114,7 +120,8 @@
     "moved_some_seeds": 1,
     "kept_by_sealed_seed": 4,
     "kept_moved_by_another_seed": 2,
-    "one_portfolio_every_seed": 3
+    "one_portfolio_every_seed": 3,
+    "moved_only_to_base_portfolios": 0
    }
   }
  },
@@ -127,6 +134,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 0,
    "moved_by": "no_seed",
    "runs": [
     {
@@ -151,7 +159,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -176,7 +185,8 @@
       }
      ],
      "seconds": 229,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -201,7 +211,8 @@
       }
      ],
      "seconds": 269,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -226,7 +237,8 @@
       }
      ],
      "seconds": 228,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -238,6 +250,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 4,
+   "portfolios_no_base_gives": 4,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -278,7 +291,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.75
+     "turnover_vs_sealed": 0.75,
+     "turnover_vs_seed_base": 0.75
     },
     {
      "seed": 20261025,
@@ -319,7 +333,8 @@
       }
      ],
      "seconds": 247,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261026,
@@ -356,7 +371,8 @@
       }
      ],
      "seconds": 244,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261027,
@@ -393,7 +409,8 @@
       }
      ],
      "seconds": 223,
-     "turnover_vs_sealed": 0.75
+     "turnover_vs_sealed": 0.75,
+     "turnover_vs_seed_base": 0.75
     }
    ]
   },
@@ -405,6 +422,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 4,
+   "portfolios_no_base_gives": 4,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -445,7 +463,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.75
+     "turnover_vs_sealed": 0.75,
+     "turnover_vs_seed_base": 0.75
     },
     {
      "seed": 20261025,
@@ -482,7 +501,8 @@
       }
      ],
      "seconds": 224,
-     "turnover_vs_sealed": 0.3
+     "turnover_vs_sealed": 0.3,
+     "turnover_vs_seed_base": 0.3
     },
     {
      "seed": 20261026,
@@ -495,7 +515,8 @@
       }
      ],
      "seconds": 229,
-     "turnover_vs_sealed": 0.95
+     "turnover_vs_sealed": 0.95,
+     "turnover_vs_seed_base": 0.95
     },
     {
      "seed": 20261027,
@@ -536,7 +557,8 @@
       }
      ],
      "seconds": 223,
-     "turnover_vs_sealed": 0.65
+     "turnover_vs_sealed": 0.65,
+     "turnover_vs_seed_base": 0.65
     }
    ]
   },
@@ -548,6 +570,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 0,
    "moved_by": "no_seed",
    "runs": [
     {
@@ -572,7 +595,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -597,7 +621,8 @@
       }
      ],
      "seconds": 230,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -622,7 +647,8 @@
       }
      ],
      "seconds": 247,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -647,7 +673,8 @@
       }
      ],
      "seconds": 242,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -659,6 +686,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 3,
+   "portfolios_no_base_gives": 2,
    "moved_by": "some_seeds",
    "runs": [
     {
@@ -683,7 +711,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -708,7 +737,8 @@
       }
      ],
      "seconds": 232,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -749,7 +779,8 @@
       }
      ],
      "seconds": 231,
-     "turnover_vs_sealed": 0.85
+     "turnover_vs_sealed": 0.85,
+     "turnover_vs_seed_base": 0.85
     },
     {
      "seed": 20261027,
@@ -790,7 +821,8 @@
       }
      ],
      "seconds": 223,
-     "turnover_vs_sealed": 0.6000000000000001
+     "turnover_vs_sealed": 0.6000000000000001,
+     "turnover_vs_seed_base": 0.6000000000000001
     }
    ]
   },
@@ -802,6 +834,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 3,
+   "portfolios_no_base_gives": 2,
    "moved_by": "some_seeds",
    "runs": [
     {
@@ -838,7 +871,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.65
+     "turnover_vs_sealed": 0.65,
+     "turnover_vs_seed_base": 0.65
     },
     {
      "seed": 20261025,
@@ -875,7 +909,8 @@
       }
      ],
      "seconds": 208,
-     "turnover_vs_sealed": 0.7999999999999998
+     "turnover_vs_sealed": 0.7999999999999998,
+     "turnover_vs_seed_base": 0.7999999999999998
     },
     {
      "seed": 20261026,
@@ -900,7 +935,8 @@
       }
      ],
      "seconds": 208,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -925,7 +961,8 @@
       }
      ],
      "seconds": 200,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -937,6 +974,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 3,
+   "portfolios_no_base_gives": 2,
    "moved_by": "some_seeds",
    "runs": [
     {
@@ -969,7 +1007,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.45
+     "turnover_vs_sealed": 0.45,
+     "turnover_vs_seed_base": 0.45
     },
     {
      "seed": 20261025,
@@ -994,7 +1033,8 @@
       }
      ],
      "seconds": 223,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -1031,7 +1071,8 @@
       }
      ],
      "seconds": 221,
-     "turnover_vs_sealed": 0.4
+     "turnover_vs_sealed": 0.4,
+     "turnover_vs_seed_base": 0.4
     },
     {
      "seed": 20261027,
@@ -1056,7 +1097,8 @@
       }
      ],
      "seconds": 234,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -1068,6 +1110,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 1,
    "moved_by": "some_seeds",
    "runs": [
     {
@@ -1108,7 +1151,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.8
+     "turnover_vs_sealed": 0.8,
+     "turnover_vs_seed_base": 0.8
     },
     {
      "seed": 20261025,
@@ -1133,7 +1177,8 @@
       }
      ],
      "seconds": 235,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -1158,7 +1203,8 @@
       }
      ],
      "seconds": 279,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -1183,7 +1229,8 @@
       }
      ],
      "seconds": 271,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -1195,6 +1242,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 0,
    "moved_by": "no_seed",
    "runs": [
     {
@@ -1219,7 +1267,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -1244,7 +1293,8 @@
       }
      ],
      "seconds": 262,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -1269,7 +1319,8 @@
       }
      ],
      "seconds": 304,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -1294,7 +1345,8 @@
       }
      ],
      "seconds": 270,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -1306,6 +1358,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 1,
    "moved_by": "some_seeds",
    "runs": [
     {
@@ -1330,7 +1383,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -1355,7 +1409,8 @@
       }
      ],
      "seconds": 275,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -1380,7 +1435,8 @@
       }
      ],
      "seconds": 282,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -1421,7 +1477,8 @@
       }
      ],
      "seconds": 266,
-     "turnover_vs_sealed": 0.6000000000000001
+     "turnover_vs_sealed": 0.6000000000000001,
+     "turnover_vs_seed_base": 0.6000000000000001
     }
    ]
   },
@@ -1433,6 +1490,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 0,
    "moved_by": "no_seed",
    "runs": [
     {
@@ -1457,7 +1515,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -1482,7 +1541,8 @@
       }
      ],
      "seconds": 254,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -1507,7 +1567,8 @@
       }
      ],
      "seconds": 290,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -1532,7 +1593,8 @@
       }
      ],
      "seconds": 259,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -1544,6 +1606,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 0,
    "moved_by": "no_seed",
    "runs": [
     {
@@ -1568,7 +1631,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -1593,7 +1657,8 @@
       }
      ],
      "seconds": 258,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -1618,7 +1683,8 @@
       }
      ],
      "seconds": 307,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -1643,7 +1709,8 @@
       }
      ],
      "seconds": 275,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -1655,6 +1722,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 0,
    "moved_by": "no_seed",
    "runs": [
     {
@@ -1679,7 +1747,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -1704,7 +1773,8 @@
       }
      ],
      "seconds": 270,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -1729,7 +1799,8 @@
       }
      ],
      "seconds": 304,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -1754,7 +1825,8 @@
       }
      ],
      "seconds": 278,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -1766,6 +1838,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 1,
    "moved_by": "some_seeds",
    "runs": [
     {
@@ -1806,7 +1879,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7500000000000001
+     "turnover_vs_sealed": 0.7500000000000001,
+     "turnover_vs_seed_base": 0.7500000000000001
     },
     {
      "seed": 20261025,
@@ -1831,7 +1905,8 @@
       }
      ],
      "seconds": 267,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -1856,7 +1931,8 @@
       }
      ],
      "seconds": 300,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -1881,7 +1957,8 @@
       }
      ],
      "seconds": 273,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -1893,6 +1970,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 1,
    "moved_by": "some_seeds",
    "runs": [
     {
@@ -1933,7 +2011,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7500000000000001
+     "turnover_vs_sealed": 0.7500000000000001,
+     "turnover_vs_seed_base": 0.7500000000000001
     },
     {
      "seed": 20261025,
@@ -1958,7 +2037,8 @@
       }
      ],
      "seconds": 251,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -1983,7 +2063,8 @@
       }
      ],
      "seconds": 279,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -2008,7 +2089,8 @@
       }
      ],
      "seconds": 252,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -2020,6 +2102,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 0,
    "moved_by": "no_seed",
    "runs": [
     {
@@ -2044,7 +2127,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -2069,7 +2153,8 @@
       }
      ],
      "seconds": 248,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -2094,7 +2179,8 @@
       }
      ],
      "seconds": 267,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -2119,7 +2205,8 @@
       }
      ],
      "seconds": 252,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -2131,6 +2218,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 1,
    "moved_by": "some_seeds",
    "runs": [
     {
@@ -2171,7 +2259,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7500000000000001
+     "turnover_vs_sealed": 0.7500000000000001,
+     "turnover_vs_seed_base": 0.7500000000000001
     },
     {
      "seed": 20261025,
@@ -2196,7 +2285,8 @@
       }
      ],
      "seconds": 226,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -2221,7 +2311,8 @@
       }
      ],
      "seconds": 267,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -2246,7 +2337,8 @@
       }
      ],
      "seconds": 246,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -2258,6 +2350,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 0,
    "moved_by": "no_seed",
    "runs": [
     {
@@ -2282,7 +2375,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -2307,7 +2401,8 @@
       }
      ],
      "seconds": 242,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -2332,7 +2427,8 @@
       }
      ],
      "seconds": 285,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -2357,7 +2453,8 @@
       }
      ],
      "seconds": 252,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -2369,6 +2466,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 0,
    "moved_by": "no_seed",
    "runs": [
     {
@@ -2393,7 +2491,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -2418,7 +2517,8 @@
       }
      ],
      "seconds": 244,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -2443,7 +2543,8 @@
       }
      ],
      "seconds": 286,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -2468,7 +2569,8 @@
       }
      ],
      "seconds": 249,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -2480,6 +2582,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 1,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -2504,7 +2607,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261025,
@@ -2529,7 +2633,8 @@
       }
      ],
      "seconds": 240,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261026,
@@ -2554,7 +2659,8 @@
       }
      ],
      "seconds": 277,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261027,
@@ -2579,7 +2685,8 @@
       }
      ],
      "seconds": 248,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     }
    ]
   },
@@ -2591,6 +2698,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 1,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -2615,7 +2723,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261025,
@@ -2640,7 +2749,8 @@
       }
      ],
      "seconds": 248,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261026,
@@ -2665,7 +2775,8 @@
       }
      ],
      "seconds": 284,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261027,
@@ -2690,7 +2801,8 @@
       }
      ],
      "seconds": 251,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     }
    ]
   },
@@ -2702,6 +2814,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 0,
    "moved_by": "no_seed",
    "runs": [
     {
@@ -2726,7 +2839,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -2751,7 +2865,8 @@
       }
      ],
      "seconds": 244,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -2776,7 +2891,8 @@
       }
      ],
      "seconds": 279,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -2801,7 +2917,8 @@
       }
      ],
      "seconds": 243,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -2813,6 +2930,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 2,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -2837,7 +2955,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.35
+     "turnover_vs_sealed": 0.35,
+     "turnover_vs_seed_base": 0.35
     },
     {
      "seed": 20261025,
@@ -2862,7 +2981,8 @@
       }
      ],
      "seconds": 237,
-     "turnover_vs_sealed": 0.35
+     "turnover_vs_sealed": 0.35,
+     "turnover_vs_seed_base": 0.35
     },
     {
      "seed": 20261026,
@@ -2895,7 +3015,8 @@
       }
      ],
      "seconds": 271,
-     "turnover_vs_sealed": 0.65
+     "turnover_vs_sealed": 0.65,
+     "turnover_vs_seed_base": 0.65
     },
     {
      "seed": 20261027,
@@ -2920,7 +3041,8 @@
       }
      ],
      "seconds": 242,
-     "turnover_vs_sealed": 0.35
+     "turnover_vs_sealed": 0.35,
+     "turnover_vs_seed_base": 0.35
     }
    ]
   },
@@ -2932,6 +3054,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 1,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -2956,7 +3079,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.35
+     "turnover_vs_sealed": 0.35,
+     "turnover_vs_seed_base": 0.35
     },
     {
      "seed": 20261025,
@@ -2981,7 +3105,8 @@
       }
      ],
      "seconds": 241,
-     "turnover_vs_sealed": 0.35
+     "turnover_vs_sealed": 0.35,
+     "turnover_vs_seed_base": 0.35
     },
     {
      "seed": 20261026,
@@ -3006,7 +3131,8 @@
       }
      ],
      "seconds": 284,
-     "turnover_vs_sealed": 0.35
+     "turnover_vs_sealed": 0.35,
+     "turnover_vs_seed_base": 0.35
     },
     {
      "seed": 20261027,
@@ -3031,7 +3157,8 @@
       }
      ],
      "seconds": 255,
-     "turnover_vs_sealed": 0.35
+     "turnover_vs_sealed": 0.35,
+     "turnover_vs_seed_base": 0.35
     }
    ]
   },
@@ -3043,6 +3170,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 2,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -3067,7 +3195,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.35
+     "turnover_vs_sealed": 0.35,
+     "turnover_vs_seed_base": 0.35
     },
     {
      "seed": 20261025,
@@ -3092,7 +3221,8 @@
       }
      ],
      "seconds": 248,
-     "turnover_vs_sealed": 0.35
+     "turnover_vs_sealed": 0.35,
+     "turnover_vs_seed_base": 0.35
     },
     {
      "seed": 20261026,
@@ -3133,7 +3263,8 @@
       }
      ],
      "seconds": 285,
-     "turnover_vs_sealed": 0.55
+     "turnover_vs_sealed": 0.55,
+     "turnover_vs_seed_base": 0.55
     },
     {
      "seed": 20261027,
@@ -3158,7 +3289,8 @@
       }
      ],
      "seconds": 247,
-     "turnover_vs_sealed": 0.35
+     "turnover_vs_sealed": 0.35,
+     "turnover_vs_seed_base": 0.35
     }
    ]
   },
@@ -3170,6 +3302,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 1,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -3194,7 +3327,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261025,
@@ -3219,7 +3353,8 @@
       }
      ],
      "seconds": 382,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261026,
@@ -3244,7 +3379,8 @@
       }
      ],
      "seconds": 404,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261027,
@@ -3269,7 +3405,8 @@
       }
      ],
      "seconds": 388,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     }
    ]
   },
@@ -3281,6 +3418,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 1,
    "moved_by": "some_seeds",
    "runs": [
     {
@@ -3305,7 +3443,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -3330,7 +3469,8 @@
       }
      ],
      "seconds": 295,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -3355,7 +3495,8 @@
       }
      ],
      "seconds": 295,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -3380,7 +3521,8 @@
       }
      ],
      "seconds": 322,
-     "turnover_vs_sealed": 0.35
+     "turnover_vs_sealed": 0.35,
+     "turnover_vs_seed_base": 0.35
     }
    ]
   },
@@ -3392,6 +3534,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 3,
+   "portfolios_no_base_gives": 3,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -3404,7 +3547,8 @@
        "weight": 1
       }
      ],
-     "turnover_vs_sealed": 0.95
+     "turnover_vs_sealed": 0.95,
+     "turnover_vs_seed_base": 0.95
     },
     {
      "seed": 20261025,
@@ -3429,7 +3573,8 @@
       }
      ],
      "seconds": 224,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261026,
@@ -3454,7 +3599,8 @@
       }
      ],
      "seconds": 218,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261027,
@@ -3495,7 +3641,8 @@
       }
      ],
      "seconds": 217,
-     "turnover_vs_sealed": 0.5
+     "turnover_vs_sealed": 0.5,
+     "turnover_vs_seed_base": 0.5
     }
    ]
   },
@@ -3507,6 +3654,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 3,
+   "portfolios_no_base_gives": 3,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -3531,7 +3679,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261025,
@@ -3572,7 +3721,8 @@
       }
      ],
      "seconds": 215,
-     "turnover_vs_sealed": 0.9000000000000001
+     "turnover_vs_sealed": 0.9000000000000001,
+     "turnover_vs_seed_base": 0.9000000000000001
     },
     {
      "seed": 20261026,
@@ -3597,7 +3747,8 @@
       }
      ],
      "seconds": 221,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261027,
@@ -3638,7 +3789,8 @@
       }
      ],
      "seconds": 222,
-     "turnover_vs_sealed": 0.7500000000000001
+     "turnover_vs_sealed": 0.7500000000000001,
+     "turnover_vs_seed_base": 0.7500000000000001
     }
    ]
   },
@@ -3650,6 +3802,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 2,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -3674,7 +3827,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261025,
@@ -3699,7 +3853,8 @@
       }
      ],
      "seconds": 222,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261026,
@@ -3732,7 +3887,8 @@
       }
      ],
      "seconds": 264,
-     "turnover_vs_sealed": 0.6000000000000001
+     "turnover_vs_sealed": 0.6000000000000001,
+     "turnover_vs_seed_base": 0.6000000000000001
     },
     {
      "seed": 20261027,
@@ -3757,7 +3913,8 @@
       }
      ],
      "seconds": 231,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     }
    ]
   },
@@ -3769,6 +3926,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 1,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -3793,7 +3951,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261025,
@@ -3818,7 +3977,8 @@
       }
      ],
      "seconds": 237,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261026,
@@ -3843,7 +4003,8 @@
       }
      ],
      "seconds": 266,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261027,
@@ -3868,7 +4029,8 @@
       }
      ],
      "seconds": 237,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     }
    ]
   },
@@ -3880,6 +4042,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 3,
+   "portfolios_no_base_gives": 2,
    "moved_by": "some_seeds",
    "runs": [
     {
@@ -3904,7 +4067,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -3929,7 +4093,8 @@
       }
      ],
      "seconds": 230,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -3942,7 +4107,8 @@
       }
      ],
      "seconds": 262,
-     "turnover_vs_sealed": 0.95
+     "turnover_vs_sealed": 0.95,
+     "turnover_vs_seed_base": 0.95
     },
     {
      "seed": 20261027,
@@ -3967,7 +4133,8 @@
       }
      ],
      "seconds": 231,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     }
    ]
   },
@@ -3979,6 +4146,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 2,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -4003,7 +4171,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261025,
@@ -4028,7 +4197,8 @@
       }
      ],
      "seconds": 237,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261026,
@@ -4065,7 +4235,8 @@
       }
      ],
      "seconds": 252,
-     "turnover_vs_sealed": 0.7000000000000001
+     "turnover_vs_sealed": 0.7000000000000001,
+     "turnover_vs_seed_base": 0.7000000000000001
     },
     {
      "seed": 20261027,
@@ -4090,7 +4261,8 @@
       }
      ],
      "seconds": 225,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     }
    ]
   },
@@ -4102,6 +4274,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 3,
+   "portfolios_no_base_gives": 2,
    "moved_by": "some_seeds",
    "runs": [
     {
@@ -4126,7 +4299,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261025,
@@ -4151,7 +4325,8 @@
       }
      ],
      "seconds": 207,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261026,
@@ -4184,7 +4359,8 @@
       }
      ],
      "seconds": 261,
-     "turnover_vs_sealed": 0.5499999999999999
+     "turnover_vs_sealed": 0.5499999999999999,
+     "turnover_vs_seed_base": 0.5499999999999999
     },
     {
      "seed": 20261027,
@@ -4209,7 +4385,8 @@
       }
      ],
      "seconds": 222,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -4221,6 +4398,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 0,
    "moved_by": "no_seed",
    "runs": [
     {
@@ -4245,7 +4423,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -4270,7 +4449,8 @@
       }
      ],
      "seconds": 218,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -4295,7 +4475,8 @@
       }
      ],
      "seconds": 256,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -4320,7 +4501,8 @@
       }
      ],
      "seconds": 222,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   },
@@ -4332,6 +4514,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 2,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -4356,7 +4539,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261025,
@@ -4381,7 +4565,8 @@
       }
      ],
      "seconds": 214,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261026,
@@ -4414,7 +4599,8 @@
       }
      ],
      "seconds": 250,
-     "turnover_vs_sealed": 0.35
+     "turnover_vs_sealed": 0.35,
+     "turnover_vs_seed_base": 0.35
     },
     {
      "seed": 20261027,
@@ -4439,7 +4625,8 @@
       }
      ],
      "seconds": 230,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     }
    ]
   },
@@ -4451,6 +4638,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 2,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -4475,7 +4663,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261025,
@@ -4512,7 +4701,8 @@
       }
      ],
      "seconds": 223,
-     "turnover_vs_sealed": 0.6499999999999999
+     "turnover_vs_sealed": 0.6499999999999999,
+     "turnover_vs_seed_base": 0.6499999999999999
     },
     {
      "seed": 20261026,
@@ -4537,7 +4727,8 @@
       }
      ],
      "seconds": 249,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261027,
@@ -4562,7 +4753,8 @@
       }
      ],
      "seconds": 213,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     }
    ]
   },
@@ -4574,6 +4766,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 4,
+   "portfolios_no_base_gives": 4,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -4610,7 +4803,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.45
+     "turnover_vs_sealed": 0.45,
+     "turnover_vs_seed_base": 0.45
     },
     {
      "seed": 20261025,
@@ -4635,7 +4829,8 @@
       }
      ],
      "seconds": 221,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261026,
@@ -4668,7 +4863,8 @@
       }
      ],
      "seconds": 249,
-     "turnover_vs_sealed": 0.5
+     "turnover_vs_sealed": 0.5,
+     "turnover_vs_seed_base": 0.5
     },
     {
      "seed": 20261027,
@@ -4705,7 +4901,8 @@
       }
      ],
      "seconds": 228,
-     "turnover_vs_sealed": 0.5
+     "turnover_vs_sealed": 0.5,
+     "turnover_vs_seed_base": 0.5
     }
    ]
   },
@@ -4717,6 +4914,7 @@
    "seeds": 4,
    "sealed_seed_moved": true,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 2,
    "moved_by": "every_seed",
    "runs": [
     {
@@ -4741,7 +4939,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261025,
@@ -4782,7 +4981,8 @@
       }
      ],
      "seconds": 220,
-     "turnover_vs_sealed": 0.7500000000000002
+     "turnover_vs_sealed": 0.7500000000000002,
+     "turnover_vs_seed_base": 0.7500000000000002
     },
     {
      "seed": 20261026,
@@ -4807,7 +5007,8 @@
       }
      ],
      "seconds": 251,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     },
     {
      "seed": 20261027,
@@ -4832,7 +5033,8 @@
       }
      ],
      "seconds": 222,
-     "turnover_vs_sealed": 0.7
+     "turnover_vs_sealed": 0.7,
+     "turnover_vs_seed_base": 0.7
     }
    ]
   },
@@ -4844,6 +5046,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 2,
+   "portfolios_no_base_gives": 1,
    "moved_by": "some_seeds",
    "runs": [
     {
@@ -4868,7 +5071,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -4893,7 +5097,8 @@
       }
      ],
      "seconds": 228,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -4918,7 +5123,8 @@
       }
      ],
      "seconds": 261,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -4955,7 +5161,8 @@
       }
      ],
      "seconds": 244,
-     "turnover_vs_sealed": 0.6
+     "turnover_vs_sealed": 0.6,
+     "turnover_vs_seed_base": 0.6
     }
    ]
   },
@@ -4967,6 +5174,7 @@
    "seeds": 4,
    "sealed_seed_moved": false,
    "distinct_portfolios": 1,
+   "portfolios_no_base_gives": 0,
    "moved_by": "no_seed",
    "runs": [
     {
@@ -4991,7 +5199,8 @@
        "weight": 0.05
       }
      ],
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261025,
@@ -5016,7 +5225,8 @@
       }
      ],
      "seconds": 223,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261026,
@@ -5041,7 +5251,8 @@
       }
      ],
      "seconds": 253,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     },
     {
      "seed": 20261027,
@@ -5066,10 +5277,11 @@
       }
      ],
      "seconds": 230,
-     "turnover_vs_sealed": 0
+     "turnover_vs_sealed": 0,
+     "turnover_vs_seed_base": 0
     }
    ]
   }
  ],
- "limits": "One sealed day, one budget and four seeds, the sealed one included; a change seen under all four is not shown for every seed or for a larger budget, and one seen under some is not shown to vanish with more seeds. Only the sealed proposal's request is repeated: the page's default keeps its own seed. It separates what the seed decides from what the assumption decides at this budget; it does not say which assumption is right, nor which portfolio earns more."
+ "limits": "One sealed day, one budget and four seeds, the sealed one included; a change seen under all four is not shown for every seed or for a larger budget, and one seen under some is not shown to vanish with more seeds. On a day when the seeds already disagree without any change, a variant can move a seed's proposal only because it changes what that seed's search finds. Only the sealed proposal's request is repeated: the page's default keeps its own seed. It separates what the seed decides from what the assumption decides at this budget; it does not say which assumption is right, nor which portfolio earns more."
 }

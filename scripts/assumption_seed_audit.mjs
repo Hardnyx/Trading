@@ -10,13 +10,18 @@
  * the sealed proposal. Here the unchanged assumptions and each of the 40 variants run again with
  * the other three of those seeds, on the same inputs and budget and through each audit's own
  * computation; the sealed seed's runs are read from the archived audits, whose inputs must match.
- * A variant that moves the proposal under all four seeds moves it through the assumption at this
- * budget; one that moves it under only some shows how much of the change the seed decides.
+ * Each seed's run of a variant is compared with that seed's run of the unchanged assumptions, which
+ * on another day need not be the sealed proposal: a variant that moves the proposal under all four
+ * seeds moves it through the assumption at this budget; one that moves it under only some shows how
+ * much of the change the seed decides. A variant can also move a seed's proposal only to a portfolio
+ * that another seed already gives with the unchanged assumptions, so the portfolios that no seed
+ * gives without the change are counted apart. Finished runs are kept next to the output, with the
+ * inputs they belong to, and a later call with the same output and inputs resumes from them.
  * Nothing is sealed, scored or changed.
  *
  *   node scripts/assumption_seed_audit.mjs <output.json> [date] [workers]
  */
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Worker } from "node:worker_threads";
@@ -62,8 +67,8 @@ export function archivedRuns(audit, date, inputs, root = ROOT) {
   return { file, runs };
 }
 
-/** Run jobs in worker threads of a module, keeping each result next to the job it answers. */
-export async function pool(module, jobs, workers) {
+/** Run jobs in worker threads of a module, keeping each result next to the job it answers and telling `done` of each. */
+export async function pool(module, jobs, workers, done = () => {}) {
   const out = new Array(jobs.length);
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(Number(workers), jobs.length) }, () => new Promise((done, fail) => {
@@ -78,6 +83,7 @@ export async function pool(module, jobs, workers) {
     worker.on("message", result => {
       out[current] = { ...result, seconds: Math.round((Date.now() - started) / 1000) };
       process.stderr.write(`${out.filter(Boolean).length}/${jobs.length} ${result.rule ?? "base"} ${result.value ?? ""} ${out[current].seconds}s\n`);
+      done(current, out[current]);
       feed();
     }).on("error", fail);
     feed();
@@ -85,13 +91,18 @@ export async function pool(module, jobs, workers) {
   return out;
 }
 
-/** How a variant's proposals under every seed compare with the sealed proposal and with each other. */
-export function classify(runs, sealed) {
-  const key = r => JSON.stringify(r.positions.map(p => [p.symbol, Math.round(p.weight * 1e6)]));
-  const moved = runs.filter(r => turnover(sealed, r.positions) > TOLERANCE);
-  const sealedSeedMoved = turnover(sealed, runs[0].positions) > TOLERANCE;
-  return { seeds_moved: moved.length, seeds: runs.length, sealed_seed_moved: sealedSeedMoved,
-    distinct_portfolios: new Set(runs.map(key)).size,
+/** A portfolio as its symbols in order with weights to a millionth, so near-equal weights and position order do not count. */
+const portfolioKey = positions => JSON.stringify(positions.map(p => [p.symbol, Math.round(p.weight * 1e6)])
+  .sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
+
+/** How a variant's proposals compare, seed by seed, with each seed's reference (its run of the unchanged assumptions,
+ *  or the sealed proposal for those runs themselves), with each other and with the portfolios in `bases`. */
+export function classify(runs, references, bases = references) {
+  if (references.length !== runs.length) throw Error("one reference per run");
+  const moved = runs.filter((r, i) => turnover(references[i], r.positions) > TOLERANCE);
+  const known = new Set(bases.map(portfolioKey)), found = new Set(runs.map(r => portfolioKey(r.positions)));
+  return { seeds_moved: moved.length, seeds: runs.length, sealed_seed_moved: turnover(references[0], runs[0].positions) > TOLERANCE,
+    distinct_portfolios: found.size, portfolios_no_base_gives: [...found].filter(k => !known.has(k)).length,
     moved_by: moved.length === runs.length ? "every_seed" : moved.length ? "some_seeds" : "no_seed" };
 }
 
@@ -104,7 +115,8 @@ export function summarize(variantsOut) {
       moved_some_seeds: moved.filter(v => v.moved_by === "some_seeds").length,
       kept_by_sealed_seed: kept.length,
       kept_moved_by_another_seed: kept.filter(v => v.moved_by !== "no_seed").length,
-      one_portfolio_every_seed: list.filter(v => v.distinct_portfolios === 1).length };
+      one_portfolio_every_seed: list.filter(v => v.distinct_portfolios === 1).length,
+      moved_only_to_base_portfolios: list.filter(v => v.moved_by !== "no_seed" && v.portfolios_no_base_gives === 0).length };
   };
   const modes = [...new Set(variantsOut.map(v => v.mode))];
   return { overall: tally(variantsOut), by_mode: Object.fromEntries(modes.map(m => [m, tally(variantsOut.filter(v => v.mode === m))])) };
@@ -118,21 +130,36 @@ export function plan(audits = AUDITS) {
 
 export const resultKey = (p, seed) => `${p.mode}|${p.variant.rule}|${p.variant.value}|${seed}`;
 
-/** Each planned variant with the sealed seed's archived run and the other seeds' runs, classified. */
+/** Each planned variant with the sealed seed's archived run and the other seeds' runs, classified against each seed's
+ *  run of the unchanged assumptions; those runs themselves are classified against the sealed proposal. */
 export function assemble(planned, archives, results, seed, extra, sealed) {
-  return planned.map(p => {
+  const all = planned.map(p => {
     const archived = archives[p.audit.mode].runs.get(JSON.stringify([p.variant.rule, p.variant.value]));
     if (!archived) throw Error(`no archived run for ${p.audit.mode} ${p.variant.rule} ${p.variant.value}`);
-    const runs = [{ seed, source: "archive", status: archived.status, positions: archived.positions },
+    return { p, runs: [{ seed, source: "archive", status: archived.status, positions: archived.positions },
       ...extra.map(s => {
         const r = results.get(resultKey(p, s));
         if (!r || r.rule !== p.variant.rule || r.value !== p.variant.value || r.kind !== "reference")
           throw Error(`no run of ${resultKey(p, s)}`);
         return { seed: s, source: "run", status: r.status, positions: r.positions, seconds: r.seconds };
-      })];
-    return { mode: p.mode, rule: p.variant.rule, value: p.variant.value, ...classify(runs, sealed),
-      runs: runs.map(r => ({ ...r, turnover_vs_sealed: turnover(sealed, r.positions) })) };
+      })] };
   });
+  const base = all.filter(x => x.p.mode === "base");
+  if (base.length !== 1) throw Error("the plan needs the unchanged assumptions once");
+  const bases = base[0].runs.map(r => r.positions);
+  return all.map(({ p, runs }) => ({ mode: p.mode, rule: p.variant.rule, value: p.variant.value,
+    ...classify(runs, p.mode === "base" ? runs.map(() => sealed) : bases, bases),
+    runs: runs.map((r, i) => ({ ...r, turnover_vs_sealed: turnover(sealed, r.positions), turnover_vs_seed_base: turnover(bases[i], r.positions) })) }));
+}
+
+/** The finished runs kept next to an output, if they belong to these inputs and seeds. */
+export function resumable(file, inputs, seeds) {
+  if (!existsSync(file)) return new Map();
+  const kept = JSON.parse(readFileSync(file, "utf8"));
+  const expected = { date: inputs.seal.date, market_commit: inputs.marketCommit, volatility_commit: inputs.volatilityCommit, seeds };
+  for (const [field, value] of Object.entries(expected))
+    if (JSON.stringify(kept[field]) !== JSON.stringify(value)) throw Error(`${file}: ${field} ${JSON.stringify(kept[field])} is not ${JSON.stringify(value)}`);
+  return new Map(kept.results);
 }
 
 async function main(output, date = null, workers = "4") {
@@ -141,37 +168,40 @@ async function main(output, date = null, workers = "4") {
   if (seed !== SEEDS[0]) throw Error(`the sealed seed ${seed} is not the first of the convergence audit's SEEDS`);
   const extra = SEEDS.slice(1), sealed = sorted(seal.positions);
   const archives = Object.fromEntries(AUDITS.map(a => [a.mode, archivedRuns(a, seal.date, inputs)]));
+  const partial = resolve(ROOT, output) + ".partial";
+  const results = resumable(partial, inputs, SEEDS);
+  // Keep every finished run, so a failure later does not cost the whole computation.
+  const keep = () => writeFileSync(partial, JSON.stringify({ date: seal.date, market_commit: marketCommit, volatility_commit: volatilityCommit,
+    seeds: SEEDS, results: [...results] }) + "\n");
   const copies = {};
   try {
     for (const value of GRIDS.reratingHalfLife) copies[value] = halfLifeCopy(value);
     const planned = plan();
     const job = (p, s) => ({ kind: "reference", ...p.variant, seed: s, marketCommit, volatilityCommit,
       ...(p.audit.module === CONVENTION_MODULE ? { modules: p.variant.rule === "reratingHalfLife" ? copies[p.variant.value] : null } : {}) });
-    const results = new Map();
     for (const module of [CAP_MODULE, CONVENTION_MODULE]) {
       const mine = planned.filter(p => p.audit.module === module);
       // The largest samples first, so the workers finish together.
-      const order = mine.flatMap(p => extra.map(s => ({ p, s })))
+      const order = mine.flatMap(p => extra.map(s => ({ p, s }))).filter(({ p, s }) => !results.has(resultKey(p, s)))
         .sort((a, b) => (b.p.variant.settings?.compositionUniverseLimit ?? 40) - (a.p.variant.settings?.compositionUniverseLimit ?? 40));
-      const out = await pool(module, order.map(({ p, s }) => job(p, s)), workers);
-      order.forEach(({ p, s }, i) => results.set(resultKey(p, s), out[i]));
-      // Keep every finished run, so a failure later does not cost the whole computation.
-      writeFileSync(resolve(ROOT, output) + ".partial", JSON.stringify([...results]) + "\n");
+      await pool(module, order.map(({ p, s }) => job(p, s)), workers, (i, r) => { results.set(resultKey(order[i].p, order[i].s), r); keep(); });
     }
     const variantsOut = assemble(planned, archives, results, seed, extra, sealed);
     const base = variantsOut.find(v => v.mode === "base"), assumptions = variantsOut.filter(v => v.mode !== "base");
     const result = {
-      schema: "assumption-seed-v1", research_only: true, frozen_inputs: true,
+      schema: "assumption-seed-v2", research_only: true, frozen_inputs: true,
       question: "Of the changes that one unvalidated assumption made to the sealed proposal under its seed, which also appear under the other three seeds the convergence audit fixed, with the same inputs and budget?",
+      compared_with: "each seed's run of the unchanged assumptions; those runs with the sealed proposal",
       ...inputFields(seal, seed, marketCommit, volatilityCommit),
       seeds: SEEDS, search: SEARCH,
       archives: Object.fromEntries(AUDITS.map(a => [a.mode, archives[a.mode].file])),
       base_reproduces_sealed_every_seed: base.seeds_moved === 0,
       summary: summarize(assumptions),
       variants: variantsOut,
-      limits: "One sealed day, one budget and four seeds, the sealed one included; a change seen under all four is not shown for every seed or for a larger budget, and one seen under some is not shown to vanish with more seeds. Only the sealed proposal's request is repeated: the page's default keeps its own seed. It separates what the seed decides from what the assumption decides at this budget; it does not say which assumption is right, nor which portfolio earns more.",
+      limits: "One sealed day, one budget and four seeds, the sealed one included; a change seen under all four is not shown for every seed or for a larger budget, and one seen under some is not shown to vanish with more seeds. On a day when the seeds already disagree without any change, a variant can move a seed's proposal only because it changes what that seed's search finds. Only the sealed proposal's request is repeated: the page's default keeps its own seed. It separates what the seed decides from what the assumption decides at this budget; it does not say which assumption is right, nor which portfolio earns more.",
     };
     writeFileSync(resolve(ROOT, output), JSON.stringify(result, null, 1) + "\n");
+    rmSync(partial, { force: true });
     console.log(JSON.stringify({ base_reproduces_sealed_every_seed: result.base_reproduces_sealed_every_seed, summary: result.summary,
       variants: variantsOut.map(v => [v.mode, v.rule, v.value, v.moved_by, v.seeds_moved, v.distinct_portfolios]) }));
   } finally {

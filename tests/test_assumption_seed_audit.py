@@ -7,6 +7,9 @@ from test_convention_sensitivity_audit import flat, turnover
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "docs/auditorias/semillas-supuestos-2026-12-24.json"
+# The 24-dic audit, then the two month-end sessions sealed under the same engine version, chosen before running.
+DAYS = ("2026-12-24", "2026-10-30", "2026-11-30")
+COMPARED = "each seed's run of the unchanged assumptions; those runs with the sealed proposal"
 ARCHIVES = {"caps": "sensibilidad-topes", "cash": "sensibilidad-efectivo", "withholding": "sensibilidad-retencion",
             "universe": "sensibilidad-universo", "conventions": "sensibilidad-convenciones"}
 DEFAULTS = {"cash": "default_cash_yield", "withholding": "default_withholding", "universe": "default_universe_limit"}
@@ -14,8 +17,21 @@ FIELDS = {"cash": ("cashYield", "cash_yield"), "withholding": ("dividendWithhold
           "universe": ("compositionUniverseLimit", "universe_limit")}
 
 
-def load(name):
-    return json.loads((ROOT / f"docs/auditorias/{name}-2026-12-24.json").read_text(encoding="utf-8"))
+def load(name, day="2026-12-24"):
+    return json.loads((ROOT / f"docs/auditorias/{name}-{day}.json").read_text(encoding="utf-8"))
+
+
+def available():
+    return [day for day in DAYS if (ROOT / f"docs/auditorias/semillas-supuestos-{day}.json").exists()]
+
+
+def classification(runs, references, bases):
+    """What the audit records for a variant, recomputed: each seed against its reference, and the portfolios no base gives."""
+    moved = [turnover(ref, r["positions"]) > 1e-9 for r, ref in zip(runs, references, strict=True)]
+    found, known = {portfolio_key(r["positions"]) for r in runs}, {portfolio_key(b) for b in bases}
+    return {"seeds_moved": sum(moved), "seeds": len(runs), "sealed_seed_moved": moved[0], "distinct_portfolios": len(found),
+            "portfolios_no_base_gives": len(found - known),
+            "moved_by": "every_seed" if all(moved) else "some_seeds" if any(moved) else "no_seed"}
 
 
 def archived_key(mode, run, archive):
@@ -43,45 +59,60 @@ class AssumptionSeedAudit(unittest.TestCase):
         cls.moved = [v for v in cls.audit["variants"] if v["mode"] != "base"]
 
     def test_it_repeats_every_variant_of_the_five_audits_on_their_inputs_with_the_convergence_seeds(self):
-        a = self.audit
-        self.assertEqual(a["schema"], "assumption-seed-v1")
-        self.assertTrue(a["research_only"] and a["frozen_inputs"])
-        self.assertEqual(a["seeds"], self.convergence["seeds"])
-        self.assertEqual(a["search"], self.convergence["budgets"]["sealed"])
-        for mode, archive in self.archives.items():
-            self.assertEqual(a["archives"][mode], f"docs/auditorias/{ARCHIVES[mode]}-2026-12-24.json")
-            for key in ("engine_version", "date", "sealed", "seed", "market_commit", "market_sha256", "volatility_commit",
-                        "volatility_sha256", "reference_search"):
-                self.assertEqual(a[key], archive[key], f"{mode} {key}")
-            runs = {archived_key(mode, r, archive): r for r in archive["runs"] if r["kind"] == "reference"}
-            mine = [v for v in a["variants"] if v["mode"] == mode]
-            self.assertEqual({(v["rule"], v["value"]) for v in mine}, set(runs) - {(None, None)})
-            for v in mine:
-                first = v["runs"][0]
-                self.assertEqual((first["seed"], first["source"]), (a["seed"], "archive"))
-                self.assertEqual(first["positions"], runs[(v["rule"], v["value"])]["positions"])
-        self.assertEqual(len(self.moved), 40)
-        self.assertEqual([v["mode"] for v in a["variants"]][0], "base")
+        days = available()
+        self.assertIn("2026-12-24", days)
+        for day in days:
+            a = load("semillas-supuestos", day)
+            self.assertEqual(a["schema"], "assumption-seed-v2", day)
+            self.assertEqual(a["compared_with"], COMPARED)
+            self.assertTrue(a["research_only"] and a["frozen_inputs"])
+            # The seeds and the budget are the 24-dic convergence audit's on every day.
+            self.assertEqual(a["seeds"], self.convergence["seeds"])
+            self.assertEqual(a["search"], self.convergence["budgets"]["sealed"])
+            self.assertEqual((a["date"], a["seed"]), (day, self.convergence["seeds"][0]))
+            for mode, name in ARCHIVES.items():
+                archive = load(name, day)
+                self.assertEqual(a["archives"][mode], f"docs/auditorias/{name}-{day}.json")
+                self.assertTrue(archive["base_reproduces_sealed"], f"{day} {mode}")
+                for key in ("engine_version", "date", "sealed", "seed", "market_commit", "market_sha256", "volatility_commit",
+                            "volatility_sha256", "reference_search"):
+                    self.assertEqual(a[key], archive[key], f"{day} {mode} {key}")
+                runs = {archived_key(mode, r, archive): r for r in archive["runs"] if r["kind"] == "reference"}
+                mine = [v for v in a["variants"] if v["mode"] == mode]
+                self.assertEqual({(v["rule"], v["value"]) for v in mine}, set(runs) - {(None, None)})
+                for v in mine:
+                    first = v["runs"][0]
+                    self.assertEqual((first["seed"], first["source"]), (a["seed"], "archive"))
+                    self.assertEqual(first["positions"], runs[(v["rule"], v["value"])]["positions"])
+            self.assertEqual(len([v for v in a["variants"] if v["mode"] != "base"]), 40)
+            self.assertEqual([v["mode"] for v in a["variants"]][0], "base")
 
     def test_each_classification_follows_from_its_runs(self):
-        sealed = self.audit["sealed"]
-        for v in self.audit["variants"]:
-            self.assertEqual([r["seed"] for r in v["runs"]], self.audit["seeds"])
-            self.assertEqual([r["source"] for r in v["runs"]], ["archive", "run", "run", "run"])
-            moved = [turnover(sealed, r["positions"]) > 1e-9 for r in v["runs"]]
-            for r in v["runs"]:
-                self.assertAlmostEqual(r["turnover_vs_sealed"], turnover(sealed, r["positions"]), places=12)
-            self.assertEqual(v["seeds_moved"], sum(moved))
-            self.assertEqual(v["sealed_seed_moved"], moved[0])
-            self.assertEqual(v["moved_by"], "every_seed" if all(moved) else "some_seeds" if any(moved) else "no_seed")
-            self.assertEqual(v["distinct_portfolios"], len({portfolio_key(r["positions"]) for r in v["runs"]}))
-        summary = self.audit["summary"]["overall"]
-        self.assertEqual(summary["variants"], 40)
-        self.assertEqual(summary["sealed_seed_moved"], sum(v["sealed_seed_moved"] for v in self.moved))
-        self.assertEqual(summary["moved_every_seed"], sum(v["sealed_seed_moved"] and v["moved_by"] == "every_seed" for v in self.moved))
-        self.assertEqual(summary["moved_some_seeds"], sum(v["sealed_seed_moved"] and v["moved_by"] == "some_seeds" for v in self.moved))
-        self.assertEqual(summary["kept_moved_by_another_seed"],
-                         sum(not v["sealed_seed_moved"] and v["moved_by"] != "no_seed" for v in self.moved))
+        for day in available():
+            a = load("semillas-supuestos", day)
+            sealed, moved_list = a["sealed"], [v for v in a["variants"] if v["mode"] != "base"]
+            bases = [r["positions"] for r in a["variants"][0]["runs"]]
+            for v in a["variants"]:
+                self.assertEqual([r["seed"] for r in v["runs"]], a["seeds"])
+                self.assertEqual([r["source"] for r in v["runs"]], ["archive", "run", "run", "run"])
+                for r, base in zip(v["runs"], bases, strict=True):
+                    self.assertAlmostEqual(r["turnover_vs_sealed"], turnover(sealed, r["positions"]), places=12)
+                    self.assertAlmostEqual(r["turnover_vs_seed_base"], turnover(base, r["positions"]), places=12)
+                # The unchanged assumptions against the sealed proposal; each variant against each seed's unchanged run.
+                references = [sealed] * 4 if v["mode"] == "base" else bases
+                recorded = {k: v[k] for k in ("seeds_moved", "seeds", "sealed_seed_moved", "distinct_portfolios",
+                                              "portfolios_no_base_gives", "moved_by")}
+                self.assertEqual(recorded, classification(v["runs"], references, bases), f"{day} {v['mode']} {v['rule']} {v['value']}")
+            summary = a["summary"]["overall"]
+            self.assertEqual(summary["variants"], 40)
+            self.assertEqual(summary["sealed_seed_moved"], sum(v["sealed_seed_moved"] for v in moved_list))
+            self.assertEqual(summary["moved_every_seed"], sum(v["sealed_seed_moved"] and v["moved_by"] == "every_seed" for v in moved_list))
+            self.assertEqual(summary["moved_some_seeds"], sum(v["sealed_seed_moved"] and v["moved_by"] == "some_seeds" for v in moved_list))
+            self.assertEqual(summary["kept_moved_by_another_seed"],
+                             sum(not v["sealed_seed_moved"] and v["moved_by"] != "no_seed" for v in moved_list))
+            self.assertEqual(summary["moved_only_to_base_portfolios"],
+                             sum(v["moved_by"] != "no_seed" and v["portfolios_no_base_gives"] == 0 for v in moved_list))
+            self.assertEqual(a["base_reproduces_sealed_every_seed"], a["variants"][0]["seeds_moved"] == 0)
 
     def test_the_unchanged_assumptions_repeat_the_convergence_audit(self):
         base = self.audit["variants"][0]
