@@ -258,6 +258,23 @@ actualizó el de flujos.
     que la foto diaria no publicó, no un error ni una caída de Yahoo: si
     Yahoo cambia su respuesta o deja de servirla, no hay precios ni
     capturas. Falta un segundo proveedor y su conciliación.
+    **Evidencia (27-dic-2026):** las fichas de producto de iShares que el
+    refresco ya descarga para los repartos traen el cierre oficial del
+    fondo («Closing Price», con su fecha) y el NAV. En las 34 guardadas el
+    24-dic, el cierre del 23-dic coincide al céntimo con el de Yahoo en los
+    34 fondos. La ficha de SPY de State Street, guardada el 13-dic, trae
+    también el cierre oficial de la bolsa principal: 703,50 $ el 10-dic,
+    el mismo que Yahoo, con unos días de retraso. Las fichas no
+    se guardan en el repositorio, solo su huella, así que esta comparación
+    no se puede repetir desde Git.
+    **Hacer, después de la activación de v3**, porque toca el refresco:
+    guardar ese cierre y su fecha en cada lectura, sin peticiones nuevas, y
+    comparar cada cierre de Yahoo con el del emisor cuando lo haya. Cubriría
+    los fondos de iShares y de State Street, no las acciones ni los fondos
+    de Vanguard. No cambia la cuenta de v3, que solo puede usar otra fuente
+    con una enmienda.
+    **Terminado cuando:** un mes de lecturas diga cuántos cierres coinciden
+    y cada diferencia tenga explicación.
 18. **Holdings:** 49 de 100 ETF sin composición. Falta cobertura oficial del
     emisor y auditoría de clasificación sectorial.
 19. **Flujos y fiscalidad:** desde el 23-dic-2026 los cierres ajustados
