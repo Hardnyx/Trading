@@ -192,6 +192,22 @@ unavailable at issue instead of scoring it. The collector is not in the
 capture's code cohort: this is a data correction, audited with frozen
 inputs in [base-por-accion-2026-12-26.json](auditorias/base-por-accion-2026-12-26.json).
 
+Since 27 December a later refresh cannot replace the capture. GitHub started
+the refresh cron 2.9 to 4.5 hours late from 16 to 26 December, so on 31
+December it will repeat the refresh a few hours after the capture. A refresh
+queued behind another one used to start from its own event's commit and to
+rebase its snapshot with `-X theirs`; had it sealed the same close, it would
+have replaced the capture without an error. The refresh now checks out main
+and refuses to push a commit that modifies or deletes a file under the data
+folders it adds ([detail](ci-ejecucion-selectiva.md#refresh-en-cola-y-cron-tardío-27-dic-2026)).
+Rehearsed on e124c70a, which repeats the refresh at 02:40 UTC the next day,
+first from the commit before the capture and then from main: all 21 checks
+passed in 15.8 minutes. The stale refresh failed at its commit and pushed
+nothing; the later one published its market with the capture unchanged, and
+after its successors the capture was still admitted. The capture was issued
+at 21:42:09 and stamped at 21:42:45 UTC, with 160 stock signals (148
+eligible, 148 scored, 18 simulated).
+
 None of this has been observed in CI yet. The first test is the 31-dec-2026
 close, with v3 stamp deadline 2027-01-01T13:30Z. A month can still be lost if
 GitHub does not start any run between 16:30 and 23:00 New York on the cut day,

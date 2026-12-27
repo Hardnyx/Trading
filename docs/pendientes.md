@@ -233,6 +233,10 @@ actualizó el de flujos.
     falte beneficio neto; recuperar componentes reexpresados antes de
     rehabilitarlas. Requiere
     acceso a la SEC con el `SEC_USER_AGENT` del proyecto.
+    **Decisión del propietario (27-dic-2026):** V se mantiene como está; no se
+    intentará en enero leer su BPA por clase de acción. En la captura ensayada
+    del 31-dic queda excluida con «Sin BPA publicado positivo y supuestos
+    comparables al corte», igual que FCX y HON.
 15. **HON:** acciones declaradas 633,7 M (31-mar-2026) → 316,9 M
     (30-jun-2026), frente a un ajuste del proveedor de 0,9535. Falta un
     documento que lo explique antes de tratarlo como contrasplit.
