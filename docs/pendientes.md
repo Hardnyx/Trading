@@ -413,3 +413,24 @@ actualizó el de flujos.
     **Terminado cuando:** el crecimiento medido en un mes sin cambios de
     código deje la historia completa por debajo de 10 GB hasta el último
     mes que v3 necesita, sin cambiar ninguna entrada sin su auditoría.
+28. **Aviso cuando una autoridad de sellado deja de firmar (revisado el
+    27-dic-2026).** El sello de la captura necesita dos de cuatro
+    autoridades. Si una cambia de raíz o cae, `timestamp_evidence.py` borra
+    su token y anota el error solo en la salida de la ejecución; el sello
+    sigue con las demás y nadie lo ve. Así se puede volver, sin aviso, a la
+    situación de antes del 15-dic, cuando bastaba con que fallara una
+    segunda para perder el mes
+    ([sellado](sellado-tiempo-evidencia.md)).
+    **Evidencia:** los 71 manifiestos de `main` verifican. DigiCert y
+    Sectigo firman los 71; FreeTSA, 58, porque del 7 al 13-dic respondió
+    `HTTP 500`; SSL.com, los 26 desde que se añadió el 15-dic. El token de
+    Sectigo trae el certificado cruzado de su raíz R46 con la raíz fijada,
+    válido hasta enero de 2038. Los firmantes actuales caducan entre junio
+    de 2036 (SSL.com) y noviembre de 2037 (DigiCert); sus tokens siguen
+    verificando porque se comprueban a la hora firmada.
+    **Hacer:** después de la activación de v3, porque toca el paso de
+    sellado, que la ejecución de sellos publique un aviso visible por cada
+    autoridad que falte y que el vigilante lo repita mientras dure.
+    **Terminado cuando:** una autoridad que falta en dos manifiestos
+    seguidos produzca un aviso en la ejecución, comprobado con una
+    autoridad simulada que devuelve un token inválido.
