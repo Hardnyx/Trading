@@ -2,7 +2,7 @@
 import unittest
 from scripts.ci_workflow_policy import (
     EDGAR_RESEARCH, FAST, FULL, GATE, PAGES, REFRESH, STAMPER, STAMPER_STEPS, WATCHDOG, WORKFLOW_DIR, validate,
-    validate_actions_budget, validate_audit_only_distributions,
+    validate_actions_budget, validate_audit_only_distributions, validate_refresh_write_once,
     validate_close_watchdog, validate_edgar_research_queue, validate_release_gate,
     validate_timestamp_persistence, validate_activation_record, ACTIVATION_STEP, ACTIVATION_ADD,
 )
@@ -244,6 +244,39 @@ class SelectiveCiPolicyTests(unittest.TestCase):
         twice = refresh.replace(block, block + "      - run: python scripts/ssga_distributions.py\n", 1)
         with self.assertRaisesRegex(ValueError, "Audit-only"):
             validate_audit_only_distributions(twice)
+
+    def test_refresh_starts_from_main_and_never_replaces_a_published_record(self):
+        refresh = REFRESH.read_text(encoding="utf-8")
+        self.assertTrue(all(validate_refresh_write_once(refresh).values()))
+        checkout = "      - uses: actions/checkout@v4\n        with:\n          ref: main\n"
+        mutations = {
+            "start from the current main": (
+                (checkout, "      - uses: actions/checkout@v4\n"),
+                (checkout, checkout.replace("ref: main", "ref: ${{ github.sha }}")),
+                ("      - name: Remove the retired review branch\n",
+                 "      - uses: actions/checkout@v4\n      - name: Remove the retired review branch\n"),
+            ),
+            "refuse to replace": (
+                ("--diff-filter=MDT", "--diff-filter=D"),
+                ("--no-renames --name-only", "--name-only"),
+                ("              exit 1\n            fi\n            if git push",
+                 "            fi\n            if git push"),
+                (" data/confirmatory/full-engine-v2'", "'"),
+                ("git add data/forecasts data/holdings || true",
+                 "git add data/forecasts data/holdings data/new-ledger || true"),
+                ("          records='", "          # records='"),
+            ),
+        }
+        for message, changes in mutations.items():
+            for old, new in changes:
+                with self.subTest(old=old, new=new):
+                    self.assertIn(old, refresh)
+                    with self.assertRaisesRegex(ValueError, message):
+                        validate_refresh_write_once(refresh.replace(old, new, 1))
+        guard = refresh[refresh.index('            replaced="'):refresh.index("            if git push origin HEAD:main")]
+        after = refresh.replace(guard, "", 1).replace("              break\n", "              break\n" + guard, 1)
+        with self.assertRaisesRegex(ValueError, "refuse to replace"):
+            validate_refresh_write_once(after)
 
     def test_failed_admission_audit_cannot_discard_signed_tokens(self):
         stamper = STAMPER.read_text(encoding="utf-8")

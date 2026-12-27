@@ -47,7 +47,13 @@ jobs:
       changed: ${{ steps.snapshot.outputs.changed }}
       commit_sha: ${{ steps.snapshot.outputs.commit_sha }}
     steps:
+      # A run queued behind another one starts from its own event's commit.
+      # On 25-oct-2026 run 40212233528 checked out 00de6d26 while main was
+      # already at 98fd5e8. From the current main it sees the seals of the
+      # run it waited for and leaves them alone.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Remove the retired review branch
         if: github.event_name == 'push' && github.event.before == 'bdfc8b1a9c0e6d5c65f54e4d540481e705801c21'
         continue-on-error: true
@@ -144,6 +150,11 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'chore(data): refresh market snapshot'
+          # Files in these folders are written once; none has ever been
+          # modified or deleted. 'theirs' below must never replace one that
+          # another run already published: the first seal stays and this run
+          # fails without pushing.
+          records='data/snapshots data/volatility-parameters data/forecasts data/holdings data/simulator-validation data/risk-forecasts data/distributions data/confirmatory/full-engine-v2'
           # Other source updates can land while the collector downloads data.
           # Rebase the snapshot commit instead of force-pushing or losing changes.
           for attempt in 1 2 3 4; do
@@ -151,6 +162,11 @@ jobs:
             # During rebase, 'theirs' is this job's newly generated snapshot.
             # Other source files are untouched by this data-only commit.
             git rebase -X theirs origin/main
+            replaced="$(git diff --no-renames --name-only --diff-filter=MDT origin/main HEAD -- $records)"
+            if [ -n "$replaced" ]; then
+              echo "::error::Refusing to replace records already on main: $(echo $replaced | cut -c1-600)" >&2
+              exit 1
+            fi
             if git push origin HEAD:main; then
               break
             fi

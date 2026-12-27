@@ -11,6 +11,10 @@ each repeating the return of one of the latest sessions, so no forecast made her
 anything about the future. Collectors that call a provider are skipped, the real
 timestamp authorities are never contacted (two local ones sign with the shifted clock),
 and nothing in this repository is written. It needs faketime, git and openssl.
+
+After the capture it repeats the refresh later that evening, as the cron does when GitHub
+starts it late: once from the commit before the capture, where a queued run used to start,
+and once from the current main.
 """
 import argparse
 import copy
@@ -243,6 +247,20 @@ class Rehearsal:
     def watchdog(self):
         return json.loads(self.shell("python scripts/close_watchdog.py").stdout)
 
+    def refresh(self, published):
+        """The refresh workflow on the published snapshot, extended to the cut and collected now."""
+        snapshot = extend_snapshot(published, self.cut, self.now() + timedelta(minutes=5))
+        self.set_clock(self.now() + timedelta(minutes=6))
+        (self.work / "snapshot.json").write_text(json.dumps(snapshot), encoding="utf-8")
+        self.shell("python -c \"import json, sys; sys.path.insert(0, 'scripts'); import refresh_data; "
+                   f"refresh_data.write_snapshot(json.load(open('{self.work}/snapshot.json')))\"")
+        return self.workflow("refresh-data.yml", "refresh")
+
+    def published(self, paths):
+        """The commit of origin/main and the blob of each path in it."""
+        self.shell("git fetch -q origin main")
+        return self.shell("git rev-parse origin/main " + " ".join(f"origin/main:{p}" for p in paths)).stdout.split()
+
 
 ACTIVATION = "data/confirmatory/v3-activation.json"
 
@@ -286,12 +304,7 @@ def run(work, cut=None):
     r.expect("the watchdog dispatches the refresh of the cut evening",
              state["candidate_cut"] == day and state["dispatch"] and state["dispatch_can_capture"] and state["hold"])
 
-    snapshot = extend_snapshot(published, cut, r.now() + timedelta(minutes=5))
-    r.set_clock(r.now() + timedelta(minutes=6))
-    (r.work / "snapshot.json").write_text(json.dumps(snapshot), encoding="utf-8")
-    r.shell("python -c \"import json, sys; sys.path.insert(0, 'scripts'); import refresh_data; "
-            f"refresh_data.write_snapshot(json.load(open('{r.work}/snapshot.json')))\"")
-    failed = r.workflow("refresh-data.yml", "refresh")
+    failed = r.refresh(published)
     r.expect("every step of the refresh ends without error", not failed, "; ".join(failed))
     r.shell("git fetch -q origin main")
     pushed = r.shell(f"git ls-tree -r --name-only origin/main -- {CAPTURES} data/forecasts/{day}.json").stdout.split()
@@ -337,6 +350,35 @@ def run(work, cut=None):
         r.expect("the activation record is written, stamped and verified",
                  not failed and active.get("activated") and active.get("record_stamped_utc"),
                  "first eligible cut " + str(active.get("first_eligible_cut")))
+
+    # From 16 to 26-dic-2026 GitHub started the refresh cron 2.9 to 4.5 h late, so on the cut
+    # evening it repeats the refresh after the capture. Until 27-dic-2026 a run queued behind
+    # another one started from its own event's commit, older than the capture, and the rebase
+    # of its snapshot kept its own side.
+    before = r.published(wanted)
+    first = r.shell(f"git log --diff-filter=A --format=%H origin/main -- data/forecasts/{day}.json").stdout.split()[-1]
+    r.shell(f"git reset -q --hard {first}^")
+    r.set_clock(datetime(cut.year, cut.month, cut.day, 2, 40, tzinfo=timezone.utc) + timedelta(days=1))
+    failed = r.refresh(published)
+    r.expect("a refresh that started before the capture cannot replace it",
+             failed == ["Commit the updated snapshot"] and r.published(wanted) == before, "; ".join(failed))
+    r.checkout()
+    failed = r.refresh(published)
+    after = r.published(wanted)
+    r.expect("a later refresh on the cut evening publishes its snapshot and keeps the capture",
+             not failed and after[0] != before[0] and after[1:] == before[1:], "; ".join(failed))
+    for name, job in (("fund-review.yml", "review"), ("signal-validation.yml", "ledger"),
+                      ("timestamp-evidence.yml", "stamp")):
+        r.checkout()
+        failed = r.workflow(name, job)
+        r.expect(f"{name} ends without error after the later refresh", not failed, "; ".join(failed))
+    r.checkout()
+    admission = json.loads((r.repo / "data/timestamps/v3-admission.json").read_text(encoding="utf-8"))
+    row = next((x for x in admission["rows"] if x["cut"] == day), {})
+    state = r.watchdog()
+    r.expect("the capture stays admitted and the watchdog has nothing left to do",
+             row.get("admitted") and not (state["dispatch"] or state["stamp"] or state["hold"]),
+             "; ".join(row.get("reasons", [])))
     r.suites()
     origin = json.loads(gzip.decompress((r.repo / wanted[0]).read_bytes()))
     signals = json.loads(origin["stock_signals_json"])

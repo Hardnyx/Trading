@@ -273,6 +273,44 @@ def validate_prospective_refresh_persistence(refresh):
     return {"failed_prospective_capture_preserved": True}
 
 
+REFRESH_CHECKOUT = ("      - uses: actions/checkout@v4\n"
+                    "        with:\n"
+                    "          ref: main\n")
+REFRESH_GUARD = (
+    "            git rebase -X theirs origin/main\n"
+    '            replaced="$(git diff --no-renames --name-only --diff-filter=MDT origin/main HEAD -- $records)"\n'
+    '            if [ -n "$replaced" ]; then\n'
+    '              echo "::error::Refusing to replace records already on main: $(echo $replaced | cut -c1-600)" >&2\n'
+    "              exit 1\n"
+    "            fi\n"
+    "            if git push origin HEAD:main; then\n")
+
+
+def validate_refresh_write_once(refresh):
+    """A refresh never replaces a record that another run already published.
+
+    A run queued behind another one starts from its own event's commit unless it
+    checks out main, and the snapshot rebase keeps this job's side ('theirs'). The
+    commit step must refuse to push a modified or deleted file under every data
+    folder it adds; data/research is left out because only a private repository
+    commits it."""
+    job = refresh.split("\njobs:\n", 1)[-1]
+    retired = "      - name: Remove the retired review branch\n"
+    require(refresh.count("actions/checkout@") == 1 and REFRESH_CHECKOUT in job and retired in job
+            and job.index(REFRESH_CHECKOUT) < job.index(retired),
+            "The refresh must start from the current main")
+    step = "      - name: Commit the updated snapshot\n"
+    body = refresh.split(step, 1)[1].split("\n      - ", 1)[0] if step in refresh else ""
+    listed = re.findall(r"^          records='([^']+)'$", body, re.M)
+    added = {path for line in body.splitlines() if "git add" in line
+             for path in re.findall(r"(?<![\w/-])data/[\w./-]+", line)} - {"data/research"}
+    require(body.count(REFRESH_GUARD) == 1 and len(listed) == 1
+            and body.index("records='") < body.index(REFRESH_GUARD)
+            and added and added <= set(listed[0].split()),
+            "The refresh must refuse to replace a record already on main")
+    return {"refresh_records_written_once": True}
+
+
 STAMPER = ROOT / ".github/workflows/timestamp-evidence.yml"
 # In this order, each exactly once: a failed admission audit must not discard
 # tokens that cannot be signed again for the same time.
@@ -502,6 +540,8 @@ def main():
         require("uses: ./.github/workflows/pages.yml" not in (WORKFLOW_DIR / name).read_text(encoding="utf-8"),
                 f"{name} must leave Pages to the single data publisher")
     result.update(validate_prospective_refresh_persistence(
+        REFRESH.read_text(encoding="utf-8")))
+    result.update(validate_refresh_write_once(
         REFRESH.read_text(encoding="utf-8")))
     result.update(validate_audit_only_distributions(
         REFRESH.read_text(encoding="utf-8")))
