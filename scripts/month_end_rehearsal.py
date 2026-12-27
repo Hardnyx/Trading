@@ -14,7 +14,8 @@ and nothing in this repository is written. It needs faketime, git and openssl.
 
 After the capture it repeats the refresh later that evening, as the cron does when GitHub
 starts it late: once from the commit before the capture, where a queued run used to start,
-and once from the current main.
+and once from the current main. scripts/post_capture_rehearsal.py goes on from here through
+the sessions after the cut and the first decision days.
 """
 import argparse
 import copy
@@ -117,6 +118,8 @@ class Rehearsal:
     def __init__(self, work, cut):
         self.work, self.cut = Path(work).resolve(), cut
         self.repo, self.results = self.work / "repo", []
+        # Workflow steps not run: those that call a provider, and more in a subclass.
+        self.skip = PROVIDER_STEPS
         library = next(Path("/usr/lib").glob("*/faketime/libfaketimeMT.so.1"), None)
         if library is None:
             raise SystemExit("faketime is not installed")
@@ -213,17 +216,19 @@ class Rehearsal:
             r"\$\{\{\s*([\w.]+)\s*\}\}", lambda m: context.get(m[1], ""), str(v)) for k, v in spec.get("env", {}).items()}
         for step in spec["steps"]:
             label, command = step.get("name") or step.get("run", "")[:60], step.get("run")
-            if not command or any(p in command for p in PROVIDER_STEPS):
-                continue
-            condition = step.get("if")
-            if failed or (condition and not evaluate(condition, context)):
+            if not command:
+                continue  # an action the clone stands in for
+            key, condition = "steps." + step.get("id", label), step.get("if")
+            if (any(p in command for p in self.skip) or failed
+                    or (condition and not evaluate(condition, context))):
+                # What GitHub reports for a step that did not run.
+                context[key + ".outcome"] = "skipped"
                 continue
             output = runner / "output"
             output.write_text("")
             command = re.sub(r"\$\{\{\s*([\w.]+)\s*\}\}", lambda m: context.get(m[1], ""), command)
             started = time.monotonic()
             done = self.shell(command, check=False, GITHUB_OUTPUT=str(output), RUNNER_TEMP=str(runner), **base)
-            key = "steps." + step.get("id", label)
             context[key + ".outcome"] = "failure" if done.returncode else "success"
             for line in output.read_text().splitlines():
                 context[f"{key}.outputs.{line.split('=', 1)[0]}"] = line.split("=", 1)[1]
@@ -291,7 +296,8 @@ def stale_main(root=ROOT):
             "run git fetch origin main && git branch -f main origin/main")
 
 
-def run(work, cut=None):
+def run(work, cut=None, factory=None):
+    """The evening of `cut`; `factory(work, cut)` may build a Rehearsal subclass."""
     reason = stale_main()
     if reason:
         raise SystemExit("rehearsal refused: " + reason)
@@ -300,7 +306,7 @@ def run(work, cut=None):
     published = json.loads((ROOT / "dist/data/market.json").read_text(encoding="utf-8"))
     cut = cut or next_cut(date.fromisoformat(published["price_as_of"]))
     day, evening = cut.isoformat(), datetime(cut.year, cut.month, cut.day, 21, 31, tzinfo=timezone.utc)
-    r = Rehearsal(work, cut)
+    r = (factory or Rehearsal)(work, cut)
     r.set_clock(evening)
     r.clone()
     activated_before = (r.repo / ACTIVATION).exists()
