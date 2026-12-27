@@ -234,6 +234,26 @@ tests that check how issuer histories are named, because the rehearsal's
 copies are not named by their hash. The markets after the cut repeat recent
 real returns, so these values say nothing about the engine.
 
+The same day this became `scripts/post_capture_rehearsal.py --work DIR
+--through DAY`, and the copies are gone: it leaves what each collector would
+leave. `distributions.py` names each iShares history by the hash of the issuer
+page, which changes every day, so it writes a new one, and the 12 funds it
+reads pay on the first session of each month, three sessions later; the new
+history adds those distributions at the last amount. The receipt collectors
+(issuer pages, State Street, SEC) write a receipt for the history they hold.
+Before, no record had a distribution inside its window. Run with the code of b759d620
+through 2 April 2027, all 52 checks passed in 82 minutes, both suites
+included: 62 sessions without a workflow error, the captures of 29 January,
+26 February and 31 March admitted with their stock signals sealed, and the
+record sets of 31 December and 29 January written, each listing the two
+distributions of its window for LQD and IGSB, and for IGSB, SHV and TIP. In
+both accounts one ex-date falls on s1, which the account does not collect,
+and the other on s20, paid after s21, which it counts as pending. Both
+accounts are complete, 31 December outside the harm monitor and 29 January
+inside; both origins are scored for ranking_ic:21, only 29 January counting;
+and the analysis counts one month for each test. Repeat it before 1 March
+2027, the first decision day, whenever this chain changes.
+
 None of this has been observed in CI yet. The first test is the 31-dec-2026
 close, with v3 stamp deadline 2027-01-01T13:30Z. A month can still be lost if
 GitHub does not start any run between 16:30 and 23:00 New York on the cut day,
