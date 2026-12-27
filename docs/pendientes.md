@@ -331,3 +331,41 @@ actualizó el de flujos.
 26. **Extractor Bloomberg** mencionado en la documentación pero inexistente
     en el repositorio. Requiere un equipo con licencia; sus datos no deben
     publicarse en Pages.
+27. **Tamaño del repositorio (medido el 27-dic-2026).** Bloquea H6 a
+    plazo: la cuenta de v3 exige la historia Git completa
+    (`forward_account_bridge.mjs` rechaza un clon superficial), y
+    `check.yml`, `pages.yml` y `research-full.yml` la clonan entera.
+    **Evidencia:** el repositorio se creó el 24-oct-2026 y GitHub ya le
+    cuenta 1,5 GB. Del 27-nov al 27-dic, los objetos comprimidos que
+    alcanza `main` pasaron de 1.079 a 1.604 MiB: 278 MiB de
+    `dist/data/market.json.gz` y 167 MiB de `dist/data/market.json`, con
+    46 commits de cada uno. La copia gzip pesa 5,6 MiB por versión y Git
+    no la puede comprimir contra la anterior. El JSON, de 31,7 MB, añade
+    unos 3,6 MiB por versión porque la fuente reescribe el cierre ajustado
+    aunque no cambie nada: entre los dos refrescos del cierre del 24-dic
+    (27-dic, 02:49 y 03:32 UTC), 172.107 de sus 326.300 filas históricas,
+    en 230 de los 260 activos, cambiaron una mediana de 1,0e-7 y como
+    mucho 1,1e-6 en términos relativos. Es redondeo de Yahoo, no
+    información. Las fotos diarias de `data/snapshots`, 542 MB sin
+    comprimir, ocupan 27 MiB. GitHub recomienda no pasar de 10 GB en disco
+    y sus ejecutores estándar tienen 14 GB de SSD. A 0,5 GB al mes se
+    llegaría a 10 GB hacia mediados de 2028; v3 necesita 120 meses desde
+    enero de 2027.
+    **Paso 1, sin efecto en ninguna entrada:** dejar de guardar
+    `market.json.gz` en Git y generarlo en `pages.yml` antes de subir la
+    página. Su único lector es la página (`app.mjs`, que vuelve al JSON si
+    falta); ningún sello, captura, cuenta ni prueba lo lee. Quita algo más
+    de la mitad del crecimiento. Se aplica después de la activación
+    de v3 y no antes del cierre del 31-dic, porque toca el paso que hace el
+    commit de la captura.
+    **Paso 2, pendiente de decisión:** aun sin la copia gzip, el JSON y lo
+    demás añadirían unos 0,25 GB al mes, unos 30 GB en 120 meses. Las
+    salidas son conservar el cierre ajustado ya publicado cuando el nuevo
+    solo difiere por debajo de la precisión de la fuente, que cambia el
+    tratamiento de una entrada y exige una auditoría con entradas
+    congeladas y quizá una enmienda; guardar menos versiones del mismo
+    cierre; o llevar los mercados publicados a otro almacén con su huella.
+    Ninguna se aplica sin registro.
+    **Terminado cuando:** el crecimiento medido en un mes sin cambios de
+    código deje la historia completa por debajo de 10 GB hasta el último
+    mes que v3 necesita, sin cambiar ninguna entrada sin su auditoría.
