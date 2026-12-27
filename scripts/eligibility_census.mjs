@@ -11,8 +11,9 @@
  * gets a holdings anchor only if at least 70 % of its usable holdings are stocks with their own
  * forecast, so the census also follows that covered weight for every equity fund on each day
  * sealed under this engine version, with the assets whose price is not from that day's session,
- * which the engine excludes. The same list is given for every market published since the first
- * of those days. No search runs; nothing is sealed, scored or changed.
+ * which the engine excludes. The same list is given for every market published from midnight UTC
+ * of the day before the first of those days, with the markets whose session is older than that of
+ * a market published before them. No search runs; nothing is sealed, scored or changed.
  *
  *   node scripts/eligibility_census.mjs <output.json> [date]
  */
@@ -75,12 +76,19 @@ function prepared(kind, market, volatility) {
 export const staleAssets = market => market.assets.filter(a => a.type !== "cash" && a.symbol !== "CASH" && a.price_date !== market.price_as_of)
   .map(a => a.symbol).sort();
 
-/** Every market published since a date, with its session and its stale assets. */
-function publishedMarkets(since) {
-  return execFileSync("git", ["log", "--reverse", "--format=%H", `--since=${since}`, "--", "dist/data/market.json"], { cwd: ROOT, encoding: "utf8" })
+/** Every market published from midnight UTC of a date, with its session, its stale assets and whether its session is
+ *  older than that of a market published before it. Git reads a bare date as that day at the current time, so the
+ *  midnight is explicit and the list is the same at any hour. */
+export function publishedMarkets(since, root = ROOT) {
+  let latest = "";
+  return execFileSync("git", ["log", "--reverse", "--format=%H", `--since=${since}T00:00:00Z`, "--", "dist/data/market.json"],
+    { cwd: root, encoding: "utf8" })
     .split("\n").filter(Boolean).map(commit => {
-      const m = show(commit, "dist/data/market.json");
-      return { commit, generated_at: m.generated_at, price_as_of: m.price_as_of, assets: m.assets.length, stale: staleAssets(m) };
+      const m = JSON.parse(execFileSync("git", ["show", `${commit}:dist/data/market.json`], { cwd: root, maxBuffer: 1 << 30 }));
+      const behind = latest > m.price_as_of ? latest : null;
+      if (m.price_as_of > latest) latest = m.price_as_of;
+      return { commit, generated_at: m.generated_at, price_as_of: m.price_as_of, assets: m.assets.length, stale: staleAssets(m),
+        behind_session: behind };
     });
 }
 

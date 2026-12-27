@@ -306,7 +306,7 @@ actualizó el de flujos.
     el mismo que Yahoo, con unos días de retraso. Las fichas no
     se guardan en el repositorio, solo su huella, así que esta comparación
     no se puede repetir desde Git.
-    **Cierres de la víspera (medido el 27-dic-2026):** de los 90 mercados
+    **Cierres de la víspera (medido el 27-dic-2026):** de los 100 mercados
     publicados del 27-oct al 27-dic, 3 traían activos con el cierre de la
     sesión anterior y no el del día, sin ningún error: 24 activos el 19-nov,
     TEAM el 3-dic y los mismos 24 el 17-dic. El 3-dic se publicó después
@@ -331,10 +331,16 @@ actualizó el de flujos.
     víspera. Las respuestas de Yahoo no se guardan, así que esa causa no se
     puede comprobar del todo. El refresco sigue sin avisar cuando un activo
     llega sin el cierre del día, y la captura de fin de mes solo lo
-    comprueba en SPY.
+    comprueba en SPY. Otras 3 veces retrocedió el mercado entero: se publicó
+    uno con la sesión anterior a la del ya publicado, el 28-oct a las 00:14
+    UTC (la del 26-oct tras la del 27-oct), el 16-dic a las 10:19 (la del
+    14-dic tras la del 15-dic) y el 19-dic a las 02:30 (la del 17-dic tras
+    la del 18-dic). Ningún sello usó esos mercados, y desde el 23-dic no ha
+    vuelto a pasar.
     **Hacer, después de la activación de v3**, porque toca el refresco:
     anotar en los errores del mercado cada activo sin el cierre del día y
-    repetir su descarga antes de publicar. Además,
+    repetir su descarga antes de publicar, y no publicar un mercado con una
+    sesión anterior a la del publicado. Además,
     guardar ese cierre y su fecha en cada lectura, sin peticiones nuevas, y
     comparar cada cierre de Yahoo con el del emisor cuando lo haya. Cubriría
     los fondos de iShares y de State Street, no las acciones ni los fondos

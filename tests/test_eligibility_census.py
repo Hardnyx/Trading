@@ -146,10 +146,30 @@ class EligibilityCensus(unittest.TestCase):
 
     def test_the_stale_closes_are_in_the_published_markets_and_cost_spy_its_anchor(self):
         a = self.audit
-        log = subprocess.run(["git", "log", "--reverse", "--format=%H", f"--since={a['published_since']}", "--", "dist/data/market.json"],
-                             cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+        # An explicit midnight: git reads a bare date as that day at the current time.
+        log = subprocess.run(["git", "log", "--reverse", "--format=%H", f"--since={a['published_since']}T00:00:00Z", "--",
+                              "dist/data/market.json"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
         published = a["published_markets"]
         self.assertEqual([m["commit"] for m in published], log[:len(published)])
+        latest, behind = "", []
+        for m in published:
+            self.assertEqual(m["behind_session"], latest if latest > m["price_as_of"] else None, m["commit"])
+            latest = max(latest, m["price_as_of"])
+            if m["behind_session"]:
+                behind.append(m)
+        when = lambda c: subprocess.run(["git", "log", "-1", "--format=%cI", c], cwd=ROOT, capture_output=True, text=True,
+                                        check=True).stdout.strip()
+        self.assertEqual([(when(m["commit"])[:16], m["price_as_of"], m["behind_session"]) for m in behind],
+                         [("2026-10-28T00:14", "2026-10-26", "2026-10-27"), ("2026-12-16T10:19", "2026-12-14", "2026-12-15"),
+                          ("2026-12-19T02:30", "2026-12-17", "2026-12-18")])
+        for m in behind:
+            self.assertEqual(market(m["commit"])["price_as_of"], m["price_as_of"])
+        self.assertFalse({m["commit"] for m in behind} & {d["market_commit"] for d in a["coverage_by_day"]})
+        self.assertTrue(all(m["generated_at"] < "2026-12-23T15:34:01" for m in behind))
+        self.assertIn("Otras 3 veces retrocedió el mercado entero: se publicó uno con la sesión anterior a la del ya publicado, el "
+                      "28-oct a las 00:14 UTC (la del 26-oct tras la del 27-oct), el 16-dic a las 10:19 (la del 14-dic tras la del "
+                      "15-dic) y el 19-dic a las 02:30 (la del 17-dic tras la del 18-dic). Ningún sello usó esos mercados, y desde el "
+                      "23-dic no ha vuelto a pasar.", self.backlog)
         hit = [m for m in published if m["stale"]]
         for m in hit + [published[0], published[-1]]:
             self.assertEqual(stale(market(m["commit"])), m["stale"], m["commit"])

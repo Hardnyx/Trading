@@ -8607,249 +8607,364 @@
  "published_since": "2026-10-27",
  "published_markets": [
   {
+   "commit": "d890db1acc4d4c39a6134dd8dc5e99177e0a3105",
+   "generated_at": "2026-10-26T23:59:43.314028+00:00",
+   "price_as_of": "2026-10-26",
+   "assets": 260,
+   "stale": [],
+   "behind_session": null
+  },
+  {
+   "commit": "e03246c8dbe9009cfd14d94f48fdc15a101e85de",
+   "generated_at": "2026-10-27T02:19:48.276296+00:00",
+   "price_as_of": "2026-10-26",
+   "assets": 260,
+   "stale": [],
+   "behind_session": null
+  },
+  {
+   "commit": "97fa14372c896896b8d5176e39177f639dba09e7",
+   "generated_at": "2026-10-27T03:03:50.042543+00:00",
+   "price_as_of": "2026-10-26",
+   "assets": 260,
+   "stale": [],
+   "behind_session": null
+  },
+  {
+   "commit": "915ac4ede5729f8cde2664c3a6a3b1b7ffaa1396",
+   "generated_at": "2026-10-27T03:37:43.342345+00:00",
+   "price_as_of": "2026-10-26",
+   "assets": 260,
+   "stale": [],
+   "behind_session": null
+  },
+  {
+   "commit": "570cee3ae7e0c683552cbbb037df59f5821d2da3",
+   "generated_at": "2026-10-27T04:32:27.532960+00:00",
+   "price_as_of": "2026-10-26",
+   "assets": 260,
+   "stale": [],
+   "behind_session": null
+  },
+  {
+   "commit": "a802107bfa95b84f86f72b2c6fbde1a7242cb4ec",
+   "generated_at": "2026-10-27T11:02:10.674501+00:00",
+   "price_as_of": "2026-10-26",
+   "assets": 260,
+   "stale": [],
+   "behind_session": null
+  },
+  {
+   "commit": "6bb69ccd66b9f4ef2b55d4bdbf91c07333630aad",
+   "generated_at": "2026-10-27T12:09:13.755089+00:00",
+   "price_as_of": "2026-10-26",
+   "assets": 260,
+   "stale": [],
+   "behind_session": null
+  },
+  {
+   "commit": "5358feb5c6294e060470cb3b3390ceb84bbb3fcf",
+   "generated_at": "2026-10-27T17:04:05.435140+00:00",
+   "price_as_of": "2026-10-26",
+   "assets": 260,
+   "stale": [],
+   "behind_session": null
+  },
+  {
+   "commit": "bdfc8b1a9c0e6d5c65f54e4d540481e705801c21",
+   "generated_at": "2026-10-27T17:52:36.119288+00:00",
+   "price_as_of": "2026-10-26",
+   "assets": 260,
+   "stale": [],
+   "behind_session": null
+  },
+  {
+   "commit": "1c7963e609c884f53e13f73edaebbb4c60d19e78",
+   "generated_at": "2026-10-27T18:05:03.955086+00:00",
+   "price_as_of": "2026-10-26",
+   "assets": 260,
+   "stale": [],
+   "behind_session": null
+  },
+  {
    "commit": "31ff149031566069cdcbd0ca5508ab0e562868b8",
    "generated_at": "2026-10-27T22:05:04.366914+00:00",
    "price_as_of": "2026-10-27",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "4168a46573b31d69160e2775c6f2748d3bc30060",
    "generated_at": "2026-10-28T00:12:18.560851+00:00",
    "price_as_of": "2026-10-26",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": "2026-10-27"
   },
   {
    "commit": "9aed477e24c7d5f0ca0262ebc2991db106e29cdd",
    "generated_at": "2026-10-28T02:34:17.503792+00:00",
    "price_as_of": "2026-10-27",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "79140888d4d2a7b0505f85478d6f8dde477c17bb",
    "generated_at": "2026-10-28T03:06:22.155194+00:00",
    "price_as_of": "2026-10-27",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "4336c17357d02764763be51d2baff48998db5b6b",
    "generated_at": "2026-10-28T03:25:17.095803+00:00",
    "price_as_of": "2026-10-27",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "8e236395516f15c7c3c12f4c1a729e702a02beb8",
    "generated_at": "2026-10-28T12:27:53.076354+00:00",
    "price_as_of": "2026-10-27",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "471c46a7d25702312b69e92fae6f859b27d30670",
    "generated_at": "2026-10-28T19:04:45.339804+00:00",
    "price_as_of": "2026-10-27",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "2c4754405f8bb4f57b5c154b7528b798eff0fe20",
    "generated_at": "2026-10-28T22:15:31.474601+00:00",
    "price_as_of": "2026-10-28",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "72c273b59242fecc665248d34cc0c42eed6c9056",
    "generated_at": "2026-10-29T02:41:05.259583+00:00",
    "price_as_of": "2026-10-28",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "c1d2e5073de0a584d3ec10edff756c47d807f4ab",
    "generated_at": "2026-10-30T02:49:55.564974+00:00",
    "price_as_of": "2026-10-29",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "f0f9eedf5009b68876ee260920251ba08e183793",
    "generated_at": "2026-10-31T02:41:51.124701+00:00",
    "price_as_of": "2026-10-30",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "7f1a0ef34f7a44bd3e3c4cfd359b17a80b5f5f05",
    "generated_at": "2026-11-01T02:29:25.900531+00:00",
    "price_as_of": "2026-10-30",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "16627e48a0b9f647b8b9dfbc4b38fbab1f67ef2a",
    "generated_at": "2026-11-02T02:44:20.964209+00:00",
    "price_as_of": "2026-10-30",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "e4774d746ada11a5fedea73baa0674cb943bfa84",
    "generated_at": "2026-11-03T04:03:00.581259+00:00",
    "price_as_of": "2026-11-02",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "2252bbefef7f3a7b010f59e67b48b2415bd794d9",
    "generated_at": "2026-11-04T03:09:37.738092+00:00",
    "price_as_of": "2026-11-03",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "043f3e2eda9b29fe455d97684d6a123b81226b6e",
    "generated_at": "2026-11-05T03:40:31.642867+00:00",
    "price_as_of": "2026-11-04",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "664f0225a58902150fc4129e82a5564d562b33b5",
    "generated_at": "2026-11-06T03:34:59.660818+00:00",
    "price_as_of": "2026-11-05",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "70a2f02f9aeb93d76a59b1d90c842c46393bfbd3",
    "generated_at": "2026-11-07T03:03:29.641048+00:00",
    "price_as_of": "2026-11-06",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "3831d476dd3d96c53997a1d9160ae334fbeba22f",
    "generated_at": "2026-11-08T02:42:35.390699+00:00",
    "price_as_of": "2026-11-06",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "be6f726ecaad2c6490c8788171e5ab52cdda52c5",
    "generated_at": "2026-11-08T05:38:57.569878+00:00",
    "price_as_of": "2026-11-06",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "201885cefb717eaf68479d95fb5def6b4a241294",
    "generated_at": "2026-11-08T15:33:17.472886+00:00",
    "price_as_of": "2026-11-06",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "d6781dd5f8bae1fad32104c5e07d5cd92531a7b1",
    "generated_at": "2026-11-09T02:56:08.504107+00:00",
    "price_as_of": "2026-11-06",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "012d488ef32cb686bc1571a91b7b63c507c20e2e",
    "generated_at": "2026-11-10T04:47:41.564362+00:00",
    "price_as_of": "2026-11-09",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "85a6b813a0e849a60d356cb58bba10c1a702fe7e",
    "generated_at": "2026-11-10T07:41:46.358264+00:00",
    "price_as_of": "2026-11-09",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "9a22b75d5af520d3ca4181ee680ab86fd9aa36de",
    "generated_at": "2026-11-11T02:58:54.040208+00:00",
    "price_as_of": "2026-11-10",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "36fb1aa64fb7772e7a41fd1b6b712eb166c607c7",
    "generated_at": "2026-11-11T15:48:46.032472+00:00",
    "price_as_of": "2026-11-10",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "da40ae4e73781a78d45f300c22766fcc0509f5ea",
    "generated_at": "2026-11-12T04:03:45.582258+00:00",
    "price_as_of": "2026-11-11",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "193bd7e6ce6a8c43b1a9710333c7c1631b0fea39",
    "generated_at": "2026-11-13T03:34:28.633371+00:00",
    "price_as_of": "2026-11-12",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "163df7cb8b848c75bdd3a3e8975430c9861f3dd7",
    "generated_at": "2026-11-14T03:30:41.967703+00:00",
    "price_as_of": "2026-11-13",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "aa39604fa1146c8e147f319cbacb86b80a0cf595",
    "generated_at": "2026-11-15T03:00:55.481488+00:00",
    "price_as_of": "2026-11-13",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "635c7603a75ce408efca09eb62a70804636e973d",
    "generated_at": "2026-11-16T03:00:40.491332+00:00",
    "price_as_of": "2026-11-13",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "f47e377d89d9cfec3fd04191bd7f3852f25b4f3d",
    "generated_at": "2026-11-17T03:54:11.362720+00:00",
    "price_as_of": "2026-11-16",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "b892ac31bc0206d5550cb97225d526ab0400cad1",
    "generated_at": "2026-11-17T05:14:53.517718+00:00",
    "price_as_of": "2026-11-16",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "4a4c5d55ada07ce182582f0875ee8b2894c94614",
    "generated_at": "2026-11-18T04:42:52.215950+00:00",
    "price_as_of": "2026-11-17",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "024d11baac85cf17248f286e73244a17340e92ac",
    "generated_at": "2026-11-19T04:25:17.597288+00:00",
    "price_as_of": "2026-11-18",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "19a3a59fe05465e916c9e16690490f02bf738836",
@@ -8881,105 +8996,120 @@
     "WDAY",
     "XLC",
     "XLRE"
-   ]
+   ],
+   "behind_session": null
   },
   {
    "commit": "ba8db7ff0275f64030a39d9ca4a61f60f0277584",
    "generated_at": "2026-11-21T04:12:39.611690+00:00",
    "price_as_of": "2026-11-20",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "5ecc1958119c3f72f68362fcd27bb4ca2d187e35",
    "generated_at": "2026-11-21T18:18:06.203752+00:00",
    "price_as_of": "2026-11-20",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "90cbab4a0305efe63619023934a02b7382055087",
    "generated_at": "2026-11-22T03:24:52.083982+00:00",
    "price_as_of": "2026-11-20",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "3254f0f3c663c9975daca654e14991653d04c251",
    "generated_at": "2026-11-23T03:57:10.922366+00:00",
    "price_as_of": "2026-11-20",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "537173be1f6932e452300e8e86008d064479d4d6",
    "generated_at": "2026-11-24T07:05:16.757105+00:00",
    "price_as_of": "2026-11-23",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "7d2f374bb48c739d88351e2ad7a3e7f737e451c1",
    "generated_at": "2026-11-25T05:39:03.339863+00:00",
    "price_as_of": "2026-11-24",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "179a0205bf47799d3e425fb653bf97409c70bffb",
    "generated_at": "2026-11-26T05:20:53.706444+00:00",
    "price_as_of": "2026-11-25",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "279d2f5c6575c9b4f1bfc1e34c6edf78ad8dc0e6",
    "generated_at": "2026-11-27T05:18:41.055907+00:00",
    "price_as_of": "2026-11-25",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "fa24fe4b31a1025e3a3c358cf971aded1ea4509c",
    "generated_at": "2026-11-28T04:54:27.719367+00:00",
    "price_as_of": "2026-11-27",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "074f6a96ff513ad423c5cb2b206a91c7bd708504",
    "generated_at": "2026-11-29T03:57:21.137908+00:00",
    "price_as_of": "2026-11-27",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "b3482f11904e67abfb1d27b61781df3027408c4a",
    "generated_at": "2026-11-30T04:28:50.898373+00:00",
    "price_as_of": "2026-11-27",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "6ca832e69702f0d6317092f9c838898289bad342",
    "generated_at": "2026-12-01T12:04:04.106416+00:00",
    "price_as_of": "2026-11-30",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "3f092bd259265fea7f4e66298c6115b7e0b8b799",
    "generated_at": "2026-12-02T18:27:08.846396+00:00",
    "price_as_of": "2026-12-01",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "583aa31a698f8d38e862946260ab3aa8c1ef2887",
    "generated_at": "2026-12-03T22:16:56.883121+00:00",
    "price_as_of": "2026-12-03",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "944b09082d39913b83f76957c637e46b364552c7",
@@ -8988,140 +9118,160 @@
    "assets": 260,
    "stale": [
     "TEAM"
-   ]
+   ],
+   "behind_session": null
   },
   {
    "commit": "824c97fc11e36b78cd7e1fa61736768ed65602de",
    "generated_at": "2026-12-05T04:40:01.652114+00:00",
    "price_as_of": "2026-12-04",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "36bca444027721d048cc778152e0043221cd5cee",
    "generated_at": "2026-12-06T04:12:39.973337+00:00",
    "price_as_of": "2026-12-04",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "7307a63a1b2b6bbcadd3b2eb80b6ec33640c4c45",
    "generated_at": "2026-12-07T04:29:03.695380+00:00",
    "price_as_of": "2026-12-04",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "de6d90ad9501b3037f8c87bdf00a92f36310e886",
    "generated_at": "2026-12-08T08:29:14.337906+00:00",
    "price_as_of": "2026-12-07",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "97ccb072aa8b473c219e50f641a4beec14cc55bb",
    "generated_at": "2026-12-09T07:52:34.911653+00:00",
    "price_as_of": "2026-12-08",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "a0918903da41ca2e36aed2e266f245d5ad723fdd",
    "generated_at": "2026-12-10T11:29:08.940236+00:00",
    "price_as_of": "2026-12-09",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "92878a3724a1b36dba2bcee35d0ceea4789fda46",
    "generated_at": "2026-12-11T12:16:10.545106+00:00",
    "price_as_of": "2026-12-10",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "7d27ac7372722cfa6c37609182b5559082d0959d",
    "generated_at": "2026-12-12T12:28:45.572596+00:00",
    "price_as_of": "2026-12-11",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "ced7654ddc57da8e96aab71d04d182b4afd679c9",
    "generated_at": "2026-12-13T01:41:56.746976+00:00",
    "price_as_of": "2026-12-11",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "545a6dc7e3319d9b753786d539ab5a93967a8cdb",
    "generated_at": "2026-12-13T07:04:41.530417+00:00",
    "price_as_of": "2026-12-11",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "0965e711c130bb2050bbbc0b405018f206f63e6d",
    "generated_at": "2026-12-13T08:05:55.440794+00:00",
    "price_as_of": "2026-12-11",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "106b22af0a0c125bd7a4a43bbc9f287d74dbe9af",
    "generated_at": "2026-12-13T11:45:52.857438+00:00",
    "price_as_of": "2026-12-11",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "d9e69db50d926019b87c87cd1ae004d315fa22a2",
    "generated_at": "2026-12-15T12:19:57.791482+00:00",
    "price_as_of": "2026-12-14",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "d8c72053c1a0a6a7b504f10f8cc185843b869adc",
    "generated_at": "2026-12-15T16:59:23.171127+00:00",
    "price_as_of": "2026-12-14",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "c3bb5a35bc9e72a0111c9f3e1c7fcb88841490f5",
    "generated_at": "2026-12-15T22:13:48.380282+00:00",
    "price_as_of": "2026-12-15",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "dc467392f5022e8addbc91db996981250972dc99",
    "generated_at": "2026-12-16T10:19:19.755008+00:00",
    "price_as_of": "2026-12-14",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": "2026-12-15"
   },
   {
    "commit": "74935755e6682730ac2af4e310709ca9090780c4",
    "generated_at": "2026-12-17T00:45:19.234454+00:00",
    "price_as_of": "2026-12-16",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "fbf61d896bd8045d4221695e3d56c91ef4213ea8",
    "generated_at": "2026-12-17T03:27:30.032506+00:00",
    "price_as_of": "2026-12-16",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "e886bc228edd8c630e7ecf85592ed30c8d2a0b02",
    "generated_at": "2026-12-18T01:07:15.039122+00:00",
    "price_as_of": "2026-12-16",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "f534f20ab85fe3a4b212918cf1296948c149737d",
@@ -9153,140 +9303,160 @@
     "WDAY",
     "XLC",
     "XLRE"
-   ]
+   ],
+   "behind_session": null
   },
   {
    "commit": "76ed99541ebda3667e91d6ba6f6849638ef80532",
    "generated_at": "2026-12-18T22:34:45.887621+00:00",
    "price_as_of": "2026-12-18",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "704ff091fd2d608d4a67116ea4f565e1fb6855a2",
    "generated_at": "2026-12-19T02:29:58.574499+00:00",
    "price_as_of": "2026-12-17",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": "2026-12-18"
   },
   {
    "commit": "1682d47622fcc0c98a1db218178b7d2a9126855b",
    "generated_at": "2026-12-22T01:08:48.491446+00:00",
    "price_as_of": "2026-12-18",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "7ea2f9e3698b9e7ce8d9ad67902dab998090d2e1",
    "generated_at": "2026-12-22T04:04:41.576575+00:00",
    "price_as_of": "2026-12-21",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "775033164b02d16e36622527820f9f4e0e2fc52d",
    "generated_at": "2026-12-23T01:54:40.140871+00:00",
    "price_as_of": "2026-12-21",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "cf7d764f9fbd03715e5e9c66e85552b54e3e1a1e",
    "generated_at": "2026-12-23T03:32:45.336312+00:00",
    "price_as_of": "2026-12-21",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "388743983e67006934d6f976a2c475573f9a0dd8",
    "generated_at": "2026-12-23T15:39:33.589759+00:00",
    "price_as_of": "2026-12-21",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "ac1df2608059c958cd02c9f258e9bdf3d9f33fac",
    "generated_at": "2026-12-23T17:07:13.399785+00:00",
    "price_as_of": "2026-12-21",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "253ca3687a7342922fd1f3cbafc3b5fa29714d78",
    "generated_at": "2026-12-23T20:05:52.742639+00:00",
    "price_as_of": "2026-12-22",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "5f3d085cba7e310645b6a706ee46746cf94b8229",
    "generated_at": "2026-12-23T20:22:01.238544+00:00",
    "price_as_of": "2026-12-22",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "b325906adf40cd4ac0164ac27fd4649002b57816",
    "generated_at": "2026-12-23T20:30:45.191169+00:00",
    "price_as_of": "2026-12-22",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "d37f16d89e20633c0283f452ffde9a8743dceb59",
    "generated_at": "2026-12-24T02:04:29.848688+00:00",
    "price_as_of": "2026-12-23",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
    "generated_at": "2026-12-25T02:01:16.986035+00:00",
    "price_as_of": "2026-12-24",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "3bab51dc9f78ca97c651bf03c8d31f526d5d79f3",
    "generated_at": "2026-12-25T08:24:57.057281+00:00",
    "price_as_of": "2026-12-24",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "115f7c802feed7e2b7c42fd56aa467254beab50a",
    "generated_at": "2026-12-25T08:49:07.882619+00:00",
    "price_as_of": "2026-12-24",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "92a2a72e614d46b67ef5bb4789c4051510447bb6",
    "generated_at": "2026-12-26T11:51:04.973060+00:00",
    "price_as_of": "2026-12-24",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "0cf2034e6eac39dd3d4fde13fd5b9afe25b6a593",
    "generated_at": "2026-12-26T12:28:49.928792+00:00",
    "price_as_of": "2026-12-24",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "b650c3241504e4260a234c7e2ea3f18471c55c95",
    "generated_at": "2026-12-27T02:49:05.213355+00:00",
    "price_as_of": "2026-12-24",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   },
   {
    "commit": "54b9b591d395c49295530f12ab3a6df928d8a7f4",
    "generated_at": "2026-12-27T03:32:19.346998+00:00",
    "price_as_of": "2026-12-24",
    "assets": 260,
-   "stale": []
+   "stale": [],
+   "behind_session": null
   }
  ],
  "limits": "One day. What the engine can buy changes with the data each refresh brings: a fund gains or loses a profile, holdings or a valuation. The census says what the engine does, not what it should be able to buy."
