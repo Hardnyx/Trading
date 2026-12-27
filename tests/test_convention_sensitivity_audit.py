@@ -34,6 +34,18 @@ def portfolio(positions):
     return ", ".join(rest) + f" y efectivo {pct(cash)}"
 
 
+def sealed_days(positions, engine_version):
+    """The days whose sealed proposal under this engine version holds exactly these weights."""
+    target = {p["symbol"]: round(p["weight"], 9) for p in positions}
+    days = []
+    for path in sorted((ROOT / "data/forecasts").glob("????-??-??.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if record.get("engine_version") == engine_version and \
+                {p["symbol"]: round(p["weight"], 9) for p in record.get("positions", [])} == target:
+            days.append(path.stem)
+    return days
+
+
 class ConventionSensitivityAudit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -105,6 +117,7 @@ class ConventionSensitivityAudit(unittest.TestCase):
             self.assertNotIn("SPY", [p["symbol"] for p in r["positions"]])
             self.assertIn(r, mode)
         self.assertIn("SPY", [p["symbol"] for p in base["positions"]])
+        self.assertEqual(sealed_days(mode[0]["positions"], self.audit["engine_version"]), ["2026-12-21", "2026-12-23"])
         moved = [len(r["sample_added"]) for r in ref]
         self.assertTrue(all(moved))
         composer = (ROOT / "dist/assets/js/composer.mjs").read_text(encoding="utf-8")
@@ -112,8 +125,8 @@ class ConventionSensitivityAudit(unittest.TestCase):
         self.assertEqual({len(r["positions"]) for r in web} | {0}, {0, len(self.runs[("web-default", None, None)]["positions"])})
         for phrase in (
             f"La sellada ({portfolio(base['positions'])}) cambia en {len(changed)} de los {len(ref)} casos: en {len(mode)} pasa a "
-            f"{portfolio(mode[0]['positions'])}, un cambio del {pct(mode[0]['turnover_vs_base'])}, y con la vida media de 5 años "
-            f"cambia un {pct(other['turnover_vs_base'])}, a {WORDS[len(other['positions'])]} posiciones.",
+            f"{portfolio(mode[0]['positions'])}, la sellada el 21 y el 23-dic, un cambio del {pct(mode[0]['turnover_vs_base'])}, y con "
+            f"la vida media de 5 años cambia un {pct(other['turnover_vs_base'])}, a {WORDS[len(other['positions'])]} posiciones.",
             f"con el prior al 8 %, que sube el ancla de SPY del {decimal(base['anchors']['SPY'])} al "
             f"{decimal(spy[0.08]['anchors']['SPY'])}, la propuesta deja SPY, igual que con el 4 %, que la baja al "
             f"{decimal(spy[0.04]['anchors']['SPY'])}.",

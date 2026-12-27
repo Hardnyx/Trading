@@ -1,0 +1,584 @@
+{
+ "schema": "search-convergence-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "Do the seeds of the sealed proposal's search agree more when the search gets four times the candidates or four times the search paths?",
+ "engine_version": "0.35.0",
+ "date": "2026-12-24",
+ "sealed": [
+  {
+   "symbol": "LQD",
+   "weight": 0.35
+  },
+  {
+   "symbol": "SPY",
+   "weight": 0.35
+  },
+  {
+   "symbol": "IGSB",
+   "weight": 0.25
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "seed": 20261024,
+ "market_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "market_sha256": "6cd1324c77860a5c0b662d675c66dd35adb63887c027da082e346f502b87bf09",
+ "volatility_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "volatility_sha256": "3ac48ba185de68be2e102cf0786d0556edaf7daf67d9851e560b421508c6de92",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "seeds": [
+  20261024,
+  20261025,
+  20261026,
+  20261027
+ ],
+ "budgets": {
+  "sealed": {
+   "candidates": 300,
+   "paths": 600,
+   "finalPaths": 3000
+  },
+  "candidates_x4": {
+   "candidates": 1200,
+   "paths": 600,
+   "finalPaths": 3000
+  },
+  "paths_x4": {
+   "candidates": 300,
+   "paths": 2400,
+   "finalPaths": 3000
+  }
+ },
+ "starts_per_search": 3,
+ "base_reproduces_sealed": true,
+ "agreement": {
+  "sealed": {
+   "pairs": 6,
+   "mean_turnover": 0,
+   "max_turnover": 0,
+   "identical_pairs": 6,
+   "distinct_portfolios": 1
+  },
+  "candidates_x4": {
+   "pairs": 6,
+   "mean_turnover": 0.3499999999999999,
+   "max_turnover": 0.7,
+   "identical_pairs": 3,
+   "distinct_portfolios": 2
+  },
+  "paths_x4": {
+   "pairs": 6,
+   "mean_turnover": 0.3499999999999999,
+   "max_turnover": 0.7,
+   "identical_pairs": 3,
+   "distinct_portfolios": 2
+  }
+ },
+ "pair_turnovers": {
+  "sealed": [
+   {
+    "seeds": [
+     20261024,
+     20261025
+    ],
+    "turnover": 0
+   },
+   {
+    "seeds": [
+     20261024,
+     20261026
+    ],
+    "turnover": 0
+   },
+   {
+    "seeds": [
+     20261024,
+     20261027
+    ],
+    "turnover": 0
+   },
+   {
+    "seeds": [
+     20261025,
+     20261026
+    ],
+    "turnover": 0
+   },
+   {
+    "seeds": [
+     20261025,
+     20261027
+    ],
+    "turnover": 0
+   },
+   {
+    "seeds": [
+     20261026,
+     20261027
+    ],
+    "turnover": 0
+   }
+  ],
+  "candidates_x4": [
+   {
+    "seeds": [
+     20261024,
+     20261025
+    ],
+    "turnover": 0.7
+   },
+   {
+    "seeds": [
+     20261024,
+     20261026
+    ],
+    "turnover": 0.7
+   },
+   {
+    "seeds": [
+     20261024,
+     20261027
+    ],
+    "turnover": 0.7
+   },
+   {
+    "seeds": [
+     20261025,
+     20261026
+    ],
+    "turnover": 0
+   },
+   {
+    "seeds": [
+     20261025,
+     20261027
+    ],
+    "turnover": 0
+   },
+   {
+    "seeds": [
+     20261026,
+     20261027
+    ],
+    "turnover": 0
+   }
+  ],
+  "paths_x4": [
+   {
+    "seeds": [
+     20261024,
+     20261025
+    ],
+    "turnover": 0.7
+   },
+   {
+    "seeds": [
+     20261024,
+     20261026
+    ],
+    "turnover": 0
+   },
+   {
+    "seeds": [
+     20261024,
+     20261027
+    ],
+    "turnover": 0
+   },
+   {
+    "seeds": [
+     20261025,
+     20261026
+    ],
+    "turnover": 0.7
+   },
+   {
+    "seeds": [
+     20261025,
+     20261027
+    ],
+    "turnover": 0.7
+   },
+   {
+    "seeds": [
+     20261026,
+     20261027
+    ],
+    "turnover": 0
+   }
+  ]
+ },
+ "runs": [
+  {
+   "budget": "sealed",
+   "seed": 20261024,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "seconds": 228,
+   "turnover_vs_sealed": 0
+  },
+  {
+   "budget": "sealed",
+   "seed": 20261025,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "seconds": 232,
+   "turnover_vs_sealed": 0
+  },
+  {
+   "budget": "sealed",
+   "seed": 20261026,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "seconds": 264,
+   "turnover_vs_sealed": 0
+  },
+  {
+   "budget": "sealed",
+   "seed": 20261027,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "seconds": 228,
+   "turnover_vs_sealed": 0
+  },
+  {
+   "budget": "candidates_x4",
+   "seed": 20261024,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "seconds": 510,
+   "turnover_vs_sealed": 0.7
+  },
+  {
+   "budget": "candidates_x4",
+   "seed": 20261025,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "seconds": 497,
+   "turnover_vs_sealed": 0
+  },
+  {
+   "budget": "candidates_x4",
+   "seed": 20261026,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "seconds": 535,
+   "turnover_vs_sealed": 0
+  },
+  {
+   "budget": "candidates_x4",
+   "seed": 20261027,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "seconds": 516,
+   "turnover_vs_sealed": 0
+  },
+  {
+   "budget": "paths_x4",
+   "seed": 20261024,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "seconds": 292,
+   "turnover_vs_sealed": 0
+  },
+  {
+   "budget": "paths_x4",
+   "seed": 20261025,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "seconds": 276,
+   "turnover_vs_sealed": 0.7
+  },
+  {
+   "budget": "paths_x4",
+   "seed": 20261026,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "seconds": 341,
+   "turnover_vs_sealed": 0
+  },
+  {
+   "budget": "paths_x4",
+   "seed": 20261027,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "seconds": 296,
+   "turnover_vs_sealed": 0
+  }
+ ],
+ "final_choice": {
+  "function": "selectReliableCandidate via scripts/seal_selection_audit.mjs compute",
+  "paths": 1000,
+  "rule": "tie: regret upper bound within the indifference threshold; unresolved: lower bound within it; worse: lower bound above it",
+  "pairs": [
+   {
+    "a": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "b": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "turnover": 0.7,
+    "verdict": "unresolved",
+    "leader": "a",
+    "second_regret": {
+     "gain": 28.442190075686085,
+     "lower": -1090.5991471727757,
+     "upper": 1159.6138949395827
+    },
+    "indifference_dollars": 100,
+    "capital": 100000
+   }
+  ]
+ },
+ "limits": "One sealed day, four seeds and three budgets; four times the budget is not the limit of a search, and the final paths stay at the sealed number. It measures whether more budget makes the seeds agree, not whether the portfolio found is better."
+}

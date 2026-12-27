@@ -228,8 +228,9 @@ actualizó el de flujos.
     7 % y 8 %, la confianza a 0,4, 0,5, 0,7 y 0,8, y la vida media a 5, 7,
     14 y 20 años, rejilla fijada antes de correr. La sellada (LQD 35 %,
     SPY 35 %, IGSB 25 % y efectivo 5 %) cambia en 8 de los 12 casos: en 7
-    pasa a IGSB 35 %, TIP 35 %, SHV 25 % y efectivo 5 %, un cambio del
-    70 %, y con la vida media de 5 años cambia un 45 %, a siete posiciones.
+    pasa a IGSB 35 %, TIP 35 %, SHV 25 % y efectivo 5 %, la sellada el 21 y
+    el 23-dic, un cambio del 70 %, y con la vida media de 5 años cambia un
+    45 %, a siete posiciones.
     No responde en un solo sentido: con el prior al 8 %, que sube el ancla
     de SPY del 6,22 % al 7,42 %, la propuesta deja SPY, igual que con el
     4 %, que la baja al 5,02 %. Lo que cambia en los 12 casos es la muestra:
@@ -389,7 +390,21 @@ actualizó el de flujos.
     candidatas descubiertas bajo cinco modelos, mandato completo y estrés
     Student solo de riesgo; tiene confirmación independiente y cotas de
     muestreo. El panel minimax separado sigue limitado a crecimiento USD
-    sin flujos. **Falta:** cobertura de toda incertidumbre de parámetros y
+    sin flujos. **Convergencia, medida el 27-dic-2026 con entradas
+    congeladas:** [`search_convergence_audit.mjs`](../scripts/search_convergence_audit.mjs)
+    repitió la búsqueda sellada del 24-dic con 4 semillas y tres
+    presupuestos fijados antes de correr: el sellado, cuatro veces las
+    candidatas y cuatro veces las trayectorias de búsqueda. Con el sellado,
+    las 4 semillas dan la sellada. Con cualquiera de los dos mayores, una de
+    las 4 da IGSB 35 %, TIP 35 %, SHV 25 % y efectivo 5 %, la propuesta
+    sellada el 21 y el 23-dic: más presupuesto no hace que las semillas
+    coincidan más. Con esos datos, la elección final del propio motor no
+    distingue las dos carteras: pone primero la sellada, pero la pérdida
+    de oportunidad de la otra va de −1.091 $ a +1.160 $ sobre 100.000 $,
+    con 28 $ como estimación central, y el umbral de indiferencia es de
+    100 $ ([auditoría](auditorias/convergencia-busqueda-2026-12-24.json)).
+    Cuatro veces el presupuesto no es el límite de la búsqueda.
+    **Falta:** cobertura de toda incertidumbre de parámetros y
     dependencia, demostración de convergencia o alcance de la búsqueda,
     extensión del panel y validación económica fuera de muestra. Se retira
     el pendiente de buscar alternativas cuando falla la única candidata
