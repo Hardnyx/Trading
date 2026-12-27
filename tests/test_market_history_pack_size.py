@@ -129,5 +129,68 @@ class ArchivedSnapshotMeasurement(unittest.TestCase):
         ):
             self.assertIn(phrase, backlog)
 
+
+def blobs(root, names):
+    """The contents of several `commit:path` names from one `git cat-file --batch`."""
+    import subprocess
+    out = subprocess.run(["git", "cat-file", "--batch"], cwd=root, input="".join(f"{n}\n" for n in names).encode(),
+                         capture_output=True, check=True).stdout
+    found, at = [], 0
+    for name in names:
+        end = out.index(b"\n", at)
+        header = out[at:end].split()
+        if len(header) != 3 or header[1] != b"blob":
+            raise ValueError(f"{name}: {out[at:end].decode()}")
+        size = int(header[2])
+        found.append(out[end + 1:end + 1 + size])
+        at = end + 1 + size + 1
+    return found
+
+
+class WorkingTreeMeasurement(unittest.TestCase):
+    """Item 27 quotes the checked-out tree of two fixed commits and December's snapshots at the later one."""
+    BEFORE, AFTER = "8438af89", "1411c287"
+
+    def test_the_backlog_quotes_the_trees(self):
+        import re
+        import subprocess
+        import zlib
+        from datetime import datetime
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        git = lambda *args: subprocess.run(["git", *args], cwd=root, capture_output=True, check=True).stdout
+
+        def tree(commit):
+            rows = [line.split("\t", 1) for line in git("ls-tree", "-r", "-l", commit).decode().splitlines()]
+            return {path: int(meta.split()[3]) for meta, path in rows if meta.split()[3] != "-"}
+
+        before, after = tree(self.BEFORE), tree(self.AFTER)
+        when = lambda commit: datetime.fromisoformat(git("show", "-s", "--format=%cI", commit).decode().strip())
+        days = (when(self.AFTER) - when(self.BEFORE)).days
+        snapshots = lambda files: sum(s for p, s in files.items() if p.startswith("data/snapshots/"))
+        december = sorted(p for p in after if p.startswith("data/snapshots/2026-12/") and p.endswith(".json"))
+        raw = blobs(root, [f"{self.AFTER}:{p}" for p in december])
+        ignore = re.compile(r"(observed_at|checked_at|collected_at|source_sha256|source_snapshot_sha256)$")
+        cores = [json.loads(b, object_pairs_hook=lambda pairs: {k: v for k, v in pairs if not ignore.search(k)})
+                 for b in raw]
+        repeats = sum(a == b for a, b in zip(cores, cores[1:]))
+        packed = sum(len(zlib.compress(b, 6)) for b in raw)
+        full = [p for p in after if re.fullmatch(r"\.github/workflows/[^/]+\.yml", p)
+                and re.search(r"^\s*fetch-depth:\s*0\s*$", git("show", f"{self.AFTER}:{p}").decode(), re.M)]
+        decimal = lambda value, places: f"{value:.{places}f}".replace(".", ",")
+        backlog = " ".join((root / "docs/pendientes.md").read_text(encoding="utf-8").split())
+        for phrase in (
+            f"y {len(full)} flujos la clonan entera",
+            f"En `{self.AFTER}` son {len(after):,} archivos y {decimal(sum(after.values()) / 1e9, 2)} GB".replace(",", ".", 1),
+            f"en `{self.BEFORE}`, {days} días antes, {round(sum(before.values()) / 1e6)} MB",
+            f"En esos {days} días crecieron {round((sum(after.values()) - sum(before.values())) / 1e6)} MB, "
+            f"{round((snapshots(after) - snapshots(before)) / 1e6)} de ellos de fotos diarias",
+            f"{len(december)} del 1 al 27-dic, de {decimal(sum(after[p] for p in december) / len(december) / 1e6, 2)} MB cada una",
+            f"Los {len(full)} flujos con `fetch-depth: 0`",
+            f"ocuparían unos {round(packed / 1e6)} MB (−{round(100 * (1 - packed / sum(map(len, raw))))} %)",
+            f"quitaría solo {repeats} de {len(december)}",
+        ):
+            self.assertIn(phrase, backlog)
+
 if __name__ == "__main__":
     unittest.main()

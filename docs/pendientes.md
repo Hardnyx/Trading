@@ -358,8 +358,9 @@ actualizó el de flujos.
     publicarse en Pages.
 27. **Tamaño del repositorio (medido el 27-dic-2026).** Bloquea H6 a
     plazo: la cuenta de v3 exige la historia Git completa
-    (`forward_account_bridge.mjs` rechaza un clon superficial), y
-    `check.yml`, `pages.yml` y `research-full.yml` la clonan entera.
+    (`forward_account_bridge.mjs` rechaza un clon superficial), y 15
+    flujos la clonan entera, entre ellos `check.yml` en cada push y
+    `signal-validation.yml` tras cada refresco.
     **Evidencia:** el repositorio se creó el 24-oct-2026 y GitHub ya le
     cuenta 1,5 GB. Del 27-nov al 27-dic, los objetos comprimidos que
     alcanza `main` pasaron de 1.079 a 1.604 MiB: 278 MiB de
@@ -433,9 +434,29 @@ actualizó el de flujos.
     GitHub los objetos no depende del repositorio: la cifra que manda es el
     `size` de su API
     ([medida](auditorias/paquete-fotos-2026-12-hasta-2026-12-27.json)).
+    **Otro límite, el disco de los ejecutores (medido el 27-dic-2026):**
+    cada ejecución escribe en disco todos los archivos actuales. En
+    `1411c287` son 19.413 archivos y 1,25 GB; en `8438af89`, 31 días
+    antes, 915 MB. En esos 31 días crecieron 336 MB, 256 de ellos de fotos
+    diarias: 43 del 1 al 27-dic, de 5,45 MB cada una, porque cada refresco
+    guarda la suya. Los 15 flujos con `fetch-depth: 0` traen además la
+    historia, 1,5 GB según GitHub. A ese ritmo, un clon completo llenaría
+    los 14 GB de SSD de los ejecutores hacia enero de 2028, algo antes si
+    se cuentan dependencias y temporales; tras los pasos 1 y 2, que casi no
+    cambian el árbol, hacia febrero de 2029. Los flujos que solo traen el
+    último commit, como el refresco, llegarían solo con el árbol hacia
+    2030. Las tres fechas caen dentro de v3. Comprimidas, las fotos de
+    diciembre ocuparían unos 26 MB (−89 %); no archivar las que repiten la
+    anterior salvo horas y huellas quitaría solo 7 de 43. Las dos cosas
+    cambian el archivo diario que lee la cuenta de v3 y piden una
+    enmienda. Sin enmienda cabe una extracción parcial (`sparse-checkout`)
+    en los flujos que no leen fotos antiguas, pero al menos
+    `v3_admission.py` y el puente leen fotos de meses anteriores desde el
+    disco y tendrían que leerlas desde Git.
     **Terminado cuando:** el crecimiento medido en un mes sin cambios de
     código deje la historia completa por debajo de 10 GB hasta el último
-    mes que v3 necesita, sin cambiar ninguna entrada sin su auditoría.
+    mes que v3 necesita, y un clon completo quepa hasta entonces en el
+    disco de los ejecutores, sin cambiar ninguna entrada sin su auditoría.
 28. **Aviso cuando una autoridad de sellado deja de firmar (revisado el
     27-dic-2026).** El sello de la captura necesita dos de cuatro
     autoridades. Si una cambia de raíz o cae, `timestamp_evidence.py` borra
