@@ -80,7 +80,7 @@ class SearchConvergenceAudit(unittest.TestCase):
             other = other or moved[0]["positions"]
             self.assertEqual(turnover(moved[0]["positions"], other), 0)
             self.assertGreater(a["agreement"][budget]["mean_turnover"], a["agreement"]["sealed"]["mean_turnover"])
-        self.assertEqual(sealed_days(other, a["engine_version"]), ["2026-12-21", "2026-12-23"])
+        self.assertEqual(sealed_days(other, a["engine_version"], a["date"]), ["2026-12-21", "2026-12-23"])
         (choice,) = a["final_choice"]["pairs"]
         self.assertEqual((choice["verdict"], choice["capital"], choice["indifference_dollars"]), ("unresolved", 100000, 100))
         self.assertEqual(turnover(choice["a"], a["sealed"]), 0)

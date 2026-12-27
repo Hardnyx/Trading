@@ -39,7 +39,8 @@ export function kernelOrigins() {
 function committedVersion(origin, path, digest) {
   const added = git("log", "--diff-filter=A", "--format=%H", "--", origin.file).toString().trim().split("\n").at(-1);
   if (!/^[0-9a-f]{40}$/.test(added || "")) throw Error(`No commit adds ${origin.file}: the audit needs the Git history`);
-  const later = git("log", "--reverse", "--format=%H", `--since=${origin.input_price_as_of}`, "--", path).toString().trim().split("\n");
+  // From midnight UTC: git reads a bare date as that day at the current time of day.
+  const later = git("log", "--reverse", "--format=%H", `--since=${origin.input_price_as_of}T00:00:00Z`, "--", path).toString().trim().split("\n");
   for (const commit of [added, ...later.filter(Boolean)]) {
     const bytes = git("show", `${commit}:${path}`);
     if (sha(bytes) === digest) return { value: JSON.parse(bytes), commit };

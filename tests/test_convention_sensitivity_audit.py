@@ -34,11 +34,15 @@ def portfolio(positions):
     return ", ".join(rest) + f" y efectivo {pct(cash)}"
 
 
-def sealed_days(positions, engine_version):
-    """The days whose sealed proposal under this engine version holds exactly these weights."""
+def sealed_days(positions, engine_version, until):
+    """The days up to `until` whose sealed proposal under this engine version holds exactly these weights.
+
+    Bounded by the audited day, so a later seal does not change what the archive and the docs quote."""
     target = {p["symbol"]: round(p["weight"], 9) for p in positions}
     days = []
     for path in sorted((ROOT / "data/forecasts").glob("????-??-??.json")):
+        if path.stem > until:
+            continue
         record = json.loads(path.read_text(encoding="utf-8"))
         if record.get("engine_version") == engine_version and \
                 {p["symbol"]: round(p["weight"], 9) for p in record.get("positions", [])} == target:
@@ -117,7 +121,7 @@ class ConventionSensitivityAudit(unittest.TestCase):
             self.assertNotIn("SPY", [p["symbol"] for p in r["positions"]])
             self.assertIn(r, mode)
         self.assertIn("SPY", [p["symbol"] for p in base["positions"]])
-        self.assertEqual(sealed_days(mode[0]["positions"], self.audit["engine_version"]), ["2026-12-21", "2026-12-23"])
+        self.assertEqual(sealed_days(mode[0]["positions"], self.audit["engine_version"], self.audit["date"]), ["2026-12-21", "2026-12-23"])
         moved = [len(r["sample_added"]) for r in ref]
         self.assertTrue(all(moved))
         composer = (ROOT / "dist/assets/js/composer.mjs").read_text(encoding="utf-8")

@@ -19,9 +19,12 @@ export function addingCommit(file) {
   return commit;
 }
 
-/** The bytes of `path` with SHA-256 `digest`: in `commit`, else in the first later commit that changed it. */
+/** A bare date as its first instant in UTC: git reads a bare date as that day at the current time of day. */
+export const fromMidnight = since => /^\d{4}-\d{2}-\d{2}$/.test(since) ? `${since}T00:00:00Z` : since;
+
+/** The bytes of `path` with SHA-256 `digest`: in `commit`, else in the first commit since `since` that has them. */
 export function versionWithHash(path, digest, commit, since) {
-  const later = git("log", "--reverse", "--format=%H", `--since=${since}`, "--", path).toString().trim().split("\n").filter(Boolean);
+  const later = git("log", "--reverse", "--format=%H", `--since=${fromMidnight(since)}`, "--", path).toString().trim().split("\n").filter(Boolean);
   for (const candidate of [commit, ...later]) {
     const bytes = git("show", `${candidate}:${path}`);
     if (sha(bytes) === digest) return bytes;

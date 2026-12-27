@@ -93,8 +93,9 @@ class CapSensitivityAudit(unittest.TestCase):
     def test_the_census_reads_the_sealed_weights(self):
         census = self.audit["census_of_sealed"]
         sealed = []
+        # The seals up to the audited day: a later seal does not change the archived census.
         for path in sorted((ROOT / "data/forecasts").glob("*.json")):
-            if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", path.name):
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", path.name) and path.stem <= self.audit["date"]:
                 seal = json.loads(path.read_text(encoding="utf-8"))
                 if seal["engine_version"] == self.audit["engine_version"]:
                     sealed.append((path.stem, seal["positions"]))
@@ -295,11 +296,15 @@ class WithholdingAudit(unittest.TestCase):
         self.assertIn(f"ni retener hasta un {pct(max(self.moved('web-default', False)))} de los repartos", self.verdict)
 
 
-def sealed_days(positions, engine_version):
-    """The days whose sealed proposal under this engine version holds exactly these weights."""
+def sealed_days(positions, engine_version, until):
+    """The days up to `until` whose sealed proposal under this engine version holds exactly these weights.
+
+    Bounded by the audited day, so a later seal does not change what the archive and the docs quote."""
     target = {p["symbol"]: round(p["weight"], 9) for p in positions}
     days = []
     for path in sorted((ROOT / "data/forecasts").glob("????-??-??.json")):
+        if path.stem > until:
+            continue
         record = json.loads(path.read_text(encoding="utf-8"))
         if record.get("engine_version") == engine_version and \
                 {p["symbol"]: round(p["weight"], 9) for p in record.get("positions", [])} == target:
@@ -391,7 +396,7 @@ class UniverseAudit(unittest.TestCase):
         changed = sorted(n for (k, n), r in self.runs.items() if k == "reference" and r["turnover_vs_base"] > 1e-9)
         self.assertEqual(changed, [20, 50, 80])
         small, large = self.runs[("reference", 20)], self.runs[("reference", 80)]
-        self.assertEqual(sealed_days(small["positions"], self.audit["engine_version"]), ["2026-12-21", "2026-12-23"])
+        self.assertEqual(sealed_days(small["positions"], self.audit["engine_version"], self.audit["date"]), ["2026-12-21", "2026-12-23"])
         paid = [r for r in self.cash["runs"] if r["kind"] == "reference" and r["cash_yield"] in (0.03, 0.04)]
         self.assertEqual(len(paid), 2)
         self.assertTrue(all(turnover(r["positions"], large["positions"]) == 0 for r in paid))

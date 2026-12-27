@@ -26,7 +26,8 @@ const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 function sealedMarket(seal) {
   const added = git("log", "--diff-filter=A", "--format=%H", "--", seal.file).toString().trim().split("\n").at(-1);
   assert.match(added || "", /^[0-9a-f]{40}$/, `No commit adds ${seal.file}: the test needs the Git history`);
-  const candidates = [added, ...git("log", "--reverse", "--format=%H", `--since=${seal.cut}`, "--", "dist/data/market.json")
+  // From midnight UTC: git reads a bare date as that day at the current time of day.
+  const candidates = [added, ...git("log", "--reverse", "--format=%H", `--since=${seal.cut}T00:00:00Z`, "--", "dist/data/market.json")
     .toString().trim().split("\n").filter(Boolean)];
   for (const commit of candidates) {
     const bytes = git("show", `${commit}:dist/data/market.json`);

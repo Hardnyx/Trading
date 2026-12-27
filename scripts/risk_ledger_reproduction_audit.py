@@ -43,6 +43,8 @@ def adding_commit(path: str) -> str:
 
 
 def version_with_hash(path: str, digest: str, commit: str, since: str) -> bytes:
+    # Git reads a bare date as that day at the current time of day, so a bare date starts at midnight UTC.
+    since = f"{since}T00:00:00Z" if len(since) == 10 else since
     later = git("log", "--reverse", "--format=%H", f"--since={since}", "--", path).decode().split()
     for candidate in [commit, *later]:
         try:
