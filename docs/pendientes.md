@@ -363,7 +363,12 @@ actualizó el de flujos.
     También falta atribuir cada cambio importante a datos, corrección
     o evidencia. El redondeo de la fuente queda descartado: con la misma
     semilla no cambia ninguna de las 38 propuestas selladas desde el
-    28-oct ([auditoría](auditorias/ruido-fuente-propuesta-sellada-2026-12-24.json)). La coincidencia de semillas con la política nueva no prueba
+    28-oct ([auditoría](auditorias/ruido-fuente-propuesta-sellada-2026-12-24.json)). Los supuestos sin validar, en cambio, sí la
+    mueven: con las entradas congeladas del 24-dic y su semilla, mover de
+    uno en uno los topes cambia la sellada en 8 de 16 casos, el rendimiento
+    del efectivo en 2 de 4 y tres convenciones de las anclas en 8 de 12; la
+    de la web cambia en 2 de 16, 0 de 4 y 0 de 12 (pendientes 22 y 12).
+    La coincidencia de semillas con la política nueva no prueba
     que los pesos estén identificados ni que generen mejores retornos.
 21. **Comparación robusta.** La selección ordinaria evalúa todas las
     candidatas descubiertas bajo cinco modelos, mandato completo y estrés
