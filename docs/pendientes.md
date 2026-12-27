@@ -559,9 +559,21 @@ actualizó el de flujos.
     válido hasta enero de 2038. Los firmantes actuales caducan entre junio
     de 2036 (SSL.com) y noviembre de 2037 (DigiCert); sus tokens siguen
     verificando porque se comprueban a la hora firmada.
+    **Preparado (27-dic-2026):** [`timestamp_authority_watch.py`](../scripts/timestamp_authority_watch.py)
+    lee los manifiestos en orden y avisa de cada autoridad que falte en los
+    dos últimos seguidos desde que firmó por primera vez, o que no haya
+    firmado nunca; con `--github`, el aviso sale como advertencia de la
+    ejecución y en su resumen. Solo cuenta los tokens: `timestamp_evidence.py
+    --verify` los verifica. Con los 71 manifiestos de `main`, habría avisado
+    de FreeTSA desde el segundo manifiesto sin su token, el 8-dic, hasta el
+    último, el 13-dic: 12 avisos seguidos. Una prueba de punta a punta sella
+    tres veces con una autoridad simulada que firma la primera vez y luego
+    devuelve tokens inválidos: el sello sigue con las otras dos y el aviso
+    aparece con el segundo manifiesto sin ella. Aún no lo ejecuta ningún
+    flujo.
     **Hacer:** después de la activación de v3, porque toca el paso de
-    sellado, que la ejecución de sellos publique un aviso visible por cada
-    autoridad que falte y que el vigilante lo repita mientras dure.
+    sellado, ejecutarlo con `--github` en la ejecución de sellos y en el
+    vigilante, que así lo repite mientras dure.
     **Terminado cuando:** una autoridad que falta en dos manifiestos
-    seguidos produzca un aviso en la ejecución, comprobado con una
-    autoridad simulada que devuelve un token inválido.
+    seguidos produzca un aviso en la ejecución; la prueba con la autoridad
+    simulada ya pasa.
