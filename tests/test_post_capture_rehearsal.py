@@ -140,6 +140,11 @@ class Distributions(unittest.TestCase):
                              [True])
             path.write_text(json.dumps({"events": window[1:]}), encoding="utf-8")
             self.assertEqual([ok for _, ok, _ in listed_distributions(tmp, "2026-12-31", {"LQD": events})], [False])
+            path.write_text(json.dumps({"events": window + window[1:]}), encoding="utf-8")
+            self.assertEqual([ok for _, ok, _ in listed_distributions(tmp, "2026-12-31", {"LQD": events})], [False])
+            # An origin captured before the rehearsal already lists its real distributions.
+            path.write_text(json.dumps({"events": window}), encoding="utf-8")
+            self.assertEqual([ok for _, ok, _ in listed_distributions(tmp, "2026-12-31", {"LQD": events[1:]})], [True])
 
 
 class Checks(unittest.TestCase):

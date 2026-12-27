@@ -156,7 +156,8 @@ def later_collections(repo, collected, label):
 
 
 def listed_distributions(repo, cut, added):
-    """(name, ok, detail): each record of the origin lists the added distributions of its window."""
+    """(name, ok, detail): each record of the origin lists the added distributions of its window
+    once, beside any real one already in it (an origin captured before the rehearsal)."""
     end, checks = va.observe_after(cut).isoformat(), []
     for symbol, events in sorted(added.items()):
         path = Path(repo) / f"{va.CAPTURES}/cashflow-evidence/{cut}/{symbol}.json"
@@ -165,8 +166,8 @@ def listed_distributions(repo, cut, added):
         wanted = [(e["ex_date"], e["pay_date"], e["amount_per_share"]) for e in events if cut < e["ex_date"] <= end]
         found = [(e["ex_date"], e["pay_date"], e["amount_per_share"])
                  for e in json.loads(path.read_text(encoding="utf-8"))["events"]]
-        checks.append((f"the record of {symbol} for {cut} lists its {len(wanted)} distributions in the window",
-                       bool(wanted) and found == wanted, str(found)))
+        checks.append((f"the record of {symbol} for {cut} lists the {len(wanted)} added distributions of its window",
+                       all(w in found for w in wanted) and len(set(found)) == len(found), str(found)))
     return checks
 
 
@@ -235,7 +236,10 @@ def run(work, through, cut=None):
     r, cut = kept["r"], date.fromisoformat(evening["cut"])
     published = json.loads((mer.ROOT / "dist/data/market.json").read_text(encoding="utf-8"))
     steps, market = cycle_steps(published), json.loads((r.work / "snapshot.json").read_text(encoding="utf-8"))
-    margins, problems, captures, added = {cut.isoformat(): va.observe_after(cut.isoformat())}, [], {}, {}
+    # Every admitted origin whose margin is still ahead, real ones captured before the cut included.
+    margins = {c: va.observe_after(c) for c, row in admission_rows(r).items()
+               if row.get("admitted") and va.observe_after(c) >= cut}
+    problems, captures, added = [], {}, {}
     days = [d for d in sessions(cut + timedelta(days=1), through) if d > cut.isoformat()]
     for j, day in enumerate(days):
         d = date.fromisoformat(day)
