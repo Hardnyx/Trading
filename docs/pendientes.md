@@ -251,7 +251,13 @@ actualizó el de flujos.
     sin acciones de portada en la ventana (varias clases: GOOGL, META, V,
     MA…), con las acciones implícitas; hoy no bloquea ninguna.
 17. **Precios de fuente única.** Yahoo es un endpoint no oficial y no hay
-    respaldo. Falta una segunda fuente y su conciliación.
+    otro proveedor. Desde el 24-dic-2026, la «segunda fuente» de los
+    cierres de v3 es la historia que archiva la captura de fin de mes
+    siguiente: otra observación de Yahoo, no otro proveedor
+    ([protocolo](protocolo-confirmacion-integral-v3.md)). Cubre un cierre
+    que la foto diaria no publicó, no un error ni una caída de Yahoo: si
+    Yahoo cambia su respuesta o deja de servirla, no hay precios ni
+    capturas. Falta un segundo proveedor y su conciliación.
 18. **Holdings:** 49 de 100 ETF sin composición. Falta cobertura oficial del
     emisor y auditoría de clasificación sectorial.
 19. **Flujos y fiscalidad:** desde el 23-dic-2026 los cierres ajustados
