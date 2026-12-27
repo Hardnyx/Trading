@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CAPS, STEPS, variants, capsReached, census } from "../scripts/cap_sensitivity_audit.mjs";
+import { CAPS, STEPS, CASH_YIELDS, variants, cashVariants, capsReached, census } from "../scripts/cap_sensitivity_audit.mjs";
 import { DEFAULT_COMPOSITION_RULES } from "../dist/assets/js/composer.mjs?v=0.35.0";
+import { DEFAULT_MANDATE } from "../dist/assets/js/policy.mjs?v=0.35.0";
 
 const types = { SPY: "etf", LQD: "etf", IGSB: "etf", SHY: "etf", SHV: "etf", TIP: "etf", HYG: "etf", EMB: "etf", C: "stock", VTI: "etf" };
 const typeOf = symbol => types[symbol];
@@ -53,4 +54,14 @@ test("the census counts each proposal once per cap and the ones that reach none"
   const none = census([{ date: "2026-12-04", positions: [{ symbol: "SPY", weight: 0.3 }, { symbol: "LQD", weight: 0.3 }, { symbol: "IGSB", weight: 0.3 }, { symbol: "CASH", weight: 0.1 }] }], typeOf);
   assert.equal(none.none, 1);
   assert.deepEqual(none.days[0].funds_at_maxGlobal, []);
+});
+
+test("the cash grid changes only the declared yield and keeps the default rules", () => {
+  assert.equal(DEFAULT_MANDATE.cashYield, 0);
+  const grid = cashVariants();
+  assert.equal(grid.length, 1 + CASH_YIELDS.length);
+  assert.deepEqual(grid[0].mandate, {});
+  for (const v of grid) assert.deepEqual(v.rules, { ...DEFAULT_COMPOSITION_RULES });
+  assert.deepEqual(grid.slice(1).map(v => [v.rule, v.value, v.mandate.cashYield]), CASH_YIELDS.map(y => ["cashYield", y, y]));
+  assert.throws(() => cashVariants([0.25]), /outside/);
 });

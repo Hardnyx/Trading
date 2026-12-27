@@ -372,8 +372,14 @@ actualizó el de flujos.
     acciones y ninguna en el de alto rendimiento
     ([auditoría](auditorias/sensibilidad-topes-2026-12-24.json)). Es una
     descripción con un día y una semilla por petición; no dice qué topes son
-    los correctos. **Falta:** que el propietario confirme los topes o una
-    validación de cada uno, y medir otros días.
+    los correctos. Con el efectivo, que por defecto no rinde nada, se hizo
+    lo mismo: remunerado al 1 % o 2 % la sellada sale igual; al 3 % o 4 %
+    cambia un 70 %, a IGSB 35 %, SHY 35 %, TIP 25 % y efectivo 5 %. La de
+    la web sale igual con los cuatro. En ninguna corrida pasa el efectivo
+    del mínimo del 5 %, aunque las letras a tres meses rendían ese día un
+    4,46 % ([auditoría del efectivo](auditorias/sensibilidad-efectivo-2026-12-24.json)).
+    **Falta:** que el propietario confirme los topes y el rendimiento del
+    efectivo o una validación de cada uno, y medir otros días.
 23. **Operativa.** Faltan lotes enteros y precios ejecutables, conciliación
     con el broker, una política integrada de salida/reentrada por tesis
     invalidada y deshacer cambios de composición.

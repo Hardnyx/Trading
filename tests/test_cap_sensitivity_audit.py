@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "docs/auditorias/sensibilidad-topes-2026-12-24.json"
+CASH_AUDIT = ROOT / "docs/auditorias/sensibilidad-efectivo-2026-12-24.json"
 STABILITY = ROOT / "docs/auditorias/estabilidad-propuesta-sellada-2026-12-24.json"
 CAPS = ("maxGlobal", "maxEquity", "maxTreasury", "maxRiskyCredit")
 STEPS = (-0.10, -0.05, 0.05, 0.10)
@@ -154,6 +155,71 @@ class CapSensitivityAudit(unittest.TestCase):
         self.assertEqual(second, 0)
         self.assertIn("y no cambia con otra semilla", self.verdict)
 
+
+
+class CashYieldAudit(unittest.TestCase):
+    """The cash mode of the same script, on the same sealed inputs, quoted by the backlog and the verdict."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.audit = json.loads(CASH_AUDIT.read_text(encoding="utf-8"))
+        cls.caps = json.loads(AUDIT.read_text(encoding="utf-8"))
+        cls.backlog = flat((ROOT / "docs/pendientes.md").read_text(encoding="utf-8"))
+        cls.verdict = flat((ROOT / "docs/conclusion-validacion-predictiva.md").read_text(encoding="utf-8"))
+        cls.runs = {(r["kind"], r["cash_yield"]): r for r in cls.audit["runs"]}
+
+    def moved(self, kind, changed=True):
+        return sorted(y for (k, y), r in self.runs.items() if k == kind and y and (r["turnover_vs_base"] > 1e-9) == changed)
+
+    def test_it_runs_on_the_inputs_of_the_cap_audit(self):
+        script = (ROOT / "scripts/cap_sensitivity_audit.mjs").read_text(encoding="utf-8")
+        self.assertIn("export const CASH_YIELDS = [0.01, 0.02, 0.03, 0.04];", script)
+        self.assertIn("preset.settings.mandate = { ...preset.settings.mandate, ...mandate };", script)
+        a = self.audit
+        self.assertEqual(a["schema"], "cash-yield-sensitivity-v1")
+        self.assertTrue(a["research_only"] and a["frozen_inputs"] and a["base_reproduces_sealed"])
+        for key in ("engine_version", "date", "sealed", "seed", "market_commit", "market_sha256", "volatility_commit",
+                    "volatility_sha256", "reference_search", "web_default"):
+            self.assertEqual(a[key], self.caps[key], key)
+        self.assertEqual((a["default_cash_yield"], a["minimum_cash"], a["cash_yields"]), (0, 0.05, [0.01, 0.02, 0.03, 0.04]))
+        self.assertEqual(set(self.runs), {(k, y) for k in ("reference", "web-default") for y in (0, 0.01, 0.02, 0.03, 0.04)})
+        for kind in ("reference", "web-default"):
+            base = self.runs[(kind, 0)]
+            caps_base = next(r for r in self.caps["runs"] if r["kind"] == kind and r["rule"] is None)
+            self.assertEqual(turnover(base["positions"], caps_base["positions"]), 0, kind)
+        for run in a["runs"]:
+            base = self.runs[(run["kind"], 0)]
+            self.assertAlmostEqual(run["turnover_vs_base"], turnover(base["positions"], run["positions"]), places=12)
+            self.assertEqual(run["cash_weight"], next(p["weight"] for p in run["positions"] if p["symbol"] == "CASH"))
+            self.assertEqual(run["status"], "proposed")
+
+    def test_the_backlog_and_the_verdict_quote_it(self):
+        same, changed = self.moved("reference", False), self.moved("reference")
+        turnovers = {round(self.runs[("reference", y)]["turnover_vs_base"], 9) for y in changed}
+        self.assertEqual(len(turnovers), 1)
+        moved_to = self.runs[("reference", changed[0])]["positions"]
+        self.assertTrue(all(self.runs[("reference", y)]["positions"] == moved_to for y in changed))
+        weights = ", ".join(f"{p['symbol']} {pct(p['weight'])}" for p in moved_to if p["symbol"] != "CASH")
+        cash = pct(next(p["weight"] for p in moved_to if p["symbol"] == "CASH"))
+        self.assertEqual(self.moved("web-default"), [])
+        self.assertEqual({r["cash_weight"] for r in self.audit["runs"]}, {self.audit["minimum_cash"]})
+        rate = next(r["value"] for r in json.loads(subprocess_show(self.audit["market_commit"]))["macro"] if r["id"] == "DGS3MO")
+        for phrase in (
+            f"remunerado al {listed(same)} la sellada sale igual; al {listed(changed)} cambia un {pct(turnovers.pop())}, "
+            f"a {weights} y efectivo {cash}",
+            f"La de la web sale igual con los {['dos', 'tres', 'cuatro', 'cinco'][len(self.moved('web-default', False)) - 2]}.",
+            f"En ninguna corrida pasa el efectivo del mínimo del {pct(self.audit['minimum_cash'])}, aunque las letras a tres meses "
+            f"rendían ese día un {f'{rate:.2f}'.replace('.', ',')} %",
+        ):
+            self.assertIn(phrase, self.backlog)
+        self.assertIn(f"Remunerar el efectivo al {listed(changed)}, en vez del 0 % por defecto, la cambia un "
+                      f"{pct(self.runs[('reference', changed[0])]['turnover_vs_base'])}", self.verdict)
+        self.assertIn(f"Remunerar el efectivo hasta un {pct(max(self.moved('web-default', False)))} no la cambia", self.verdict)
+
+
+def subprocess_show(commit):
+    import subprocess
+    return subprocess.run(["git", "show", f"{commit}:dist/data/market.json"], cwd=ROOT, capture_output=True, check=True).stdout
 
 if __name__ == "__main__":
     unittest.main()

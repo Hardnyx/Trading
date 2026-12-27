@@ -9,9 +9,11 @@
  * again. The page's default request (scripts/page_default_request.mjs) runs on the same market
  * with its own seed and search. The grid was fixed before any run and every run is reported.
  * A census of all sealed proposals of this engine version says which caps their weights reach.
+ * The cash mode does the same with the yield the mandate declares for uninvested cash, 0 % by
+ * default (DEFAULT_MANDATE.cashYield, a contractual rate, not a forecast), at CASH_YIELDS.
  * Nothing is sealed, scored or changed.
  *
- *   node scripts/cap_sensitivity_audit.mjs <output.json> [date] [workers]
+ *   node scripts/cap_sensitivity_audit.mjs <output.json> [date] [workers] [caps|cash]
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -22,7 +24,7 @@ import { Worker, isMainThread, parentPort, workerData } from "node:worker_thread
 import { referenceRequest, REFERENCE_ID } from "../dist/assets/js/reference-preset.mjs?v=0.35.0";
 import { composeMultiStart, DEFAULT_COMPOSITION_RULES, MULTI_START_COUNT } from "../dist/assets/js/composer.mjs?v=0.35.0";
 import { economicClass, RISKY_CREDIT } from "../dist/assets/js/economic-exposure.mjs?v=0.35.0";
-import { MODEL_VERSION } from "../dist/assets/js/policy.mjs?v=0.35.0";
+import { DEFAULT_MANDATE, MODEL_VERSION } from "../dist/assets/js/policy.mjs?v=0.35.0";
 import { pageDefaultRequest, pageDefaultProposal } from "./page_default_request.mjs";
 import { SEARCH, turnover } from "./seal_stability_audit.mjs";
 
@@ -33,6 +35,9 @@ export const CAPS = ["maxGlobal", "maxEquity", "maxTreasury", "maxRiskyCredit"];
 /** Absolute changes of one cap at a time, fixed before any run. */
 export const STEPS = [-0.10, -0.05, 0.05, 0.10];
 export const KINDS = ["reference", "web-default"];
+/** Net yields of uninvested cash, fixed before any run: from the default 0 % to about the 4.46 % of the
+ *  three-month bill on 24-dic-2026. */
+export const CASH_YIELDS = [0.01, 0.02, 0.03, 0.04];
 const EQUITY = new Set(["us-equity", "direct-equity", "international-equity", "global-equity"]);
 const TOLERANCE = 1e-9;
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -92,18 +97,27 @@ export function census(sealed, typeOf, rules = DEFAULT_COMPOSITION_RULES) {
 const sorted = positions => positions.map(p => ({ symbol: p.symbol, weight: p.weight }))
   .sort((a, b) => b.weight - a.weight || (a.symbol < b.symbol ? -1 : 1));
 
-function compute({ kind, rule, value, rules, seed, marketCommit, volatilityCommit }) {
+function compute({ kind, rule, value, rules, mandate = {}, seed, marketCommit, volatilityCommit }) {
   const market = JSON.parse(show(marketCommit, "dist/data/market.json"));
   const volatility = JSON.parse(show(volatilityCommit, "dist/data/volatility.json"));
   if (kind === "reference") {
     const preset = referenceRequest({ ...market, volatility });
     preset.settings.seed = seed;
+    preset.settings.mandate = { ...preset.settings.mandate, ...mandate };
     const model = composeMultiStart(market, preset.settings, preset.overrides, rules, SEARCH);
     return { kind, rule, value, status: model.status, positions: sorted(model.positions || []) };
   }
   const preset = pageDefaultRequest(market, volatility);
+  preset.settings.mandate = { ...preset.settings.mandate, ...mandate };
   const model = pageDefaultProposal(market, volatility, { ...preset, rules });
   return { kind, rule, value, status: model.status, positions: sorted(model.positions || []) };
+}
+
+/** The unchanged mandate, then each declared cash yield, with the default rules. */
+export function cashVariants(yields = CASH_YIELDS) {
+  for (const value of yields) if (!(value >= 0 && value <= 0.2)) throw Error(`cash yield ${value} is outside [0, 0.2]`);
+  return [{ rule: null, value: null, rules: { ...DEFAULT_COMPOSITION_RULES }, mandate: {} },
+    ...yields.map(value => ({ rule: "cashYield", value, rules: { ...DEFAULT_COMPOSITION_RULES }, mandate: { cashYield: value } }))];
 }
 
 /** The commit of a file whose bytes have this SHA-256, searched from a date on. */
@@ -115,7 +129,8 @@ function commitWith(path, digest, since) {
   return found;
 }
 
-async function main(output, date = null, workers = "4") {
+/** The sealed proposal of a date (default: the latest) and the commits of its inputs. */
+function sealedInputs(date) {
   const sealed = readdirSync(resolve(ROOT, "data/forecasts")).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
     .map(f => ({ date: f.slice(0, 10), ...JSON.parse(readFileSync(resolve(ROOT, "data/forecasts", f), "utf8")) }))
     .filter(s => s.engine_version === MODEL_VERSION);
@@ -126,9 +141,10 @@ async function main(output, date = null, workers = "4") {
   const volatilityCommit = commitWith("dist/data/volatility.json", seal.volatility_sha256, since);
   const market = JSON.parse(show(marketCommit, "dist/data/market.json"));
   const types = new Map(market.assets.map(a => [a.symbol, a.type]));
-  const typeOf = symbol => types.get(symbol);
-  const seed = seal.model_settings.seed;
-  const jobs = KINDS.flatMap(kind => variants().map(v => ({ kind, ...v, seed, marketCommit, volatilityCommit })));
+  return { sealed, seal, marketCommit, volatilityCommit, typeOf: symbol => types.get(symbol), seed: seal.model_settings.seed };
+}
+
+async function runJobs(jobs, workers) {
   const results = [];
   let next = 0;
   await Promise.all(Array.from({ length: Number(workers) }, () => new Promise((done, fail) => {
@@ -137,7 +153,48 @@ async function main(output, date = null, workers = "4") {
     worker.on("message", result => { results.push(result); feed(); }).on("error", fail);
     feed();
   })));
-  const find = (kind, rule, value) => results.find(r => r.kind === kind && r.rule === rule && r.value === value);
+  return (kind, rule, value) => results.find(r => r.kind === kind && r.rule === rule && r.value === value);
+}
+
+const inputFields = (seal, seed, marketCommit, volatilityCommit) => ({
+  engine_version: MODEL_VERSION, date: seal.date, sealed: sorted(seal.positions), seed,
+  market_commit: marketCommit, market_sha256: seal.market_sha256,
+  volatility_commit: volatilityCommit, volatility_sha256: seal.volatility_sha256,
+  reference_request: REFERENCE_ID, reference_search: SEARCH,
+  web_default: { request: "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+    search: { starts: MULTI_START_COUNT, final_choice: "reconcileSession" } },
+});
+
+async function mainCash(output, date, workers) {
+  const { seal, marketCommit, volatilityCommit, seed } = sealedInputs(date);
+  const jobs = KINDS.flatMap(kind => cashVariants().map(v => ({ kind, ...v, seed, marketCommit, volatilityCommit })));
+  const find = await runJobs(jobs, workers);
+  const runs = jobs.map(job => {
+    const r = find(job.kind, job.rule, job.value), base = find(job.kind, null, null);
+    const cash = r.positions.find(p => p.symbol === "CASH")?.weight ?? 0;
+    return { kind: job.kind, cash_yield: job.value ?? DEFAULT_MANDATE.cashYield, status: r.status, positions: r.positions,
+      cash_weight: cash, turnover_vs_base: turnover(base.positions, r.positions) };
+  });
+  const base = runs.find(r => r.kind === "reference" && r.cash_yield === DEFAULT_MANDATE.cashYield);
+  const result = {
+    schema: "cash-yield-sensitivity-v1", research_only: true, frozen_inputs: true,
+    question: "How do the sealed proposal and the page's default change when the account pays a yield on uninvested cash?",
+    ...inputFields(seal, seed, marketCommit, volatilityCommit),
+    default_cash_yield: DEFAULT_MANDATE.cashYield, minimum_cash: DEFAULT_MANDATE.minimumCash, cash_yields: CASH_YIELDS,
+    base_reproduces_sealed: turnover(sorted(seal.positions), base.positions) < 1e-9,
+    runs,
+    limits: "One sealed day and one seed per request. The yield is what an account would pay on uninvested cash, net of fees; the engine treats it as certain. It measures how the proposals depend on that declaration, not which yield an account pays.",
+  };
+  writeFileSync(resolve(ROOT, output), JSON.stringify(result, null, 1) + "\n");
+  console.log(JSON.stringify(runs.map(r => [r.kind, r.cash_yield, r.turnover_vs_base, r.positions.map(p => `${p.symbol}:${Math.round(p.weight * 100)}`).join(" ")])));
+}
+
+async function main(output, date = null, workers = "4", mode = "caps") {
+  if (mode === "cash") return mainCash(output, date, workers);
+  if (mode !== "caps") throw Error(`unknown mode ${mode}`);
+  const { sealed, seal, marketCommit, volatilityCommit, typeOf, seed } = sealedInputs(date);
+  const jobs = KINDS.flatMap(kind => variants().map(v => ({ kind, ...v, seed, marketCommit, volatilityCommit })));
+  const find = await runJobs(jobs, workers);
   const runs = jobs.map(job => {
     const r = find(job.kind, job.rule, job.value), base = find(job.kind, null, null);
     return { kind: job.kind, rule: job.rule, value: job.value, status: r.status, positions: r.positions,
@@ -153,12 +210,7 @@ async function main(output, date = null, workers = "4") {
   const result = {
     schema: "cap-sensitivity-v1", research_only: true, frozen_inputs: true,
     question: "How do the sealed proposal and the page's default change when one unvalidated prudential cap moves while everything else stays as sealed?",
-    engine_version: MODEL_VERSION, date: seal.date, sealed: sorted(seal.positions), seed,
-    market_commit: marketCommit, market_sha256: seal.market_sha256,
-    volatility_commit: volatilityCommit, volatility_sha256: seal.volatility_sha256,
-    reference_request: REFERENCE_ID, reference_search: SEARCH,
-    web_default: { request: "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
-      search: { starts: MULTI_START_COUNT, final_choice: "reconcileSession" } },
+    ...inputFields(seal, seed, marketCommit, volatilityCommit),
     default_caps: Object.fromEntries(CAPS.map(rule => [rule, DEFAULT_COMPOSITION_RULES[rule]])), steps: STEPS,
     base_reproduces_sealed: turnover(sorted(seal.positions), base.positions) < 1e-9,
     reference: summary("reference"), web: summary("web-default"),
