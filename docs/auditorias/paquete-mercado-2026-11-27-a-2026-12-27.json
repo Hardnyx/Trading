@@ -1,0 +1,385 @@
+{
+ "schema": "market-history-pack-size-v1",
+ "research_only": true,
+ "since": "2026-11-27T00:00:00Z",
+ "limit": 1e-05,
+ "git": "git version 2.43.0",
+ "head": "fb3af57c4998cd2431d3dd5960e894b6bdcdc87f",
+ "variants": {
+  "as_is": {
+   "versions": 47,
+   "raw_bytes": 1489400114,
+   "fast_import_pack_bytes": 116380474,
+   "repacked_bytes": 121318021
+  },
+  "stabilized": {
+   "versions": 47,
+   "raw_bytes": 1489385245,
+   "fast_import_pack_bytes": 11718133,
+   "repacked_bytes": 19553431
+  },
+  "first_per_close": {
+   "versions": 20,
+   "raw_bytes": 633728421,
+   "fast_import_pack_bytes": 53136193,
+   "repacked_bytes": 54723846
+  },
+  "stabilized_first_per_close": {
+   "versions": 20,
+   "raw_bytes": 633727612,
+   "fast_import_pack_bytes": 10942288,
+   "repacked_bytes": 13753344
+  }
+ },
+ "versions": [
+  {
+   "commit": "279d2f5c6575c9b4f1bfc1e34c6edf78ad8dc0e6",
+   "committed": "2026-11-27T05:18:53+00:00",
+   "price_as_of": "2026-11-25",
+   "first_of_close": true,
+   "stabilized_kept_rows": 0,
+   "stabilized_first_per_close_kept_rows": 0
+  },
+  {
+   "commit": "fa24fe4b31a1025e3a3c358cf971aded1ea4509c",
+   "committed": "2026-11-28T04:58:01+00:00",
+   "price_as_of": "2026-11-27",
+   "first_of_close": true,
+   "stabilized_kept_rows": 164360,
+   "stabilized_first_per_close_kept_rows": 164360
+  },
+  {
+   "commit": "074f6a96ff513ad423c5cb2b206a91c7bd708504",
+   "committed": "2026-11-29T03:57:30+00:00",
+   "price_as_of": "2026-11-27",
+   "first_of_close": false,
+   "stabilized_kept_rows": 168199
+  },
+  {
+   "commit": "b3482f11904e67abfb1d27b61781df3027408c4a",
+   "committed": "2026-11-30T04:29:00+00:00",
+   "price_as_of": "2026-11-27",
+   "first_of_close": false,
+   "stabilized_kept_rows": 168161
+  },
+  {
+   "commit": "6ca832e69702f0d6317092f9c838898289bad342",
+   "committed": "2026-12-01T12:07:02+00:00",
+   "price_as_of": "2026-11-30",
+   "first_of_close": true,
+   "stabilized_kept_rows": 167030,
+   "stabilized_first_per_close_kept_rows": 167030
+  },
+  {
+   "commit": "3f092bd259265fea7f4e66298c6115b7e0b8b799",
+   "committed": "2026-12-02T18:32:18+00:00",
+   "price_as_of": "2026-12-01",
+   "first_of_close": true,
+   "stabilized_kept_rows": 164666,
+   "stabilized_first_per_close_kept_rows": 164666
+  },
+  {
+   "commit": "583aa31a698f8d38e862946260ab3aa8c1ef2887",
+   "committed": "2026-12-03T22:21:03+00:00",
+   "price_as_of": "2026-12-03",
+   "first_of_close": true,
+   "stabilized_kept_rows": 163549,
+   "stabilized_first_per_close_kept_rows": 163549
+  },
+  {
+   "commit": "944b09082d39913b83f76957c637e46b364552c7",
+   "committed": "2026-12-04T11:41:14+00:00",
+   "price_as_of": "2026-12-03",
+   "first_of_close": false,
+   "stabilized_kept_rows": 165330
+  },
+  {
+   "commit": "824c97fc11e36b78cd7e1fa61736768ed65602de",
+   "committed": "2026-12-05T04:43:31+00:00",
+   "price_as_of": "2026-12-04",
+   "first_of_close": true,
+   "stabilized_kept_rows": 164551,
+   "stabilized_first_per_close_kept_rows": 161460
+  },
+  {
+   "commit": "36bca444027721d048cc778152e0043221cd5cee",
+   "committed": "2026-12-06T04:12:52+00:00",
+   "price_as_of": "2026-12-04",
+   "first_of_close": false,
+   "stabilized_kept_rows": 167876
+  },
+  {
+   "commit": "7307a63a1b2b6bbcadd3b2eb80b6ec33640c4c45",
+   "committed": "2026-12-07T04:29:12+00:00",
+   "price_as_of": "2026-12-04",
+   "first_of_close": false,
+   "stabilized_kept_rows": 167175
+  },
+  {
+   "commit": "de6d90ad9501b3037f8c87bdf00a92f36310e886",
+   "committed": "2026-12-08T08:33:26+00:00",
+   "price_as_of": "2026-12-07",
+   "first_of_close": true,
+   "stabilized_kept_rows": 165751,
+   "stabilized_first_per_close_kept_rows": 165892
+  },
+  {
+   "commit": "97ccb072aa8b473c219e50f641a4beec14cc55bb",
+   "committed": "2026-12-09T07:55:39+00:00",
+   "price_as_of": "2026-12-08",
+   "first_of_close": true,
+   "stabilized_kept_rows": 165750,
+   "stabilized_first_per_close_kept_rows": 165841
+  },
+  {
+   "commit": "a0918903da41ca2e36aed2e266f245d5ad723fdd",
+   "committed": "2026-12-10T11:31:58+00:00",
+   "price_as_of": "2026-12-09",
+   "first_of_close": true,
+   "stabilized_kept_rows": 144090,
+   "stabilized_first_per_close_kept_rows": 144121
+  },
+  {
+   "commit": "92878a3724a1b36dba2bcee35d0ceea4789fda46",
+   "committed": "2026-12-11T12:19:38+00:00",
+   "price_as_of": "2026-12-10",
+   "first_of_close": true,
+   "stabilized_kept_rows": 166255,
+   "stabilized_first_per_close_kept_rows": 166087
+  },
+  {
+   "commit": "7d27ac7372722cfa6c37609182b5559082d0959d",
+   "committed": "2026-12-12T12:31:50+00:00",
+   "price_as_of": "2026-12-11",
+   "first_of_close": true,
+   "stabilized_kept_rows": 164560,
+   "stabilized_first_per_close_kept_rows": 164395
+  },
+  {
+   "commit": "ced7654ddc57da8e96aab71d04d182b4afd679c9",
+   "committed": "2026-12-13T01:42:09+00:00",
+   "price_as_of": "2026-12-11",
+   "first_of_close": false,
+   "stabilized_kept_rows": 168398
+  },
+  {
+   "commit": "545a6dc7e3319d9b753786d539ab5a93967a8cdb",
+   "committed": "2026-12-13T07:04:58+00:00",
+   "price_as_of": "2026-12-11",
+   "first_of_close": false,
+   "stabilized_kept_rows": 167682
+  },
+  {
+   "commit": "0965e711c130bb2050bbbc0b405018f206f63e6d",
+   "committed": "2026-12-13T08:06:23+00:00",
+   "price_as_of": "2026-12-11",
+   "first_of_close": false,
+   "stabilized_kept_rows": 169324
+  },
+  {
+   "commit": "106b22af0a0c125bd7a4a43bbc9f287d74dbe9af",
+   "committed": "2026-12-13T11:46:09+00:00",
+   "price_as_of": "2026-12-11",
+   "first_of_close": false,
+   "stabilized_kept_rows": 167793
+  },
+  {
+   "commit": "d9e69db50d926019b87c87cd1ae004d315fa22a2",
+   "committed": "2026-12-15T12:23:16+00:00",
+   "price_as_of": "2026-12-14",
+   "first_of_close": true,
+   "stabilized_kept_rows": 167215,
+   "stabilized_first_per_close_kept_rows": 167133
+  },
+  {
+   "commit": "d8c72053c1a0a6a7b504f10f8cc185843b869adc",
+   "committed": "2026-12-15T16:59:39+00:00",
+   "price_as_of": "2026-12-14",
+   "first_of_close": false,
+   "stabilized_kept_rows": 168379
+  },
+  {
+   "commit": "c3bb5a35bc9e72a0111c9f3e1c7fcb88841490f5",
+   "committed": "2026-12-15T22:16:33+00:00",
+   "price_as_of": "2026-12-15",
+   "first_of_close": true,
+   "stabilized_kept_rows": 167311,
+   "stabilized_first_per_close_kept_rows": 167380
+  },
+  {
+   "commit": "dc467392f5022e8addbc91db996981250972dc99",
+   "committed": "2026-12-16T10:19:37+00:00",
+   "price_as_of": "2026-12-14",
+   "first_of_close": false,
+   "stabilized_kept_rows": 167959
+  },
+  {
+   "commit": "74935755e6682730ac2af4e310709ca9090780c4",
+   "committed": "2026-12-17T00:49:55+00:00",
+   "price_as_of": "2026-12-16",
+   "first_of_close": true,
+   "stabilized_kept_rows": 147562,
+   "stabilized_first_per_close_kept_rows": 147674
+  },
+  {
+   "commit": "fbf61d896bd8045d4221695e3d56c91ef4213ea8",
+   "committed": "2026-12-17T03:27:45+00:00",
+   "price_as_of": "2026-12-16",
+   "first_of_close": false,
+   "stabilized_kept_rows": 168040
+  },
+  {
+   "commit": "e886bc228edd8c630e7ecf85592ed30c8d2a0b02",
+   "committed": "2026-12-18T01:07:33+00:00",
+   "price_as_of": "2026-12-16",
+   "first_of_close": false,
+   "stabilized_kept_rows": 169782
+  },
+  {
+   "commit": "f534f20ab85fe3a4b212918cf1296948c149737d",
+   "committed": "2026-12-18T02:40:28+00:00",
+   "price_as_of": "2026-12-17",
+   "first_of_close": true,
+   "stabilized_kept_rows": 168948,
+   "stabilized_first_per_close_kept_rows": 166876
+  },
+  {
+   "commit": "76ed99541ebda3667e91d6ba6f6849638ef80532",
+   "committed": "2026-12-18T22:38:43+00:00",
+   "price_as_of": "2026-12-18",
+   "first_of_close": true,
+   "stabilized_kept_rows": 169227,
+   "stabilized_first_per_close_kept_rows": 169140
+  },
+  {
+   "commit": "704ff091fd2d608d4a67116ea4f565e1fb6855a2",
+   "committed": "2026-12-19T02:30:13+00:00",
+   "price_as_of": "2026-12-17",
+   "first_of_close": false,
+   "stabilized_kept_rows": 169952
+  },
+  {
+   "commit": "1682d47622fcc0c98a1db218178b7d2a9126855b",
+   "committed": "2026-12-22T01:09:03+00:00",
+   "price_as_of": "2026-12-18",
+   "first_of_close": false,
+   "stabilized_kept_rows": 156176
+  },
+  {
+   "commit": "7ea2f9e3698b9e7ce8d9ad67902dab998090d2e1",
+   "committed": "2026-12-22T04:08:43+00:00",
+   "price_as_of": "2026-12-21",
+   "first_of_close": true,
+   "stabilized_kept_rows": 152637,
+   "stabilized_first_per_close_kept_rows": 138796
+  },
+  {
+   "commit": "775033164b02d16e36622527820f9f4e0e2fc52d",
+   "committed": "2026-12-23T01:54:54+00:00",
+   "price_as_of": "2026-12-21",
+   "first_of_close": false,
+   "stabilized_kept_rows": 169822
+  },
+  {
+   "commit": "cf7d764f9fbd03715e5e9c66e85552b54e3e1a1e",
+   "committed": "2026-12-23T03:33:01+00:00",
+   "price_as_of": "2026-12-21",
+   "first_of_close": false,
+   "stabilized_kept_rows": 169770
+  },
+  {
+   "commit": "388743983e67006934d6f976a2c475573f9a0dd8",
+   "committed": "2026-12-23T15:39:51+00:00",
+   "price_as_of": "2026-12-21",
+   "first_of_close": false,
+   "stabilized_kept_rows": 170613
+  },
+  {
+   "commit": "ac1df2608059c958cd02c9f258e9bdf3d9f33fac",
+   "committed": "2026-12-23T17:07:28+00:00",
+   "price_as_of": "2026-12-21",
+   "first_of_close": false,
+   "stabilized_kept_rows": 170721
+  },
+  {
+   "commit": "253ca3687a7342922fd1f3cbafc3b5fa29714d78",
+   "committed": "2026-12-23T20:08:32+00:00",
+   "price_as_of": "2026-12-22",
+   "first_of_close": true,
+   "stabilized_kept_rows": 170605,
+   "stabilized_first_per_close_kept_rows": 170265
+  },
+  {
+   "commit": "5f3d085cba7e310645b6a706ee46746cf94b8229",
+   "committed": "2026-12-23T20:22:17+00:00",
+   "price_as_of": "2026-12-22",
+   "first_of_close": false,
+   "stabilized_kept_rows": 167863
+  },
+  {
+   "commit": "b325906adf40cd4ac0164ac27fd4649002b57816",
+   "committed": "2026-12-23T20:31:07+00:00",
+   "price_as_of": "2026-12-22",
+   "first_of_close": false,
+   "stabilized_kept_rows": 171023
+  },
+  {
+   "commit": "d37f16d89e20633c0283f452ffde9a8743dceb59",
+   "committed": "2026-12-24T02:07:45+00:00",
+   "price_as_of": "2026-12-23",
+   "first_of_close": true,
+   "stabilized_kept_rows": 164708,
+   "stabilized_first_per_close_kept_rows": 160822
+  },
+  {
+   "commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+   "committed": "2026-12-25T02:05:23+00:00",
+   "price_as_of": "2026-12-24",
+   "first_of_close": true,
+   "stabilized_kept_rows": 170812,
+   "stabilized_first_per_close_kept_rows": 170259
+  },
+  {
+   "commit": "3bab51dc9f78ca97c651bf03c8d31f526d5d79f3",
+   "committed": "2026-12-25T08:27:23+00:00",
+   "price_as_of": "2026-12-24",
+   "first_of_close": false,
+   "stabilized_kept_rows": 171278
+  },
+  {
+   "commit": "115f7c802feed7e2b7c42fd56aa467254beab50a",
+   "committed": "2026-12-25T08:49:21+00:00",
+   "price_as_of": "2026-12-24",
+   "first_of_close": false,
+   "stabilized_kept_rows": 173956
+  },
+  {
+   "commit": "92a2a72e614d46b67ef5bb4789c4051510447bb6",
+   "committed": "2026-12-26T11:53:28+00:00",
+   "price_as_of": "2026-12-24",
+   "first_of_close": false,
+   "stabilized_kept_rows": 173032
+  },
+  {
+   "commit": "0cf2034e6eac39dd3d4fde13fd5b9afe25b6a593",
+   "committed": "2026-12-26T12:29:07+00:00",
+   "price_as_of": "2026-12-24",
+   "first_of_close": false,
+   "stabilized_kept_rows": 173290
+  },
+  {
+   "commit": "b650c3241504e4260a234c7e2ea3f18471c55c95",
+   "committed": "2026-12-27T02:51:47+00:00",
+   "price_as_of": "2026-12-24",
+   "first_of_close": false,
+   "stabilized_kept_rows": 172907
+  },
+  {
+   "commit": "54b9b591d395c49295530f12ab3a6df928d8a7f4",
+   "committed": "2026-12-27T03:32:33+00:00",
+   "price_as_of": "2026-12-24",
+   "first_of_close": false,
+   "stabilized_kept_rows": 173032
+  }
+ ]
+}

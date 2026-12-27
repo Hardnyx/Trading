@@ -372,6 +372,35 @@ actualizó el de flujos.
     y ninguna cambió
     ([auditoría](auditorias/ruido-fuente-propuesta-sellada-2026-12-24.json));
     eso no prueba que no cambie ninguna otra.
+    **Medida del paso 2 (27-dic-2026, en repositorios aparte):**
+    [`market_history_pack_size.py`](../scripts/market_history_pack_size.py)
+    rehízo las 47 versiones de `market.json` del 27-nov al 27-dic y midió
+    sus paquetes con `git repack -adf` en un hilo, que repite el tamaño.
+    Tal como se guardaron ocupan 121 MB. Conservando el cierre ajustado
+    publicado donde la descarga nueva lo movía menos de 1e-5, entre 144.090
+    y 173.956 filas por versión, ocupan 20 MB (−84 %); con los deltas en
+    orden de llegada de `git fast-import`, 12 MB frente a 116 (−90 %).
+    Guardar solo la primera versión de cada cierre deja 55 MB (−55 %), pero
+    pierde lo que trae un refresco posterior del mismo cierre: el 25-dic,
+    el segundo del cierre del 24-dic trajo un reparto y posiciones nuevas
+    de fondos. Con las dos cosas, 14 MB (−89 %). Sin el redondeo, los dos
+    refrescos del 27-dic (02:49 y 03:32 UTC) solo difieren en horas de
+    observación y huellas. Las fotos diarias no llevan historia de precios
+    y no ganan nada.
+    **Lo que queda tras los pasos 1 y 2:** unos 100–110 MiB al mes en vez
+    de 528. Son 20 MiB de fotos diarias, 11 de las 135 versiones de
+    `plan-validacion-predictiva.md`, unos 20 de datos de investigación y
+    unos 30 de lo demás. A ese ritmo el repositorio tendría unos 14–16 GB
+    en marzo de 2037, cuando se decide el último mes de v3. Para no pasar
+    de 10 GB tendría que crecer menos de unos 65 MiB al mes, así que haría
+    falta algo más. La tercera salida no sirve para las fotos diarias sin
+    una enmienda: la cuenta de v3 usa el cierre que el archivo diario
+    publicó primero, y el puente lo comprueba en Git. Un clon parcial sin
+    blobs (`--filter=blob:none`) ocupa 3,7 MiB con los 1.225 commits, y la
+    comprobación de primera publicación del puente funciona en él, porque
+    trae cada archivo al pedirlo. Eso evitaría el límite de disco de los
+    ejecutores en los trabajos que no leen versiones antiguas, pero no el
+    de GitHub.
     **Terminado cuando:** el crecimiento medido en un mes sin cambios de
     código deje la historia completa por debajo de 10 GB hasta el último
     mes que v3 necesita, sin cambiar ninguna entrada sin su auditoría.
