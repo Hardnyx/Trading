@@ -201,9 +201,22 @@ class EligibilityCensus(unittest.TestCase):
         around = [r for r in forced if r["date"] in stale_days or r["previous_date"] in stale_days]
         others = [r for r in forced if r not in around]
         self.assertEqual((len(around), len(forced)), (4, 5))
-        self.assertEqual([r["a"]["excluded"]["symbols"] for r in others], [["HON"]])
+        self.assertEqual([(r["date"], r["a"]["excluded"]) for r in others],
+                         [("2026-12-04", {"reason": "absent_from_universe", "symbols": ["HON"]})])
         self.assertIn("4 de los 5 cambios de un día a otro en que la cartera de la víspera ya no era admisible son la entrada y la "
-                      "salida de esos dos días; el quinto es HON (pendiente 15)", self.backlog)
+                      "salida de esos dos días; en el quinto, el 4-dic, HON salió de los 40 activos que el motor estudia", self.backlog)
+        # HON was absent from the 40 studied assets that day; the audit gives no other forced change.
+        self.assertEqual(selection["day_to_day"]["not_admissible_reasons"], {"absent_from_universe": 4, "not_buyable": 1})
+        dd = selection["day_to_day"]
+        self.assertEqual(dd["compared"], dd["unresolved"] + dd["yesterday_not_admissible"])
+        self.assertEqual(dd["yesterday_worse"] + dd["today_worse"] + dd["tie"], 0)
+        self.assertIn(f"de los {dd['compared']} cambios entre días seguidos con esta versión del motor, en {dd['unresolved']} la cartera "
+                      "de la víspera seguía siendo admisible y la elección final no la distinguía de la nueva: los puso la búsqueda. Los "
+                      f"otros {dd['yesterday_not_admissible']} los forzaron los datos del día: {len(around)} son la entrada y la salida del "
+                      "19-nov y del 17-dic, cuando 24 activos llegaron con el cierre de la víspera (pendiente 17), y en 1, el 4-dic, HON salió "
+                      "de los 40 activos que el motor estudia. Así, ningún cambio vino de que el motor viera peor la cartera de la víspera con "
+                      "los datos nuevos",
+                      self.backlog)
         self.assertIn("Cuatro de esos cinco son la entrada y la salida del 19-nov y del 17-dic, en que el refresco publicó 24 activos "
                       "con el cierre de la víspera", self.verdict)
 

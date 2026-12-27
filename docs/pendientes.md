@@ -319,7 +319,8 @@ actualizó el de flujos.
     propio, menos del 70 % que pide su ancla (pendiente 2). Las dos
     propuestas selladas no llevan SPY, y 4 de los 5 cambios de un día a
     otro en que la cartera de la víspera ya no era admisible son la entrada
-    y la salida de esos dos días; el quinto es HON (pendiente 15)
+    y la salida de esos dos días; en el quinto, el 4-dic, HON salió de los
+    40 activos que el motor estudia (pendiente 20)
     ([censo](auditorias/censo-elegibles-2026-12-24.json)). Las dos colecciones se hicieron por la noche en
     Nueva York, y la regla de entonces descartaba la barra del día mientras
     la hora fuera anterior al fin de sesión que Yahoo declara para cada
@@ -476,6 +477,17 @@ actualizó el de flujos.
     cambian la búsqueda, no lo que compra. La de la web sale igual con los
     cuatro: solo puede estudiar 25 fondos, y con 20 salen 6 que no lleva
     ([auditoría](auditorias/sensibilidad-universo-2026-12-24.json)).
+    **Atribución de los cambios de un día a otro (27-dic-2026):** de los 26
+    cambios entre días seguidos con esta versión del motor, en 21 la
+    cartera de la víspera seguía siendo admisible y la elección final no la
+    distinguía de la nueva: los puso la búsqueda. Los otros 5 los forzaron
+    los datos del día: 4 son la entrada y la salida del 19-nov y del
+    17-dic, cuando 24 activos llegaron con el cierre de la víspera
+    (pendiente 17), y en 1, el 4-dic, HON salió de los 40 activos que el
+    motor estudia. Así, ningún cambio vino de que el motor viera peor la
+    cartera de la víspera con los datos nuevos
+    ([elección final](auditorias/eleccion-final-propuesta-sellada-2026-12-24.json),
+    [censo](auditorias/censo-elegibles-2026-12-24.json)).
     La coincidencia de semillas con la política nueva no prueba
     que los pesos estén identificados ni que generen mejores retornos.
 21. **Comparación robusta.** La selección ordinaria evalúa todas las
