@@ -256,9 +256,15 @@ actualizó el de flujos.
     entre 2 y 7 de los 40 activos que el motor estudia ese día. La de la
     web sale igual en los 12
     ([auditoría](auditorias/sensibilidad-convenciones-2026-12-24.json)).
+    Con las otras tres semillas de la auditoría de convergencia, 7 de esos
+    8 cambios se repiten con las cuatro, y en 20 de sus 28 corridas sale
+    IGSB, TIP y SHV; el de la confianza en 0,4 se repite con tres. El prior
+    al 7 % y la vida media de 14 años, que no la cambiaban, la cambian con
+    alguna de las otras
+    ([semillas](auditorias/semillas-supuestos-2026-12-24.json)).
     **Falta:** medir el error de cada convención con datos fechados, y la
-    sensibilidad en otros días, con varias semillas por variante (véase el
-    pendiente 22).
+    sensibilidad en otros días, también con varias semillas por variante
+    (véase el pendiente 22).
 13. **Acciones con BPA negativo sin valoración.** INTC, GILD, APD, CRWD,
     TEAM y NET quedan excluidas. Falta una ruta por ventas, margen objetivo y
     dilución con su incertidumbre.
@@ -414,6 +420,10 @@ actualizó el de flujos.
     repartos bajan del 3,29 % al 3,09 % al año. La de la web, que reparte un
     4,40 %, sale igual con las cuatro
     ([auditoría de la retención](auditorias/sensibilidad-retencion-2026-12-24.json)).
+    Con las otras tres semillas de la auditoría de convergencia, la sellada
+    cambia igual: con el 20 % dan las cuatro semillas esa cartera, y con el
+    15 % y el 30 %, tres de las cuatro
+    ([semillas](auditorias/semillas-supuestos-2026-12-24.json)).
     **Falta:** la fiscalidad por instrumento y jurisdicción, y que el
     propietario declare la retención de su cuenta.
 
@@ -483,6 +493,25 @@ actualizó el de flujos.
     cambian la búsqueda, no lo que compra. La de la web sale igual con los
     cuatro: solo puede estudiar 25 fondos, y con 20 salen 6 que no lleva
     ([auditoría](auditorias/sensibilidad-universo-2026-12-24.json)).
+    **Supuesto o semilla (27-dic-2026):** la semilla también guía la
+    búsqueda, así que mover un supuesto puede cambiar la cartera que
+    encuentra con una semilla y no la que encuentra con otras. Con las otras
+    tres semillas de la auditoría de convergencia, fijadas antes de correr,
+    y el mismo presupuesto,
+    [`assumption_seed_audit.mjs`](../scripts/assumption_seed_audit.mjs)
+    repitió la sellada en las 40 variantes; sin mover ningún supuesto, las
+    cuatro semillas dan la sellada. De los 24 casos en que un supuesto la
+    movía con su semilla, 17 la mueven con las cuatro: el efectivo al 3 % o
+    4 %, la retención del 15 % o más, estudiar 20, 50 u 80 activos, el tope
+    por fondo en 25 % o 30 % y 7 de los 8 cambios de las convenciones. Los
+    otros 7 la mueven solo con algunas: los topes de acciones en 40 %, 45 %
+    o 55 % y de alto rendimiento en 10 %, 15 % o 30 %, que la propuesta no
+    alcanza, con 1 o 2 de las cuatro, y la confianza en 0,4, con 3. De los
+    16 casos en que no la movía, otra semilla sí la mueve en 5. Que un
+    supuesto la mueva con las cuatro semillas no dice adónde: solo en 5 de
+    esos 17 dan las cuatro la misma cartera. Con 20 activos dan IGSB, TIP y
+    SHV, y con 50 solo la semilla sellada deja todo en efectivo
+    ([semillas](auditorias/semillas-supuestos-2026-12-24.json)).
     **Atribución de los cambios de un día a otro (27-dic-2026):** de los 26
     cambios entre días seguidos con esta versión del motor, en 21 la
     cartera de la víspera seguía siendo admisible y la elección final no la
@@ -543,7 +572,13 @@ actualizó el de flujos.
     sale igual. Con 60 % de acciones o 25 % de alto rendimiento también sale
     igual. Cada paso de la búsqueda consulta los topes, así que mover uno
     cambia las candidatas que encuentra (véase el pendiente 20).
-    El de Treasuries no la cambia. La propuesta por defecto de la web solo
+    El de Treasuries no la cambia. Con las otras tres semillas de la
+    auditoría de convergencia, los seis topes que no alcanza dan la sellada
+    en 16 de 18 corridas: lo que cambiaba era lo que encontraba la búsqueda
+    con la semilla sellada. Bajar el tope por fondo a 25 % o 30 % la cambia
+    con las cuatro, pero cada una da otra cartera; subirlo al 45 % o bajar
+    el de Treasuries al 50 % la cambia con alguna de las otras
+    ([semillas](auditorias/semillas-supuestos-2026-12-24.json)). La propuesta por defecto de la web solo
     cambia con el tope por fondo en 25 % o 30 %, un 35 % de la cartera; en
     las otras 14 variantes sale AGG 35 %, LQD 35 %, IGSB 25 % y efectivo
     5 %. De las 38 propuestas selladas con esta versión del motor, 36 tienen
@@ -553,8 +588,8 @@ actualizó el de flujos.
     descripción con un día y una semilla por petición; no dice qué topes son
     los correctos. Con el efectivo, que por defecto no rinde nada, se hizo
     lo mismo: remunerado al 1 % o 2 % la sellada sale igual; al 3 % o 4 %
-    cambia un 70 %, a IGSB 35 %, SHY 35 %, TIP 25 % y efectivo 5 %. La de
-    la web sale igual con los cuatro. En ninguna corrida pasa el efectivo
+    cambia un 70 %, a IGSB 35 %, SHY 35 %, TIP 25 % y efectivo 5 %, con
+    las cuatro semillas. La de la web sale igual con los cuatro. En ninguna corrida pasa el efectivo
     del mínimo del 5 %, aunque las letras a tres meses rendían ese día un
     4,46 % ([auditoría del efectivo](auditorias/sensibilidad-efectivo-2026-12-24.json)).
     **Falta:** que el propietario confirme los topes y el rendimiento del

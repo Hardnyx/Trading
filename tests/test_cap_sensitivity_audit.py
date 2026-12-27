@@ -155,7 +155,9 @@ class CapSensitivityAudit(unittest.TestCase):
         self.assertIn("auditorias/sensibilidad-topes-2026-12-24.json", self.verdict)
         second = next(r for r in self.stability["rows"] if r["date"] == a["date"])["same_day_seed_turnover"]
         self.assertEqual(second, 0)
-        self.assertIn("y no cambia con otra semilla", self.verdict)
+        # The other seeds of the convergence audit are quoted by tests/test_assumption_seed_audit.py.
+        self.assertIn("aunque esa propuesta lleva un 35 % en acciones y nada de alto rendimiento; con otras tres semillas sale la "
+                      "sellada en", self.verdict)
 
 
 
@@ -321,7 +323,7 @@ class OtherDays(unittest.TestCase):
                       "versión del motor, otra semilla ya cambia la sellada, y esos días mover un supuesto no se distingue del azar de "
                       f"la búsqueda. El 24-dic no: las {len(sealed)} semillas de la [auditoría de convergencia]"
                       "(auditorias/convergencia-busqueda-2026-12-24.json) dan la sellada.", backlog)
-        self.assertIn("y la sensibilidad en otros días, con varias semillas por variante (véase el pendiente 22).", backlog)
+        self.assertIn("y la sensibilidad en otros días, también con varias semillas por variante (véase el pendiente 22).", backlog)
 
 
 class UniverseAudit(unittest.TestCase):
@@ -409,8 +411,9 @@ class UniverseAudit(unittest.TestCase):
             self.assertIn(phrase, self.backlog)
         held = {p["symbol"] for p in self.runs[("web-default", 40)]["positions"]}
         self.assertFalse(held & set(web_small["sample_removed"]))
-        self.assertIn("Estudiar 20, 50 u 80 activos en vez de 40 también la cambia: con 20 sale esa misma cartera, y con 50 el motor no "
-                      "invierte y deja todo en efectivo ([universo](auditorias/sensibilidad-universo-2026-12-24.json))", self.verdict)
+        self.assertIn("Estudiar 20, 50 u 80 activos en vez de 40 también la cambia, con las cuatro semillas: con 20 sale esa misma "
+                      "cartera, y con 50 y la semilla sellada el motor no invierte y deja todo en efectivo "
+                      "([universo](auditorias/sensibilidad-universo-2026-12-24.json))", self.verdict)
         self.assertIn("ni mover esas tres convenciones o el número de activos que estudia.", self.verdict)
 
 

@@ -1,0 +1,5075 @@
+{
+ "schema": "assumption-seed-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "Of the changes that one unvalidated assumption made to the sealed proposal under its seed, which also appear under the other three seeds the convergence audit fixed, with the same inputs and budget?",
+ "engine_version": "0.35.0",
+ "date": "2026-12-24",
+ "sealed": [
+  {
+   "symbol": "LQD",
+   "weight": 0.35
+  },
+  {
+   "symbol": "SPY",
+   "weight": 0.35
+  },
+  {
+   "symbol": "IGSB",
+   "weight": 0.25
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "seed": 20261024,
+ "market_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "market_sha256": "6cd1324c77860a5c0b662d675c66dd35adb63887c027da082e346f502b87bf09",
+ "volatility_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "volatility_sha256": "3ac48ba185de68be2e102cf0786d0556edaf7daf67d9851e560b421508c6de92",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "seeds": [
+  20261024,
+  20261025,
+  20261026,
+  20261027
+ ],
+ "search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "archives": {
+  "caps": "docs/auditorias/sensibilidad-topes-2026-12-24.json",
+  "cash": "docs/auditorias/sensibilidad-efectivo-2026-12-24.json",
+  "withholding": "docs/auditorias/sensibilidad-retencion-2026-12-24.json",
+  "universe": "docs/auditorias/sensibilidad-universo-2026-12-24.json",
+  "conventions": "docs/auditorias/sensibilidad-convenciones-2026-12-24.json"
+ },
+ "base_reproduces_sealed_every_seed": true,
+ "summary": {
+  "overall": {
+   "variants": 40,
+   "sealed_seed_moved": 24,
+   "moved_every_seed": 17,
+   "moved_some_seeds": 7,
+   "kept_by_sealed_seed": 16,
+   "kept_moved_by_another_seed": 5,
+   "one_portfolio_every_seed": 16
+  },
+  "by_mode": {
+   "caps": {
+    "variants": 16,
+    "sealed_seed_moved": 8,
+    "moved_every_seed": 2,
+    "moved_some_seeds": 6,
+    "kept_by_sealed_seed": 8,
+    "kept_moved_by_another_seed": 2,
+    "one_portfolio_every_seed": 6
+   },
+   "cash": {
+    "variants": 4,
+    "sealed_seed_moved": 2,
+    "moved_every_seed": 2,
+    "moved_some_seeds": 0,
+    "kept_by_sealed_seed": 2,
+    "kept_moved_by_another_seed": 0,
+    "one_portfolio_every_seed": 4
+   },
+   "withholding": {
+    "variants": 4,
+    "sealed_seed_moved": 3,
+    "moved_every_seed": 3,
+    "moved_some_seeds": 0,
+    "kept_by_sealed_seed": 1,
+    "kept_moved_by_another_seed": 0,
+    "one_portfolio_every_seed": 2
+   },
+   "universe": {
+    "variants": 4,
+    "sealed_seed_moved": 3,
+    "moved_every_seed": 3,
+    "moved_some_seeds": 0,
+    "kept_by_sealed_seed": 1,
+    "kept_moved_by_another_seed": 1,
+    "one_portfolio_every_seed": 1
+   },
+   "conventions": {
+    "variants": 12,
+    "sealed_seed_moved": 8,
+    "moved_every_seed": 7,
+    "moved_some_seeds": 1,
+    "kept_by_sealed_seed": 4,
+    "kept_moved_by_another_seed": 2,
+    "one_portfolio_every_seed": 3
+   }
+  }
+ },
+ "variants": [
+  {
+   "mode": "base",
+   "rule": null,
+   "value": null,
+   "seeds_moved": 0,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 1,
+   "moved_by": "no_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 229,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 269,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 228,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxGlobal",
+   "value": 0.25,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 4,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.15
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.15
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "HON",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJR",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.75
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.15
+      },
+      {
+       "symbol": "IEI",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "NEM",
+       "weight": 0.05
+      },
+      {
+       "symbol": "VIG",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 247,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.15
+      },
+      {
+       "symbol": "IEI",
+       "weight": 0.15
+      },
+      {
+       "symbol": "HON",
+       "weight": 0.1
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 244,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "VIG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 223,
+     "turnover_vs_sealed": 0.75
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxGlobal",
+   "value": 0.3,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 4,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.15
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.15
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "HON",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJR",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.75
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 224,
+     "turnover_vs_sealed": 0.3
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "hold",
+     "positions": [
+      {
+       "symbol": "CASH",
+       "weight": 1
+      }
+     ],
+     "seconds": 229,
+     "turnover_vs_sealed": 0.95
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.3
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.25
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "MSFT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "GOOGL",
+       "weight": 0.05
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 223,
+     "turnover_vs_sealed": 0.65
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxGlobal",
+   "value": 0.4,
+   "seeds_moved": 0,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 1,
+   "moved_by": "no_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 230,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 247,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 242,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxGlobal",
+   "value": 0.45,
+   "seeds_moved": 2,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 3,
+   "moved_by": "some_seeds",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 232,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.3
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "VIG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.1
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.05
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 231,
+     "turnover_vs_sealed": 0.85
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.45
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "GOOGL",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.05
+      },
+      {
+       "symbol": "TFC",
+       "weight": 0.05
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 223,
+     "turnover_vs_sealed": 0.6000000000000001
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxEquity",
+   "value": 0.4,
+   "seeds_moved": 2,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 3,
+   "moved_by": "some_seeds",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.3
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.1
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "QUAL",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.65
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "IEI",
+       "weight": 0.15
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.15
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "UPS",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 208,
+     "turnover_vs_sealed": 0.7999999999999998
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 208,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 200,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxEquity",
+   "value": 0.45,
+   "seeds_moved": 2,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 3,
+   "moved_by": "some_seeds",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "HYG",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.45
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 223,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.3
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.3
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "UPS",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "HON",
+       "weight": 0.05
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 221,
+     "turnover_vs_sealed": 0.4
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 234,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxEquity",
+   "value": 0.55,
+   "seeds_moved": 1,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 2,
+   "moved_by": "some_seeds",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.3
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.15
+      },
+      {
+       "symbol": "IJR",
+       "weight": 0.1
+      },
+      {
+       "symbol": "C",
+       "weight": 0.05
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "COST",
+       "weight": 0.05
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.8
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 235,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 279,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 271,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxEquity",
+   "value": 0.6,
+   "seeds_moved": 0,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 1,
+   "moved_by": "no_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 262,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 304,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 270,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxTreasury",
+   "value": 0.5,
+   "seeds_moved": 1,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 2,
+   "moved_by": "some_seeds",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 275,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 282,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.15
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.15
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.05
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "TFC",
+       "weight": 0.05
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 266,
+     "turnover_vs_sealed": 0.6000000000000001
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxTreasury",
+   "value": 0.55,
+   "seeds_moved": 0,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 1,
+   "moved_by": "no_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 254,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 290,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 259,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxTreasury",
+   "value": 0.65,
+   "seeds_moved": 0,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 1,
+   "moved_by": "no_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 258,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 307,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 275,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxTreasury",
+   "value": 0.7,
+   "seeds_moved": 0,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 1,
+   "moved_by": "no_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 270,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 304,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 278,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxRiskyCredit",
+   "value": 0.1,
+   "seeds_moved": 1,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 2,
+   "moved_by": "some_seeds",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "TGT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7500000000000001
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 267,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 300,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 273,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxRiskyCredit",
+   "value": 0.15,
+   "seeds_moved": 1,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 2,
+   "moved_by": "some_seeds",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "TGT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7500000000000001
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 251,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 279,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 252,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxRiskyCredit",
+   "value": 0.25,
+   "seeds_moved": 0,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 1,
+   "moved_by": "no_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 248,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 267,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 252,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "caps",
+   "rule": "maxRiskyCredit",
+   "value": 0.3,
+   "seeds_moved": 1,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 2,
+   "moved_by": "some_seeds",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "TGT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7500000000000001
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 226,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 267,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 246,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "cash",
+   "rule": "cashYield",
+   "value": 0.01,
+   "seeds_moved": 0,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 1,
+   "moved_by": "no_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 242,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 285,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 252,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "cash",
+   "rule": "cashYield",
+   "value": 0.02,
+   "seeds_moved": 0,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 1,
+   "moved_by": "no_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 244,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 286,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 249,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "cash",
+   "rule": "cashYield",
+   "value": 0.03,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 1,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 240,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 277,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 248,
+     "turnover_vs_sealed": 0.7
+    }
+   ]
+  },
+  {
+   "mode": "cash",
+   "rule": "cashYield",
+   "value": 0.04,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 1,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 248,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 284,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 251,
+     "turnover_vs_sealed": 0.7
+    }
+   ]
+  },
+  {
+   "mode": "withholding",
+   "rule": "dividendWithholding",
+   "value": 0.1,
+   "seeds_moved": 0,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 1,
+   "moved_by": "no_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 244,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 279,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 243,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "withholding",
+   "rule": "dividendWithholding",
+   "value": 0.15,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 2,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.35
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 237,
+     "turnover_vs_sealed": 0.35
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.3
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.3
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 271,
+     "turnover_vs_sealed": 0.65
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 242,
+     "turnover_vs_sealed": 0.35
+    }
+   ]
+  },
+  {
+   "mode": "withholding",
+   "rule": "dividendWithholding",
+   "value": 0.2,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 1,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.35
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 241,
+     "turnover_vs_sealed": 0.35
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 284,
+     "turnover_vs_sealed": 0.35
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 255,
+     "turnover_vs_sealed": 0.35
+    }
+   ]
+  },
+  {
+   "mode": "withholding",
+   "rule": "dividendWithholding",
+   "value": 0.3,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 2,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.35
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 248,
+     "turnover_vs_sealed": 0.35
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.3
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.3
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IEI",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.05
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 285,
+     "turnover_vs_sealed": 0.55
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 247,
+     "turnover_vs_sealed": 0.35
+    }
+   ]
+  },
+  {
+   "mode": "universe",
+   "rule": "compositionUniverseLimit",
+   "value": 20,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 1,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 382,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 404,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 388,
+     "turnover_vs_sealed": 0.7
+    }
+   ]
+  },
+  {
+   "mode": "universe",
+   "rule": "compositionUniverseLimit",
+   "value": 30,
+   "seeds_moved": 1,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 2,
+   "moved_by": "some_seeds",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 295,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 295,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 322,
+     "turnover_vs_sealed": 0.35
+    }
+   ]
+  },
+  {
+   "mode": "universe",
+   "rule": "compositionUniverseLimit",
+   "value": 50,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 3,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "hold",
+     "positions": [
+      {
+       "symbol": "CASH",
+       "weight": 1
+      }
+     ],
+     "turnover_vs_sealed": 0.95
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 224,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 218,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.3
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "HD",
+       "weight": 0.1
+      },
+      {
+       "symbol": "IEI",
+       "weight": 0.1
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.05
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "HPE",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 217,
+     "turnover_vs_sealed": 0.5
+    }
+   ]
+  },
+  {
+   "mode": "universe",
+   "rule": "compositionUniverseLimit",
+   "value": 80,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 3,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "C",
+       "weight": 0.2
+      },
+      {
+       "symbol": "KO",
+       "weight": 0.1
+      },
+      {
+       "symbol": "LLY",
+       "weight": 0.1
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IEI",
+       "weight": 0.05
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 215,
+     "turnover_vs_sealed": 0.9000000000000001
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 221,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.3
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "VIG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "AMGN",
+       "weight": 0.1
+      },
+      {
+       "symbol": "XOM",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 222,
+     "turnover_vs_sealed": 0.7500000000000001
+    }
+   ]
+  },
+  {
+   "mode": "conventions",
+   "rule": "priorReturn",
+   "value": 0.04,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 2,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 222,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJR",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 264,
+     "turnover_vs_sealed": 0.6000000000000001
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 231,
+     "turnover_vs_sealed": 0.7
+    }
+   ]
+  },
+  {
+   "mode": "conventions",
+   "rule": "priorReturn",
+   "value": 0.05,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 1,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 237,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 266,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 237,
+     "turnover_vs_sealed": 0.7
+    }
+   ]
+  },
+  {
+   "mode": "conventions",
+   "rule": "priorReturn",
+   "value": 0.07,
+   "seeds_moved": 2,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 3,
+   "moved_by": "some_seeds",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 230,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "hold",
+     "positions": [
+      {
+       "symbol": "CASH",
+       "weight": 1
+      }
+     ],
+     "seconds": 262,
+     "turnover_vs_sealed": 0.95
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 231,
+     "turnover_vs_sealed": 0.7
+    }
+   ]
+  },
+  {
+   "mode": "conventions",
+   "rule": "priorReturn",
+   "value": 0.08,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 2,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 237,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "QCOM",
+       "weight": 0.15
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.15
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "META",
+       "weight": 0.1
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 252,
+     "turnover_vs_sealed": 0.7000000000000001
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 225,
+     "turnover_vs_sealed": 0.7
+    }
+   ]
+  },
+  {
+   "mode": "conventions",
+   "rule": "confidence",
+   "value": 0.4,
+   "seeds_moved": 3,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 3,
+   "moved_by": "some_seeds",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 207,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.3
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.15
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.15
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 261,
+     "turnover_vs_sealed": 0.5499999999999999
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 222,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "conventions",
+   "rule": "confidence",
+   "value": 0.5,
+   "seeds_moved": 0,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 1,
+   "moved_by": "no_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 218,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 256,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 222,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  },
+  {
+   "mode": "conventions",
+   "rule": "confidence",
+   "value": 0.7,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 2,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 214,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.3
+      },
+      {
+       "symbol": "QCOM",
+       "weight": 0.15
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "MSFT",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 250,
+     "turnover_vs_sealed": 0.35
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 230,
+     "turnover_vs_sealed": 0.7
+    }
+   ]
+  },
+  {
+   "mode": "conventions",
+   "rule": "confidence",
+   "value": 0.8,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 2,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "EOG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEI",
+       "weight": 0.15
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.1
+      },
+      {
+       "symbol": "QCOM",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 223,
+     "turnover_vs_sealed": 0.6499999999999999
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 249,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 213,
+     "turnover_vs_sealed": 0.7
+    }
+   ]
+  },
+  {
+   "mode": "conventions",
+   "rule": "reratingHalfLife",
+   "value": 5,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 4,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.3
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.2
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.15
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.45
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 221,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.3
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "QCOM",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "INTU",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 249,
+     "turnover_vs_sealed": 0.5
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "GOOGL",
+       "weight": 0.1
+      },
+      {
+       "symbol": "QCOM",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "PGR",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 228,
+     "turnover_vs_sealed": 0.5
+    }
+   ]
+  },
+  {
+   "mode": "conventions",
+   "rule": "reratingHalfLife",
+   "value": 7,
+   "seeds_moved": 4,
+   "seeds": 4,
+   "sealed_seed_moved": true,
+   "distinct_portfolios": 2,
+   "moved_by": "every_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "HYG",
+       "weight": 0.05
+      },
+      {
+       "symbol": "QCOM",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 220,
+     "turnover_vs_sealed": 0.7500000000000002
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 251,
+     "turnover_vs_sealed": 0.7
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 222,
+     "turnover_vs_sealed": 0.7
+    }
+   ]
+  },
+  {
+   "mode": "conventions",
+   "rule": "reratingHalfLife",
+   "value": 14,
+   "seeds_moved": 1,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 2,
+   "moved_by": "some_seeds",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 228,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 261,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.3
+      },
+      {
+       "symbol": "META",
+       "weight": 0.1
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "UNH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 244,
+     "turnover_vs_sealed": 0.6
+    }
+   ]
+  },
+  {
+   "mode": "conventions",
+   "rule": "reratingHalfLife",
+   "value": 20,
+   "seeds_moved": 0,
+   "seeds": 4,
+   "sealed_seed_moved": false,
+   "distinct_portfolios": 1,
+   "moved_by": "no_seed",
+   "runs": [
+    {
+     "seed": 20261024,
+     "source": "archive",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261025,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 223,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261026,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 253,
+     "turnover_vs_sealed": 0
+    },
+    {
+     "seed": 20261027,
+     "source": "run",
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "seconds": 230,
+     "turnover_vs_sealed": 0
+    }
+   ]
+  }
+ ],
+ "limits": "One sealed day, one budget and four seeds, the sealed one included; a change seen under all four is not shown for every seed or for a larger budget, and one seen under some is not shown to vanish with more seeds. Only the sealed proposal's request is repeated: the page's default keeps its own seed. It separates what the seed decides from what the assumption decides at this budget; it does not say which assumption is right, nor which portfolio earns more."
+}
