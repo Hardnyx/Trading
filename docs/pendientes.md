@@ -100,8 +100,14 @@ actualizó el de flujos.
   hasta tener un límite por riesgo país: el bloque de beneficios daría
   anclas altas a mercados baratos por riesgo político, de gobierno o de
   divisa. IWM queda fuera porque el P/E del emisor excluye a las empresas con
-  pérdidas, cerca del 40% del Russell 2000. VEA, VWO y VXUS no son iShares. IWM, XLRE, XBI, KRE, IBB,
-  XLB, RSP y SPLV quedan bajo el 70%. Los gastos provienen de un
+  pérdidas, cerca del 40% del Russell 2000. VEA, VWO y VXUS no son iShares.
+  El 24-dic-2026, 21 de los 32 fondos de EE. UU. con composición vigente
+  quedan bajo el 70 %: VTI se compra igual por su P/E, y los otros 20 no se
+  pueden comprar, de IWM, con un 0 %, a XLY, con un 69,9 %. Los 11 que lo
+  pasan van de XLE, con un 70,6 %, y SPY, con un 71,3 %, a DIA, con un
+  90,6 %. El margen es pequeño: en 2 de los 38 días sellados con esta
+  versión del motor, SPY bajó del 70 % porque 24 activos llegaron con el
+  cierre de la víspera (pendiente 17) ([censo](auditorias/censo-elegibles-2026-12-24.json)). Los gastos provienen de un
   agregador, no del folleto. El bloque de beneficios no distingue
   crecimiento ni ciclo de márgenes por región. La banda supone errores
   perfectamente correlacionados entre constituyentes; falta medir su
@@ -119,11 +125,20 @@ actualizó el de flujos.
   rendimiento real publicado más la inflación implícita a 10 años; sus
   escenarios mueven la tasa real (tasa − inflación) y la inflación realizada
   se devenga al principal.
-- **Falta:** JNK, BKLN, BND, VCIT y VCSH no son iShares y no tienen perfil.
+- **Falta:** JNK, BKLN, BND, VCIT, VCSH, BIL, VGSH, VGIT y VGLT no son
+  iShares y no tienen perfil; MUB es de iShares y tampoco lo tiene.
   Las convenciones de pérdida, beta, ampliación en recesión y cambio de
   inflación no están calibradas con historia de diferenciales, impagos e
   inflación. Los saltos de tasas de HYG y TIP usan la misma regla que los
   Treasuries.
+- **Censo (27-dic-2026, mercado sellado del 24-dic):** sin perfil, el motor
+  no tiene retorno esperado para BIL, VGSH, VGIT, VGLT, BND, VCIT, VCSH, MUB,
+  JNK ni BKLN y no puede comprarlos; EMB y BNDX quedan fuera del mandato por
+  defecto. Los fondos de bonos que puede comprar son los 11 de iShares con
+  perfil: SGOV, SHV, SHY, IEI, IEF, TLT, TIP, AGG, LQD, IGSB y HYG. La
+  propuesta por defecto de la web, que solo compra fondos, estudia esos 11 y
+  los 14 de acciones que se pueden comprar: los 25 fondos comprables
+  ([censo](auditorias/censo-elegibles-2026-12-24.json)).
 - **Terminado cuando:** cada fondo de renta fija comprable separa carry,
   efecto de tasas, diferencial y pérdida esperada con fuente y fecha, y las
   convenciones se contrastan con historia de diferenciales e impagos.
@@ -287,7 +302,34 @@ actualizó el de flujos.
     el mismo que Yahoo, con unos días de retraso. Las fichas no
     se guardan en el repositorio, solo su huella, así que esta comparación
     no se puede repetir desde Git.
+    **Cierres de la víspera (medido el 27-dic-2026):** de los 90 mercados
+    publicados del 27-oct al 27-dic, 3 traían activos con el cierre de la
+    sesión anterior y no el del día, sin ningún error: 24 activos el 19-nov,
+    TEAM el 3-dic y los mismos 24 el 17-dic. El 3-dic se publicó después
+    otra versión completa; el 19-nov y el 17-dic fueron días sellados. Los
+    24 son 14 acciones (META, ABBV, NOW, PANW, UBER, ANET, CRWD, WDAY, TEAM,
+    DDOG, NET, DELL, HPE y PSX) y 10 fondos (XLC, XLRE, SGOV, QUAL, MTUM,
+    DGRO, BNDX, INDA, KWEB y SPSM). El motor excluye un activo sin el cierre
+    del día, así que esos dos días no pudo comprar SPY: con esas acciones
+    fuera, solo el 67,2 % y el 65,8 % de su composición tenía pronóstico
+    propio, menos del 70 % que pide su ancla (pendiente 2). Las dos
+    propuestas selladas no llevan SPY, y 4 de los 5 cambios de un día a
+    otro en que la cartera de la víspera ya no era admisible son la entrada
+    y la salida de esos dos días; el quinto es HON (pendiente 15)
+    ([censo](auditorias/censo-elegibles-2026-12-24.json)). Las dos colecciones se hicieron por la noche en
+    Nueva York, y la regla de entonces descartaba la barra del día mientras
+    la hora fuera anterior al fin de sesión que Yahoo declara para cada
+    símbolo, que Yahoo mueve a la sesión siguiente por la tarde. Desde el
+    23-dic la regla usa la hora de Nueva York
+    ([`6ac28fe9`](https://github.com/Hardnyx/Trading/commit/6ac28fe9)), y
+    ninguno de los 13 mercados publicados después trae cierres de la
+    víspera. Las respuestas de Yahoo no se guardan, así que esa causa no se
+    puede comprobar del todo. El refresco sigue sin avisar cuando un activo
+    llega sin el cierre del día, y la captura de fin de mes solo lo
+    comprueba en SPY.
     **Hacer, después de la activación de v3**, porque toca el refresco:
+    anotar en los errores del mercado cada activo sin el cierre del día y
+    repetir su descarga antes de publicar. Además,
     guardar ese cierre y su fecha en cada lectura, sin peticiones nuevas, y
     comparar cada cierre de Yahoo con el del emisor cuando lo haya. Cubriría
     los fondos de iShares y de State Street, no las acciones ni los fondos
@@ -298,16 +340,21 @@ actualizó el de flujos.
 18. **Holdings:** 49 de 100 ETF sin composición. Falta cobertura oficial del
     emisor y auditoría de clasificación sectorial.
     **Diagnóstico (27-dic-2026, mercado sellado del 24-dic):** de los 49, 26
-    son de bonos, oro o plata, donde la falta de composición no limita al
-    motor. Los otros 23 son de acciones: 17 de EE. UU., 3 internacionales y
-    3 globales. Entraron en el universo sin entrar en la lista `EQUITY_ETFS`
+    son de bonos, oro o plata, donde lo que cuenta no es la composición: los
+    de bonos necesitan un perfil, que 11 no tienen (pendiente 3), y el oro
+    (pendiente 10) y la plata no tienen ancla. Los otros 23 son de acciones:
+    17 de EE. UU., 3 internacionales y 3 globales. Entraron en el universo sin entrar en la lista `EQUITY_ETFS`
     de [`etf_holdings.py`](../scripts/etf_holdings.py), que pide la
     composición de 51 fondos a TickerInside, una transcripción de los
-    ficheros del emisor o del N-PORT de la SEC. Sin composición, el motor
-    cuenta todo el peso de esos fondos como emisor desconocido, y juntos no
-    pueden pasar del 20 % (el menor entre `maxPosition` y `maxGlobal`): con
-    ese mercado, IJH al 20 % es admisible y al 25 % no, y lo mismo IJH e IJR
-    juntos. Un fondo con composición puede llegar al 35 %.
+    ficheros del emisor o del N-PORT de la SEC. Sin composición, de los 17
+    de EE. UU. solo IJH e IJR se pueden comprar, porque tienen el P/E de
+    iShares: el motor cuenta todo su peso como emisor desconocido, y juntos
+    no pueden pasar del 20 % (el menor entre `maxPosition` y `maxGlobal`):
+    con ese mercado, IJH al 20 % es admisible y al 25 % no, y lo mismo IJH e
+    IJR juntos. Los otros 15 no tienen ningún retorno esperado y el motor no
+    puede comprarlos, y los 6 internacionales y globales quedan fuera del
+    mandato por defecto ([censo](auditorias/censo-elegibles-2026-12-24.json)). Un fondo con composición puede
+    llegar al 35 %, si el 70 % de ella tiene pronóstico propio (pendiente 2).
     **Hacer, después de la activación de v3:** añadir esos 23 a la lista si
     la fuente los sirve, con una auditoría de entradas congeladas, porque
     cambia lo que el motor puede comprar.
