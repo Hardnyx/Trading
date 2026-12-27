@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CAPS, STEPS, CASH_YIELDS, variants, cashVariants, capsReached, census } from "../scripts/cap_sensitivity_audit.mjs";
+import { CAPS, STEPS, CASH_YIELDS, WITHHOLDINGS, variants, cashVariants, withholdingVariants, capsReached, census }
+  from "../scripts/cap_sensitivity_audit.mjs";
 import { DEFAULT_COMPOSITION_RULES } from "../dist/assets/js/composer.mjs?v=0.35.0";
 import { DEFAULT_MANDATE } from "../dist/assets/js/policy.mjs?v=0.35.0";
 
@@ -64,4 +65,18 @@ test("the cash grid changes only the declared yield and keeps the default rules"
   for (const v of grid) assert.deepEqual(v.rules, { ...DEFAULT_COMPOSITION_RULES });
   assert.deepEqual(grid.slice(1).map(v => [v.rule, v.value, v.mandate.cashYield]), CASH_YIELDS.map(y => ["cashYield", y, y]));
   assert.throws(() => cashVariants([0.25]), /outside/);
+});
+
+test("the withholding grid changes only the rate withheld from distributions", () => {
+  assert.equal(DEFAULT_MANDATE.dividendWithholding, 0);
+  assert.equal(DEFAULT_MANDATE.dividendPolicy, "cash");
+  const grid = withholdingVariants();
+  assert.equal(grid.length, 1 + WITHHOLDINGS.length);
+  assert.deepEqual(grid[0].mandate, {});
+  for (const v of grid) assert.deepEqual(v.rules, { ...DEFAULT_COMPOSITION_RULES });
+  assert.deepEqual(grid.slice(1).map(v => [v.rule, v.value, v.mandate.dividendWithholding]),
+    WITHHOLDINGS.map(y => ["dividendWithholding", y, y]));
+  assert.deepEqual(WITHHOLDINGS, [0.10, 0.15, 0.20, 0.30]);
+  assert.throws(() => withholdingVariants([0]), /outside/);
+  assert.throws(() => withholdingVariants([1.5]), /outside/);
 });

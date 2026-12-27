@@ -125,21 +125,30 @@ class ConventionSensitivityAudit(unittest.TestCase):
         self.assertFalse([r for r in web if r["turnover_vs_base"] > 1e-9])
         self.assertIn(f"o la vida media de 10 años de las anclas la cambia en {len(changed)} de {len(ref)} casos, y no en un solo "
                       "sentido: con el prior al 4 % o al 8 % sale la misma cartera sin SPY", self.verdict)
-        self.assertIn("Remunerar el efectivo hasta un 4 % no la cambia, ni mover esas tres convenciones.", self.verdict)
+        self.assertIn("Remunerar el efectivo hasta un 4 % no la cambia, ni retener hasta un 30 % de los repartos, ni mover esas tres "
+                      "convenciones.", self.verdict)
 
     def test_the_proposal_backlog_item_sums_up_the_three_assumption_audits(self):
-        cash = json.loads((ROOT / "docs/auditorias/sensibilidad-efectivo-2026-12-24.json").read_text(encoding="utf-8"))
+        def read(name):
+            return json.loads((ROOT / "docs/auditorias" / name).read_text(encoding="utf-8"))
+
+        def tally(audit, kind, field, default):
+            own = [r for r in audit["runs"] if r["kind"] == kind and r[field] != default]
+            return sum(r["turnover_vs_base"] > 1e-9 for r in own), len(own)
+
+        cash, withholding = read("sensibilidad-efectivo-2026-12-24.json"), read("sensibilidad-retencion-2026-12-24.json")
         counts = []
         for kind, key in (("reference", "reference"), ("web-default", "web")):
             caps = (self.caps[key]["changed"], self.caps[key]["variants"])
-            own = [r for r in cash["runs"] if r["kind"] == kind and r["cash_yield"] != cash["default_cash_yield"]]
-            yields = (sum(r["turnover_vs_base"] > 1e-9 for r in own), len(own))
+            yields = tally(cash, kind, "cash_yield", cash["default_cash_yield"])
+            withheld = tally(withholding, kind, "withholding", withholding["default_withholding"])
             conventions = (self.audit[key]["changed"], self.audit[key]["variants"])
-            counts.append((caps, yields, conventions))
-        (rc, ry, rv), (wc, wy, wv) = counts
+            counts.append((caps, yields, withheld, conventions))
+        (rc, ry, rw, rv), (wc, wy, ww, wv) = counts
         self.assertIn(f"mover de uno en uno los topes cambia la sellada en {rc[0]} de {rc[1]} casos, el rendimiento del efectivo en "
-                      f"{ry[0]} de {ry[1]} y tres convenciones de las anclas en {rv[0]} de {rv[1]}; la de la web cambia en "
-                      f"{wc[0]} de {wc[1]}, {wy[0]} de {wy[1]} y {wv[0]} de {wv[1]} (pendientes 22 y 12).", self.backlog)
+                      f"{ry[0]} de {ry[1]}, la retención de los repartos en {rw[0]} de {rw[1]} y tres convenciones de las anclas en "
+                      f"{rv[0]} de {rv[1]}; la de la web cambia en {wc[0]} de {wc[1]}, {wy[0]} de {wy[1]}, {ww[0]} de {ww[1]} y "
+                      f"{wv[0]} de {wv[1]} (pendientes 22, 19 y 12).", self.backlog)
 
 
 if __name__ == "__main__":

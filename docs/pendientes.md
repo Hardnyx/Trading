@@ -319,6 +319,20 @@ actualizó el de flujos.
     ([fuentes](fuentes-distribuciones-emisor.md)). Sigue sin haber fiscalidad
     por instrumento ni jurisdicción. La retención del 0 % es un supuesto
     pendiente, no una exención.
+    **Medida (27-dic-2026, entradas congeladas):** el modo `withholding` de
+    [`cap_sensitivity_audit.mjs`](../scripts/cap_sensitivity_audit.mjs)
+    repitió las dos propuestas del 24-dic con una retención del 10 %, 15 %,
+    20 % y 30 % sobre todos los repartos, rejilla fijada antes de correr; el
+    30 % es lo que EE. UU. retiene por ley a los no residentes sin convenio.
+    El motor aplica el mismo tipo a todos los repartos: no distingue, por
+    ejemplo, los de intereses de fondos de bonos, que esa ley puede eximir.
+    La sellada sale igual con el 10 %; con el 15 % o más cambia un 35 %:
+    entra AGG con un 35 %, sale IGSB y LQD baja del 35 % al 25 %, y sus
+    repartos bajan del 3,29 % al 3,09 % al año. La de la web, que reparte un
+    4,40 %, sale igual con las cuatro
+    ([auditoría de la retención](auditorias/sensibilidad-retencion-2026-12-24.json)).
+    **Falta:** la fiscalidad por instrumento y jurisdicción, y que el
+    propietario declare la retención de su cuenta.
 
 ## P2 · Optimización y operativa
 
@@ -366,8 +380,9 @@ actualizó el de flujos.
     28-oct ([auditoría](auditorias/ruido-fuente-propuesta-sellada-2026-12-24.json)). Los supuestos sin validar, en cambio, sí la
     mueven: con las entradas congeladas del 24-dic y su semilla, mover de
     uno en uno los topes cambia la sellada en 8 de 16 casos, el rendimiento
-    del efectivo en 2 de 4 y tres convenciones de las anclas en 8 de 12; la
-    de la web cambia en 2 de 16, 0 de 4 y 0 de 12 (pendientes 22 y 12).
+    del efectivo en 2 de 4, la retención de los repartos en 3 de 4 y tres
+    convenciones de las anclas en 8 de 12; la de la web cambia en 2 de 16,
+    0 de 4, 0 de 4 y 0 de 12 (pendientes 22, 19 y 12).
     La coincidencia de semillas con la política nueva no prueba
     que los pesos estén identificados ni que generen mejores retornos.
 21. **Comparación robusta.** La selección ordinaria evalúa todas las

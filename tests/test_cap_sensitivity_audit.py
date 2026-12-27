@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "docs/auditorias/sensibilidad-topes-2026-12-24.json"
 CASH_AUDIT = ROOT / "docs/auditorias/sensibilidad-efectivo-2026-12-24.json"
+WITHHOLDING_AUDIT = ROOT / "docs/auditorias/sensibilidad-retencion-2026-12-24.json"
 STABILITY = ROOT / "docs/auditorias/estabilidad-propuesta-sellada-2026-12-24.json"
 CAPS = ("maxGlobal", "maxEquity", "maxTreasury", "maxRiskyCredit")
 STEPS = (-0.10, -0.05, 0.05, 0.10)
@@ -220,6 +221,75 @@ class CashYieldAudit(unittest.TestCase):
 def subprocess_show(commit):
     import subprocess
     return subprocess.run(["git", "show", f"{commit}:dist/data/market.json"], cwd=ROOT, capture_output=True, check=True).stdout
+
+
+class WithholdingAudit(unittest.TestCase):
+    """The withholding mode of the same script, on the same sealed inputs, quoted by the backlog and the verdict."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.audit = json.loads(WITHHOLDING_AUDIT.read_text(encoding="utf-8"))
+        cls.caps = json.loads(AUDIT.read_text(encoding="utf-8"))
+        cls.backlog = flat((ROOT / "docs/pendientes.md").read_text(encoding="utf-8"))
+        cls.verdict = flat((ROOT / "docs/conclusion-validacion-predictiva.md").read_text(encoding="utf-8"))
+        cls.runs = {(r["kind"], r["withholding"]): r for r in cls.audit["runs"]}
+
+    def moved(self, kind, changed=True):
+        return sorted(y for (k, y), r in self.runs.items() if k == kind and y and (r["turnover_vs_base"] > 1e-9) == changed)
+
+    def test_it_runs_on_the_inputs_of_the_cap_audit(self):
+        script = (ROOT / "scripts/cap_sensitivity_audit.mjs").read_text(encoding="utf-8")
+        self.assertIn("export const WITHHOLDINGS = [0.10, 0.15, 0.20, 0.30];", script)
+        self.assertIn("mandate: { dividendWithholding: value }", script)
+        policy = (ROOT / "dist/assets/js/policy.mjs").read_text(encoding="utf-8")
+        self.assertIn('  dividendPolicy: "cash",\n  dividendWithholding: 0,\n', policy)
+        a = self.audit
+        self.assertEqual(a["schema"], "withholding-sensitivity-v1")
+        self.assertTrue(a["research_only"] and a["frozen_inputs"] and a["base_reproduces_sealed"])
+        for key in ("engine_version", "date", "sealed", "seed", "market_commit", "market_sha256", "volatility_commit",
+                    "volatility_sha256", "reference_search", "web_default"):
+            self.assertEqual(a[key], self.caps[key], key)
+        self.assertEqual((a["default_withholding"], a["dividend_policy"], a["withholdings"]), (0, "cash", [0.1, 0.15, 0.2, 0.3]))
+        self.assertEqual(set(self.runs), {(k, y) for k in ("reference", "web-default") for y in (0, 0.1, 0.15, 0.2, 0.3)})
+        for kind in ("reference", "web-default"):
+            caps_base = next(r for r in self.caps["runs"] if r["kind"] == kind and r["rule"] is None)
+            self.assertEqual(turnover(self.runs[(kind, 0)]["positions"], caps_base["positions"]), 0, kind)
+        for run in a["runs"]:
+            base = self.runs[(run["kind"], 0)]
+            self.assertAlmostEqual(run["turnover_vs_base"], turnover(base["positions"], run["positions"]), places=12)
+            yields = a["distribution_yields"][run["kind"]]
+            expected = sum(p["weight"] * (0 if p["symbol"] == "CASH" else yields[p["symbol"]]) for p in run["positions"])
+            self.assertAlmostEqual(run["distribution_yield"], expected, places=5)
+            self.assertEqual(run["status"], "proposed")
+
+    def test_the_backlog_and_the_verdict_quote_it(self):
+        same, changed = self.moved("reference", False), self.moved("reference")
+        self.assertEqual(same, [0.1])
+        self.assertEqual(changed, [0.15, 0.2, 0.3])
+        moved_to = self.runs[("reference", changed[0])]
+        self.assertTrue(all(self.runs[("reference", y)]["positions"] == moved_to["positions"] for y in changed))
+        base = self.runs[("reference", 0)]
+        weights = lambda run: {p["symbol"]: p["weight"] for p in run["positions"]}
+        before, after = weights(base), weights(moved_to)
+        self.assertEqual((before.get("AGG", 0), after["AGG"]), (0, 0.35))
+        self.assertEqual((before["IGSB"], after.get("IGSB", 0)), (0.25, 0))
+        self.assertEqual((before["LQD"], after["LQD"]), (0.35, 0.25))
+        self.assertEqual(before["SPY"], after["SPY"])
+        web = self.runs[("web-default", 0)]
+        self.assertEqual(self.moved("web-default"), [])
+        two = lambda v: f"{v * 100:.2f}".replace(".", ",") + " %"
+        for phrase in (
+            f"con una retención del 10 %, 15 %, 20 % y 30 % sobre todos los repartos, rejilla fijada antes de correr; el 30 % es lo que "
+            "EE. UU. retiene por ley a los no residentes sin convenio.",
+            f"La sellada sale igual con el {pct(same[0])}; con el {pct(changed[0])} o más cambia un {pct(moved_to['turnover_vs_base'])}: "
+            f"entra AGG con un {pct(after['AGG'])}, sale IGSB y LQD baja del {pct(before['LQD'])} al {pct(after['LQD'])}, y sus repartos "
+            f"bajan del {two(base['distribution_yield'])} al {two(moved_to['distribution_yield'])} al año.",
+            f"La de la web, que reparte un {two(web['distribution_yield'])}, sale igual con las cuatro",
+        ):
+            self.assertIn(phrase, self.backlog)
+        self.assertIn(f"y retener un {pct(changed[0])} o más de los repartos, un {pct(moved_to['turnover_vs_base'])} "
+                      "([retención](auditorias/sensibilidad-retencion-2026-12-24.json))", self.verdict)
+        self.assertIn(f"ni retener hasta un {pct(max(self.moved('web-default', False)))} de los repartos", self.verdict)
 
 if __name__ == "__main__":
     unittest.main()

@@ -10,10 +10,12 @@
  * with its own seed and search. The grid was fixed before any run and every run is reported.
  * A census of all sealed proposals of this engine version says which caps their weights reach.
  * The cash mode does the same with the yield the mandate declares for uninvested cash, 0 % by
- * default (DEFAULT_MANDATE.cashYield, a contractual rate, not a forecast), at CASH_YIELDS.
+ * default (DEFAULT_MANDATE.cashYield, a contractual rate, not a forecast), at CASH_YIELDS. The
+ * withholding mode does it with the tax withheld from every distribution, 0 % by default
+ * (DEFAULT_MANDATE.dividendWithholding, an assumption, not an exemption: item 19), at WITHHOLDINGS.
  * Nothing is sealed, scored or changed.
  *
- *   node scripts/cap_sensitivity_audit.mjs <output.json> [date] [workers] [caps|cash]
+ *   node scripts/cap_sensitivity_audit.mjs <output.json> [date] [workers] [caps|cash|withholding]
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -22,7 +24,8 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { referenceRequest, REFERENCE_ID } from "../dist/assets/js/reference-preset.mjs?v=0.35.0";
-import { composeMultiStart, DEFAULT_COMPOSITION_RULES, MULTI_START_COUNT } from "../dist/assets/js/composer.mjs?v=0.35.0";
+import { composeMultiStart, prepareComposition, DEFAULT_COMPOSITION_RULES, MULTI_START_COUNT } from "../dist/assets/js/composer.mjs?v=0.35.0";
+import { annualDistributionYield } from "../dist/assets/js/cashflows.mjs?v=0.35.0";
 import { economicClass, RISKY_CREDIT } from "../dist/assets/js/economic-exposure.mjs?v=0.35.0";
 import { DEFAULT_MANDATE, MODEL_VERSION } from "../dist/assets/js/policy.mjs?v=0.35.0";
 import { pageDefaultRequest, pageDefaultProposal } from "./page_default_request.mjs";
@@ -38,6 +41,9 @@ export const KINDS = ["reference", "web-default"];
 /** Net yields of uninvested cash, fixed before any run: from the default 0 % to about the 4.46 % of the
  *  three-month bill on 24-dic-2026. */
 export const CASH_YIELDS = [0.01, 0.02, 0.03, 0.04];
+/** Rates withheld from every distribution, fixed before any run: from 10 % to the 30 % that the United States
+ *  withholds by law from dividends paid to non-residents without a treaty rate. */
+export const WITHHOLDINGS = [0.10, 0.15, 0.20, 0.30];
 const EQUITY = new Set(["us-equity", "direct-equity", "international-equity", "global-equity"]);
 const TOLERANCE = 1e-9;
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -120,6 +126,14 @@ export function cashVariants(yields = CASH_YIELDS) {
     ...yields.map(value => ({ rule: "cashYield", value, rules: { ...DEFAULT_COMPOSITION_RULES }, mandate: { cashYield: value } }))];
 }
 
+/** The unchanged mandate, then each withholding rate, with the default rules. */
+export function withholdingVariants(rates = WITHHOLDINGS) {
+  for (const value of rates) if (!(value > 0 && value <= 1)) throw Error(`withholding ${value} is outside (0, 1]`);
+  return [{ rule: null, value: null, rules: { ...DEFAULT_COMPOSITION_RULES }, mandate: {} },
+    ...rates.map(value => ({ rule: "dividendWithholding", value, rules: { ...DEFAULT_COMPOSITION_RULES },
+      mandate: { dividendWithholding: value } }))];
+}
+
 /** The commit of a file whose bytes have this SHA-256, searched from a date on. */
 function commitWith(path, digest, since) {
   const commits = execFileSync("git", ["log", "--reverse", "--format=%H", `--since=${since}`, "--", path],
@@ -190,8 +204,55 @@ async function mainCash(output, date, workers) {
   console.log(JSON.stringify(runs.map(r => [r.kind, r.cash_yield, r.turnover_vs_base, r.positions.map(p => `${p.symbol}:${Math.round(p.weight * 100)}`).join(" ")])));
 }
 
+/** Annual distribution yield of each asset the engine studies for a request, as its paths use it. */
+function distributionYields(kind, marketCommit, volatilityCommit, seed) {
+  const market = JSON.parse(show(marketCommit, "dist/data/market.json"));
+  const volatility = JSON.parse(show(volatilityCommit, "dist/data/volatility.json"));
+  const rules = { ...DEFAULT_COMPOSITION_RULES };
+  const x = kind === "reference"
+    ? (() => { const p = referenceRequest({ ...market, volatility }); p.settings.seed = seed;
+      return prepareComposition(market, p.settings, p.overrides, rules); })()
+    : (() => { const p = pageDefaultRequest(market, volatility);
+      return prepareComposition({ ...market, volatility }, p.settings, p.overrides, rules); })();
+  return new Map(x.assets.map(a => [a.symbol, annualDistributionYield(a)]));
+}
+
+async function mainWithholding(output, date, workers) {
+  const { seal, marketCommit, volatilityCommit, seed } = sealedInputs(date);
+  const jobs = KINDS.flatMap(kind => withholdingVariants().map(v => ({ kind, ...v, seed, marketCommit, volatilityCommit })));
+  const find = await runJobs(jobs, workers);
+  const yields = Object.fromEntries(KINDS.map(kind => [kind, distributionYields(kind, marketCommit, volatilityCommit, seed)]));
+  const runs = jobs.map(job => {
+    const r = find(job.kind, job.rule, job.value), base = find(job.kind, null, null);
+    const y = yields[job.kind];
+    const yieldOf = p => p.symbol === "CASH" ? 0 : y.get(p.symbol);
+    if (r.positions.some(p => !Number.isFinite(yieldOf(p)))) throw Error(`a held asset of ${job.kind} has no distribution yield`);
+    return { kind: job.kind, withholding: job.value ?? DEFAULT_MANDATE.dividendWithholding, status: r.status, positions: r.positions,
+      distribution_yield: Math.round(r.positions.reduce((s, p) => s + p.weight * yieldOf(p), 0) * 1e6) / 1e6,
+      turnover_vs_base: turnover(base.positions, r.positions) };
+  });
+  const held = kind => [...new Set(runs.filter(r => r.kind === kind).flatMap(r => r.positions.map(p => p.symbol)))]
+    .filter(s => s !== "CASH").sort();
+  const base = runs.find(r => r.kind === "reference" && r.withholding === DEFAULT_MANDATE.dividendWithholding);
+  const result = {
+    schema: "withholding-sensitivity-v1", research_only: true, frozen_inputs: true,
+    question: "How do the sealed proposal and the page's default change when tax is withheld from every distribution?",
+    ...inputFields(seal, seed, marketCommit, volatilityCommit),
+    default_withholding: DEFAULT_MANDATE.dividendWithholding, dividend_policy: DEFAULT_MANDATE.dividendPolicy, withholdings: WITHHOLDINGS,
+    base_reproduces_sealed: turnover(sorted(seal.positions), base.positions) < 1e-9,
+    distribution_yields: Object.fromEntries(KINDS.map(kind => [kind, Object.fromEntries(held(kind)
+      .map(s => [s, Math.round(yields[kind].get(s) * 1e6) / 1e6]))])),
+    runs,
+    limits: "One sealed day and one seed per request. The engine withholds one rate from every distribution, as this audit does; it has no rules by instrument or jurisdiction, such as exempt interest-related dividends or treaty forms. It measures how the proposals depend on that declaration, not which rate applies to an account.",
+  };
+  writeFileSync(resolve(ROOT, output), JSON.stringify(result, null, 1) + "\n");
+  console.log(JSON.stringify(runs.map(r => [r.kind, r.withholding, r.turnover_vs_base, r.distribution_yield,
+    r.positions.map(p => `${p.symbol}:${Math.round(p.weight * 100)}`).join(" ")])));
+}
+
 async function main(output, date = null, workers = "4", mode = "caps") {
   if (mode === "cash") return mainCash(output, date, workers);
+  if (mode === "withholding") return mainWithholding(output, date, workers);
   if (mode !== "caps") throw Error(`unknown mode ${mode}`);
   const { sealed, seal, marketCommit, volatilityCommit, typeOf, seed } = sealedInputs(date);
   const jobs = KINDS.flatMap(kind => variants().map(v => ({ kind, ...v, seed, marketCommit, volatilityCommit })));
