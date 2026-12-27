@@ -277,6 +277,22 @@ actualizó el de flujos.
     y cada diferencia tenga explicación.
 18. **Holdings:** 49 de 100 ETF sin composición. Falta cobertura oficial del
     emisor y auditoría de clasificación sectorial.
+    **Diagnóstico (27-dic-2026, mercado sellado del 24-dic):** de los 49, 26
+    son de bonos, oro o plata, donde la falta de composición no limita al
+    motor. Los otros 23 son de acciones: 17 de EE. UU., 3 internacionales y
+    3 globales. Entraron en el universo sin entrar en la lista `EQUITY_ETFS`
+    de [`etf_holdings.py`](../scripts/etf_holdings.py), que pide la
+    composición de 51 fondos a TickerInside, una transcripción de los
+    ficheros del emisor o del N-PORT de la SEC. Sin composición, el motor
+    cuenta todo el peso de esos fondos como emisor desconocido, y juntos no
+    pueden pasar del 20 % (el menor entre `maxPosition` y `maxGlobal`): con
+    ese mercado, IJH al 20 % es admisible y al 25 % no, y lo mismo IJH e IJR
+    juntos. Un fondo con composición puede llegar al 35 %.
+    **Hacer, después de la activación de v3:** añadir esos 23 a la lista si
+    la fuente los sirve, con una auditoría de entradas congeladas, porque
+    cambia lo que el motor puede comprar.
+    **Terminado cuando:** los 23 tengan composición fechada en el mercado,
+    o se anote cuáles no la tienen en la fuente.
 19. **Flujos y fiscalidad:** desde el 23-dic-2026 los cierres ajustados
     descuentan los pagos que ya publica el emisor y Yahoo aún no lista en 12
     ETF de renta fija de iShares y 21 SPDR; los demás dependen del índice de
