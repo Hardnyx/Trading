@@ -139,9 +139,9 @@ class ConventionSensitivityAudit(unittest.TestCase):
         self.assertIn(f"o la vida media de 10 años de las anclas la cambia en {len(changed)} de {len(ref)} casos, y no en un solo "
                       "sentido: con el prior al 4 % o al 8 % sale la misma cartera sin SPY", self.verdict)
         self.assertIn("Remunerar el efectivo hasta un 4 % no la cambia, ni retener hasta un 30 % de los repartos, ni mover esas tres "
-                      "convenciones.", self.verdict)
+                      "convenciones", self.verdict)
 
-    def test_the_proposal_backlog_item_sums_up_the_three_assumption_audits(self):
+    def test_the_proposal_backlog_item_sums_up_the_assumption_audits(self):
         def read(name):
             return json.loads((ROOT / "docs/auditorias" / name).read_text(encoding="utf-8"))
 
@@ -150,18 +150,21 @@ class ConventionSensitivityAudit(unittest.TestCase):
             return sum(r["turnover_vs_base"] > 1e-9 for r in own), len(own)
 
         cash, withholding = read("sensibilidad-efectivo-2026-12-24.json"), read("sensibilidad-retencion-2026-12-24.json")
+        universe = read("sensibilidad-universo-2026-12-24.json")
         counts = []
         for kind, key in (("reference", "reference"), ("web-default", "web")):
             caps = (self.caps[key]["changed"], self.caps[key]["variants"])
             yields = tally(cash, kind, "cash_yield", cash["default_cash_yield"])
             withheld = tally(withholding, kind, "withholding", withholding["default_withholding"])
             conventions = (self.audit[key]["changed"], self.audit[key]["variants"])
-            counts.append((caps, yields, withheld, conventions))
-        (rc, ry, rw, rv), (wc, wy, ww, wv) = counts
+            sizes = tally(universe, kind, "universe_limit", universe["default_universe_limit"])
+            counts.append((caps, yields, withheld, conventions, sizes))
+        (rc, ry, rw, rv, rs), (wc, wy, ww, wv, ws) = counts
         self.assertIn(f"mover de uno en uno los topes cambia la sellada en {rc[0]} de {rc[1]} casos, el rendimiento del efectivo en "
-                      f"{ry[0]} de {ry[1]}, la retención de los repartos en {rw[0]} de {rw[1]} y tres convenciones de las anclas en "
-                      f"{rv[0]} de {rv[1]}; la de la web cambia en {wc[0]} de {wc[1]}, {wy[0]} de {wy[1]}, {ww[0]} de {ww[1]} y "
-                      f"{wv[0]} de {wv[1]} (pendientes 22, 19 y 12).", self.backlog)
+                      f"{ry[0]} de {ry[1]}, la retención de los repartos en {rw[0]} de {rw[1]}, tres convenciones de las anclas en "
+                      f"{rv[0]} de {rv[1]} y el número de activos que estudia en {rs[0]} de {rs[1]}; la de la web cambia en "
+                      f"{wc[0]} de {wc[1]}, {wy[0]} de {wy[1]}, {ww[0]} de {ww[1]}, {wv[0]} de {wv[1]} y {ws[0]} de {ws[1]} "
+                      "(pendientes 22, 19 y 12, y el párrafo siguiente).", self.backlog)
 
 
 if __name__ == "__main__":

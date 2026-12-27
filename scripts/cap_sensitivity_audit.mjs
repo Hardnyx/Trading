@@ -13,9 +13,13 @@
  * default (DEFAULT_MANDATE.cashYield, a contractual rate, not a forecast), at CASH_YIELDS. The
  * withholding mode does it with the tax withheld from every distribution, 0 % by default
  * (DEFAULT_MANDATE.dividendWithholding, an assumption, not an exemption: item 19), at WITHHOLDINGS.
+ * The universe mode does it with the number of assets the engine studies, 40 by default
+ * (compositionUniverseLimit, which the engine allows from 20 to 80), at UNIVERSE_LIMITS: the
+ * sample keeps the fixed comparators it can study and fills the rest by forward valuation and
+ * sector (item 20).
  * Nothing is sealed, scored or changed.
  *
- *   node scripts/cap_sensitivity_audit.mjs <output.json> [date] [workers] [caps|cash|withholding]
+ *   node scripts/cap_sensitivity_audit.mjs <output.json> [date] [workers] [caps|cash|withholding|universe]
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -24,7 +28,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { referenceRequest, REFERENCE_ID } from "../dist/assets/js/reference-preset.mjs?v=0.35.0";
-import { composeMultiStart, prepareComposition, DEFAULT_COMPOSITION_RULES, MULTI_START_COUNT } from "../dist/assets/js/composer.mjs?v=0.35.0";
+import { composeMultiStart, compositionUniverseLimit, prepareComposition, DEFAULT_COMPOSITION_RULES, MULTI_START_COUNT } from "../dist/assets/js/composer.mjs?v=0.35.0";
 import { annualDistributionYield } from "../dist/assets/js/cashflows.mjs?v=0.35.0";
 import { economicClass, RISKY_CREDIT } from "../dist/assets/js/economic-exposure.mjs?v=0.35.0";
 import { DEFAULT_MANDATE, MODEL_VERSION } from "../dist/assets/js/policy.mjs?v=0.35.0";
@@ -44,6 +48,8 @@ export const CASH_YIELDS = [0.01, 0.02, 0.03, 0.04];
 /** Rates withheld from every distribution, fixed before any run: from 10 % to the 30 % that the United States
  *  withholds by law from dividends paid to non-residents without a treaty rate. */
 export const WITHHOLDINGS = [0.10, 0.15, 0.20, 0.30];
+/** Assets the engine studies, fixed before any run: the two ends the engine allows and 10 either side of 40. */
+export const UNIVERSE_LIMITS = [20, 30, 50, 80];
 const EQUITY = new Set(["us-equity", "direct-equity", "international-equity", "global-equity"]);
 const TOLERANCE = 1e-9;
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -103,20 +109,32 @@ export function census(sealed, typeOf, rules = DEFAULT_COMPOSITION_RULES) {
 export const sorted = positions => positions.map(p => ({ symbol: p.symbol, weight: p.weight }))
   .sort((a, b) => b.weight - a.weight || (a.symbol < b.symbol ? -1 : 1));
 
-function compute({ kind, rule, value, rules, mandate = {}, seed, marketCommit, volatilityCommit }) {
+/** The assets the engine studies for a request: its sample, without cash. */
+const sampleOf = x => x.assets.map(a => a.symbol).filter(s => s !== "CASH").sort();
+/** Why the engine did not propose a trade: its reason and, for a hold, the gain it saw against its threshold. */
+const decisionOf = model => model.status === "proposed" ? null
+  : { reason: model.reason ?? null, benefit: model.benefit ?? null, hurdle: model.hurdle ?? null };
+
+function compute({ kind, rule, value, rules, mandate = {}, settings = {}, withSample = false, seed, marketCommit, volatilityCommit }) {
   const market = JSON.parse(show(marketCommit, "dist/data/market.json"));
   const volatility = JSON.parse(show(volatilityCommit, "dist/data/volatility.json"));
   if (kind === "reference") {
     const preset = referenceRequest({ ...market, volatility });
     preset.settings.seed = seed;
     preset.settings.mandate = { ...preset.settings.mandate, ...mandate };
+    Object.assign(preset.settings, settings);
     const model = composeMultiStart(market, preset.settings, preset.overrides, rules, SEARCH);
-    return { kind, rule, value, status: model.status, positions: sorted(model.positions || []) };
+    return { kind, rule, value, status: model.status, positions: sorted(model.positions || []),
+      ...(withSample ? { sample: sampleOf(prepareComposition(market, preset.settings, preset.overrides, rules)),
+        decision: decisionOf(model) } : {}) };
   }
   const preset = pageDefaultRequest(market, volatility);
   preset.settings.mandate = { ...preset.settings.mandate, ...mandate };
+  Object.assign(preset.settings, settings);
   const model = pageDefaultProposal(market, volatility, { ...preset, rules });
-  return { kind, rule, value, status: model.status, positions: sorted(model.positions || []) };
+  return { kind, rule, value, status: model.status, positions: sorted(model.positions || []),
+    ...(withSample ? { sample: sampleOf(prepareComposition({ ...market, volatility }, preset.settings, preset.overrides, rules)),
+      decision: decisionOf(model) } : {}) };
 }
 
 /** The unchanged mandate, then each declared cash yield, with the default rules. */
@@ -132,6 +150,16 @@ export function withholdingVariants(rates = WITHHOLDINGS) {
   return [{ rule: null, value: null, rules: { ...DEFAULT_COMPOSITION_RULES }, mandate: {} },
     ...rates.map(value => ({ rule: "dividendWithholding", value, rules: { ...DEFAULT_COMPOSITION_RULES },
       mandate: { dividendWithholding: value } }))];
+}
+
+/** The default sample size, then each other one, with the default rules and mandate; each run lists its sample. */
+export function universeVariants(limits = UNIVERSE_LIMITS) {
+  const base = compositionUniverseLimit({});
+  for (const value of limits)
+    if (value === base || compositionUniverseLimit({ compositionUniverseLimit: value }) !== value) throw Error(`bad universe limit ${value}`);
+  return [{ rule: null, value: null, rules: { ...DEFAULT_COMPOSITION_RULES }, mandate: {}, settings: {}, withSample: true },
+    ...limits.map(value => ({ rule: "compositionUniverseLimit", value, rules: { ...DEFAULT_COMPOSITION_RULES }, mandate: {},
+      settings: { compositionUniverseLimit: value }, withSample: true }))];
 }
 
 /** The commit of a file whose bytes have this SHA-256, searched from a date on. */
@@ -250,7 +278,40 @@ async function mainWithholding(output, date, workers) {
     r.positions.map(p => `${p.symbol}:${Math.round(p.weight * 100)}`).join(" ")])));
 }
 
+async function mainUniverse(output, date, workers) {
+  const { seal, marketCommit, volatilityCommit, seed } = sealedInputs(date);
+  // The largest samples first, so the workers finish together.
+  const jobs = KINDS.flatMap(kind => universeVariants().map(v => ({ kind, ...v, seed, marketCommit, volatilityCommit })))
+    .sort((a, b) => (b.value ?? 40) - (a.value ?? 40));
+  const find = await runJobs(jobs, workers);
+  const order = KINDS.flatMap(kind => universeVariants().map(v => ({ kind, ...v })));
+  const runs = order.map(job => {
+    const r = find(job.kind, job.rule, job.value), base = find(job.kind, null, null);
+    const held = r.positions.map(p => p.symbol).filter(s => s !== "CASH");
+    return { kind: job.kind, universe_limit: job.value ?? compositionUniverseLimit({}), status: r.status, decision: r.decision,
+      positions: r.positions,
+      turnover_vs_base: turnover(base.positions, r.positions), sample_size: r.sample.length,
+      sample_added: r.sample.filter(s => !base.sample.includes(s)), sample_removed: base.sample.filter(s => !r.sample.includes(s)),
+      held_outside_base_sample: held.filter(s => !base.sample.includes(s)) };
+  });
+  const base = runs.find(r => r.kind === "reference" && r.universe_limit === compositionUniverseLimit({}));
+  const result = {
+    schema: "universe-sensitivity-v1", research_only: true, frozen_inputs: true,
+    question: "How do the sealed proposal and the page's default change when the engine studies fewer or more assets than its default 40?",
+    ...inputFields(seal, seed, marketCommit, volatilityCommit),
+    default_universe_limit: compositionUniverseLimit({}), universe_limits: UNIVERSE_LIMITS,
+    base_samples: Object.fromEntries(KINDS.map(kind => [kind, find(kind, null, null).sample])),
+    base_reproduces_sealed: turnover(sorted(seal.positions), base.positions) < 1e-9,
+    runs,
+    limits: "One sealed day and one seed per request. The sample keeps the account's holdings and the fixed comparators the engine can study, then fills half the free places by forward valuation and half by sector; a larger sample also changes the search, which draws its candidates from it. It measures how the proposals depend on the sample size, not which size is right.",
+  };
+  writeFileSync(resolve(ROOT, output), JSON.stringify(result, null, 1) + "\n");
+  console.log(JSON.stringify(runs.map(r => [r.kind, r.universe_limit, r.sample_size, r.turnover_vs_base,
+    r.positions.map(p => `${p.symbol}:${Math.round(p.weight * 100)}`).join(" "), r.held_outside_base_sample.join(" ")])));
+}
+
 async function main(output, date = null, workers = "4", mode = "caps") {
+  if (mode === "universe") return mainUniverse(output, date, workers);
   if (mode === "cash") return mainCash(output, date, workers);
   if (mode === "withholding") return mainWithholding(output, date, workers);
   if (mode !== "caps") throw Error(`unknown mode ${mode}`);

@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CAPS, STEPS, CASH_YIELDS, WITHHOLDINGS, variants, cashVariants, withholdingVariants, capsReached, census }
-  from "../scripts/cap_sensitivity_audit.mjs";
-import { DEFAULT_COMPOSITION_RULES } from "../dist/assets/js/composer.mjs?v=0.35.0";
+import { CAPS, STEPS, CASH_YIELDS, WITHHOLDINGS, UNIVERSE_LIMITS, variants, cashVariants, withholdingVariants, universeVariants,
+  capsReached, census } from "../scripts/cap_sensitivity_audit.mjs";
+import { DEFAULT_COMPOSITION_RULES, compositionUniverseLimit } from "../dist/assets/js/composer.mjs?v=0.35.0";
 import { DEFAULT_MANDATE } from "../dist/assets/js/policy.mjs?v=0.35.0";
 
 const types = { SPY: "etf", LQD: "etf", IGSB: "etf", SHY: "etf", SHV: "etf", TIP: "etf", HYG: "etf", EMB: "etf", C: "stock", VTI: "etf" };
@@ -79,4 +79,20 @@ test("the withholding grid changes only the rate withheld from distributions", (
   assert.deepEqual(WITHHOLDINGS, [0.10, 0.15, 0.20, 0.30]);
   assert.throws(() => withholdingVariants([0]), /outside/);
   assert.throws(() => withholdingVariants([1.5]), /outside/);
+});
+
+test("the universe grid changes only the sample size, inside the range the engine allows", () => {
+  assert.equal(compositionUniverseLimit({}), 40);
+  assert.deepEqual(UNIVERSE_LIMITS, [20, 30, 50, 80]);
+  const grid = universeVariants();
+  assert.equal(grid.length, 1 + UNIVERSE_LIMITS.length);
+  assert.deepEqual([grid[0].rule, grid[0].value, grid[0].settings], [null, null, {}]);
+  assert.deepEqual(grid.slice(1).map(v => [v.rule, v.value, v.settings.compositionUniverseLimit]),
+    UNIVERSE_LIMITS.map(n => ["compositionUniverseLimit", n, n]));
+  for (const v of grid) {
+    assert.deepEqual(v.rules, DEFAULT_COMPOSITION_RULES);
+    assert.deepEqual(v.mandate, {});
+    assert.equal(v.withSample, true);
+  }
+  for (const bad of [[40], [19], [81], [45.5]]) assert.throws(() => universeVariants(bad));
 });

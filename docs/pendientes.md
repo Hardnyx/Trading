@@ -381,9 +381,26 @@ actualizó el de flujos.
     28-oct ([auditoría](auditorias/ruido-fuente-propuesta-sellada-2026-12-24.json)). Los supuestos sin validar, en cambio, sí la
     mueven: con las entradas congeladas del 24-dic y su semilla, mover de
     uno en uno los topes cambia la sellada en 8 de 16 casos, el rendimiento
-    del efectivo en 2 de 4, la retención de los repartos en 3 de 4 y tres
-    convenciones de las anclas en 8 de 12; la de la web cambia en 2 de 16,
-    0 de 4, 0 de 4 y 0 de 12 (pendientes 22, 19 y 12).
+    del efectivo en 2 de 4, la retención de los repartos en 3 de 4, tres
+    convenciones de las anclas en 8 de 12 y el número de activos que
+    estudia en 3 de 4; la de la web cambia en 2 de 16, 0 de 4, 0 de 4,
+    0 de 12 y 0 de 4 (pendientes 22, 19 y 12, y el párrafo siguiente).
+    **Universo, medido el 27-dic-2026 con entradas congeladas:** el modo
+    `universe` de [`cap_sensitivity_audit.mjs`](../scripts/cap_sensitivity_audit.mjs)
+    repitió las dos propuestas del 24-dic con el motor estudiando 20, 30,
+    50 u 80 activos en vez de 40; el motor admite de 20 a 80, y la rejilla
+    se fijó antes de correr. La muestra guarda unos fondos de comparación
+    fijos y llena el resto por valoración y por sector. La sellada sale
+    igual con 30. Con 20 pasa a IGSB 35 %, TIP 35 %, SHV 25 % y efectivo
+    5 %, la sellada el 21 y el 23-dic; con 80, a IGSB 35 %, SHY 35 %,
+    TIP 25 % y efectivo 5 %, la misma que con el efectivo remunerado al
+    3 % o 4 %. Con 50 no invierte: la cartera que encuentra no pasa el
+    control de pérdidas extremas (CVaR) en dos de los cinco modelos con que
+    el motor la comprueba, y se queda todo en efectivo. Ninguna de esas
+    carteras lleva un activo que falte en la muestra de 40: los que entran
+    cambian la búsqueda, no lo que compra. La de la web sale igual con los
+    cuatro: solo puede estudiar 25 fondos, y con 20 salen 6 que no lleva
+    ([auditoría](auditorias/sensibilidad-universo-2026-12-24.json)).
     La coincidencia de semillas con la política nueva no prueba
     que los pesos estén identificados ni que generen mejores retornos.
 21. **Comparación robusta.** La selección ordinaria evalúa todas las

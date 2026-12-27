@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "docs/auditorias/sensibilidad-topes-2026-12-24.json"
 CASH_AUDIT = ROOT / "docs/auditorias/sensibilidad-efectivo-2026-12-24.json"
 WITHHOLDING_AUDIT = ROOT / "docs/auditorias/sensibilidad-retencion-2026-12-24.json"
+UNIVERSE_AUDIT = ROOT / "docs/auditorias/sensibilidad-universo-2026-12-24.json"
 STABILITY = ROOT / "docs/auditorias/estabilidad-propuesta-sellada-2026-12-24.json"
 CAPS = ("maxGlobal", "maxEquity", "maxTreasury", "maxRiskyCredit")
 STEPS = (-0.10, -0.05, 0.05, 0.10)
@@ -290,6 +291,109 @@ class WithholdingAudit(unittest.TestCase):
         self.assertIn(f"y retener un {pct(changed[0])} o más de los repartos, un {pct(moved_to['turnover_vs_base'])} "
                       "([retención](auditorias/sensibilidad-retencion-2026-12-24.json))", self.verdict)
         self.assertIn(f"ni retener hasta un {pct(max(self.moved('web-default', False)))} de los repartos", self.verdict)
+
+
+def sealed_days(positions, engine_version):
+    """The days whose sealed proposal under this engine version holds exactly these weights."""
+    target = {p["symbol"]: round(p["weight"], 9) for p in positions}
+    days = []
+    for path in sorted((ROOT / "data/forecasts").glob("????-??-??.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if record.get("engine_version") == engine_version and \
+                {p["symbol"]: round(p["weight"], 9) for p in record.get("positions", [])} == target:
+            days.append(path.stem)
+    return days
+
+
+class UniverseAudit(unittest.TestCase):
+    """The universe mode of the same script, on the same sealed inputs, quoted by the backlog and the verdict."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.audit = json.loads(UNIVERSE_AUDIT.read_text(encoding="utf-8"))
+        cls.caps = json.loads(AUDIT.read_text(encoding="utf-8"))
+        cls.cash = json.loads(CASH_AUDIT.read_text(encoding="utf-8"))
+        cls.backlog = flat((ROOT / "docs/pendientes.md").read_text(encoding="utf-8"))
+        cls.verdict = flat((ROOT / "docs/conclusion-validacion-predictiva.md").read_text(encoding="utf-8"))
+        cls.runs = {(r["kind"], r["universe_limit"]): r for r in cls.audit["runs"]}
+
+    def test_it_runs_on_the_inputs_of_the_cap_audit(self):
+        script = (ROOT / "scripts/cap_sensitivity_audit.mjs").read_text(encoding="utf-8")
+        self.assertIn("export const UNIVERSE_LIMITS = [20, 30, 50, 80];", script)
+        self.assertIn("settings: { compositionUniverseLimit: value }, withSample: true", script)
+        composer = (ROOT / "dist/assets/js/composer.mjs").read_text(encoding="utf-8")
+        self.assertIn("const value=settings.compositionUniverseLimit??settings.researchUniverseLimit??40;", composer)
+        self.assertIn("if(!Number.isInteger(value)||value<20||value>80)", composer)
+        a = self.audit
+        self.assertEqual(a["schema"], "universe-sensitivity-v1")
+        self.assertTrue(a["research_only"] and a["frozen_inputs"] and a["base_reproduces_sealed"])
+        for key in ("engine_version", "date", "sealed", "seed", "market_commit", "market_sha256", "volatility_commit",
+                    "volatility_sha256", "reference_search", "web_default"):
+            self.assertEqual(a[key], self.caps[key], key)
+        self.assertEqual((a["default_universe_limit"], a["universe_limits"]), (40, [20, 30, 50, 80]))
+        self.assertEqual(set(self.runs), {(k, n) for k in ("reference", "web-default") for n in (40, 20, 30, 50, 80)})
+        for kind in ("reference", "web-default"):
+            caps_base = next(r for r in self.caps["runs"] if r["kind"] == kind and r["rule"] is None)
+            self.assertEqual(turnover(self.runs[(kind, 40)]["positions"], caps_base["positions"]), 0, kind)
+        for run in a["runs"]:
+            kind, limit = run["kind"], run["universe_limit"]
+            base, sample = self.runs[(kind, 40)], set(a["base_samples"][kind])
+            self.assertAlmostEqual(run["turnover_vs_base"], turnover(base["positions"], run["positions"]), places=12)
+            added, removed = set(run["sample_added"]), set(run["sample_removed"])
+            self.assertFalse(added & sample)
+            self.assertLessEqual(removed, sample)
+            self.assertEqual(run["sample_size"], len(sample) + len(added) - len(removed))
+            # Cash takes one place; the web request has fewer funds than most sizes.
+            self.assertEqual(run["sample_size"], limit - 1 if kind == "reference" else min(limit - 1, len(sample)), (kind, limit))
+            held = {p["symbol"] for p in run["positions"]} - {"CASH"}
+            self.assertEqual(run["held_outside_base_sample"], sorted(held - sample))
+            self.assertEqual(run["held_outside_base_sample"], [])
+            if (kind, limit) == ("reference", 50):
+                self.assertEqual(run["status"], "hold")
+                self.assertEqual(run["positions"], [{"symbol": "CASH", "weight": 1}])
+            else:
+                self.assertEqual((run["status"], run["decision"]), ("proposed", None))
+
+    def test_the_hold_is_two_of_the_five_decision_models(self):
+        hold = self.runs[("reference", 50)]["decision"]
+        core = (ROOT / "dist/assets/js/robust-core.mjs").read_text(encoding="utf-8")
+        block = core[core.index("export const MODEL_VARIANTS"):]
+        block = block[:block.index("];")]
+        self.assertEqual(block.count("id:'"), 5)
+        self.assertEqual(hold["reason"], "Mantener: transición descartada en Combinado (CVaR); Baja convicción (CVaR).")
+        self.assertEqual((hold["benefit"], hold["hurdle"]), (0, 100))
+
+    def test_the_backlog_and_the_verdict_quote_it(self):
+        def names(run):
+            return ", ".join(f"{p['symbol']} {pct(p['weight'])}" for p in run["positions"] if p["symbol"] != "CASH")
+
+        changed = sorted(n for (k, n), r in self.runs.items() if k == "reference" and r["turnover_vs_base"] > 1e-9)
+        self.assertEqual(changed, [20, 50, 80])
+        small, large = self.runs[("reference", 20)], self.runs[("reference", 80)]
+        self.assertEqual(sealed_days(small["positions"], self.audit["engine_version"]), ["2026-12-21", "2026-12-23"])
+        paid = [r for r in self.cash["runs"] if r["kind"] == "reference" and r["cash_yield"] in (0.03, 0.04)]
+        self.assertEqual(len(paid), 2)
+        self.assertTrue(all(turnover(r["positions"], large["positions"]) == 0 for r in paid))
+        self.assertEqual([n for (k, n), r in self.runs.items() if k == "web-default" and r["turnover_vs_base"] > 1e-9], [])
+        web_small = self.runs[("web-default", 20)]
+        for phrase in (
+            "repitió las dos propuestas del 24-dic con el motor estudiando 20, 30, 50 u 80 activos en vez de 40; el motor admite de 20 a "
+            "80, y la rejilla se fijó antes de correr.",
+            f"La sellada sale igual con 30. Con 20 pasa a {names(small)} y efectivo 5 %, la sellada el 21 y el 23-dic; con 80, a "
+            f"{names(large)} y efectivo 5 %, la misma que con el efectivo remunerado al 3 % o 4 %.",
+            "Con 50 no invierte: la cartera que encuentra no pasa el control de pérdidas extremas (CVaR) en dos de los cinco modelos con "
+            "que el motor la comprueba, y se queda todo en efectivo.",
+            "Ninguna de esas carteras lleva un activo que falte en la muestra de 40",
+            f"La de la web sale igual con los cuatro: solo puede estudiar {len(self.audit['base_samples']['web-default'])} fondos, y con "
+            f"20 salen {len(web_small['sample_removed'])} que no lleva",
+        ):
+            self.assertIn(phrase, self.backlog)
+        held = {p["symbol"] for p in self.runs[("web-default", 40)]["positions"]}
+        self.assertFalse(held & set(web_small["sample_removed"]))
+        self.assertIn("Estudiar 20, 50 u 80 activos en vez de 40 también la cambia: con 20 sale esa misma cartera, y con 50 el motor no "
+                      "invierte y deja todo en efectivo ([universo](auditorias/sensibilidad-universo-2026-12-24.json))", self.verdict)
+        self.assertIn("ni mover esas tres convenciones o el número de activos que estudia.", self.verdict)
+
 
 if __name__ == "__main__":
     unittest.main()

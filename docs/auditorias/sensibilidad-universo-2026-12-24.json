@@ -1,0 +1,498 @@
+{
+ "schema": "universe-sensitivity-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "How do the sealed proposal and the page's default change when the engine studies fewer or more assets than its default 40?",
+ "engine_version": "0.35.0",
+ "date": "2026-12-24",
+ "sealed": [
+  {
+   "symbol": "LQD",
+   "weight": 0.35
+  },
+  {
+   "symbol": "SPY",
+   "weight": 0.35
+  },
+  {
+   "symbol": "IGSB",
+   "weight": 0.25
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "seed": 20261024,
+ "market_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "market_sha256": "6cd1324c77860a5c0b662d675c66dd35adb63887c027da082e346f502b87bf09",
+ "volatility_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "volatility_sha256": "3ac48ba185de68be2e102cf0786d0556edaf7daf67d9851e560b421508c6de92",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "default_universe_limit": 40,
+ "universe_limits": [
+  20,
+  30,
+  50,
+  80
+ ],
+ "base_samples": {
+  "reference": [
+   "AEP",
+   "AGG",
+   "AMZN",
+   "C",
+   "COST",
+   "DIA",
+   "GOOGL",
+   "HON",
+   "HYG",
+   "IEF",
+   "IEI",
+   "IGSB",
+   "IJH",
+   "IJR",
+   "INTU",
+   "LQD",
+   "MDT",
+   "MSFT",
+   "NEM",
+   "NFLX",
+   "NKE",
+   "NVDA",
+   "ORCL",
+   "QQQ",
+   "QUAL",
+   "SGOV",
+   "SHV",
+   "SHY",
+   "SPY",
+   "TFC",
+   "TGT",
+   "TIP",
+   "TLT",
+   "UNH",
+   "UPS",
+   "VIG",
+   "VTI",
+   "VUG",
+   "XLE"
+  ],
+  "web-default": [
+   "AGG",
+   "DGRO",
+   "DIA",
+   "HYG",
+   "IEF",
+   "IEI",
+   "IGSB",
+   "IJH",
+   "IJR",
+   "LQD",
+   "QQQ",
+   "QUAL",
+   "SCHD",
+   "SGOV",
+   "SHV",
+   "SHY",
+   "SPY",
+   "TIP",
+   "TLT",
+   "VIG",
+   "VTI",
+   "VUG",
+   "XLE",
+   "XLK",
+   "XLV"
+  ]
+ },
+ "base_reproduces_sealed": true,
+ "runs": [
+  {
+   "kind": "reference",
+   "universe_limit": 40,
+   "status": "proposed",
+   "decision": null,
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_size": 39,
+   "sample_added": [],
+   "sample_removed": [],
+   "held_outside_base_sample": []
+  },
+  {
+   "kind": "reference",
+   "universe_limit": 20,
+   "status": "proposed",
+   "decision": null,
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.7,
+   "sample_size": 19,
+   "sample_added": [],
+   "sample_removed": [
+    "AEP",
+    "C",
+    "COST",
+    "DIA",
+    "GOOGL",
+    "HON",
+    "INTU",
+    "MDT",
+    "MSFT",
+    "NEM",
+    "NFLX",
+    "NKE",
+    "NVDA",
+    "QUAL",
+    "TFC",
+    "TGT",
+    "UNH",
+    "VIG",
+    "VUG",
+    "XLE"
+   ],
+   "held_outside_base_sample": []
+  },
+  {
+   "kind": "reference",
+   "universe_limit": 30,
+   "status": "proposed",
+   "decision": null,
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_size": 29,
+   "sample_added": [],
+   "sample_removed": [
+    "C",
+    "GOOGL",
+    "HON",
+    "INTU",
+    "MSFT",
+    "NEM",
+    "NKE",
+    "TGT",
+    "UNH",
+    "XLE"
+   ],
+   "held_outside_base_sample": []
+  },
+  {
+   "kind": "reference",
+   "universe_limit": 50,
+   "status": "hold",
+   "decision": {
+    "reason": "Mantener: transición descartada en Combinado (CVaR); Baja convicción (CVaR).",
+    "benefit": 0,
+    "hurdle": 100
+   },
+   "positions": [
+    {
+     "symbol": "CASH",
+     "weight": 1
+    }
+   ],
+   "turnover_vs_base": 0.95,
+   "sample_size": 49,
+   "sample_added": [
+    "CMI",
+    "DGRO",
+    "EOG",
+    "HD",
+    "HPE",
+    "HPQ",
+    "META",
+    "NUE",
+    "QCOM",
+    "SO"
+   ],
+   "sample_removed": [],
+   "held_outside_base_sample": []
+  },
+  {
+   "kind": "reference",
+   "universe_limit": 80,
+   "status": "proposed",
+   "decision": null,
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.7,
+   "sample_size": 79,
+   "sample_added": [
+    "AMGN",
+    "APD",
+    "CMCSA",
+    "CMI",
+    "COP",
+    "CVX",
+    "DGRO",
+    "DIS",
+    "DTE",
+    "DUK",
+    "EOG",
+    "HD",
+    "HPE",
+    "HPQ",
+    "ITW",
+    "KO",
+    "LIN",
+    "LLY",
+    "LOW",
+    "MCD",
+    "MDLZ",
+    "META",
+    "MS",
+    "NEE",
+    "NUE",
+    "PCAR",
+    "PEP",
+    "PFE",
+    "PG",
+    "PGR",
+    "PNC",
+    "QCOM",
+    "SCHD",
+    "SHW",
+    "SO",
+    "UNP",
+    "USB",
+    "VZ",
+    "XOM",
+    "YUM"
+   ],
+   "sample_removed": [],
+   "held_outside_base_sample": []
+  },
+  {
+   "kind": "web-default",
+   "universe_limit": 40,
+   "status": "proposed",
+   "decision": null,
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_size": 25,
+   "sample_added": [],
+   "sample_removed": [],
+   "held_outside_base_sample": []
+  },
+  {
+   "kind": "web-default",
+   "universe_limit": 20,
+   "status": "proposed",
+   "decision": null,
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_size": 19,
+   "sample_added": [],
+   "sample_removed": [
+    "DGRO",
+    "SCHD",
+    "VUG",
+    "XLE",
+    "XLK",
+    "XLV"
+   ],
+   "held_outside_base_sample": []
+  },
+  {
+   "kind": "web-default",
+   "universe_limit": 30,
+   "status": "proposed",
+   "decision": null,
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_size": 25,
+   "sample_added": [],
+   "sample_removed": [],
+   "held_outside_base_sample": []
+  },
+  {
+   "kind": "web-default",
+   "universe_limit": 50,
+   "status": "proposed",
+   "decision": null,
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_size": 25,
+   "sample_added": [],
+   "sample_removed": [],
+   "held_outside_base_sample": []
+  },
+  {
+   "kind": "web-default",
+   "universe_limit": 80,
+   "status": "proposed",
+   "decision": null,
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_size": 25,
+   "sample_added": [],
+   "sample_removed": [],
+   "held_outside_base_sample": []
+  }
+ ],
+ "limits": "One sealed day and one seed per request. The sample keeps the account's holdings and the fixed comparators the engine can study, then fills half the free places by forward valuation and half by sector; a larger sample also changes the search, which draws its candidates from it. It measures how the proposals depend on the sample size, not which size is right."
+}
