@@ -304,7 +304,9 @@ actualizó el de flujos.
     crédito; la prueba no convierte los niveles de estrés en estimaciones.
     Véase `auditoria-supuestos-economicos-0.35.md`.
     También falta atribuir cada cambio importante a datos, corrección
-    o evidencia. La coincidencia de semillas con la política nueva no prueba
+    o evidencia. El redondeo de la fuente queda descartado: con la misma
+    semilla no cambia ninguna de las 38 propuestas selladas desde el
+    28-oct ([auditoría](auditorias/ruido-fuente-propuesta-sellada-2026-12-24.json)). La coincidencia de semillas con la política nueva no prueba
     que los pesos estén identificados ni que generen mejores retornos.
 21. **Comparación robusta.** La selección ordinaria evalúa todas las
     candidatas descubiertas bajo cinco modelos, mandato completo y estrés
@@ -365,7 +367,11 @@ actualizó el de flujos.
     tratamiento de una entrada y exige una auditoría con entradas
     congeladas y quizá una enmienda; guardar menos versiones del mismo
     cierre; o llevar los mercados publicados a otro almacén con su huella.
-    Ninguna se aplica sin registro.
+    Ninguna se aplica sin registro. Para la primera, el 27-dic se puso en
+    las 38 propuestas selladas desde el 28-oct el redondeo de otra descarga
+    y ninguna cambió
+    ([auditoría](auditorias/ruido-fuente-propuesta-sellada-2026-12-24.json));
+    eso no prueba que no cambie ninguna otra.
     **Terminado cuando:** el crecimiento medido en un mes sin cambios de
     código deje la historia completa por debajo de 10 GB hasta el último
     mes que v3 necesita, sin cambiar ninguna entrada sin su auditoría.
