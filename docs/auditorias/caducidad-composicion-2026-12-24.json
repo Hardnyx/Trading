@@ -1,0 +1,1291 @@
+{
+ "schema": "holdings-expiry-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "Which fund holdings will be too old for the engine at the next month-end cuts if no newer record arrives, and what does expiring them do to the proposals of the sealed day?",
+ "engine_version": "0.35.0",
+ "date": "2026-12-24",
+ "sealed": [
+  {
+   "symbol": "LQD",
+   "weight": 0.35
+  },
+  {
+   "symbol": "SPY",
+   "weight": 0.35
+  },
+  {
+   "symbol": "IGSB",
+   "weight": 0.25
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "seed": 20261024,
+ "market_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "market_sha256": "6cd1324c77860a5c0b662d675c66dd35adb63887c027da082e346f502b87bf09",
+ "volatility_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "volatility_sha256": "3ac48ba185de68be2e102cf0786d0556edaf7daf67d9851e560b421508c6de92",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "holdings_max_age_days": 120,
+ "cuts": [
+  "2026-12-31",
+  "2027-01-29",
+  "2027-02-26",
+  "2027-03-31"
+ ],
+ "holdings": [
+  {
+   "symbol": "SCHD",
+   "as_of": "2026-08-31",
+   "source_layer": "sec_nport",
+   "age_at_cuts": {
+    "2026-12-31": 122,
+    "2027-01-29": 151,
+    "2027-02-26": 179,
+    "2027-03-31": 212
+   }
+  },
+  {
+   "symbol": "KWEB",
+   "as_of": "2026-09-30",
+   "source_layer": "sec_nport",
+   "age_at_cuts": {
+    "2026-12-31": 92,
+    "2027-01-29": 121,
+    "2027-02-26": 149,
+    "2027-03-31": 182
+   }
+  },
+  {
+   "symbol": "SMH",
+   "as_of": "2026-09-30",
+   "source_layer": "sec_nport",
+   "age_at_cuts": {
+    "2026-12-31": 92,
+    "2027-01-29": 121,
+    "2027-02-26": 149,
+    "2027-03-31": 182
+   }
+  },
+  {
+   "symbol": "VEA",
+   "as_of": "2026-09-30",
+   "source_layer": "sec_nport",
+   "age_at_cuts": {
+    "2026-12-31": 92,
+    "2027-01-29": 121,
+    "2027-02-26": 149,
+    "2027-03-31": 182
+   }
+  },
+  {
+   "symbol": "VTI",
+   "as_of": "2026-09-30",
+   "source_layer": "sec_nport",
+   "age_at_cuts": {
+    "2026-12-31": 92,
+    "2027-01-29": 121,
+    "2027-02-26": 149,
+    "2027-03-31": 182
+   }
+  },
+  {
+   "symbol": "VTV",
+   "as_of": "2026-09-30",
+   "source_layer": "sec_nport",
+   "age_at_cuts": {
+    "2026-12-31": 92,
+    "2027-01-29": 121,
+    "2027-02-26": 149,
+    "2027-03-31": 182
+   }
+  },
+  {
+   "symbol": "VUG",
+   "as_of": "2026-09-30",
+   "source_layer": "sec_nport",
+   "age_at_cuts": {
+    "2026-12-31": 92,
+    "2027-01-29": 121,
+    "2027-02-26": 149,
+    "2027-03-31": 182
+   }
+  },
+  {
+   "symbol": "SPLV",
+   "as_of": "2026-10-24",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 68,
+    "2027-01-29": 97,
+    "2027-02-26": 125,
+    "2027-03-31": 158
+   }
+  },
+  {
+   "symbol": "QQQ",
+   "as_of": "2026-10-26",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 66,
+    "2027-01-29": 95,
+    "2027-02-26": 123,
+    "2027-03-31": 156
+   }
+  },
+  {
+   "symbol": "RSP",
+   "as_of": "2026-10-26",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 66,
+    "2027-01-29": 95,
+    "2027-02-26": 123,
+    "2027-03-31": 156
+   }
+  },
+  {
+   "symbol": "VIG",
+   "as_of": "2026-10-31",
+   "source_layer": "sec_nport",
+   "age_at_cuts": {
+    "2026-12-31": 61,
+    "2027-01-29": 90,
+    "2027-02-26": 118,
+    "2027-03-31": 151
+   }
+  },
+  {
+   "symbol": "VNQ",
+   "as_of": "2026-10-31",
+   "source_layer": "sec_nport",
+   "age_at_cuts": {
+    "2026-12-31": 61,
+    "2027-01-29": 90,
+    "2027-02-26": 118,
+    "2027-03-31": 151
+   }
+  },
+  {
+   "symbol": "VWO",
+   "as_of": "2026-10-31",
+   "source_layer": "sec_nport",
+   "age_at_cuts": {
+    "2026-12-31": 61,
+    "2027-01-29": 90,
+    "2027-02-26": 118,
+    "2027-03-31": 151
+   }
+  },
+  {
+   "symbol": "VXUS",
+   "as_of": "2026-10-31",
+   "source_layer": "sec_nport",
+   "age_at_cuts": {
+    "2026-12-31": 61,
+    "2027-01-29": 90,
+    "2027-02-26": 118,
+    "2027-03-31": 151
+   }
+  },
+  {
+   "symbol": "DGRO",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "DIA",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "ECH",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "EEM",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "EFA",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "EPU",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "EWA",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "EWC",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "EWG",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "EWJ",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "EWT",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "EWU",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "EWW",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "EWZ",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "FXI",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "IBB",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "INDA",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "IWM",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "KRE",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "MCHI",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "MTUM",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "QUAL",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "SOXX",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "SPY",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "USMV",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "XBI",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "XLB",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "XLC",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "XLE",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "XLF",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "XLI",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "XLK",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "XLP",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "XLRE",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "XLU",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "XLV",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  },
+  {
+   "symbol": "XLY",
+   "as_of": "2026-12-22",
+   "source_layer": "issuer",
+   "age_at_cuts": {
+    "2026-12-31": 9,
+    "2027-01-29": 38,
+    "2027-02-26": 66,
+    "2027-03-31": 99
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "cut": "2026-12-31",
+   "expired": [
+    "SCHD"
+   ]
+  },
+  {
+   "cut": "2027-01-29",
+   "expired": [
+    "KWEB",
+    "SCHD",
+    "SMH",
+    "VEA",
+    "VTI",
+    "VTV",
+    "VUG"
+   ]
+  },
+  {
+   "cut": "2027-02-26",
+   "expired": [
+    "KWEB",
+    "QQQ",
+    "RSP",
+    "SCHD",
+    "SMH",
+    "SPLV",
+    "VEA",
+    "VTI",
+    "VTV",
+    "VUG"
+   ]
+  },
+  {
+   "cut": "2027-03-31",
+   "expired": [
+    "KWEB",
+    "QQQ",
+    "RSP",
+    "SCHD",
+    "SMH",
+    "SPLV",
+    "VEA",
+    "VIG",
+    "VNQ",
+    "VTI",
+    "VTV",
+    "VUG",
+    "VWO",
+    "VXUS"
+   ]
+  }
+ ],
+ "base_reproduces_sealed": true,
+ "runs": [
+  {
+   "kind": "reference",
+   "cut": null,
+   "expired": [],
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "information_as_of": "2026-12-24",
+   "excluded": {
+    "KWEB": "Fuera del mandato: inversión limitada a EE. UU.",
+    "QQQ": null,
+    "RSP": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SCHD": null,
+    "SMH": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SPLV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VEA": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VIG": null,
+    "VNQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VTI": null,
+    "VTV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VUG": null,
+    "VWO": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VXUS": "Fuera del mandato: inversión limitada a EE. UU."
+   },
+   "sample_removed": [],
+   "sample_added": [],
+   "expired_in_base_sample": [],
+   "expired_held_by_base": [],
+   "held_expired": []
+  },
+  {
+   "kind": "reference",
+   "cut": "2026-12-31",
+   "expired": [
+    "SCHD"
+   ],
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "information_as_of": "2026-12-24",
+   "excluded": {
+    "KWEB": "Fuera del mandato: inversión limitada a EE. UU.",
+    "QQQ": null,
+    "RSP": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SCHD": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SMH": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SPLV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VEA": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VIG": null,
+    "VNQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VTI": null,
+    "VTV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VUG": null,
+    "VWO": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VXUS": "Fuera del mandato: inversión limitada a EE. UU."
+   },
+   "sample_removed": [],
+   "sample_added": [],
+   "expired_in_base_sample": [],
+   "expired_held_by_base": [],
+   "held_expired": []
+  },
+  {
+   "kind": "reference",
+   "cut": "2027-01-29",
+   "expired": [
+    "KWEB",
+    "SCHD",
+    "SMH",
+    "VEA",
+    "VTI",
+    "VTV",
+    "VUG"
+   ],
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "information_as_of": "2026-12-24",
+   "excluded": {
+    "KWEB": "Fuera del mandato: inversión limitada a EE. UU.",
+    "QQQ": null,
+    "RSP": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SCHD": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SMH": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SPLV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VEA": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VIG": null,
+    "VNQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VTI": null,
+    "VTV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VUG": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VWO": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VXUS": "Fuera del mandato: inversión limitada a EE. UU."
+   },
+   "sample_removed": [
+    "VUG"
+   ],
+   "sample_added": [
+    "DGRO"
+   ],
+   "expired_in_base_sample": [
+    "VTI",
+    "VUG"
+   ],
+   "expired_held_by_base": [],
+   "held_expired": []
+  },
+  {
+   "kind": "reference",
+   "cut": "2027-02-26",
+   "expired": [
+    "KWEB",
+    "QQQ",
+    "RSP",
+    "SCHD",
+    "SMH",
+    "SPLV",
+    "VEA",
+    "VTI",
+    "VTV",
+    "VUG"
+   ],
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "information_as_of": "2026-12-24",
+   "excluded": {
+    "KWEB": "Fuera del mandato: inversión limitada a EE. UU.",
+    "QQQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "RSP": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SCHD": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SMH": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SPLV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VEA": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VIG": null,
+    "VNQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VTI": null,
+    "VTV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VUG": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VWO": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VXUS": "Fuera del mandato: inversión limitada a EE. UU."
+   },
+   "sample_removed": [
+    "QQQ",
+    "VUG"
+   ],
+   "sample_added": [
+    "DGRO",
+    "SO"
+   ],
+   "expired_in_base_sample": [
+    "QQQ",
+    "VTI",
+    "VUG"
+   ],
+   "expired_held_by_base": [],
+   "held_expired": []
+  },
+  {
+   "kind": "reference",
+   "cut": "2027-03-31",
+   "expired": [
+    "KWEB",
+    "QQQ",
+    "RSP",
+    "SCHD",
+    "SMH",
+    "SPLV",
+    "VEA",
+    "VIG",
+    "VNQ",
+    "VTI",
+    "VTV",
+    "VUG",
+    "VWO",
+    "VXUS"
+   ],
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.3
+    },
+    {
+     "symbol": "AGG",
+     "weight": 0.25
+    },
+    {
+     "symbol": "MDT",
+     "weight": 0.15
+    },
+    {
+     "symbol": "C",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "NFLX",
+     "weight": 0.05
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.05
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.65,
+   "information_as_of": "2026-12-24",
+   "excluded": {
+    "KWEB": "Fuera del mandato: inversión limitada a EE. UU.",
+    "QQQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "RSP": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SCHD": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SMH": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SPLV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VEA": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VIG": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VNQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VTI": null,
+    "VTV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VUG": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VWO": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VXUS": "Fuera del mandato: inversión limitada a EE. UU."
+   },
+   "sample_removed": [
+    "QQQ",
+    "VIG",
+    "VUG"
+   ],
+   "sample_added": [
+    "DGRO",
+    "NUE",
+    "SO"
+   ],
+   "expired_in_base_sample": [
+    "QQQ",
+    "VIG",
+    "VTI",
+    "VUG"
+   ],
+   "expired_held_by_base": [],
+   "held_expired": []
+  },
+  {
+   "kind": "web-default",
+   "cut": null,
+   "expired": [],
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "information_as_of": "2026-12-24",
+   "excluded": {
+    "KWEB": "Fuera del mandato: inversión limitada a EE. UU.",
+    "QQQ": null,
+    "RSP": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SCHD": null,
+    "SMH": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SPLV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VEA": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VIG": null,
+    "VNQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VTI": null,
+    "VTV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VUG": null,
+    "VWO": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VXUS": "Fuera del mandato: inversión limitada a EE. UU."
+   },
+   "sample_removed": [],
+   "sample_added": [],
+   "expired_in_base_sample": [],
+   "expired_held_by_base": [],
+   "held_expired": []
+  },
+  {
+   "kind": "web-default",
+   "cut": "2026-12-31",
+   "expired": [
+    "SCHD"
+   ],
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "information_as_of": "2026-12-24",
+   "excluded": {
+    "KWEB": "Fuera del mandato: inversión limitada a EE. UU.",
+    "QQQ": null,
+    "RSP": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SCHD": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SMH": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SPLV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VEA": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VIG": null,
+    "VNQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VTI": null,
+    "VTV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VUG": null,
+    "VWO": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VXUS": "Fuera del mandato: inversión limitada a EE. UU."
+   },
+   "sample_removed": [
+    "SCHD"
+   ],
+   "sample_added": [],
+   "expired_in_base_sample": [
+    "SCHD"
+   ],
+   "expired_held_by_base": [],
+   "held_expired": []
+  },
+  {
+   "kind": "web-default",
+   "cut": "2027-01-29",
+   "expired": [
+    "KWEB",
+    "SCHD",
+    "SMH",
+    "VEA",
+    "VTI",
+    "VTV",
+    "VUG"
+   ],
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "information_as_of": "2026-12-24",
+   "excluded": {
+    "KWEB": "Fuera del mandato: inversión limitada a EE. UU.",
+    "QQQ": null,
+    "RSP": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SCHD": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SMH": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SPLV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VEA": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VIG": null,
+    "VNQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VTI": null,
+    "VTV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VUG": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VWO": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VXUS": "Fuera del mandato: inversión limitada a EE. UU."
+   },
+   "sample_removed": [
+    "SCHD",
+    "VUG"
+   ],
+   "sample_added": [],
+   "expired_in_base_sample": [
+    "SCHD",
+    "VTI",
+    "VUG"
+   ],
+   "expired_held_by_base": [],
+   "held_expired": []
+  },
+  {
+   "kind": "web-default",
+   "cut": "2027-02-26",
+   "expired": [
+    "KWEB",
+    "QQQ",
+    "RSP",
+    "SCHD",
+    "SMH",
+    "SPLV",
+    "VEA",
+    "VTI",
+    "VTV",
+    "VUG"
+   ],
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "information_as_of": "2026-12-24",
+   "excluded": {
+    "KWEB": "Fuera del mandato: inversión limitada a EE. UU.",
+    "QQQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "RSP": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SCHD": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SMH": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SPLV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VEA": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VIG": null,
+    "VNQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VTI": null,
+    "VTV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VUG": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VWO": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VXUS": "Fuera del mandato: inversión limitada a EE. UU."
+   },
+   "sample_removed": [
+    "QQQ",
+    "SCHD",
+    "VUG"
+   ],
+   "sample_added": [],
+   "expired_in_base_sample": [
+    "QQQ",
+    "SCHD",
+    "VTI",
+    "VUG"
+   ],
+   "expired_held_by_base": [],
+   "held_expired": []
+  },
+  {
+   "kind": "web-default",
+   "cut": "2027-03-31",
+   "expired": [
+    "KWEB",
+    "QQQ",
+    "RSP",
+    "SCHD",
+    "SMH",
+    "SPLV",
+    "VEA",
+    "VIG",
+    "VNQ",
+    "VTI",
+    "VTV",
+    "VUG",
+    "VWO",
+    "VXUS"
+   ],
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "information_as_of": "2026-12-24",
+   "excluded": {
+    "KWEB": "Fuera del mandato: inversión limitada a EE. UU.",
+    "QQQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "RSP": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SCHD": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SMH": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "SPLV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VEA": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VIG": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VNQ": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VTI": null,
+    "VTV": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VUG": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas.",
+    "VWO": "Fuera del mandato: inversión limitada a EE. UU.",
+    "VXUS": "Fuera del mandato: inversión limitada a EE. UU."
+   },
+   "sample_removed": [
+    "QQQ",
+    "SCHD",
+    "VIG",
+    "VUG"
+   ],
+   "sample_added": [],
+   "expired_in_base_sample": [
+    "QQQ",
+    "SCHD",
+    "VIG",
+    "VTI",
+    "VUG"
+   ],
+   "expired_held_by_base": [],
+   "held_expired": []
+  }
+ ],
+ "limits": "Holdings dates frozen at the sealed day: a provider that publishes a newer record before a cut keeps that fund's holdings. The reruns use the sealed day's prices, forecasts and seed, so they isolate the expired holdings, not what the cut will propose. One seed per request."
+}

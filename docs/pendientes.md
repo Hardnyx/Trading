@@ -313,6 +313,29 @@ actualizó el de flujos.
     cambia lo que el motor puede comprar.
     **Terminado cuando:** los 23 tengan composición fechada en el mercado,
     o se anote cuáles no la tienen en la fuente.
+    **Caducidad (27-dic-2026, mercado sellado del 24-dic):** el motor solo
+    usa la composición de un fondo si tiene como mucho 120 días en la fecha
+    de información. 11 de los 51 fondos con composición la reciben del
+    N-PORT de la SEC, que se hace público cada trimestre, 60 días después
+    de cerrarlo, así que llega con entre unos 60 y 150 días. QQQ, RSP y
+    SPLV conservan la de octubre: el proveedor sirve ahora la de su N-PORT,
+    más antigua (el 27-dic, al 30-sep, 31-jul y 31-ago), y el refresco no
+    acepta una fecha anterior a la guardada. Si no llega otra más reciente,
+    la captura del 31-dic ya no usará la composición de SCHD; la del
+    29-ene, tampoco la de KWEB, SMH, VEA, VTI, VTV y VUG; la del 26-feb,
+    tampoco la de QQQ, RSP y SPLV; y la del 31-mar, tampoco la de VIG, VNQ,
+    VWO y VXUS: 14 fondos. Solo cuatro cambian algo: SCHD, VUG, QQQ y VIG
+    se quedan sin un retorno esperado fundamentado y salen de lo que el
+    motor puede comprar. VTI se sigue valorando por su P/E, y los otros
+    nueve ya estaban fuera, por el mandato limitado a EE. UU. o por
+    composición insuficiente. Con los datos del 24-dic, la sellada sale
+    igual con los 1, 7 y 10 primeros y cambia un 65 % con los 14; la de la
+    web sale igual en los cuatro casos
+    ([auditoría](auditorias/caducidad-composicion-2026-12-24.json)). Un
+    N-PORT nuevo publicado antes de un corte devuelve la composición a su
+    fondo. Es la regla del motor congelado y no se cambia antes de la
+    activación: un límite que cubra el calendario del N-PORT sería un
+    cambio de modelo, con cohorte nueva.
 19. **Flujos y fiscalidad:** desde el 23-dic-2026 los cierres ajustados
     descuentan los pagos que ya publica el emisor y Yahoo aún no lista en 12
     ETF de renta fija de iShares y 21 SPDR; los demás dependen del índice de
