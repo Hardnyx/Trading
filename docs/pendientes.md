@@ -238,7 +238,8 @@ actualizó el de flujos.
     web sale igual en los 12
     ([auditoría](auditorias/sensibilidad-convenciones-2026-12-24.json)).
     **Falta:** medir el error de cada convención con datos fechados, y la
-    sensibilidad en otros días.
+    sensibilidad en otros días, con varias semillas por variante (véase el
+    pendiente 22).
 13. **Acciones con BPA negativo sin valoración.** INTC, GILD, APD, CRWD,
     TEAM y NET quedan excluidas. Falta una ruta por ventas, margen objetivo y
     dilución con su incertidumbre.
@@ -465,7 +466,12 @@ actualizó el de flujos.
     del mínimo del 5 %, aunque las letras a tres meses rendían ese día un
     4,46 % ([auditoría del efectivo](auditorias/sensibilidad-efectivo-2026-12-24.json)).
     **Falta:** que el propietario confirme los topes y el rendimiento del
-    efectivo o una validación de cada uno, y medir otros días.
+    efectivo o una validación de cada uno, y medir otros días con varias
+    semillas por variante: en 20 de los 38 días con esta versión del motor,
+    otra semilla ya cambia la sellada, y esos días mover un supuesto no se
+    distingue del azar de la búsqueda. El 24-dic no: las 4 semillas de la
+    [auditoría de convergencia](auditorias/convergencia-busqueda-2026-12-24.json)
+    dan la sellada.
 23. **Operativa.** Faltan lotes enteros y precios ejecutables, conciliación
     con el broker, una política integrada de salida/reentrada por tesis
     invalidada y deshacer cambios de composición.
