@@ -183,6 +183,16 @@ class EligibilityCensus(unittest.TestCase):
         self.assertIn(f"solo el {spy[0]} % y el {spy[1]} % de su composición tenía pronóstico propio", self.backlog)
         self.assertIn(f"ninguno de los {len(after)} mercados publicados después trae cierres de la víspera", self.backlog)
         self.assertIn(f"en 2 de los {len(days)} días sellados con esta versión del motor, SPY bajó del 70 %", self.backlog)
+        calm = [d["covered"]["SPY"] for d in days if not d["stale"]]
+        self.assertIn(f"y los otros {len(calm)} se movió entre un {pct(min(calm))} % y un {pct(max(calm))} %", self.backlog)
+        # On the census day, losing the forecast of any one constituent heavier than SPY's margin is enough.
+        spy = next(x for x in self.market["assets"] if x["symbol"] == "SPY")
+        margin = self.rows["SPY"]["holdings_covered"]["reference"] - 0.70
+        heavy = sorted((p for p in spy["holdings"]["positions"] if p["weight"] > margin and p["symbol"] in self.rows
+                        and self.status(p["symbol"])["status"] in BUYABLE), key=lambda p: -p["weight"])
+        self.assertIn(f"El 24-dic le sobraban {pct(margin)[:-2] if pct(margin).endswith(',0') else pct(margin)} puntos: basta que pierda su "
+                      f"pronóstico una de las {len(heavy)} acciones que pesan más que eso en SPY, de {heavy[0]['symbol']} a "
+                      f"{heavy[-1]['symbol']}, para que el motor no pueda comprarlo.", self.backlog)
         # The forced day-to-day changes of the final-choice audit are mostly these two days going in and out.
         selection = json.loads(SELECTION.read_text(encoding="utf-8"))
         forced = [r for r in selection["rows"] if r["pair"] == "day-to-day" and r["verdict"] == "not_comparable"]

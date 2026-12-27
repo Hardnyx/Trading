@@ -107,7 +107,11 @@ actualizó el de flujos.
   pasan van de XLE, con un 70,6 %, y SPY, con un 71,3 %, a DIA, con un
   90,6 %. El margen es pequeño: en 2 de los 38 días sellados con esta
   versión del motor, SPY bajó del 70 % porque 24 activos llegaron con el
-  cierre de la víspera (pendiente 17) ([censo](auditorias/censo-elegibles-2026-12-24.json)). Los gastos provienen de un
+  cierre de la víspera (pendiente 17), y los otros 36 se movió entre un
+  70,9 % y un 72,1 % ([censo](auditorias/censo-elegibles-2026-12-24.json)).
+  El 24-dic le sobraban 1,3 puntos: basta que pierda su pronóstico una de
+  las 10 acciones que pesan más que eso en SPY, de AAPL a MU, para que el
+  motor no pueda comprarlo. Los gastos provienen de un
   agregador, no del folleto. El bloque de beneficios no distingue
   crecimiento ni ciclo de márgenes por región. La banda supone errores
   perfectamente correlacionados entre constituyentes; falta medir su
