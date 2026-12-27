@@ -343,10 +343,37 @@ actualizó el de flujos.
 22. **Topes prudenciales sin validar** (Treasury 60 %, renta variable 50 %,
     35 % por instrumento) y efectivo al 0 % por defecto. Con los anclajes
     del 27-oct, la reproducción con seis posiciones alcanza 50% en acciones.
-    Falta un análisis de sensibilidad de los topes, o que el usuario los
-    confirme explícitamente. Desde 0.30.0, alto rendimiento y emergente
+    Faltaba un análisis de sensibilidad de los topes, o que el usuario
+    los confirmara explícitamente. Desde 0.30.0, alto rendimiento y emergente
     (HYG, JNK, BKLN, EMB) tienen un tope combinado de 20%, editable; tampoco
     está validado. Falta un límite por riesgo país.
+    **Medida (27-dic-2026, entradas congeladas):**
+    [`cap_sensitivity_audit.mjs`](../scripts/cap_sensitivity_audit.mjs)
+    movió cada uno de los cuatro topes, de uno en uno, 5 y 10 puntos arriba
+    y abajo, con el mercado, la volatilidad, la semilla y la búsqueda de la
+    propuesta sellada del 24-dic. La rejilla se fijó antes de correr y se
+    publican las 32 variantes. Sin cambios, el cálculo repite la sellada:
+    SPY 35 %, LQD 35 %, IGSB 25 % y efectivo 5 %. La sellada cambia en 8 de
+    las 16 variantes. Con el tope por fondo en 25 % o 30 % cambia el 75 % de
+    la cartera; con 40 % o 45 % sale igual, así que ese día el 35 % no lo
+    impone el tope. Con el de acciones en 40 %, 45 % o 55 %, o el de alto
+    rendimiento en 10 %, 15 % o 30 %, cambia entre el 45 % y el 80 %, aunque
+    la propuesta no llega a ninguno de los dos: lleva un 35 % en acciones
+    y nada de alto rendimiento, y con
+    [otra semilla](auditorias/estabilidad-propuesta-sellada-2026-12-24.json)
+    sale igual. Con 60 % de acciones o 25 % de alto rendimiento también sale
+    igual. Cada paso de la búsqueda consulta los topes, así que mover uno
+    cambia las candidatas que encuentra (véase el pendiente 20).
+    El de Treasuries no la cambia. La propuesta por defecto de la web solo
+    cambia con el tope por fondo en 25 % o 30 %, un 35 % de la cartera; en
+    las otras 14 variantes sale AGG 35 %, LQD 35 %, IGSB 25 % y efectivo
+    5 %. De las 38 propuestas selladas con esta versión del motor, 36 tienen
+    algún fondo en el 35 %, 10 están en el tope de Treasuries, 1 en el de
+    acciones y ninguna en el de alto rendimiento
+    ([auditoría](auditorias/sensibilidad-topes-2026-12-24.json)). Es una
+    descripción con un día y una semilla por petición; no dice qué topes son
+    los correctos. **Falta:** que el propietario confirme los topes o una
+    validación de cada uno, y medir otros días.
 23. **Operativa.** Faltan lotes enteros y precios ejecutables, conciliación
     con el broker, una política integrada de salida/reentrada por tesis
     invalidada y deshacer cambios de composición.
