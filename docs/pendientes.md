@@ -795,10 +795,12 @@ actualizó el de flujos.
     esas combinaciones en 31 de los 38 días y la de la web en los 38, y la
     búsqueda no había encontrado ninguna. Con la misma búsqueda y sin ellas,
     la sellada cambia esos 31 días, un 71 % de media, y el 21-dic se queda
-    en efectivo; la de la web cambia los 38, un 47 %. Con sus propios
-    modelos, sin validar, el motor valora la combinación fija por encima de
-    lo que elige sin ella en 26 de esos 31 días y en los 38 de la web: la
-    búsqueda no llega a esas carteras sencillas. Los otros 5 días, lo que
+    en efectivo; la de la web cambia los 38, un 47 %. Con ellas, la de la
+    web es la misma cartera los 38 días y la sellada son 12 distintas; sin
+    ellas serían 14 y 34. Con sus propios modelos, sin validar, el motor
+    valora la combinación fija por encima de lo que elige sin ella en 26 de
+    esos 31 días y en los 38 de la web: la búsqueda no llega a esas carteras
+    sencillas. Los otros 5 días, lo que
     elige sin ellas vale para el motor hasta un 0,14 % del capital más, pero
     con ellas no llega a la ronda final, en la que ocupan entre 10 y 15 de
     las 23 plazas

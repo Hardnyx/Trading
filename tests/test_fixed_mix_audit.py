@@ -62,6 +62,9 @@ class FixedMixAudit(unittest.TestCase):
         self.assertEqual({r["finalists"]["with_fixed"] for r in higher}, {23})
         self.assertEqual(capital, {100000})
         self.assertEqual(shapes, {(0.35, 0.35, 0.25, 0.05)})
+        distinct = lambda kind, runs: len({tuple(sorted((p["symbol"], round(p["weight"], 8)) for p in run)) for run in runs})
+        portfolios = {k: (distinct(k, [r[k]["engine"]["positions"] for r in rows]), distinct(k, [r[k]["without_fixed"]["positions"] for r in rows])) for k in KINDS}
+        self.assertEqual(portfolios["web-default"][0], 1)
         weights = self.record["fixed_weights"]
         months = "ene feb mar abr may jun jul ago sep oct nov dic".split()
         return {
@@ -74,6 +77,7 @@ class FixedMixAudit(unittest.TestCase):
             "higher": len(higher),
             "most": es(max(r["worst_certainty_equivalent"]["without_fixed"] - r["worst_certainty_equivalent"]["with_fixed"] for r in higher) / 100000 * 100, 2),
             "fewest": min(r["finalists"]["fixed_among_them"] for r in higher), "largest": max(r["finalists"]["fixed_among_them"] for r in higher),
+            "ref_with": portfolios["reference"][0], "ref_without": portfolios["reference"][1], "web_without": portfolios["web-default"][1],
         }
 
     def test_item_20_quotes_the_audit(self):
@@ -86,8 +90,9 @@ class FixedMixAudit(unittest.TestCase):
             f"congeladas; su copia de la elección final dio la del motor en las {n['runs']} corridas. La sellada es una de esas "
             f"combinaciones en {n['ref_fixed']} de los {n['days']} días y la de la web en los {n['web_fixed']}, y la búsqueda no había "
             f"encontrado ninguna. Con la misma búsqueda y sin ellas, la sellada cambia esos {n['ref_changed']} días, un {n['ref_turnover']} "
-            f"de media, y el {n['hold']} se queda en efectivo; la de la web cambia los {n['web_changed']}, un {n['web_turnover']}. Con sus "
-            f"propios modelos, sin validar, el motor valora la combinación fija por encima de lo que elige sin ella en {n['ref_lower']} de "
+            f"de media, y el {n['hold']} se queda en efectivo; la de la web cambia los {n['web_changed']}, un {n['web_turnover']}. Con ellas, la "
+            f"de la web es la misma cartera los {n['days']} días y la sellada son {n['ref_with']} distintas; sin ellas serían "
+            f"{n['web_without']} y {n['ref_without']}. Con sus propios modelos, sin validar, el motor valora la combinación fija por encima de lo que elige sin ella en {n['ref_lower']} de "
             f"esos {n['ref_changed']} días y en los {n['web_lower']} de la web: la búsqueda no llega a esas carteras sencillas. Los otros "
             f"{n['higher']} días, lo que elige sin ellas vale para el motor hasta un {n['most']} % del capital más, pero con ellas no llega "
             f"a la ronda final, en la que ocupan entre {n['fewest']} y {n['largest']} de las 23 plazas "
@@ -112,7 +117,9 @@ class FixedMixAudit(unittest.TestCase):
             f"elegida es una de las combinaciones que el código añade a la elección final: dos fondos al {n['pair']}, un tercero al "
             f"{n['third']} y un {n['cash']} de efectivo. La búsqueda no había encontrado ninguna. Sin ellas, con la misma búsqueda, la "
             f"sellada cambiaría esos {n['ref_changed']} días, un {n['ref_turnover']} de media, y la de la web, los {n['web_changed']}, un "
-            f"{n['web_turnover']} ([auditoría](auditorias/combinaciones-fijas-2026-12-24.json)).",
+            f"{n['web_turnover']} ([auditoría](auditorias/combinaciones-fijas-2026-12-24.json)). Con ellas, la de la web es la misma "
+            f"cartera los {n['days']} días; sin ellas, serían {n['web_without']} carteras distintas, y la sellada, {n['ref_without']} en "
+            f"vez de {n['ref_with']}: la estabilidad de la de la web la da esa combinación fija.",
             verdict)
 
 
