@@ -1,0 +1,2511 @@
+{
+ "schema": "bond-profile-addition-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "What would the engine do on a sealed day if the collector also took the bond profiles that the Vanguard and iShares pages the refresh already downloads carry?",
+ "engine_version": "0.35.0",
+ "date": "2026-12-24",
+ "sealed": [
+  {
+   "symbol": "LQD",
+   "weight": 0.35
+  },
+  {
+   "symbol": "SPY",
+   "weight": 0.35
+  },
+  {
+   "symbol": "IGSB",
+   "weight": 0.25
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "seed": 20261024,
+ "market_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "market_sha256": "6cd1324c77860a5c0b662d675c66dd35adb63887c027da082e346f502b87bf09",
+ "volatility_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "volatility_sha256": "3ac48ba185de68be2e102cf0786d0556edaf7daf67d9851e560b421508c6de92",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "page_records": [
+  {
+   "path": "docs/auditorias/paginas-vanguard-2026-12-24.json",
+   "sha256": "2180c6ccb0745448adead801f3a55262009ffb28fd2e38d585cb16907f20744b"
+  },
+  {
+   "path": "docs/auditorias/paginas-ishares-2026-12-24.json",
+   "sha256": "9752703f11b3142c8beb1b25875b94f047c3987a3cd548f42633e2305f799fc9"
+  }
+ ],
+ "variants": [
+  "as_read",
+  "analog_conventions"
+ ],
+ "analogs": {
+  "BND": "AGG",
+  "VCIT": "LQD",
+  "VCSH": "IGSB"
+ },
+ "engine_conventions": {
+  "LQD": {
+   "expectedLoss": 0.0025,
+   "spreadBeta": 1
+  },
+  "IGSB": {
+   "expectedLoss": 0.0025,
+   "spreadBeta": 1
+  },
+  "AGG": {
+   "expectedLoss": 0.0008,
+   "spreadBeta": 0.35
+  },
+  "HYG": {
+   "expectedLoss": 0.02,
+   "spreadBeta": 3
+  },
+  "EMB": {
+   "expectedLoss": 0.0075,
+   "spreadBeta": 1.5
+  }
+ },
+ "seeds": [
+  20261024,
+  20261025,
+  20261026,
+  20261027
+ ],
+ "search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "rules": {
+  "per_fund_cap": 0.35,
+  "max_correlation": 0.95
+ },
+ "profiles": {
+  "BND": {
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/bnd",
+   "observed_at": "2026-12-24T20:45:30Z",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-04-28",
+   "duration": 5.7,
+   "duration_date": "2026-11-30",
+   "yieldToMaturity": 0.053,
+   "yieldToMaturity_date": "2026-11-30",
+   "secYield": 0.051,
+   "secYield_date": "2026-12-22",
+   "date": "2026-11-30",
+   "source_sha256": "325f2b1b0a96633a47e614325bc30f2da4fa2429c422dad207a0b6be6699b82b",
+   "issuer": "Vanguard"
+  },
+  "BNDX": {
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/bndx",
+   "observed_at": "2026-12-24T20:45:54Z",
+   "expenseRatio": 0.0007,
+   "expense_date": "2026-02-27",
+   "duration": 6.5,
+   "duration_date": "2026-11-30",
+   "yieldToMaturity": 0.054,
+   "yieldToMaturity_date": "2026-11-30",
+   "secYield": 0.0375,
+   "secYield_date": "2026-12-22",
+   "date": "2026-11-30",
+   "source_sha256": "457937449aa0348b29c60cfebe7f45f802bfe0ca723b1503a6840eed88731863",
+   "issuer": "Vanguard"
+  },
+  "VCIT": {
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vcit",
+   "observed_at": "2026-12-24T20:45:49Z",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-12-18",
+   "duration": 5.9,
+   "duration_date": "2026-11-30",
+   "yieldToMaturity": 0.059,
+   "yieldToMaturity_date": "2026-11-30",
+   "secYield": 0.0598,
+   "secYield_date": "2026-12-22",
+   "date": "2026-11-30",
+   "source_sha256": "c786dc9c69c4af338d6b6bb94e77595fd7baa955267da24f2839416b7b7c809d",
+   "issuer": "Vanguard"
+  },
+  "VCSH": {
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vcsh",
+   "observed_at": "2026-12-24T20:45:52Z",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-12-18",
+   "duration": 2.7,
+   "duration_date": "2026-11-30",
+   "yieldToMaturity": 0.055,
+   "yieldToMaturity_date": "2026-11-30",
+   "secYield": 0.0552,
+   "secYield_date": "2026-12-22",
+   "date": "2026-11-30",
+   "source_sha256": "bb938e9ea40863e10df770a39d51c09494a13519c3c77e8cc3eea621beedabe2",
+   "issuer": "Vanguard"
+  },
+  "VGIT": {
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vgit",
+   "observed_at": "2026-12-24T20:45:44Z",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-12-18",
+   "duration": 4.8,
+   "duration_date": "2026-11-30",
+   "yieldToMaturity": 0.048,
+   "yieldToMaturity_date": "2026-11-30",
+   "secYield": 0.0487,
+   "secYield_date": "2026-12-22",
+   "date": "2026-11-30",
+   "source_sha256": "bfe4c6f991e7ef3e51ccd32e7e42bfc9ff5ed1a25c8f3944612aea67b2d5502e",
+   "issuer": "Vanguard"
+  },
+  "VGLT": {
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vglt",
+   "observed_at": "2026-12-24T20:45:47Z",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-12-18",
+   "duration": 13.4,
+   "duration_date": "2026-11-30",
+   "yieldToMaturity": 0.053,
+   "yieldToMaturity_date": "2026-11-30",
+   "secYield": 0.0545,
+   "secYield_date": "2026-12-22",
+   "date": "2026-11-30",
+   "source_sha256": "efbe4829603e05fd139a2630927f7e7813fee176bab62fd3423864d4bb80a0af",
+   "issuer": "Vanguard"
+  },
+  "VGSH": {
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vgsh",
+   "observed_at": "2026-12-24T20:45:42Z",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-12-18",
+   "duration": 1.8,
+   "duration_date": "2026-11-30",
+   "yieldToMaturity": 0.047,
+   "yieldToMaturity_date": "2026-11-30",
+   "secYield": 0.0481,
+   "secYield_date": "2026-12-22",
+   "date": "2026-11-30",
+   "source_sha256": "2fbedc009da130fb391e9a44e2692b66ab98843d9c85d9033cff6a2db06f221c",
+   "issuer": "Vanguard"
+  },
+  "MUB": {
+   "source_url": "https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf",
+   "observed_at": "2026-12-24T20:38:26Z",
+   "yieldToMaturity": 0.0434,
+   "yieldToMaturity_date": "2026-12-23",
+   "duration": 7.16372,
+   "duration_date": "2026-12-23",
+   "secYield": 0.040347,
+   "secYield_date": "2026-12-23",
+   "expenseRatio": 0.0005,
+   "date": "2026-12-23",
+   "source_sha256": "e62e67ade7c66c9526ce1a6063b0143c43f31c4fcce9fdc60316b19dd6191656"
+  }
+ },
+ "added": [
+  "BND",
+  "BNDX",
+  "MUB",
+  "VCIT",
+  "VCSH",
+  "VGIT",
+  "VGLT",
+  "VGSH"
+ ],
+ "kept": [],
+ "missing": [],
+ "refused": {},
+ "funds": {
+  "as_read": {
+   "reference": {
+    "information_as_of": "2026-12-24",
+    "sample_added": [
+     "BND",
+     "MUB",
+     "VCIT",
+     "VCSH",
+     "VGIT",
+     "VGLT",
+     "VGSH"
+    ],
+    "sample_removed": [
+     "C",
+     "GOOGL",
+     "HON",
+     "INTU",
+     "MSFT",
+     "TGT",
+     "UNH"
+    ],
+    "studied_funds_before": {
+     "AGG": 0.0531,
+     "DIA": 0.05976,
+     "HYG": 0.0559,
+     "IEF": 0.0483,
+     "IEI": 0.0472,
+     "IGSB": 0.0537,
+     "IJH": 0.064926,
+     "IJR": 0.070014,
+     "LQD": 0.057,
+     "QQQ": 0.064775,
+     "QUAL": 0.061934,
+     "SGOV": 0.0418,
+     "SHV": 0.0427,
+     "SHY": 0.0471,
+     "SPY": 0.062232,
+     "TIP": 0.047846,
+     "TLT": 0.0533,
+     "VIG": 0.056762,
+     "VTI": 0.063941,
+     "VUG": 0.068817,
+     "XLE": 0.052854
+    },
+    "studied_funds_after": {
+     "AGG": 0.0531,
+     "BND": 0.0527,
+     "DIA": 0.05976,
+     "HYG": 0.0559,
+     "IEF": 0.0483,
+     "IEI": 0.0472,
+     "IGSB": 0.0537,
+     "IJH": 0.064926,
+     "IJR": 0.070014,
+     "LQD": 0.057,
+     "MUB": 0.0429,
+     "QQQ": 0.064775,
+     "QUAL": 0.061934,
+     "SGOV": 0.0418,
+     "SHV": 0.0427,
+     "SHY": 0.0471,
+     "SPY": 0.062232,
+     "TIP": 0.047846,
+     "TLT": 0.0533,
+     "VCIT": 0.0587,
+     "VCSH": 0.0547,
+     "VGIT": 0.0477,
+     "VGLT": 0.0527,
+     "VGSH": 0.0467,
+     "VIG": 0.056762,
+     "VTI": 0.063941,
+     "VUG": 0.068817,
+     "XLE": 0.052854
+    },
+    "funds": [
+     {
+      "symbol": "BND",
+      "class": "mixed-bond",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.053,
+       "duration": 5.7,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0527,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0527,
+       "low": 0.0527,
+       "high": 0.0527,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": {
+       "symbol": "AGG",
+       "correlation": 0.8989,
+       "max_correlation": 0.95
+      }
+     },
+     {
+      "symbol": "BNDX",
+      "class": "mixed-bond",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.054,
+       "duration": 6.5,
+       "expenseRatio": 0.0007,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0533,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "Fuera del mandato: inversión limitada a EE. UU."
+      },
+      "after": {
+       "status": "excluded",
+       "reason": "Fuera del mandato: inversión limitada a EE. UU."
+      },
+      "anchor": null,
+      "analog": null
+     },
+     {
+      "symbol": "MUB",
+      "class": "municipal-bond",
+      "profile_date": "2026-12-23",
+      "bond": {
+       "yieldToMaturity": 0.0434,
+       "duration": 7.16372,
+       "expenseRatio": 0.0005,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0429,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0429,
+       "low": 0.0429,
+       "high": 0.0429,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     },
+     {
+      "symbol": "VCIT",
+      "class": "credit",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.059,
+       "duration": 5.9,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0587,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0587,
+       "low": 0.0587,
+       "high": 0.0587,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": {
+       "symbol": "LQD",
+       "correlation": 0.8551,
+       "max_correlation": 0.95
+      }
+     },
+     {
+      "symbol": "VCSH",
+      "class": "credit",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.055,
+       "duration": 2.7,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0547,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0547,
+       "low": 0.0547,
+       "high": 0.0547,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": {
+       "symbol": "IGSB",
+       "correlation": 0.7694,
+       "max_correlation": 0.95
+      }
+     },
+     {
+      "symbol": "VGIT",
+      "class": "treasury",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.048,
+       "duration": 4.8,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0477,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0477,
+       "low": 0.0477,
+       "high": 0.0477,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     },
+     {
+      "symbol": "VGLT",
+      "class": "treasury",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.053,
+       "duration": 13.4,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0527,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0527,
+       "low": 0.0527,
+       "high": 0.0527,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     },
+     {
+      "symbol": "VGSH",
+      "class": "treasury",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.047,
+       "duration": 1.8,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0467,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0467,
+       "low": 0.0467,
+       "high": 0.0467,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     }
+    ]
+   },
+   "web-default": {
+    "information_as_of": "2026-12-24",
+    "sample_added": [
+     "BND",
+     "MUB",
+     "VCIT",
+     "VCSH",
+     "VGIT",
+     "VGLT",
+     "VGSH"
+    ],
+    "sample_removed": [],
+    "studied_funds_before": {
+     "AGG": 0.0531,
+     "DGRO": 0.058689,
+     "DIA": 0.0594,
+     "HYG": 0.0559,
+     "IEF": 0.0483,
+     "IEI": 0.0472,
+     "IGSB": 0.0537,
+     "IJH": 0.064926,
+     "IJR": 0.070014,
+     "LQD": 0.057,
+     "QQQ": 0.064324,
+     "QUAL": 0.06063,
+     "SCHD": 0.056617,
+     "SGOV": 0.0418,
+     "SHV": 0.0427,
+     "SHY": 0.0471,
+     "SPY": 0.062232,
+     "TIP": 0.047846,
+     "TLT": 0.0533,
+     "VIG": 0.05962,
+     "VTI": 0.063941,
+     "VUG": 0.066162,
+     "XLE": 0.055919,
+     "XLK": 0.067422,
+     "XLV": 0.05618
+    },
+    "studied_funds_after": {
+     "AGG": 0.0531,
+     "BND": 0.0527,
+     "DGRO": 0.058689,
+     "DIA": 0.0594,
+     "HYG": 0.0559,
+     "IEF": 0.0483,
+     "IEI": 0.0472,
+     "IGSB": 0.0537,
+     "IJH": 0.064926,
+     "IJR": 0.070014,
+     "LQD": 0.057,
+     "MUB": 0.0429,
+     "QQQ": 0.064324,
+     "QUAL": 0.06063,
+     "SCHD": 0.056617,
+     "SGOV": 0.0418,
+     "SHV": 0.0427,
+     "SHY": 0.0471,
+     "SPY": 0.062232,
+     "TIP": 0.047846,
+     "TLT": 0.0533,
+     "VCIT": 0.0587,
+     "VCSH": 0.0547,
+     "VGIT": 0.0477,
+     "VGLT": 0.0527,
+     "VGSH": 0.0467,
+     "VIG": 0.05962,
+     "VTI": 0.063941,
+     "VUG": 0.066162,
+     "XLE": 0.055919,
+     "XLK": 0.067422,
+     "XLV": 0.05618
+    },
+    "funds": [
+     {
+      "symbol": "BND",
+      "class": "mixed-bond",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.053,
+       "duration": 5.7,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0527,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0527,
+       "low": 0.0527,
+       "high": 0.0527,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": {
+       "symbol": "AGG",
+       "correlation": 0.8989,
+       "max_correlation": 0.95
+      }
+     },
+     {
+      "symbol": "BNDX",
+      "class": "mixed-bond",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.054,
+       "duration": 6.5,
+       "expenseRatio": 0.0007,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0533,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "Fuera del mandato: inversión limitada a EE. UU."
+      },
+      "after": {
+       "status": "excluded",
+       "reason": "Fuera del mandato: inversión limitada a EE. UU."
+      },
+      "anchor": null,
+      "analog": null
+     },
+     {
+      "symbol": "MUB",
+      "class": "municipal-bond",
+      "profile_date": "2026-12-23",
+      "bond": {
+       "yieldToMaturity": 0.0434,
+       "duration": 7.16372,
+       "expenseRatio": 0.0005,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0429,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0429,
+       "low": 0.0429,
+       "high": 0.0429,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     },
+     {
+      "symbol": "VCIT",
+      "class": "credit",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.059,
+       "duration": 5.9,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0587,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0587,
+       "low": 0.0587,
+       "high": 0.0587,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": {
+       "symbol": "LQD",
+       "correlation": 0.8551,
+       "max_correlation": 0.95
+      }
+     },
+     {
+      "symbol": "VCSH",
+      "class": "credit",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.055,
+       "duration": 2.7,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0547,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0547,
+       "low": 0.0547,
+       "high": 0.0547,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": {
+       "symbol": "IGSB",
+       "correlation": 0.7694,
+       "max_correlation": 0.95
+      }
+     },
+     {
+      "symbol": "VGIT",
+      "class": "treasury",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.048,
+       "duration": 4.8,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0477,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0477,
+       "low": 0.0477,
+       "high": 0.0477,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     },
+     {
+      "symbol": "VGLT",
+      "class": "treasury",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.053,
+       "duration": 13.4,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0527,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0527,
+       "low": 0.0527,
+       "high": 0.0527,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     },
+     {
+      "symbol": "VGSH",
+      "class": "treasury",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.047,
+       "duration": 1.8,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0467,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0467,
+       "low": 0.0467,
+       "high": 0.0467,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     }
+    ]
+   }
+  },
+  "analog_conventions": {
+   "reference": {
+    "information_as_of": "2026-12-24",
+    "sample_added": [
+     "BND",
+     "MUB",
+     "VCIT",
+     "VCSH",
+     "VGIT",
+     "VGLT",
+     "VGSH"
+    ],
+    "sample_removed": [
+     "C",
+     "GOOGL",
+     "HON",
+     "INTU",
+     "MSFT",
+     "TGT",
+     "UNH"
+    ],
+    "studied_funds_before": {
+     "AGG": 0.0531,
+     "DIA": 0.05976,
+     "HYG": 0.0559,
+     "IEF": 0.0483,
+     "IEI": 0.0472,
+     "IGSB": 0.0537,
+     "IJH": 0.064926,
+     "IJR": 0.070014,
+     "LQD": 0.057,
+     "QQQ": 0.064775,
+     "QUAL": 0.061934,
+     "SGOV": 0.0418,
+     "SHV": 0.0427,
+     "SHY": 0.0471,
+     "SPY": 0.062232,
+     "TIP": 0.047846,
+     "TLT": 0.0533,
+     "VIG": 0.056762,
+     "VTI": 0.063941,
+     "VUG": 0.068817,
+     "XLE": 0.052854
+    },
+    "studied_funds_after": {
+     "AGG": 0.0531,
+     "BND": 0.0519,
+     "DIA": 0.05976,
+     "HYG": 0.0559,
+     "IEF": 0.0483,
+     "IEI": 0.0472,
+     "IGSB": 0.0537,
+     "IJH": 0.064926,
+     "IJR": 0.070014,
+     "LQD": 0.057,
+     "MUB": 0.0429,
+     "QQQ": 0.064775,
+     "QUAL": 0.061934,
+     "SGOV": 0.0418,
+     "SHV": 0.0427,
+     "SHY": 0.0471,
+     "SPY": 0.062232,
+     "TIP": 0.047846,
+     "TLT": 0.0533,
+     "VCIT": 0.0562,
+     "VCSH": 0.0522,
+     "VGIT": 0.0477,
+     "VGLT": 0.0527,
+     "VGSH": 0.0467,
+     "VIG": 0.056762,
+     "VTI": 0.063941,
+     "VUG": 0.068817,
+     "XLE": 0.052854
+    },
+    "funds": [
+     {
+      "symbol": "BND",
+      "class": "mixed-bond",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.053,
+       "duration": 5.7,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0.0008,
+       "spreadBeta": 0.35,
+       "carry": 0.0519,
+       "stale": false
+      },
+      "credit_convention": {
+       "expectedLoss": 0.0008,
+       "spreadBeta": 0.35,
+       "label": "Bonos agregados (Treasuries, MBS y crédito) (como AGG)"
+      },
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0519,
+       "low": 0.0519,
+       "high": 0.0519,
+       "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.08% (convención); diferencial por escenario"
+      },
+      "analog": {
+       "symbol": "AGG",
+       "correlation": 0.8989,
+       "max_correlation": 0.95
+      }
+     },
+     {
+      "symbol": "BNDX",
+      "class": "mixed-bond",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.054,
+       "duration": 6.5,
+       "expenseRatio": 0.0007,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0533,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "Fuera del mandato: inversión limitada a EE. UU."
+      },
+      "after": {
+       "status": "excluded",
+       "reason": "Fuera del mandato: inversión limitada a EE. UU."
+      },
+      "anchor": null,
+      "analog": null
+     },
+     {
+      "symbol": "MUB",
+      "class": "municipal-bond",
+      "profile_date": "2026-12-23",
+      "bond": {
+       "yieldToMaturity": 0.0434,
+       "duration": 7.16372,
+       "expenseRatio": 0.0005,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0429,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0429,
+       "low": 0.0429,
+       "high": 0.0429,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     },
+     {
+      "symbol": "VCIT",
+      "class": "credit",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.059,
+       "duration": 5.9,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0.0025,
+       "spreadBeta": 1,
+       "carry": 0.0562,
+       "stale": false
+      },
+      "credit_convention": {
+       "expectedLoss": 0.0025,
+       "spreadBeta": 1,
+       "label": "Crédito corporativo grado de inversión (como LQD)"
+      },
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0562,
+       "low": 0.0562,
+       "high": 0.0562,
+       "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+      },
+      "analog": {
+       "symbol": "LQD",
+       "correlation": 0.8551,
+       "max_correlation": 0.95
+      }
+     },
+     {
+      "symbol": "VCSH",
+      "class": "credit",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.055,
+       "duration": 2.7,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0.0025,
+       "spreadBeta": 1,
+       "carry": 0.0522,
+       "stale": false
+      },
+      "credit_convention": {
+       "expectedLoss": 0.0025,
+       "spreadBeta": 1,
+       "label": "Crédito corporativo grado de inversión corto (como IGSB)"
+      },
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0522,
+       "low": 0.0522,
+       "high": 0.0522,
+       "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+      },
+      "analog": {
+       "symbol": "IGSB",
+       "correlation": 0.7694,
+       "max_correlation": 0.95
+      }
+     },
+     {
+      "symbol": "VGIT",
+      "class": "treasury",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.048,
+       "duration": 4.8,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0477,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0477,
+       "low": 0.0477,
+       "high": 0.0477,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     },
+     {
+      "symbol": "VGLT",
+      "class": "treasury",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.053,
+       "duration": 13.4,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0527,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0527,
+       "low": 0.0527,
+       "high": 0.0527,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     },
+     {
+      "symbol": "VGSH",
+      "class": "treasury",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.047,
+       "duration": 1.8,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0467,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0467,
+       "low": 0.0467,
+       "high": 0.0467,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     }
+    ]
+   },
+   "web-default": {
+    "information_as_of": "2026-12-24",
+    "sample_added": [
+     "BND",
+     "MUB",
+     "VCIT",
+     "VCSH",
+     "VGIT",
+     "VGLT",
+     "VGSH"
+    ],
+    "sample_removed": [],
+    "studied_funds_before": {
+     "AGG": 0.0531,
+     "DGRO": 0.058689,
+     "DIA": 0.0594,
+     "HYG": 0.0559,
+     "IEF": 0.0483,
+     "IEI": 0.0472,
+     "IGSB": 0.0537,
+     "IJH": 0.064926,
+     "IJR": 0.070014,
+     "LQD": 0.057,
+     "QQQ": 0.064324,
+     "QUAL": 0.06063,
+     "SCHD": 0.056617,
+     "SGOV": 0.0418,
+     "SHV": 0.0427,
+     "SHY": 0.0471,
+     "SPY": 0.062232,
+     "TIP": 0.047846,
+     "TLT": 0.0533,
+     "VIG": 0.05962,
+     "VTI": 0.063941,
+     "VUG": 0.066162,
+     "XLE": 0.055919,
+     "XLK": 0.067422,
+     "XLV": 0.05618
+    },
+    "studied_funds_after": {
+     "AGG": 0.0531,
+     "BND": 0.0519,
+     "DGRO": 0.058689,
+     "DIA": 0.0594,
+     "HYG": 0.0559,
+     "IEF": 0.0483,
+     "IEI": 0.0472,
+     "IGSB": 0.0537,
+     "IJH": 0.064926,
+     "IJR": 0.070014,
+     "LQD": 0.057,
+     "MUB": 0.0429,
+     "QQQ": 0.064324,
+     "QUAL": 0.06063,
+     "SCHD": 0.056617,
+     "SGOV": 0.0418,
+     "SHV": 0.0427,
+     "SHY": 0.0471,
+     "SPY": 0.062232,
+     "TIP": 0.047846,
+     "TLT": 0.0533,
+     "VCIT": 0.0562,
+     "VCSH": 0.0522,
+     "VGIT": 0.0477,
+     "VGLT": 0.0527,
+     "VGSH": 0.0467,
+     "VIG": 0.05962,
+     "VTI": 0.063941,
+     "VUG": 0.066162,
+     "XLE": 0.055919,
+     "XLK": 0.067422,
+     "XLV": 0.05618
+    },
+    "funds": [
+     {
+      "symbol": "BND",
+      "class": "mixed-bond",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.053,
+       "duration": 5.7,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0.0008,
+       "spreadBeta": 0.35,
+       "carry": 0.0519,
+       "stale": false
+      },
+      "credit_convention": {
+       "expectedLoss": 0.0008,
+       "spreadBeta": 0.35,
+       "label": "Bonos agregados (Treasuries, MBS y crédito) (como AGG)"
+      },
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0519,
+       "low": 0.0519,
+       "high": 0.0519,
+       "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.08% (convención); diferencial por escenario"
+      },
+      "analog": {
+       "symbol": "AGG",
+       "correlation": 0.8989,
+       "max_correlation": 0.95
+      }
+     },
+     {
+      "symbol": "BNDX",
+      "class": "mixed-bond",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.054,
+       "duration": 6.5,
+       "expenseRatio": 0.0007,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0533,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "Fuera del mandato: inversión limitada a EE. UU."
+      },
+      "after": {
+       "status": "excluded",
+       "reason": "Fuera del mandato: inversión limitada a EE. UU."
+      },
+      "anchor": null,
+      "analog": null
+     },
+     {
+      "symbol": "MUB",
+      "class": "municipal-bond",
+      "profile_date": "2026-12-23",
+      "bond": {
+       "yieldToMaturity": 0.0434,
+       "duration": 7.16372,
+       "expenseRatio": 0.0005,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0429,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0429,
+       "low": 0.0429,
+       "high": 0.0429,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     },
+     {
+      "symbol": "VCIT",
+      "class": "credit",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.059,
+       "duration": 5.9,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0.0025,
+       "spreadBeta": 1,
+       "carry": 0.0562,
+       "stale": false
+      },
+      "credit_convention": {
+       "expectedLoss": 0.0025,
+       "spreadBeta": 1,
+       "label": "Crédito corporativo grado de inversión (como LQD)"
+      },
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0562,
+       "low": 0.0562,
+       "high": 0.0562,
+       "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+      },
+      "analog": {
+       "symbol": "LQD",
+       "correlation": 0.8551,
+       "max_correlation": 0.95
+      }
+     },
+     {
+      "symbol": "VCSH",
+      "class": "credit",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.055,
+       "duration": 2.7,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0.0025,
+       "spreadBeta": 1,
+       "carry": 0.0522,
+       "stale": false
+      },
+      "credit_convention": {
+       "expectedLoss": 0.0025,
+       "spreadBeta": 1,
+       "label": "Crédito corporativo grado de inversión corto (como IGSB)"
+      },
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0522,
+       "low": 0.0522,
+       "high": 0.0522,
+       "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+      },
+      "analog": {
+       "symbol": "IGSB",
+       "correlation": 0.7694,
+       "max_correlation": 0.95
+      }
+     },
+     {
+      "symbol": "VGIT",
+      "class": "treasury",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.048,
+       "duration": 4.8,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0477,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0477,
+       "low": 0.0477,
+       "high": 0.0477,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     },
+     {
+      "symbol": "VGLT",
+      "class": "treasury",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.053,
+       "duration": 13.4,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0527,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0527,
+       "low": 0.0527,
+       "high": 0.0527,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     },
+     {
+      "symbol": "VGSH",
+      "class": "treasury",
+      "profile_date": "2026-11-30",
+      "bond": {
+       "yieldToMaturity": 0.047,
+       "duration": 1.8,
+       "expenseRatio": 0.0003,
+       "expectedLoss": 0,
+       "spreadBeta": 0,
+       "carry": 0.0467,
+       "stale": false
+      },
+      "credit_convention": null,
+      "before": {
+       "status": "excluded",
+       "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+      },
+      "after": {
+       "status": "studied",
+       "reason": null
+      },
+      "anchor": {
+       "annual": 0.0467,
+       "low": 0.0467,
+       "high": 0.0467,
+       "source": "iShares: TIR bruta menos gastos"
+      },
+      "analog": null
+     }
+    ]
+   }
+  }
+ },
+ "base_reproduces_sealed": true,
+ "comparison": {
+  "as_read": {
+   "reference": {
+    "seeds": [
+     {
+      "seed": 20261024,
+      "base": [
+       {
+        "symbol": "LQD",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SPY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "IGSB",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "with_records": [
+       {
+        "symbol": "VUG",
+        "weight": 0.25
+       },
+       {
+        "symbol": "LQD",
+        "weight": 0.2
+       },
+       {
+        "symbol": "AGG",
+        "weight": 0.15
+       },
+       {
+        "symbol": "VCIT",
+        "weight": 0.15
+       },
+       {
+        "symbol": "VCSH",
+        "weight": 0.1
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       },
+       {
+        "symbol": "SPY",
+        "weight": 0.05
+       },
+       {
+        "symbol": "VGLT",
+        "weight": 0.05
+       }
+      ],
+      "status": "proposed",
+      "turnover_vs_base": 0.7,
+      "holds_added": [
+       "VCIT",
+       "VCSH",
+       "VGLT"
+      ],
+      "portfolio_no_base_gives": true
+     },
+     {
+      "seed": 20261025,
+      "base": [
+       {
+        "symbol": "LQD",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SPY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "IGSB",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "with_records": [
+       {
+        "symbol": "IGSB",
+        "weight": 0.35
+       },
+       {
+        "symbol": "VCSH",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SHV",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "status": "proposed",
+      "turnover_vs_base": 0.7,
+      "holds_added": [
+       "VCSH"
+      ],
+      "portfolio_no_base_gives": true
+     },
+     {
+      "seed": 20261026,
+      "base": [
+       {
+        "symbol": "LQD",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SPY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "IGSB",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "with_records": [
+       {
+        "symbol": "SPY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "VCIT",
+        "weight": 0.35
+       },
+       {
+        "symbol": "VCSH",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "status": "proposed",
+      "turnover_vs_base": 0.6,
+      "holds_added": [
+       "VCIT",
+       "VCSH"
+      ],
+      "portfolio_no_base_gives": true
+     },
+     {
+      "seed": 20261027,
+      "base": [
+       {
+        "symbol": "LQD",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SPY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "IGSB",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "with_records": [
+       {
+        "symbol": "SPY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "VCIT",
+        "weight": 0.35
+       },
+       {
+        "symbol": "VCSH",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "status": "proposed",
+      "turnover_vs_base": 0.6,
+      "holds_added": [
+       "VCIT",
+       "VCSH"
+      ],
+      "portfolio_no_base_gives": true
+     }
+    ],
+    "moved_by": "every_seed",
+    "distinct_bases": 1
+   },
+   "web-default": {
+    "seeds": [
+     {
+      "seed": 20261024,
+      "base": [
+       {
+        "symbol": "AGG",
+        "weight": 0.35
+       },
+       {
+        "symbol": "LQD",
+        "weight": 0.35
+       },
+       {
+        "symbol": "IGSB",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "with_records": [
+       {
+        "symbol": "LQD",
+        "weight": 0.35
+       },
+       {
+        "symbol": "VCIT",
+        "weight": 0.35
+       },
+       {
+        "symbol": "VCSH",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "status": "proposed",
+      "turnover_vs_base": 0.6,
+      "holds_added": [
+       "VCIT",
+       "VCSH"
+      ],
+      "portfolio_no_base_gives": true
+     }
+    ],
+    "moved_by": "every_seed",
+    "distinct_bases": 1
+   }
+  },
+  "analog_conventions": {
+   "reference": {
+    "seeds": [
+     {
+      "seed": 20261024,
+      "base": [
+       {
+        "symbol": "LQD",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SPY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "IGSB",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "with_records": [
+       {
+        "symbol": "IGSB",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SHY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "VCSH",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "status": "proposed",
+      "turnover_vs_base": 0.7,
+      "holds_added": [
+       "VCSH"
+      ],
+      "portfolio_no_base_gives": true
+     },
+     {
+      "seed": 20261025,
+      "base": [
+       {
+        "symbol": "LQD",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SPY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "IGSB",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "with_records": [
+       {
+        "symbol": "IGSB",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SHY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "VCSH",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "status": "proposed",
+      "turnover_vs_base": 0.7,
+      "holds_added": [
+       "VCSH"
+      ],
+      "portfolio_no_base_gives": true
+     },
+     {
+      "seed": 20261026,
+      "base": [
+       {
+        "symbol": "LQD",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SPY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "IGSB",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "with_records": [
+       {
+        "symbol": "IGSB",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SHY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "VCSH",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "status": "proposed",
+      "turnover_vs_base": 0.7,
+      "holds_added": [
+       "VCSH"
+      ],
+      "portfolio_no_base_gives": true
+     },
+     {
+      "seed": 20261027,
+      "base": [
+       {
+        "symbol": "LQD",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SPY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "IGSB",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "with_records": [
+       {
+        "symbol": "IGSB",
+        "weight": 0.35
+       },
+       {
+        "symbol": "SHY",
+        "weight": 0.35
+       },
+       {
+        "symbol": "VCSH",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "status": "proposed",
+      "turnover_vs_base": 0.7,
+      "holds_added": [
+       "VCSH"
+      ],
+      "portfolio_no_base_gives": true
+     }
+    ],
+    "moved_by": "every_seed",
+    "distinct_bases": 1
+   },
+   "web-default": {
+    "seeds": [
+     {
+      "seed": 20261024,
+      "base": [
+       {
+        "symbol": "AGG",
+        "weight": 0.35
+       },
+       {
+        "symbol": "LQD",
+        "weight": 0.35
+       },
+       {
+        "symbol": "IGSB",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "with_records": [
+       {
+        "symbol": "IGSB",
+        "weight": 0.35
+       },
+       {
+        "symbol": "LQD",
+        "weight": 0.35
+       },
+       {
+        "symbol": "VCIT",
+        "weight": 0.25
+       },
+       {
+        "symbol": "CASH",
+        "weight": 0.05
+       }
+      ],
+      "status": "proposed",
+      "turnover_vs_base": 0.35,
+      "holds_added": [
+       "VCIT"
+      ],
+      "portfolio_no_base_gives": true
+     }
+    ],
+    "moved_by": "every_seed",
+    "distinct_bases": 1
+   }
+  }
+ },
+ "runs": [
+  {
+   "kind": "reference",
+   "seed": 20261024,
+   "variant": null,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 105314.524629,
+    "expected_return": 0.056189,
+    "loss_probability": 0.237
+   }
+  },
+  {
+   "kind": "reference",
+   "seed": 20261025,
+   "variant": null,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 105314.524629,
+    "expected_return": 0.056189,
+    "loss_probability": 0.237
+   }
+  },
+  {
+   "kind": "reference",
+   "seed": 20261026,
+   "variant": null,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 105314.524629,
+    "expected_return": 0.056189,
+    "loss_probability": 0.237
+   }
+  },
+  {
+   "kind": "reference",
+   "seed": 20261027,
+   "variant": null,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 105314.524629,
+    "expected_return": 0.056189,
+    "loss_probability": 0.237
+   }
+  },
+  {
+   "kind": "web-default",
+   "seed": 20261024,
+   "variant": null,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 105087.80582,
+    "expected_return": 0.052146,
+    "loss_probability": 0.15
+   }
+  },
+  {
+   "kind": "reference",
+   "seed": 20261024,
+   "variant": "as_read",
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "VUG",
+     "weight": 0.25
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.2
+    },
+    {
+     "symbol": "AGG",
+     "weight": 0.15
+    },
+    {
+     "symbol": "VCIT",
+     "weight": 0.15
+    },
+    {
+     "symbol": "VCSH",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.05
+    },
+    {
+     "symbol": "VGLT",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 105506.358557,
+    "expected_return": 0.057798,
+    "loss_probability": 0.219
+   }
+  },
+  {
+   "kind": "reference",
+   "seed": 20261025,
+   "variant": "as_read",
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "VCSH",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 104761.786222,
+    "expected_return": 0.047817,
+    "loss_probability": 0.013
+   }
+  },
+  {
+   "kind": "reference",
+   "seed": 20261026,
+   "variant": "as_read",
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "VCIT",
+     "weight": 0.35
+    },
+    {
+     "symbol": "VCSH",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 105456.407256,
+    "expected_return": 0.056933,
+    "loss_probability": 0.21
+   }
+  },
+  {
+   "kind": "reference",
+   "seed": 20261027,
+   "variant": "as_read",
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "VCIT",
+     "weight": 0.35
+    },
+    {
+     "symbol": "VCSH",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 105456.407256,
+    "expected_return": 0.056933,
+    "loss_probability": 0.21
+   }
+  },
+  {
+   "kind": "web-default",
+   "seed": 20261024,
+   "variant": "as_read",
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "VCIT",
+     "weight": 0.35
+    },
+    {
+     "symbol": "VCSH",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 105332.369212,
+    "expected_return": 0.054775,
+    "loss_probability": 0.166
+   }
+  },
+  {
+   "kind": "reference",
+   "seed": 20261024,
+   "variant": "analog_conventions",
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "VCSH",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 104722.01744,
+    "expected_return": 0.047459,
+    "loss_probability": 0.028
+   }
+  },
+  {
+   "kind": "reference",
+   "seed": 20261025,
+   "variant": "analog_conventions",
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "VCSH",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 104722.01744,
+    "expected_return": 0.047459,
+    "loss_probability": 0.028
+   }
+  },
+  {
+   "kind": "reference",
+   "seed": 20261026,
+   "variant": "analog_conventions",
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "VCSH",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 104722.01744,
+    "expected_return": 0.047459,
+    "loss_probability": 0.028
+   }
+  },
+  {
+   "kind": "reference",
+   "seed": 20261027,
+   "variant": "analog_conventions",
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "VCSH",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 104722.01744,
+    "expected_return": 0.047459,
+    "loss_probability": 0.028
+   }
+  },
+  {
+   "kind": "web-default",
+   "seed": 20261024,
+   "variant": "analog_conventions",
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "VCIT",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "metrics": {
+    "certainty_equivalent": 105191.069507,
+    "expected_return": 0.053031,
+    "loss_probability": 0.142
+   }
+  }
+ ],
+ "limits": "One reading of each page, saved on the sealed day before its market was committed. The Vanguard pages give the yield and the duration of the last month-end to a tenth, so a yield can be off by up to five basis points; MUB's are of the day before. The analog conventions are the engine's own for funds that follow the same kind of index, not estimates for these funds, and MUB, a municipal fund whose yield is tax-exempt, has none: the engine compares its yield with taxed yields as if it were a Treasury fund. The reruns keep the sealed day's prices, forecasts, holdings and seeds, so they isolate the added profiles, at the sealed search budget, for the two requests of the census. It measures what the engine would do with these readings, not whether the anchors they give forecast returns."
+}

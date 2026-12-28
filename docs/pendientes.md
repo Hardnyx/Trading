@@ -269,6 +269,41 @@ actualizó el de flujos.
   se compara con la de un bono gravado sin saber la fiscalidad de quien
   invierte. Usarla es un cambio de universo y de modelo para después de la
   activación ([fichas de iShares](auditorias/paginas-ishares-2026-12-24.json)).
+- **Qué haría el motor con esos perfiles (28-dic-2026, mercado sellado del
+  24-dic):** a las entradas congeladas de la propuesta sellada ese día se
+  añadieron los perfiles que traen esas fichas: los de los siete fondos de
+  bonos de Vanguard y el de MUB. Antes de correr se fijaron dos variantes:
+  el motor tal como es, que trata como fondo del Tesoro a todo fondo de
+  bonos sin convención de crédito, y con la convención del fondo de iShares
+  que sigue un índice del mismo tipo (BND como AGG, VCIT como LQD y VCSH
+  como IGSB). BNDX sigue fuera del mandato; los otros siete entran a estudio
+  en las dos peticiones, y en la propuesta sellada sacan de la muestra a
+  siete acciones (C, GOOGL, HON, INTU, MSFT, TGT y UNH); en la de la web no
+  sale nada. Tal como es, el motor ancla VCIT en un 5,87 % y VCSH en un
+  5,47 %, por encima de LQD (5,70 %) e IGSB (5,37 %); como su pérdida
+  esperada y su sensibilidad al diferencial son cero, el estrés de crédito
+  con que el motor pone a prueba sus candidatas no les cambia nada, y los
+  compra: la propuesta sellada cambia con las cuatro semillas, entre el 60 %
+  y el 70 % de la cartera, en tres carteras distintas, todas con VCSH y con
+  retornos esperados del 4,8 % al 5,8 %; la de la web pasa a LQD 35 %, VCIT
+  35 %, VCSH 25 % y efectivo 5 %. Con las convenciones, VCIT queda en un
+  5,62 % y VCSH en un 5,22 %, por debajo de LQD e IGSB, y el motor los
+  compra igual: las cuatro semillas dan IGSB 35 %, SHY 35 %, VCSH 25 % y
+  efectivo 5 %, sin acciones, con un retorno esperado del 4,7 % y una
+  probabilidad de cerrar el año con pérdidas del 2,8 %, frente al 5,6 % y el
+  23,7 % de la sellada; la web da IGSB 35 %, LQD 35 %, VCIT 25 % y efectivo
+  5 %. En 7 de las 10 corridas con perfiles, un fondo de Vanguard y su
+  análogo de iShares suman más que el tope del 35 % por fondo: un 60 % o un
+  70 %. La regla que impide tener a la vez dos fondos casi iguales solo
+  actúa con una correlación de más de 0,95, y la que el motor mide con sus
+  precios diarios es de 0,77 entre IGSB y VCSH y de 0,86 entre LQD y VCIT.
+  BND, MUB, VGIT y VGSH no entran en ninguna cartera; VGLT, con un 5 % en
+  una. Mide lo que el motor haría con esas cifras ese día, no si sus anclas
+  pronostican retornos. Antes de usarlas faltan convenciones de crédito para
+  BND, VCIT y VCSH, una regla que cuente como una sola exposición a dos
+  fondos con los mismos bonos y decidir qué hacer con MUB: es un cambio de
+  universo y de modelo para después de la activación
+  ([auditoría](auditorias/perfiles-anadidos-2026-12-24.json)).
 - **Terminado cuando:** cada fondo de renta fija comprable separa carry,
   efecto de tasas, diferencial y pérdida esperada con fuente y fecha, y las
   convenciones se contrastan con historia de diferenciales e impagos.
@@ -846,6 +881,10 @@ actualizó el de flujos.
     [30-nov](auditorias/semillas-supuestos-2026-11-30.json),
     [topes del 30-oct](auditorias/sensibilidad-topes-2026-10-30.json) y
     [del 30-nov](auditorias/sensibilidad-topes-2026-11-30.json)).
+    **Tope por fondo, no por exposición (28-dic-2026):** con los perfiles de
+    Vanguard añadidos a las entradas congeladas del 24-dic, en 7 de las 10
+    corridas un fondo de Vanguard y su análogo de iShares suman un 60 % o un
+    70 %, y la regla contra fondos casi iguales no los separa (pendiente 3).
     **Falta:** que el propietario confirme los topes y el rendimiento del
     efectivo o una validación de cada uno. Tres días y cuatro semillas
     describen cuánto mueve cada supuesto la propuesta; no dicen qué valor
