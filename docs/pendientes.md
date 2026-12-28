@@ -125,6 +125,23 @@ actualizó el de flujos.
   pérdidas, que es por lo que IWM queda fuera, y VT es global. Usarlo es un
   cambio de universo para después de la activación, con su auditoría de
   entradas congeladas ([ficha](auditorias/paginas-vanguard-2026-12-24.json)).
+- **P/E de iShares sin lecturas nuevas (28-dic-2026):** el lector de
+  valoración del motor acepta las fichas de 31 fondos de acciones de iShares
+  que el refresco ya lee para los repartos, con el P/E y el gasto del
+  23-dic. Hoy usa 5, que son esas mismas páginas (ACWX, EEM, EFA, IJH e
+  IJR), y el primer mercado con su P/E del 23-dic, el publicado el 25-dic a
+  las 02:01 UTC, trae las mismas cifras que las copias. De los otros 26, el
+  24-dic el motor no podía comprar 9 de EE. UU. por falta de retorno
+  esperado. 8 tomarían con su P/E la misma ancla que VTI, IJH e IJR: ITOT,
+  IWB, IWD e IWF, sin composición, que compartirían con IJH e IJR el 20 % de
+  emisor desconocido (pendiente 18), e IBB, MTUM, SOXX y USMV, con menos del
+  70 % de su composición con pronóstico propio. El noveno es IWM: el P/E de
+  iShares deja fuera a las empresas con pérdidas, y no se sabe cuánto pesan
+  en los otros 8. DGRO y QUAL ya tienen ancla por su composición, y los
+  otros 15 son internacionales o globales, fuera del mandato por defecto.
+  Usarlos es un cambio de universo para después de la activación, con su
+  auditoría de entradas congeladas
+  ([fichas de iShares](auditorias/paginas-ishares-2026-12-24.json)).
 - **Terminado cuando:** todo ETF de renta variable comprable tiene ancla con
   fuente y fecha, neta de gastos, o queda en observación con el motivo.
 
@@ -139,7 +156,8 @@ actualizó el de flujos.
   escenarios mueven la tasa real (tasa − inflación) y la inflación realizada
   se devenga al principal.
 - **Falta:** JNK, BKLN, BND, VCIT, VCSH, BIL, VGSH, VGIT y VGLT no son
-  iShares y no tienen perfil; MUB es de iShares y tampoco lo tiene.
+  iShares y no tienen perfil; MUB es de iShares y tampoco lo tiene en el
+  mercado, aunque su ficha lo trae.
   Las convenciones de pérdida, beta, ampliación en recesión y cambio de
   inflación no están calibradas con historia de diferenciales, impagos e
   inflación. Los saltos de tasas de HYG y TIP usan la misma regla que los
@@ -200,6 +218,15 @@ actualizó el de flujos.
   la ficha sin peticiones nuevas, con hasta 5 puntos básicos de redondeo en
   la TIR, o del archivo, con una lectura más por fondo y todos sus decimales
   ([ficha](auditorias/paginas-vanguard-2026-12-24.json)).
+- **MUB (28-dic-2026):** su ficha, que el refresco ya lee para los repartos,
+  la acepta el lector de perfiles del motor, `bond_profiles.parse_profile`:
+  TIR media del 4,34 %, duración de 7,16 años y gasto del 0,05 %, del
+  23-dic, la víspera de la copia. El motor no tiene convención de crédito
+  para MUB: si leyera ese perfil, la trataría como un fondo del Tesoro, sin
+  pérdida esperada ni saltos de diferencial. Es deuda municipal: su TIR no
+  se compara con la de un bono gravado sin saber la fiscalidad de quien
+  invierte. Usarla es un cambio de universo y de modelo para después de la
+  activación ([fichas de iShares](auditorias/paginas-ishares-2026-12-24.json)).
 - **Terminado cuando:** cada fondo de renta fija comprable separa carry,
   efecto de tasas, diferencial y pérdida esperada con fuente y fecha, y las
   convenciones se contrastan con historia de diferenciales e impagos.
@@ -377,8 +404,12 @@ actualizó el de flujos.
     34 fondos. La ficha de SPY de State Street, guardada el 13-dic, trae
     también el cierre oficial de la bolsa principal: 703,50 $ el 10-dic,
     el mismo que Yahoo, con unos días de retraso. Las fichas no
-    se guardan en el repositorio, solo su huella, así que esta comparación
-    no se puede repetir desde Git.
+    se guardan en el repositorio, solo su huella, así que su lectura no se
+    puede repetir desde Git. El 28-dic se archivó lo que se leyó en esas 34
+    copias, guardadas entre las 20:37 y las 20:39 UTC, con sus huellas: los
+    34 cierres coinciden también con los que el archivo diario publicó
+    primero, que son los de la cuenta de v3
+    ([fichas de iShares](auditorias/paginas-ishares-2026-12-24.json)).
     **Cierres de la víspera (medido el 27-dic-2026):** de los 100 mercados
     publicados del 27-oct al 27-dic, 3 traían activos con el cierre de la
     sesión anterior y no el del día, sin ningún error: 24 activos el 19-nov,

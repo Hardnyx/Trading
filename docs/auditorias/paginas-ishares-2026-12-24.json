@@ -1,0 +1,1927 @@
+{
+ "schema": "ishares-product-page-fields-v1",
+ "collector": "scripts/issuer_page_distributions.py",
+ "url_prefix": "https://www.ishares.com/us/products/",
+ "census": {
+  "path": "docs/auditorias/censo-elegibles-2026-12-24.json",
+  "date": "2026-12-24"
+ },
+ "summary": {
+  "funds": 34,
+  "kinds": {
+   "equity": 31,
+   "bond": 1,
+   "trust": 2
+  },
+  "bond": [
+   "MUB"
+  ],
+  "trust": [
+   "IAU",
+   "SLV"
+  ],
+  "saved_from": "2026-12-24T20:37:44Z",
+  "saved_to": "2026-12-24T20:39:16Z",
+  "close_dates": [
+   "2026-12-23"
+  ],
+  "nav_dates": [
+   "2026-12-23"
+  ],
+  "first_published": {
+   "equal": 34,
+   "yahoo_half_cent": 0,
+   "differs": 0
+  },
+  "archive": {
+   "equal": 34,
+   "yahoo_half_cent": 0,
+   "differs": 0
+  },
+  "valuation_accepted": 31,
+  "valuation_dates": [
+   "2026-12-23"
+  ],
+  "engine_reads_valuation": [
+   "ACWX",
+   "EEM",
+   "EFA",
+   "IJH",
+   "IJR"
+  ],
+  "profile_accepted": [
+   "MUB"
+  ],
+  "valuation_unused": {
+   "eligible": [
+    "DGRO"
+   ],
+   "excluded:no_expected_return": [
+    "IBB",
+    "ITOT",
+    "IWB",
+    "IWD",
+    "IWF",
+    "IWM",
+    "MTUM",
+    "SOXX",
+    "USMV"
+   ],
+   "excluded:outside_mandate": [
+    "ACWI",
+    "ECH",
+    "EPU",
+    "EWA",
+    "EWC",
+    "EWG",
+    "EWJ",
+    "EWT",
+    "EWU",
+    "EWW",
+    "EWZ",
+    "FXI",
+    "INDA",
+    "MCHI",
+    "URTH"
+   ],
+   "studied": [
+    "QUAL"
+   ]
+  },
+  "valuation_unused_without_composition": [
+   "ACWI",
+   "ITOT",
+   "IWB",
+   "IWD",
+   "IWF",
+   "URTH"
+  ],
+  "engine_markets": [
+   "data/snapshots/2026-12/2026-12-25T020116986035Z.json"
+  ],
+  "engine_same_figures": 5,
+  "engine_same_page": 0
+ },
+ "funds": [
+  {
+   "symbol": "ACWI",
+   "product": "239600/ishares-msci-acwi-etf",
+   "url": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf",
+   "bytes": 1911088,
+   "sha256": "480bbab282d69bddd0e1b6707218c2ab34589b0c367d70eb47cd7dc2e480a1ad",
+   "saved_at": "2026-12-24T20:38:54Z",
+   "collector_distribution_rows": 40,
+   "close": {
+    "text": "150.76",
+    "value": 150.76,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 150.625304,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 23.42585,
+    "date": "2026-12-23",
+    "expenseRatio": 0.003
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 150.76,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/ACWI/2026.csv.gz",
+    "row": "2026-12-23,149.570007,150.830002,149.350006,150.759995,2369800",
+    "previous_row": "2026-12-22,149.529999,149.690002,148.830002,149.570007,4472400",
+    "close": 150.759995,
+    "class": "equal"
+   },
+   "census": {
+    "class": "global-equity",
+    "holdings_usable": false,
+    "holdings_covered": null,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "ACWX",
+   "product": "239594/ishares-msci-acwi-ex-u-s-etf",
+   "url": "https://www.ishares.com/us/products/239594/ishares-msci-acwi-ex-u-s-etf",
+   "bytes": 1911007,
+   "sha256": "8511bd8b0fe22272fc336372b016d66e603b6dd5d9a769393a2685e7edc64b87",
+   "saved_at": "2026-12-24T20:38:56Z",
+   "collector_distribution_rows": 40,
+   "close": {
+    "text": "70.05",
+    "value": 70.05,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 69.900056,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 18.43662,
+    "date": "2026-12-23",
+    "expenseRatio": 0.003
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": true,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 70.05,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/ACWX/2026.csv.gz",
+    "row": "2026-12-23,69.599998,70.099998,69.519997,70.050003,3012500",
+    "previous_row": "2026-12-22,69.360001,69.629997,69.239998,69.610001,3278900",
+    "close": 70.050003,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": false,
+    "holdings_covered": null,
+    "bond_profile_date": null,
+    "equity_valuation_date": "2026-12-23",
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "DGRO",
+   "product": "264623/ishares-core-dividend-growth-etf",
+   "url": "https://www.ishares.com/us/products/264623/ishares-core-dividend-growth-etf",
+   "bytes": 1889987,
+   "sha256": "c86f967d3019d0705f82a519bce13bc26cd80495a5a3688500454dd6e056465b",
+   "saved_at": "2026-12-24T20:38:23Z",
+   "collector_distribution_rows": 51,
+   "close": {
+    "text": "78.80",
+    "value": 78.8,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 78.782343,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 23.36164,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0008
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 78.8,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/DGRO/2026.csv.gz",
+    "row": "2026-12-23,78.415001,78.809998,78.309998,78.800003,1689400",
+    "previous_row": "2026-12-22,78.400002,78.43,77.989998,78.269997,1651600",
+    "close": 78.800003,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0.7536440000000001,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "eligible",
+    "reason": null
+   }
+  },
+  {
+   "symbol": "ECH",
+   "product": "239618/ishares-msci-chile-etf",
+   "url": "https://www.ishares.com/us/products/239618/ishares-msci-chile-etf",
+   "bytes": 1854216,
+   "sha256": "3cbc0805cb16c30d6b5836f0846871a77de8f0e2ca9b6846cd5d36d7abfdd329",
+   "saved_at": "2026-12-24T20:38:01Z",
+   "collector_distribution_rows": 45,
+   "close": {
+    "text": "34.49",
+    "value": 34.49,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 34.399791,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 12.51728,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0059
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 34.49,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/ECH/2026.csv.gz",
+    "row": "2026-12-23,34.490002,34.560001,34.259998,34.490002,116700",
+    "previous_row": "2026-12-22,34.130001,34.279999,33.990002,34.16,289000",
+    "close": 34.490002,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "EEM",
+   "product": "239637/ishares-msci-emerging-markets-etf",
+   "url": "https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf",
+   "bytes": 1935363,
+   "sha256": "2c7c04f54f2123188ad98915ace3f79329843fa165a77283d81c65d762302f59",
+   "saved_at": "2026-12-24T20:37:47Z",
+   "collector_distribution_rows": 48,
+   "close": {
+    "text": "56.94",
+    "value": 56.94,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 56.84158,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 17.09992,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0072
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": true,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 56.94,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/EEM/2026.csv.gz",
+    "row": "2026-12-23,56.169998,56.950001,56.09,56.939999,17734600",
+    "previous_row": "2026-12-22,56.290001,56.720001,56.220001,56.689999,21541200",
+    "close": 56.939999,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": "2026-12-23",
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "EFA",
+   "product": "239623/ishares-msci-eafe-etf",
+   "url": "https://www.ishares.com/us/products/239623/ishares-msci-eafe-etf",
+   "bytes": 1929946,
+   "sha256": "7646ef9ca2811a6106402237717f57f828a4bed6333189a0a8f453e5189982e3",
+   "saved_at": "2026-12-24T20:37:50Z",
+   "collector_distribution_rows": 47,
+   "close": {
+    "text": "99.75",
+    "value": 99.75,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 99.601258,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 18.94363,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0031
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": true,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 99.75,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/EFA/2026.csv.gz",
+    "row": "2026-12-23,99.360001,99.800003,99.269997,99.75,10139800",
+    "previous_row": "2026-12-22,98.68,99.120003,98.650002,99.099998,12541900",
+    "close": 99.75,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": "2026-12-23",
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "EPU",
+   "product": "239606/ishares-msci-peru-and-global-exposure-etf",
+   "url": "https://www.ishares.com/us/products/239606/ishares-msci-peru-and-global-exposure-etf",
+   "bytes": 1900121,
+   "sha256": "651a0fd6be1393afcc1438f89ef7e6ba0005ad1a5a3c4e2f3585f4e211345733",
+   "saved_at": "2026-12-24T20:38:04Z",
+   "collector_distribution_rows": 100,
+   "close": {
+    "text": "73.75",
+    "value": 73.75,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 74.267976,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 13.24058,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0059
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 73.75,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/EPU/2026.csv.gz",
+    "row": "2026-12-23,72.949997,74.129997,72.949997,73.75,24300",
+    "previous_row": "2026-12-22,72.879997,73.440002,72.699997,72.879997,28800",
+    "close": 73.75,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "EWA",
+   "product": "239607/ishares-msci-australia-etf",
+   "url": "https://www.ishares.com/us/products/239607/ishares-msci-australia-etf",
+   "bytes": 1882807,
+   "sha256": "3959f114e5156f7a63a870f97e807649a9ad0127c14a7c85804a858be6b6be61",
+   "saved_at": "2026-12-24T20:38:45Z",
+   "collector_distribution_rows": 58,
+   "close": {
+    "text": "26.99",
+    "value": 26.99,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 26.928524,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 20.20698,
+    "date": "2026-12-23",
+    "expenseRatio": 0.005
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 26.99,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/EWA/2026.csv.gz",
+    "row": "2026-12-23,26.82,27.0,26.790001,26.99,2458700",
+    "previous_row": "2026-12-22,26.559999,26.68,26.52,26.66,2517100",
+    "close": 26.99,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "EWC",
+   "product": "239615/ishares-msci-canada-etf",
+   "url": "https://www.ishares.com/us/products/239615/ishares-msci-canada-etf",
+   "bytes": 1875352,
+   "sha256": "3712634f6872b9df1f6940da2343c9e1761b966221385ab4f8d2727d552b5c4e",
+   "saved_at": "2026-12-24T20:38:43Z",
+   "collector_distribution_rows": 56,
+   "close": {
+    "text": "57.69",
+    "value": 57.69,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 57.648073,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 20.47996,
+    "date": "2026-12-23",
+    "expenseRatio": 0.005
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 57.69,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/EWC/2026.csv.gz",
+    "row": "2026-12-23,57.16,57.740002,57.110001,57.689999,1134700",
+    "previous_row": "2026-12-22,57.09,57.299999,56.889999,57.18,1437600",
+    "close": 57.689999,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "EWG",
+   "product": "239650/ishares-msci-germany-etf",
+   "url": "https://www.ishares.com/us/products/239650/ishares-msci-germany-etf",
+   "bytes": 1826336,
+   "sha256": "a82aade5ee667d50080b74682e606113bf8154f677131e1d6e3a7fd4141e644d",
+   "saved_at": "2026-12-24T20:38:37Z",
+   "collector_distribution_rows": 52,
+   "close": {
+    "text": "40.69",
+    "value": 40.69,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 40.657937,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 17.99109,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0049
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 40.69,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/EWG/2026.csv.gz",
+    "row": "2026-12-23,40.619999,40.740002,40.560001,40.689999,611000",
+    "previous_row": "2026-12-22,40.150002,40.32,40.110001,40.299999,482700",
+    "close": 40.689999,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "EWJ",
+   "product": "239665/ishares-msci-japan-etf",
+   "url": "https://www.ishares.com/us/products/239665/ishares-msci-japan-etf",
+   "bytes": 1898866,
+   "sha256": "d4f52a0749b68c1ac295c92bf938bc73d817c2f20070bfcd14445b3ec769c11f",
+   "saved_at": "2026-12-24T20:37:53Z",
+   "collector_distribution_rows": 50,
+   "close": {
+    "text": "89.84",
+    "value": 89.84,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 89.736229,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 18.37301,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0049
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 89.84,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/EWJ/2026.csv.gz",
+    "row": "2026-12-23,89.089996,89.879997,89.029999,89.839996,2803800",
+    "previous_row": "2026-12-22,89.169998,89.480003,88.980003,89.459999,3002800",
+    "close": 89.839996,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "EWT",
+   "product": "239686/ishares-msci-taiwan-etf",
+   "url": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+   "bytes": 1881273,
+   "sha256": "dbf5c0912c4ce9faf751d60e4368036c143ee31af8f09885168b1285a9af13d0",
+   "saved_at": "2026-12-24T20:38:48Z",
+   "collector_distribution_rows": 32,
+   "close": {
+    "text": "75.01",
+    "value": 75.01,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 74.859432,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 27.96344,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0059
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 75.01,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/EWT/2026.csv.gz",
+    "row": "2026-12-23,73.25,75.059998,73.029999,75.010002,5166400",
+    "previous_row": "2026-12-22,75.589996,75.980003,75.010002,75.910004,6901800",
+    "close": 75.010002,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "EWU",
+   "product": "239690/ishares-msci-united-kingdom-etf",
+   "url": "https://www.ishares.com/us/products/239690/ishares-msci-united-kingdom-etf",
+   "bytes": 1877310,
+   "sha256": "eefd093e60a16274717109216fb94258c8eb04de870b57ec917f191f9005e0da",
+   "saved_at": "2026-12-24T20:38:40Z",
+   "collector_distribution_rows": 56,
+   "close": {
+    "text": "46.11",
+    "value": 46.11,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 45.804409,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 18.10107,
+    "date": "2026-12-23",
+    "expenseRatio": 0.005
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 46.11,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/EWU/2026.csv.gz",
+    "row": "2026-12-23,45.860001,46.119999,45.860001,46.110001,1453900",
+    "previous_row": "2026-12-22,45.48,45.68,45.48,45.669998,596400",
+    "close": 46.110001,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "EWW",
+   "product": "239670/ishares-msci-mexico-etf",
+   "url": "https://www.ishares.com/us/products/239670/ishares-msci-mexico-etf",
+   "bytes": 1872238,
+   "sha256": "88e83c35c8806cef44b72cc66aef5665bf4cb6b979ff39705694b7b2a18497dc",
+   "saved_at": "2026-12-24T20:37:58Z",
+   "collector_distribution_rows": 58,
+   "close": {
+    "text": "71.05",
+    "value": 71.05,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 70.995941,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 14.68568,
+    "date": "2026-12-23",
+    "expenseRatio": 0.005
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 71.05,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/EWW/2026.csv.gz",
+    "row": "2026-12-23,70.389999,71.400002,70.220001,71.050003,472700",
+    "previous_row": "2026-12-22,69.309998,70.830002,69.139999,70.650002,799800",
+    "close": 71.050003,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "EWZ",
+   "product": "239612/ishares-msci-brazil-etf",
+   "url": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf",
+   "bytes": 1878405,
+   "sha256": "f6a9f16db3368b766760256d95825879252771562fda6e86dfb533a467fc29cc",
+   "saved_at": "2026-12-24T20:37:55Z",
+   "collector_distribution_rows": 57,
+   "close": {
+    "text": "30.23",
+    "value": 30.23,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 30.270944,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 10.12037,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0059
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 30.23,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/EWZ/2026.csv.gz",
+    "row": "2026-12-23,29.85,30.26,29.809999,30.23,15279000",
+    "previous_row": "2026-12-22,29.65,29.969999,29.620001,29.940001,16796000",
+    "close": 30.23,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "FXI",
+   "product": "239536/ishares-china-large-cap-etf",
+   "url": "https://www.ishares.com/us/products/239536/ishares-china-large-cap-etf",
+   "bytes": 1878826,
+   "sha256": "a963e0f170b1ce63f6e00ea2e5a8bd78bf7e58077b45c2987892cdea1cbe8d63",
+   "saved_at": "2026-12-24T20:38:34Z",
+   "collector_distribution_rows": 42,
+   "close": {
+    "text": "31.52",
+    "value": 31.52,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 31.490687,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 10.84418,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0074
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 31.52,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/FXI/2026.csv.gz",
+    "row": "2026-12-23,31.32,31.57,31.209999,31.52,27516700",
+    "previous_row": "2026-12-22,30.92,31.209999,30.9,31.200001,21146000",
+    "close": 31.52,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "IAU",
+   "product": "239561/ishares-gold-trust",
+   "url": "https://www.ishares.com/us/products/239561/ishares-gold-trust",
+   "bytes": 1768527,
+   "sha256": "3fdf256a605e21ccf66542cf7c9792fd8511295e68806c0d3e51b649f18b73f0",
+   "saved_at": "2026-12-24T20:38:06Z",
+   "collector_distribution_rows": 0,
+   "close": {
+    "text": "67.94",
+    "value": 67.94,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 67.28183,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": false,
+    "error": "Issuer P/E missing or relabelled"
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "trust",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 67.94,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/IAU/2026.csv.gz",
+    "row": "2026-12-23,67.190002,68.0,67.0,67.940002,5904800",
+    "previous_row": "2026-12-22,67.519997,68.019997,67.349998,67.620003,5336800",
+    "close": 67.940002,
+    "class": "equal"
+   },
+   "census": {
+    "class": "gold",
+    "holdings_usable": false,
+    "holdings_covered": null,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "no_expected_return"
+   }
+  },
+  {
+   "symbol": "IBB",
+   "product": "239699/ishares-biotechnology-etf",
+   "url": "https://www.ishares.com/us/products/239699/ishares-biotechnology-etf",
+   "bytes": 1944845,
+   "sha256": "6e1de9b55772aa509cff40d1dfcd8c2418878358c5d74efb1a1fa97e901c2373",
+   "saved_at": "2026-12-24T20:38:51Z",
+   "collector_distribution_rows": 99,
+   "close": {
+    "text": "221.47",
+    "value": 221.47,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 221.288378,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 29.22597,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0044
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 221.47,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/IBB/2026.csv.gz",
+    "row": "2026-12-23,219.990005,221.470001,218.800003,221.470001,1802700",
+    "previous_row": "2026-12-22,221.729996,222.619995,218.929993,219.479996,1284400",
+    "close": 221.470001,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0.236673,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "no_expected_return"
+   }
+  },
+  {
+   "symbol": "IJH",
+   "product": "239763/ishares-core-s-p-mid-cap-etf",
+   "url": "https://www.ishares.com/us/products/239763/ishares-core-s-p-mid-cap-etf",
+   "bytes": 1956723,
+   "sha256": "5e7fd1d1bb45002a36043299aa54f4d8cefb4139b47cb0cd22d765dd4d9aec18",
+   "saved_at": "2026-12-24T20:39:07Z",
+   "collector_distribution_rows": 108,
+   "close": {
+    "text": "71.57",
+    "value": 71.57,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 71.571687,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 21.1225,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0005
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": true,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 71.57,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/IJH/2026.csv.gz",
+    "row": "2026-12-23,71.139999,71.599998,71.07,71.57,9827800",
+    "previous_row": "2026-12-22,71.160004,71.169998,70.82,71.080002,7779900",
+    "close": 71.57,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": false,
+    "holdings_covered": null,
+    "bond_profile_date": null,
+    "equity_valuation_date": "2026-12-23",
+    "status": "studied",
+    "reason": null
+   }
+  },
+  {
+   "symbol": "IJR",
+   "product": "239774/ishares-core-s-p-small-cap-etf",
+   "url": "https://www.ishares.com/us/products/239774/ishares-core-s-p-small-cap-etf",
+   "bytes": 1957598,
+   "sha256": "5dccf4a9638af8664998db0000758485caaf73ad66bc25aa4ba7bdf8fb65ac3d",
+   "saved_at": "2026-12-24T20:39:05Z",
+   "collector_distribution_rows": 107,
+   "close": {
+    "text": "133.59",
+    "value": 133.59,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 133.558649,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 17.86035,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0006
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": true,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 133.59,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/IJR/2026.csv.gz",
+    "row": "2026-12-23,133.149994,133.630005,132.610001,133.589996,2802800",
+    "previous_row": "2026-12-22,133.320007,133.580002,132.440002,132.910004,4098800",
+    "close": 133.589996,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": false,
+    "holdings_covered": null,
+    "bond_profile_date": null,
+    "equity_valuation_date": "2026-12-23",
+    "status": "studied",
+    "reason": null
+   }
+  },
+  {
+   "symbol": "INDA",
+   "product": "239659/ishares-msci-india-etf",
+   "url": "https://www.ishares.com/us/products/239659/ishares-msci-india-etf",
+   "bytes": 1854343,
+   "sha256": "c8b551418bb17d6f705e9887ae0b3b1fbaa44aead27749ff407ff29fc24457b7",
+   "saved_at": "2026-12-24T20:38:29Z",
+   "collector_distribution_rows": 32,
+   "close": {
+    "text": "52.26",
+    "value": 52.26,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 52.222678,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 23.58744,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0060999999999999995
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 52.26,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/INDA/2026.csv.gz",
+    "row": "2026-12-23,52.099998,52.27,52.040001,52.259998,7728000",
+    "previous_row": "2026-12-22,52.0,52.310001,51.919998,52.290001,5384200",
+    "close": 52.259998,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "ITOT",
+   "product": "239724/ishares-core-s-p-total-u-s-stock-market-etf",
+   "url": "https://www.ishares.com/us/products/239724/ishares-core-s-p-total-u-s-stock-market-etf",
+   "bytes": 1942726,
+   "sha256": "f17a5ce8ebf58bd0b8899e2c4c31ea6abe20132f4ba1ab070b34feb1ecdea749",
+   "saved_at": "2026-12-24T20:39:02Z",
+   "collector_distribution_rows": 94,
+   "close": {
+    "text": "160.35",
+    "value": 160.35,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 160.369123,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 26.34543,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0003
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 160.35,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/ITOT/2026.csv.gz",
+    "row": "2026-12-23,159.100006,160.419998,158.779999,160.350006,1824700",
+    "previous_row": "2026-12-22,159.240005,159.270004,158.179993,159.020004,2331700",
+    "close": 160.350006,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": false,
+    "holdings_covered": null,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "no_expected_return"
+   }
+  },
+  {
+   "symbol": "IWB",
+   "product": "239707/ishares-russell-1000-etf",
+   "url": "https://www.ishares.com/us/products/239707/ishares-russell-1000-etf",
+   "bytes": 1946270,
+   "sha256": "0e2e9857895f09de987d9fbb9e49e3baf1afa274d3b2b6736a3cad3497c5ac12",
+   "saved_at": "2026-12-24T20:39:10Z",
+   "collector_distribution_rows": 108,
+   "close": {
+    "text": "402.36",
+    "value": 402.36,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 402.432074,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 26.83513,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0015
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 402.36,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/IWB/2026.csv.gz",
+    "row": "2026-12-23,399.179993,402.570007,398.51001,402.359985,685800",
+    "previous_row": "2026-12-22,399.290009,399.359985,396.980011,399.220001,722800",
+    "close": 402.359985,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": false,
+    "holdings_covered": null,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "no_expected_return"
+   }
+  },
+  {
+   "symbol": "IWD",
+   "product": "239708/ishares-russell-1000-value-etf",
+   "url": "https://www.ishares.com/us/products/239708/ishares-russell-1000-value-etf",
+   "bytes": 1946601,
+   "sha256": "1c391796475940d9210ab0cf7906e43ea663dc1e8011e99cd413b87c4a011647",
+   "saved_at": "2026-12-24T20:39:16Z",
+   "collector_distribution_rows": 107,
+   "close": {
+    "text": "253.91",
+    "value": 253.91,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 253.967818,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 23.23484,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0018
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 253.91,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/IWD/2026.csv.gz",
+    "row": "2026-12-23,253.360001,254.0,252.690002,253.910004,2250400",
+    "previous_row": "2026-12-22,252.970001,253.179993,251.539993,252.539993,2797000",
+    "close": 253.910004,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": false,
+    "holdings_covered": null,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "no_expected_return"
+   }
+  },
+  {
+   "symbol": "IWF",
+   "product": "239706/ishares-russell-1000-growth-etf",
+   "url": "https://www.ishares.com/us/products/239706/ishares-russell-1000-growth-etf",
+   "bytes": 1948681,
+   "sha256": "5e6fe8dea193c39f185b79a476e3025f52ac1fdfcb2300508fcaf2323697d8a8",
+   "saved_at": "2026-12-24T20:39:13Z",
+   "collector_distribution_rows": 108,
+   "close": {
+    "text": "113.47",
+    "value": 113.47,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 113.503794,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 32.99988,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0018
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 113.47,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/IWF/2026.csv.gz",
+    "row": "2026-12-23,111.989998,113.57,111.660004,113.470001,6696600",
+    "previous_row": "2026-12-22,112.080002,112.32,111.389999,112.199997,7561100",
+    "close": 113.470001,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": false,
+    "holdings_covered": null,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "no_expected_return"
+   }
+  },
+  {
+   "symbol": "IWM",
+   "product": "239710/ishares-russell-2000-etf",
+   "url": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf",
+   "bytes": 1952171,
+   "sha256": "594077435fcb20987ccd7ea42adfe391603509ac859488613c072920806092dc",
+   "saved_at": "2026-12-24T20:37:44Z",
+   "collector_distribution_rows": 107,
+   "close": {
+    "text": "266.77",
+    "value": 266.77,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 266.785022,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 16.1643,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0019
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 266.77,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/IWM/2026.csv.gz",
+    "row": "2026-12-23,265.820007,266.98999,264.570007,266.769989,15754700",
+    "previous_row": "2026-12-22,266.959991,267.220001,264.779999,265.579987,15835700",
+    "close": 266.769989,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "no_expected_return"
+   }
+  },
+  {
+   "symbol": "MCHI",
+   "product": "239619/ishares-msci-china-etf",
+   "url": "https://www.ishares.com/us/products/239619/ishares-msci-china-etf",
+   "bytes": 1887432,
+   "sha256": "46d5281c69ea21c97b7fce4d5f48b411781b4bffe0ca73c4533b18f872d3b861",
+   "saved_at": "2026-12-24T20:38:32Z",
+   "collector_distribution_rows": 32,
+   "close": {
+    "text": "47.29",
+    "value": 47.29,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 47.187251,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 12.12098,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0059
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 47.29,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/MCHI/2026.csv.gz",
+    "row": "2026-12-23,47.02,47.32,46.849998,47.290001,2489700",
+    "previous_row": "2026-12-22,46.52,46.93,46.52,46.900002,2196300",
+    "close": 47.290001,
+    "class": "equal"
+   },
+   "census": {
+    "class": "international-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "MTUM",
+   "product": "251614/ishares-msci-usa-momentum-factor-etf",
+   "url": "https://www.ishares.com/us/products/251614/ishares-msci-usa-momentum-factor-etf",
+   "bytes": 1880227,
+   "sha256": "2d6711434f1bfeeddd1abbb77b0d9face7ffd8a7fa9922946a7a39953ce6a11a",
+   "saved_at": "2026-12-24T20:38:20Z",
+   "collector_distribution_rows": 55,
+   "close": {
+    "text": "67.23",
+    "value": 67.23,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 67.227008,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 28.66435,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0015
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 67.23,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/MTUM/2026.csv.gz",
+    "row": "2026-12-23,66.389999,67.269997,66.25,67.230003,2929900",
+    "previous_row": "2026-12-22,66.599998,66.660004,66.089996,66.57,6724500",
+    "close": 67.230003,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0.663974,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "no_expected_return"
+   }
+  },
+  {
+   "symbol": "MUB",
+   "product": "239766/ishares-national-muni-bond-etf",
+   "url": "https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf",
+   "bytes": 2117584,
+   "sha256": "e62e67ade7c66c9526ce1a6063b0143c43f31c4fcce9fdc60316b19dd6191656",
+   "saved_at": "2026-12-24T20:38:26Z",
+   "collector_distribution_rows": 231,
+   "close": {
+    "text": "101.49",
+    "value": 101.49,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 101.223052,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": false,
+    "error": "Issuer P/E missing or relabelled"
+   },
+   "profile": {
+    "accepted": true,
+    "yieldToMaturity": 0.0434,
+    "yieldToMaturity_date": "2026-12-23",
+    "duration": 7.16372,
+    "duration_date": "2026-12-23",
+    "secYield": 0.040347,
+    "secYield_date": "2026-12-23",
+    "expenseRatio": 0.0005,
+    "date": "2026-12-23"
+   },
+   "engine_reads_valuation": false,
+   "kind": "bond",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 101.49,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/MUB/2026.csv.gz",
+    "row": "2026-12-23,101.370003,101.550003,101.199997,101.489998,26142500",
+    "previous_row": "2026-12-22,101.900002,101.940002,101.269997,101.400002,23005000",
+    "close": 101.489998,
+    "class": "equal"
+   },
+   "census": {
+    "class": "municipal-bond",
+    "holdings_usable": false,
+    "holdings_covered": null,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "no_expected_return"
+   }
+  },
+  {
+   "symbol": "QUAL",
+   "product": "256101/ishares-msci-usa-quality-factor-etf",
+   "url": "https://www.ishares.com/us/products/256101/ishares-msci-usa-quality-factor-etf",
+   "bytes": 1903513,
+   "sha256": "76846d73838bbdbd14f666de4b4c8a8ea8dd2caf68dfd88fc57d53377f513b0d",
+   "saved_at": "2026-12-24T20:38:15Z",
+   "collector_distribution_rows": 55,
+   "close": {
+    "text": "54.14",
+    "value": 54.14,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 54.157338,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 28.43718,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0015
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 54.14,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/QUAL/2026.csv.gz",
+    "row": "2026-12-23,53.709999,54.18,53.630001,54.139999,1886300",
+    "previous_row": "2026-12-22,53.700001,53.830002,53.450001,53.720001,3006700",
+    "close": 54.139999,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0.7167560000000004,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "studied",
+    "reason": null
+   }
+  },
+  {
+   "symbol": "SLV",
+   "product": "239855/ishares-silver-trust",
+   "url": "https://www.ishares.com/us/products/239855/ishares-silver-trust",
+   "bytes": 1769775,
+   "sha256": "be039b701126f51836737244eeeb832107122df911ebf8177a4a5c5e3c19431f",
+   "saved_at": "2026-12-24T20:38:09Z",
+   "collector_distribution_rows": 0,
+   "close": {
+    "text": "37.86",
+    "value": 37.86,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 37.28691,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": false,
+    "error": "Issuer P/E missing or relabelled"
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "trust",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 37.86,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/SLV/2026.csv.gz",
+    "row": "2026-12-23,36.740002,37.889999,36.740002,37.860001,15056700",
+    "previous_row": "2026-12-22,37.130001,37.639999,37.02,37.419998,15271700",
+    "close": 37.860001,
+    "class": "equal"
+   },
+   "census": {
+    "class": "silver",
+    "holdings_usable": false,
+    "holdings_covered": null,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "no_expected_return"
+   }
+  },
+  {
+   "symbol": "SOXX",
+   "product": "239705/ishares-semiconductor-etf",
+   "url": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf",
+   "bytes": 1910139,
+   "sha256": "d343df5fca1f89cb876f92dd4bc2158eb7f250fce63bb38286cc717adf5324ce",
+   "saved_at": "2026-12-24T20:38:12Z",
+   "collector_distribution_rows": 94,
+   "close": {
+    "text": "143.13",
+    "value": 143.13,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 143.170501,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 31.9497,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0033
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 143.13,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/SOXX/2026.csv.gz",
+    "row": "2026-12-23,138.770004,143.630005,138.179993,143.130005,20151000",
+    "previous_row": "2026-12-22,140.5,142.389999,138.110001,140.610001,50091100",
+    "close": 143.130005,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0.605689,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "no_expected_return"
+   }
+  },
+  {
+   "symbol": "URTH",
+   "product": "239696/ishares-msci-world-etf",
+   "url": "https://www.ishares.com/us/products/239696/ishares-msci-world-etf",
+   "bytes": 1891039,
+   "sha256": "3da003d3f05ae7c5b2433e9561bfe17171e9e821af8746f90eb26b9f7106b467",
+   "saved_at": "2026-12-24T20:38:59Z",
+   "collector_distribution_rows": 32,
+   "close": {
+    "text": "198.31",
+    "value": 198.31,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 198.294915,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 24.51378,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0024
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 198.31,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/URTH/2026.csv.gz",
+    "row": "2026-12-23,196.910004,198.440002,196.759995,198.309998,2351100",
+    "previous_row": "2026-12-22,196.669998,196.979996,195.860001,196.839996,1809600",
+    "close": 198.309998,
+    "class": "equal"
+   },
+   "census": {
+    "class": "global-equity",
+    "holdings_usable": false,
+    "holdings_covered": null,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "outside_mandate"
+   }
+  },
+  {
+   "symbol": "USMV",
+   "product": "239695/ishares-msci-usa-min-vol-factor-etf",
+   "url": "https://www.ishares.com/us/products/239695/ishares-msci-usa-min-vol-factor-etf",
+   "bytes": 1907988,
+   "sha256": "6e2220b3ccf36d85666e63de47dfb1714e3adb1758874279ef5bbbc04589bfb5",
+   "saved_at": "2026-12-24T20:38:18Z",
+   "collector_distribution_rows": 63,
+   "close": {
+    "text": "102.33",
+    "value": 102.33,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "value": 102.311026,
+    "date": "2026-12-23"
+   },
+   "valuation": {
+    "accepted": true,
+    "priceEarnings": 24.89251,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0015
+   },
+   "profile": {
+    "accepted": false,
+    "error": "Missing issuer characteristic: duration"
+   },
+   "engine_reads_valuation": false,
+   "kind": "equity",
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 102.33,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/USMV/2026.csv.gz",
+    "row": "2026-12-23,101.93,102.339996,101.849998,102.330002,2934200",
+    "previous_row": "2026-12-22,101.830002,101.970001,101.379997,101.790001,1596800",
+    "close": 102.330002,
+    "class": "equal"
+   },
+   "census": {
+    "class": "us-equity",
+    "holdings_usable": true,
+    "holdings_covered": 0.5812240000000003,
+    "bond_profile_date": null,
+    "equity_valuation_date": null,
+    "status": "excluded",
+    "reason": "no_expected_return"
+   }
+  }
+ ],
+ "engine": [
+  {
+   "symbol": "ACWX",
+   "market": {
+    "snapshot": "data/snapshots/2026-12/2026-12-25T020116986035Z.json",
+    "priceEarnings": 18.43662,
+    "date": "2026-12-23",
+    "expenseRatio": 0.003,
+    "observed_at": "2026-12-25T02:01:12.671521+00:00",
+    "source_url": "https://www.ishares.com/us/products/239594/ishares-msci-acwi-ex-u-s-etf",
+    "source_sha256": "e4d70ffa92d14643d8e8336135f1671badb9e9b5caa4c585cd76a090b68e7186"
+   },
+   "same_url": true,
+   "same_figures": true,
+   "same_page": false
+  },
+  {
+   "symbol": "EEM",
+   "market": {
+    "snapshot": "data/snapshots/2026-12/2026-12-25T020116986035Z.json",
+    "priceEarnings": 17.09992,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0072,
+    "observed_at": "2026-12-25T02:01:12.671521+00:00",
+    "source_url": "https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf",
+    "source_sha256": "87d5b03ef5b3245a1e3ea25f209f9c6fe731c910725e9f33a7a119d1e00038b8"
+   },
+   "same_url": true,
+   "same_figures": true,
+   "same_page": false
+  },
+  {
+   "symbol": "EFA",
+   "market": {
+    "snapshot": "data/snapshots/2026-12/2026-12-25T020116986035Z.json",
+    "priceEarnings": 18.94363,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0031,
+    "observed_at": "2026-12-25T02:01:12.671521+00:00",
+    "source_url": "https://www.ishares.com/us/products/239623/ishares-msci-eafe-etf",
+    "source_sha256": "9f85eac96a008f6f12a6983752a531c7bfea66121ed4b28143f54a28a2a61493"
+   },
+   "same_url": true,
+   "same_figures": true,
+   "same_page": false
+  },
+  {
+   "symbol": "IJH",
+   "market": {
+    "snapshot": "data/snapshots/2026-12/2026-12-25T020116986035Z.json",
+    "priceEarnings": 21.1225,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0005,
+    "observed_at": "2026-12-25T02:01:12.671521+00:00",
+    "source_url": "https://www.ishares.com/us/products/239763/ishares-core-s-p-mid-cap-etf",
+    "source_sha256": "3323871e2b2ea892eb5932fecbd2dd7bdbf88bf4db3e7f4b4ac1af2fa9e2e1d9"
+   },
+   "same_url": true,
+   "same_figures": true,
+   "same_page": false
+  },
+  {
+   "symbol": "IJR",
+   "market": {
+    "snapshot": "data/snapshots/2026-12/2026-12-25T020116986035Z.json",
+    "priceEarnings": 17.86035,
+    "date": "2026-12-23",
+    "expenseRatio": 0.0006,
+    "observed_at": "2026-12-25T02:01:12.671521+00:00",
+    "source_url": "https://www.ishares.com/us/products/239774/ishares-core-s-p-small-cap-etf",
+    "source_sha256": "33ad7a6ad4e71a442d9555731b63d4fa8f42f1998d741a52f398c8c9a7d7fe82"
+   },
+   "same_url": true,
+   "same_figures": true,
+   "same_page": false
+  }
+ ],
+ "limits": [
+  "One read per fund on one day: the page states only its last close, and the refresh keeps none.",
+  "The pages were saved after the 24-dic early close and still stated the 23-dic close.",
+  "The issuer's P/E leaves out companies with losses; single-country funds have no country-risk cap.",
+  "A municipal fund's yield is not comparable with a taxed bond's without the investor's taxation.",
+  "The saved_at times are the copies' file times; the pages are not archived.",
+  "Each fund's census status is the engine's for the reference request on the 24-dic sealed market."
+ ]
+}
