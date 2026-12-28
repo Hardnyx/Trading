@@ -25,9 +25,14 @@ const seal = read(`data/forecasts/${DAY}.json`);
 const row = read("docs/auditorias/estabilidad-propuesta-sellada-2026-12-24.json").rows.find(r => r.date === DAY);
 const MARKET = "dist/data/market.json", VOLATILITY = "dist/data/volatility.json";
 
-test("the market of that day was committed on that day after the hour git would read", () => {
-  const when = execFileSync("git", ["show", "-s", "--format=%cI", row.market_commit], { cwd: ROOT, encoding: "utf8" }).trim();
-  assert.equal(when, "2026-12-18T22:38:43+00:00");
+const git = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).trim();
+
+test("the market of that day was committed on that day before the hour git takes as now", () => {
+  assert.equal(Number(git("show", "-s", "--format=%ct", row.market_commit)), Date.parse("2026-12-18T22:38:43Z") / 1000);
+  // The hazard itself, under the clock set above: from the bare date, git does not list that commit. If git ignores
+  // GIT_TEST_DATE_NOW, this fails, instead of the lookups below passing at any hour without testing anything.
+  assert.ok(!git("log", "--format=%H", `--since=${DAY}`, "--", MARKET).split("\n").includes(row.market_commit));
+  assert.ok(git("log", "--format=%H", `--since=${fromMidnight(DAY)}`, "--", MARKET).split("\n").includes(row.market_commit));
 });
 
 test("a bare date is read from its first instant in UTC", () => {
