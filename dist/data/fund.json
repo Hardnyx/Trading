@@ -2,16 +2,16 @@
  "schema_version": 2,
  "policy": "fondo-v2",
  "adopted_on": "2026-11-14",
- "as_of": "2026-12-24",
+ "as_of": "2026-12-28",
  "inception": "2026-11-13",
  "initial_capital": 100000,
- "value": 98794.23,
- "return_since_inception": -0.012058,
- "drawdown": -0.012058,
+ "value": 98563.35,
+ "return_since_inception": -0.014366,
+ "drawdown": -0.014366,
  "review_flag": null,
  "cash": 5000,
- "cash_weight": 0.05061,
- "equity_weight": 0.693674,
+ "cash_weight": 0.050729,
+ "equity_weight": 0.693091,
  "holdings": [
   {
    "symbol": "VTI",
@@ -19,9 +19,9 @@
    "class": "us-equity",
    "shares": 113.5269,
    "whole_shares": 113,
-   "price": 364.720001,
-   "value": 41405.53,
-   "weight": 0.419109,
+   "price": 363.98999,
+   "value": 41322.65,
+   "weight": 0.41925,
    "target_weight": 0.42
   },
   {
@@ -30,9 +30,9 @@
    "class": "international-equity",
    "shares": 345.5469,
    "whole_shares": 345,
-   "price": 78.5,
-   "value": 27125.43,
-   "weight": 0.274565,
+   "price": 78.110001,
+   "value": 26990.67,
+   "weight": 0.273841,
    "target_weight": 0.28
   },
   {
@@ -41,9 +41,9 @@
    "class": "mixed-bond",
    "shares": 264.842,
    "whole_shares": 264,
-   "price": 95.389999,
-   "value": 25263.28,
-   "weight": 0.255716,
+   "price": 95.339996,
+   "value": 25250.03,
+   "weight": 0.256181,
    "target_weight": 0.25
   }
  ],
@@ -79,9 +79,9 @@
  },
  "threshold": 0.05,
  "prices": {
-  "VTI": 364.720001,
-  "VXUS": 78.5,
-  "AGG": 95.389999
+  "VTI": 363.98999,
+  "VXUS": 78.110001,
+  "AGG": 95.339996
  },
  "names": {
   "VTI": "Vanguard Total Stock Market",
@@ -89,17 +89,17 @@
   "AGG": "iShares Core U.S. Aggregate Bond"
  },
  "last_review": {
-  "date": "2026-12-24",
+  "date": "2026-12-28",
   "status": "hold",
   "reason": "Mantener: desviación máxima 0.6 pp, dentro del umbral de 5 pp.",
-  "drift": 0.005716,
+  "drift": 0.006181,
   "orders": []
  },
  "benchmarks": {
   "method": "total-return-adjusted-closes",
-  "balanced_60_40": -0.004976,
-  "spy": -0.015545,
-  "tbills": 0.004447
+  "balanced_60_40": -0.006521,
+  "spy": -0.017739,
+  "tbills": 0.004667
  },
  "rebalances": [
   "2026-11-13"
@@ -163,7 +163,7 @@
   {
    "date": "2026-12-03",
    "status": "hold",
-   "value": 98962.27
+   "value": 98962.26
   },
   {
    "date": "2026-12-04",
@@ -183,17 +183,17 @@
   {
    "date": "2026-12-09",
    "status": "hold",
-   "value": 98157.49
+   "value": 98157.48
   },
   {
    "date": "2026-12-10",
    "status": "hold",
-   "value": 96151.54
+   "value": 96151.53
   },
   {
    "date": "2026-12-11",
    "status": "hold",
-   "value": 96322.7
+   "value": 96322.69
   },
   {
    "date": "2026-12-14",
@@ -239,6 +239,11 @@
    "date": "2026-12-24",
    "status": "hold",
    "value": 98794.23
+  },
+  {
+   "date": "2026-12-28",
+   "status": "hold",
+   "value": 98563.35
   }
  ],
  "evidence": {
@@ -270,9 +275,9 @@
  "risk": {
   "method": "engine EWMA price kernel, one year, zero-mean risk only",
   "paths": 2000,
-  "var95": 0.220961,
-  "cvar95": 0.280261,
-  "volatility": 0.15357,
+  "var95": 0.218894,
+  "cvar95": 0.27727,
+  "volatility": 0.151549,
   "budget": 0.3,
   "within_budget": true
  },
@@ -280,16 +285,16 @@
   "schema_version": 2,
   "policy": "fondo-v3",
   "adopted_on": "2026-11-14",
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-28",
   "inception": "2026-11-13",
   "initial_capital": 100000,
-  "value": 98552.71,
-  "return_since_inception": -0.014473,
-  "drawdown": -0.014473,
+  "value": 98347,
+  "return_since_inception": -0.01653,
+  "drawdown": -0.01653,
   "review_flag": null,
   "cash": 4921.48,
-  "cash_weight": 0.049938,
-  "equity_weight": 0.598588,
+  "cash_weight": 0.050042,
+  "equity_weight": 0.597933,
   "holdings": [
    {
     "symbol": "VTI",
@@ -297,9 +302,9 @@
     "class": "us-equity",
     "shares": 97.539,
     "whole_shares": 97,
-    "price": 364.720001,
-    "value": 35574.44,
-    "weight": 0.360969,
+    "price": 363.98999,
+    "value": 35503.23,
+    "weight": 0.361,
     "target_weight": 0.36
    },
    {
@@ -308,9 +313,9 @@
     "class": "mixed-bond",
     "shares": 363.128,
     "whole_shares": 363,
-    "price": 95.389999,
-    "value": 34638.78,
-    "weight": 0.351475,
+    "price": 95.339996,
+    "value": 34620.62,
+    "weight": 0.352025,
     "target_weight": 0.35
    },
    {
@@ -319,9 +324,9 @@
     "class": "international-equity",
     "shares": 298.3185,
     "whole_shares": 298,
-    "price": 78.5,
-    "value": 23418,
-    "weight": 0.237619,
+    "price": 78.110001,
+    "value": 23301.66,
+    "weight": 0.236933,
     "target_weight": 0.24
    }
   ],
@@ -362,17 +367,17 @@
   },
   "threshold": 0.05,
   "last_review": {
-   "date": "2026-12-24",
+   "date": "2026-12-28",
    "status": "hold",
-   "reason": "Mantener: desviación máxima 0.2 pp, dentro del umbral de 5 pp.",
-   "drift": 0.002381,
+   "reason": "Mantener: desviación máxima 0.3 pp, dentro del umbral de 5 pp.",
+   "drift": 0.003067,
    "orders": []
   },
   "benchmarks": {
    "method": "total-return-adjusted-closes",
-   "balanced_60_40": -0.004976,
-   "spy": -0.015545,
-   "tbills": 0.004447
+   "balanced_60_40": -0.006521,
+   "spy": -0.017739,
+   "tbills": 0.004667
   },
   "rebalances": [
    "2026-11-13",
@@ -457,7 +462,7 @@
    {
     "date": "2026-12-09",
     "status": "hold",
-    "value": 98028.03
+    "value": 98028.02
    },
    {
     "date": "2026-12-10",
@@ -502,7 +507,7 @@
    {
     "date": "2026-12-22",
     "status": "hold",
-    "value": 97702.28
+    "value": 97702.27
    },
    {
     "date": "2026-12-23",
@@ -513,6 +518,11 @@
     "date": "2026-12-24",
     "status": "hold",
     "value": 98552.71
+   },
+   {
+    "date": "2026-12-28",
+    "status": "hold",
+    "value": 98347
    }
   ],
   "research_only": true,
@@ -527,6 +537,6 @@
    126,
    252
   ],
-  "sealed": 2
+  "sealed": 3
  }
 }
