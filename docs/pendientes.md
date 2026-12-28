@@ -885,6 +885,12 @@ actualizó el de flujos.
     Vanguard añadidos a las entradas congeladas del 24-dic, en 7 de las 10
     corridas un fondo de Vanguard y su análogo de iShares suman un 60 % o un
     70 %, y la regla contra fondos casi iguales no los separa (pendiente 3).
+    **Sin tope para el crédito (28-dic-2026):** el motor limita los fondos
+    del Tesoro al 60 % y el alto rendimiento y la deuda emergente al 20 %,
+    pero no los fondos de crédito con grado de inversión ni los mixtos. Con
+    las entradas del 24-dic, su comprobación de topes rechaza TLT 35 %,
+    IEF 30 %, SHY 30 % y efectivo 5 %, y acepta LQD 35 %, IGSB 35 %,
+    HYG 20 %, AGG 5 % y efectivo 5 %, un 90 % en fondos de crédito.
     **Falta:** que el propietario confirme los topes y el rendimiento del
     efectivo o una validación de cada uno. Tres días y cuatro semillas
     describen cuánto mueve cada supuesto la propuesta; no dicen qué valor
