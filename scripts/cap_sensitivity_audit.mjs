@@ -34,6 +34,7 @@ import { economicClass, RISKY_CREDIT } from "../dist/assets/js/economic-exposure
 import { DEFAULT_MANDATE, MODEL_VERSION } from "../dist/assets/js/policy.mjs?v=0.35.0";
 import { pageDefaultRequest, pageDefaultProposal } from "./page_default_request.mjs";
 import { SEARCH, turnover } from "./seal_stability_audit.mjs";
+import { fromMidnight } from "./sealed_inputs.mjs";
 
 const HERE = fileURLToPath(import.meta.url);
 const ROOT = resolve(HERE, "../..");
@@ -163,8 +164,8 @@ export function universeVariants(limits = UNIVERSE_LIMITS) {
 }
 
 /** The commit of a file whose bytes have this SHA-256, searched from a date on. */
-function commitWith(path, digest, since) {
-  const commits = execFileSync("git", ["log", "--reverse", "--format=%H", `--since=${since}`, "--", path],
+export function commitWith(path, digest, since) {
+  const commits = execFileSync("git", ["log", "--reverse", "--format=%H", `--since=${fromMidnight(since)}`, "--", path],
     { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
   const found = commits.find(commit => sha(show(commit, path)) === digest);
   if (!found) throw Error(`${path} with SHA-256 ${digest} not found in Git since ${since}`);

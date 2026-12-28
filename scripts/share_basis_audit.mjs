@@ -24,6 +24,7 @@ import { referenceRequest, REFERENCE_ID } from "../dist/assets/js/reference-pres
 import { composeMultiStart } from "../dist/assets/js/composer.mjs?v=0.35.0";
 import { MODEL_VERSION } from "../dist/assets/js/policy.mjs?v=0.35.0";
 import { SEARCH, turnover } from "./seal_stability_audit.mjs";
+import { fromMidnight } from "./sealed_inputs.mjs";
 import { buildSignalForecast, rankCorrelation } from "./signal_ledger.mjs";
 
 const HERE = fileURLToPath(import.meta.url);
@@ -65,10 +66,10 @@ export function applyBlock(market, blocked) {
   return copy;
 }
 
-/** Every committed version of a file, by the SHA-256 of its bytes. */
-function versions(path, since, until) {
+/** Every committed version of a file between two dates, by the SHA-256 of its bytes. */
+export function versions(path, since, until) {
   const found = new Map();
-  const range = [`--since=${since}`, ...(until ? [`--until=${until}`] : [])];
+  const range = [`--since=${fromMidnight(since)}`, ...(until ? [`--until=${fromMidnight(until)}`] : [])];
   for (const commit of git(["log", "--format=%H", ...range, "--", path]).toString().split("\n").filter(Boolean)) {
     const digest = sha(show(commit, path));
     if (!found.has(digest)) found.set(digest, commit);

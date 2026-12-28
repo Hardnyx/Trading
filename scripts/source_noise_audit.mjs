@@ -22,6 +22,7 @@ import { referenceRequest, REFERENCE_ID } from "../dist/assets/js/reference-pres
 import { composeMultiStart } from "../dist/assets/js/composer.mjs?v=0.35.0";
 import { MODEL_VERSION } from "../dist/assets/js/policy.mjs?v=0.35.0";
 import { SEARCH, turnover } from "./seal_stability_audit.mjs";
+import { fromMidnight } from "./sealed_inputs.mjs";
 
 const HERE = fileURLToPath(import.meta.url);
 const ROOT = resolve(HERE, "../..");
@@ -56,8 +57,8 @@ export function withSourceNoise(sealed, other, limit = NOISE_LIMIT) {
 }
 
 /** Every committed version of the market since a date, oldest first, with its SHA-256 and close. */
-function marketVersions(since) {
-  const commits = execFileSync("git", ["log", "--reverse", "--format=%H", `--since=${since}`, "--", "dist/data/market.json"],
+export function marketVersions(since) {
+  const commits = execFileSync("git", ["log", "--reverse", "--format=%H", `--since=${fromMidnight(since)}`, "--", "dist/data/market.json"],
     { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
   return commits.map(commit => {
     const bytes = show(commit, "dist/data/market.json");
@@ -94,7 +95,7 @@ async function main(output, last = "9999-12-31", workers = "4") {
     .filter(s => s.engine_version === MODEL_VERSION);
   const markets = marketVersions(sealed[0].date);
   const vols = new Map();
-  for (const commit of execFileSync("git", ["log", "--format=%H", `--since=${sealed[0].date}`, "--", "dist/data/volatility.json"],
+  for (const commit of execFileSync("git", ["log", "--format=%H", `--since=${fromMidnight(sealed[0].date)}`, "--", "dist/data/volatility.json"],
     { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean)) {
     const digest = sha(show(commit, "dist/data/volatility.json"));
     if (!vols.has(digest)) vols.set(digest, commit);

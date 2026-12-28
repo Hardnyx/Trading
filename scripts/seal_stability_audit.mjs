@@ -24,6 +24,7 @@ import { referenceRequest, REFERENCE_ID } from "../dist/assets/js/reference-pres
 import { composeMultiStart } from "../dist/assets/js/composer.mjs?v=0.35.0";
 import { MODEL_VERSION } from "../dist/assets/js/policy.mjs?v=0.35.0";
 import { pageDefaultRequest, pageDefaultProposal } from "./page_default_request.mjs";
+import { fromMidnight } from "./sealed_inputs.mjs";
 
 const HERE = fileURLToPath(import.meta.url);
 const ROOT = resolve(HERE, "../..");
@@ -39,10 +40,10 @@ export function turnover(a, b) {
   return total / 2;
 }
 
-/** Every committed version of a file, by the SHA-256 of its bytes. */
-function versions(path, since) {
+/** Every committed version of a file since a date, by the SHA-256 of its bytes. */
+export function versions(path, since) {
   const found = new Map();
-  for (const commit of execFileSync("git", ["log", "--format=%H", `--since=${since}`, "--", path], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean)) {
+  for (const commit of execFileSync("git", ["log", "--format=%H", `--since=${fromMidnight(since)}`, "--", path], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean)) {
     const bytes = execFileSync("git", ["show", `${commit}:${path}`], { cwd: ROOT, maxBuffer: 1 << 30 });
     const digest = sha(bytes);
     if (!found.has(digest)) found.set(digest, commit);
