@@ -1,0 +1,302 @@
+{
+ "schema": "cash-yield-sensitivity-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "How do the sealed proposal and the page's default change when the account pays a yield on uninvested cash?",
+ "engine_version": "0.35.0",
+ "date": "2026-10-30",
+ "sealed": [
+  {
+   "symbol": "LQD",
+   "weight": 0.35
+  },
+  {
+   "symbol": "SPY",
+   "weight": 0.35
+  },
+  {
+   "symbol": "IGSB",
+   "weight": 0.25
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "seed": 20261024,
+ "market_commit": "f0f9eedf5009b68876ee260920251ba08e183793",
+ "market_sha256": "18c6cdcd238e2d27e9afd75c8a692e3e322e60be01d75e29f16fde5b3e00a602",
+ "volatility_commit": "f0f9eedf5009b68876ee260920251ba08e183793",
+ "volatility_sha256": "a2de9de52ebbccffb6103a3a9b69b2b663dc7070aae0b7fc3d6ab2fbe5aa1b88",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "default_cash_yield": 0,
+ "minimum_cash": 0.05,
+ "cash_yields": [
+  0.01,
+  0.02,
+  0.03,
+  0.04
+ ],
+ "base_reproduces_sealed": true,
+ "runs": [
+  {
+   "kind": "reference",
+   "cash_yield": 0,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "cash_weight": 0.05,
+   "turnover_vs_base": 0
+  },
+  {
+   "kind": "reference",
+   "cash_yield": 0.01,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "cash_weight": 0.05,
+   "turnover_vs_base": 0
+  },
+  {
+   "kind": "reference",
+   "cash_yield": 0.02,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "cash_weight": 0.05,
+   "turnover_vs_base": 0
+  },
+  {
+   "kind": "reference",
+   "cash_yield": 0.03,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "cash_weight": 0.05,
+   "turnover_vs_base": 0
+  },
+  {
+   "kind": "reference",
+   "cash_yield": 0.04,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.35
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.3
+    }
+   ],
+   "cash_weight": 0.3,
+   "turnover_vs_base": 0.7
+  },
+  {
+   "kind": "web-default",
+   "cash_yield": 0,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "cash_weight": 0.05,
+   "turnover_vs_base": 0
+  },
+  {
+   "kind": "web-default",
+   "cash_yield": 0.01,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "cash_weight": 0.05,
+   "turnover_vs_base": 0
+  },
+  {
+   "kind": "web-default",
+   "cash_yield": 0.02,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "cash_weight": 0.05,
+   "turnover_vs_base": 0
+  },
+  {
+   "kind": "web-default",
+   "cash_yield": 0.03,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "cash_weight": 0.05,
+   "turnover_vs_base": 0
+  },
+  {
+   "kind": "web-default",
+   "cash_yield": 0.04,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "cash_weight": 0.05,
+   "turnover_vs_base": 0
+  }
+ ],
+ "limits": "One sealed day and one seed per request. The yield is what an account would pay on uninvested cash, net of fees; the engine treats it as certain. It measures how the proposals depend on that declaration, not which yield an account pays."
+}

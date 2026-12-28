@@ -1,0 +1,1290 @@
+{
+ "schema": "convention-sensitivity-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "How do the sealed proposal and the page's default change when one uncalibrated convention of the return anchors moves while everything else stays as sealed?",
+ "engine_version": "0.35.0",
+ "date": "2026-10-30",
+ "sealed": [
+  {
+   "symbol": "LQD",
+   "weight": 0.35
+  },
+  {
+   "symbol": "SPY",
+   "weight": 0.35
+  },
+  {
+   "symbol": "IGSB",
+   "weight": 0.25
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "seed": 20261024,
+ "market_commit": "f0f9eedf5009b68876ee260920251ba08e183793",
+ "market_sha256": "18c6cdcd238e2d27e9afd75c8a692e3e322e60be01d75e29f16fde5b3e00a602",
+ "volatility_commit": "f0f9eedf5009b68876ee260920251ba08e183793",
+ "volatility_sha256": "a2de9de52ebbccffb6103a3a9b69b2b663dc7070aae0b7fc3d6ab2fbe5aa1b88",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "defaults": {
+  "priorReturn": 0.06,
+  "confidence": 0.6,
+  "reratingHalfLife": 10
+ },
+ "grids": {
+  "priorReturn": [
+   0.04,
+   0.05,
+   0.07,
+   0.08
+  ],
+  "confidence": [
+   0.4,
+   0.5,
+   0.7,
+   0.8
+  ],
+  "reratingHalfLife": [
+   5,
+   7,
+   14,
+   20
+  ]
+ },
+ "how": {
+  "priorReturn": "settings.research[symbol].priorReturn for every asset",
+  "confidence": "settings.research[symbol].confidence for every asset",
+  "reratingHalfLife": "a temporary copy of dist/assets/js and scripts/page_default_request.mjs with export const RERATING_HALF_LIFE_YEARS = <value>; in analytics.mjs"
+ },
+ "base_reproduces_sealed": true,
+ "reference": {
+  "variants": 12,
+  "changed": 7,
+  "by_convention": {
+   "priorReturn": [
+    {
+     "value": 0.04,
+     "turnover_vs_base": 0.7
+    },
+    {
+     "value": 0.05,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.07,
+     "turnover_vs_base": 0.95
+    },
+    {
+     "value": 0.08,
+     "turnover_vs_base": 0.25
+    }
+   ],
+   "confidence": [
+    {
+     "value": 0.4,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.5,
+     "turnover_vs_base": 0.7
+    },
+    {
+     "value": 0.7,
+     "turnover_vs_base": 0.25
+    },
+    {
+     "value": 0.8,
+     "turnover_vs_base": 0.25
+    }
+   ],
+   "reratingHalfLife": [
+    {
+     "value": 5,
+     "turnover_vs_base": 0.25
+    },
+    {
+     "value": 7,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 14,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 20,
+     "turnover_vs_base": 0
+    }
+   ]
+  }
+ },
+ "web": {
+  "variants": 12,
+  "changed": 0,
+  "by_convention": {
+   "priorReturn": [
+    {
+     "value": 0.04,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.05,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.07,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.08,
+     "turnover_vs_base": 0
+    }
+   ],
+   "confidence": [
+    {
+     "value": 0.4,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.5,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.7,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.8,
+     "turnover_vs_base": 0
+    }
+   ],
+   "reratingHalfLife": [
+    {
+     "value": 5,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 7,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 14,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 20,
+     "turnover_vs_base": 0
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "kind": "reference",
+   "convention": null,
+   "value": null,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.087319,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QQQ": 0.061874,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.061879,
+    "TIP": 0.047783,
+    "VTI": 0.062681
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "priorReturn",
+   "value": 0.04,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SGOV",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.7,
+   "sample_added": [
+    "CI",
+    "PEP",
+    "SCHD",
+    "SO",
+    "VZ"
+   ],
+   "sample_removed": [
+    "CRM",
+    "DGRO",
+    "KMB",
+    "LLY",
+    "META"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.077099,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QQQ": 0.049143,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.049977,
+    "TIP": 0.047783,
+    "VTI": 0.054681
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "priorReturn",
+   "value": 0.05,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.082209,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QQQ": 0.055509,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.055928,
+    "TIP": 0.047783,
+    "VTI": 0.058681
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "priorReturn",
+   "value": 0.07,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.2
+    },
+    {
+     "symbol": "XLE",
+     "weight": 0.15
+    },
+    {
+     "symbol": "QCOM",
+     "weight": 0.1
+    },
+    {
+     "symbol": "AMZN",
+     "weight": 0.05
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "QQQ",
+     "weight": 0.05
+    },
+    {
+     "symbol": "VTI",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.95,
+   "sample_added": [
+    "MS",
+    "NEE",
+    "QCOM",
+    "XLE"
+   ],
+   "sample_removed": [
+    "AEP",
+    "CRM",
+    "PGR",
+    "PSX"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.092428,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QCOM": 0.087004,
+    "QQQ": 0.068239,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.06783,
+    "TIP": 0.047783,
+    "VTI": 0.066681,
+    "XLE": 0.052328
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "priorReturn",
+   "value": 0.08,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.25,
+   "sample_added": [
+    "MS",
+    "NEE",
+    "NUE",
+    "QCOM",
+    "XLE"
+   ],
+   "sample_removed": [
+    "AEP",
+    "CRM",
+    "MDT",
+    "PGR",
+    "PSX"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.097538,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QCOM": 0.09288,
+    "QQQ": 0.074605,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.073781,
+    "TIP": 0.047783,
+    "VTI": 0.070681,
+    "XLE": 0.056776
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "confidence",
+   "value": 0.4,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [
+    "DIS",
+    "MS",
+    "NEE",
+    "NUE",
+    "PCAR",
+    "PEP",
+    "UNH",
+    "XLE"
+   ],
+   "sample_removed": [
+    "AEP",
+    "CRM",
+    "HON",
+    "KMB",
+    "LLY",
+    "MSFT",
+    "NFLX",
+    "PGR"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.07924,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QQQ": 0.061328,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.060953,
+    "TIP": 0.047783,
+    "VTI": 0.061687,
+    "XLE": 0.049614
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "confidence",
+   "value": 0.5,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SGOV",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.7,
+   "sample_added": [
+    "DIS",
+    "MS",
+    "NEE",
+    "PEP",
+    "UNH",
+    "XLE"
+   ],
+   "sample_removed": [
+    "CRM",
+    "KMB",
+    "LLY",
+    "NFLX",
+    "PGR",
+    "PSX"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.083279,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QQQ": 0.061601,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.061416,
+    "TIP": 0.047783,
+    "VTI": 0.062184,
+    "XLE": 0.048747
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "confidence",
+   "value": 0.7,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.25,
+   "sample_added": [
+    "CI"
+   ],
+   "sample_removed": [
+    "MDT"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.091358,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QQQ": 0.062147,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.062342,
+    "TIP": 0.047783,
+    "VTI": 0.063177
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "confidence",
+   "value": 0.8,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.25,
+   "sample_added": [
+    "CI",
+    "HPQ",
+    "SCHD"
+   ],
+   "sample_removed": [
+    "DGRO",
+    "LLY",
+    "MDT"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.095397,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QQQ": 0.06242,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.062805,
+    "TIP": 0.047783,
+    "VTI": 0.063674
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "reratingHalfLife",
+   "value": 5,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.25,
+   "sample_added": [
+    "CI",
+    "GOOGL",
+    "HPQ",
+    "LIN",
+    "PEP",
+    "PFE",
+    "XLE"
+   ],
+   "sample_removed": [
+    "CRM",
+    "KMB",
+    "LLY",
+    "MDT",
+    "META",
+    "MSFT",
+    "PSX"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.077679,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QQQ": 0.05587,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.056753,
+    "TIP": 0.047783,
+    "VTI": 0.062681,
+    "XLE": 0.047323
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "reratingHalfLife",
+   "value": 7,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [
+    "CI",
+    "NUE",
+    "PEP"
+   ],
+   "sample_removed": [
+    "CRM",
+    "KMB",
+    "LLY"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.08263,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QQQ": 0.059058,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.05948,
+    "TIP": 0.047783,
+    "VTI": 0.062681
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "reratingHalfLife",
+   "value": 14,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [
+    "NUE",
+    "XLE"
+   ],
+   "sample_removed": [
+    "NEM",
+    "PSX"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.091136,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QQQ": 0.063999,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.063678,
+    "TIP": 0.047783,
+    "VTI": 0.062681,
+    "XLE": 0.047354
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "reratingHalfLife",
+   "value": 20,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [
+    "COST",
+    "NUE",
+    "TFC",
+    "XLE"
+   ],
+   "sample_removed": [
+    "KMB",
+    "NEM",
+    "PSX",
+    "USB"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "AMZN": 0.09528,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559,
+    "QQQ": 0.06582,
+    "SGOV": 0.0391,
+    "SHY": 0.0448,
+    "SPY": 0.065146,
+    "TIP": 0.047783,
+    "VTI": 0.062681,
+    "XLE": 0.046653
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": null,
+   "value": null,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "priorReturn",
+   "value": 0.04,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "priorReturn",
+   "value": 0.05,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "priorReturn",
+   "value": 0.07,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "priorReturn",
+   "value": 0.08,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "confidence",
+   "value": 0.4,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "confidence",
+   "value": 0.5,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "confidence",
+   "value": 0.7,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "confidence",
+   "value": 0.8,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "reratingHalfLife",
+   "value": 5,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "reratingHalfLife",
+   "value": 7,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "reratingHalfLife",
+   "value": 14,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "reratingHalfLife",
+   "value": 20,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0513,
+    "LQD": 0.0559
+   }
+  }
+ ],
+ "limits": "One sealed day, one seed per request and one convention at a time, each the same for every asset; the page lets a user set prior and confidence per stock, which this does not cover. It measures how the proposals depend on the conventions, not which values are right: that needs their forecast error measured with dated data."
+}

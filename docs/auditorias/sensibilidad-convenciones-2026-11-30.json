@@ -1,0 +1,1261 @@
+{
+ "schema": "convention-sensitivity-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "How do the sealed proposal and the page's default change when one uncalibrated convention of the return anchors moves while everything else stays as sealed?",
+ "engine_version": "0.35.0",
+ "date": "2026-11-30",
+ "sealed": [
+  {
+   "symbol": "IGSB",
+   "weight": 0.35
+  },
+  {
+   "symbol": "AGG",
+   "weight": 0.15
+  },
+  {
+   "symbol": "C",
+   "weight": 0.15
+  },
+  {
+   "symbol": "QQQ",
+   "weight": 0.1
+  },
+  {
+   "symbol": "SPY",
+   "weight": 0.1
+  },
+  {
+   "symbol": "XLE",
+   "weight": 0.1
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "seed": 20261024,
+ "market_commit": "6ca832e69702f0d6317092f9c838898289bad342",
+ "market_sha256": "ee87ceed329bed7fbd1371d3b3d5f67d42d711b03f42bff95abf349febe0682e",
+ "volatility_commit": "6ca832e69702f0d6317092f9c838898289bad342",
+ "volatility_sha256": "9b3100706b88294a7c23dab969c3d9603fef6e681fa62cf03f100874f4f56629",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "defaults": {
+  "priorReturn": 0.06,
+  "confidence": 0.6,
+  "reratingHalfLife": 10
+ },
+ "grids": {
+  "priorReturn": [
+   0.04,
+   0.05,
+   0.07,
+   0.08
+  ],
+  "confidence": [
+   0.4,
+   0.5,
+   0.7,
+   0.8
+  ],
+  "reratingHalfLife": [
+   5,
+   7,
+   14,
+   20
+  ]
+ },
+ "how": {
+  "priorReturn": "settings.research[symbol].priorReturn for every asset",
+  "confidence": "settings.research[symbol].confidence for every asset",
+  "reratingHalfLife": "a temporary copy of dist/assets/js and scripts/page_default_request.mjs with export const RERATING_HALF_LIFE_YEARS = <value>; in analytics.mjs"
+ },
+ "base_reproduces_sealed": true,
+ "reference": {
+  "variants": 12,
+  "changed": 12,
+  "by_convention": {
+   "priorReturn": [
+    {
+     "value": 0.04,
+     "turnover_vs_base": 0.6
+    },
+    {
+     "value": 0.05,
+     "turnover_vs_base": 0.6
+    },
+    {
+     "value": 0.07,
+     "turnover_vs_base": 0.8500000000000001
+    },
+    {
+     "value": 0.08,
+     "turnover_vs_base": 0.8500000000000001
+    }
+   ],
+   "confidence": [
+    {
+     "value": 0.4,
+     "turnover_vs_base": 0.6
+    },
+    {
+     "value": 0.5,
+     "turnover_vs_base": 0.6
+    },
+    {
+     "value": 0.7,
+     "turnover_vs_base": 0.8500000000000001
+    },
+    {
+     "value": 0.8,
+     "turnover_vs_base": 0.8500000000000001
+    }
+   ],
+   "reratingHalfLife": [
+    {
+     "value": 5,
+     "turnover_vs_base": 0.6
+    },
+    {
+     "value": 7,
+     "turnover_vs_base": 0.8500000000000001
+    },
+    {
+     "value": 14,
+     "turnover_vs_base": 0.8500000000000001
+    },
+    {
+     "value": 20,
+     "turnover_vs_base": 0.8500000000000001
+    }
+   ]
+  }
+ },
+ "web": {
+  "variants": 12,
+  "changed": 0,
+  "by_convention": {
+   "priorReturn": [
+    {
+     "value": 0.04,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.05,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.07,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.08,
+     "turnover_vs_base": 0
+    }
+   ],
+   "confidence": [
+    {
+     "value": 0.4,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.5,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.7,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.8,
+     "turnover_vs_base": 0
+    }
+   ],
+   "reratingHalfLife": [
+    {
+     "value": 5,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 7,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 14,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 20,
+     "turnover_vs_base": 0
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "kind": "reference",
+   "convention": null,
+   "value": null,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "AGG",
+     "weight": 0.15
+    },
+    {
+     "symbol": "C",
+     "weight": 0.15
+    },
+    {
+     "symbol": "QQQ",
+     "weight": 0.1
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.1
+    },
+    {
+     "symbol": "XLE",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "C": 0.065864,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.064423,
+    "SGOV": 0.0403,
+    "SPY": 0.062176,
+    "TIP": 0.04824,
+    "XLE": 0.051777
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "priorReturn",
+   "value": 0.04,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SGOV",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.6,
+   "sample_added": [
+    "EOG",
+    "HON",
+    "NFLX",
+    "PEP",
+    "PGR",
+    "VZ"
+   ],
+   "sample_removed": [
+    "C",
+    "CMI",
+    "GOOGL",
+    "META",
+    "TGT",
+    "XLE"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.051272,
+    "SGOV": 0.0403,
+    "SPY": 0.0502,
+    "TIP": 0.04824
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "priorReturn",
+   "value": 0.05,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SGOV",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.6,
+   "sample_added": [
+    "EOG",
+    "HON",
+    "NFLX",
+    "PGR"
+   ],
+   "sample_removed": [
+    "C",
+    "CMI",
+    "GOOGL",
+    "XLE"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.057848,
+    "SGOV": 0.0403,
+    "SPY": 0.056188,
+    "TIP": 0.04824
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "priorReturn",
+   "value": 0.07,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "sample_added": [
+    "QCOM"
+   ],
+   "sample_removed": [
+    "INTU"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "C": 0.070829,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.070999,
+    "SGOV": 0.0403,
+    "SPY": 0.068164,
+    "TIP": 0.04824,
+    "XLE": 0.056222
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "priorReturn",
+   "value": 0.08,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "sample_added": [
+    "MS",
+    "QCOM",
+    "SCHD"
+   ],
+   "sample_removed": [
+    "CRM",
+    "INTU",
+    "USB"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "C": 0.075795,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.077574,
+    "SGOV": 0.0403,
+    "SPY": 0.074153,
+    "TIP": 0.04824,
+    "XLE": 0.060667
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "confidence",
+   "value": 0.4,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.6,
+   "sample_added": [
+    "DIS",
+    "MDT",
+    "SCHD"
+   ],
+   "sample_removed": [
+    "CRM",
+    "GOOGL",
+    "INTU"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "C": 0.064643,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.063222,
+    "SGOV": 0.0403,
+    "SPY": 0.061151,
+    "TIP": 0.04824,
+    "XLE": 0.052369
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "confidence",
+   "value": 0.5,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.6,
+   "sample_added": [
+    "DIS",
+    "SCHD"
+   ],
+   "sample_removed": [
+    "CRM",
+    "GOOGL"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "C": 0.065253,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.063823,
+    "SGOV": 0.0403,
+    "SPY": 0.061664,
+    "TIP": 0.04824,
+    "XLE": 0.052073
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "confidence",
+   "value": 0.7,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "sample_added": [
+    "EOG",
+    "HON",
+    "HPQ",
+    "NFLX",
+    "PGR"
+   ],
+   "sample_removed": [
+    "C",
+    "CMI",
+    "GOOGL",
+    "USB",
+    "XLE"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.065024,
+    "SGOV": 0.0403,
+    "SPY": 0.062689,
+    "TIP": 0.04824
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "confidence",
+   "value": 0.8,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "sample_added": [
+    "EOG",
+    "HPQ",
+    "NEM",
+    "NFLX",
+    "PGR",
+    "QCOM"
+   ],
+   "sample_removed": [
+    "C",
+    "META",
+    "NUE",
+    "TGT",
+    "USB",
+    "XLE"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.065624,
+    "SGOV": 0.0403,
+    "SPY": 0.063202,
+    "TIP": 0.04824
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "reratingHalfLife",
+   "value": 5,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SGOV",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.6,
+   "sample_added": [
+    "CI",
+    "HON",
+    "HPQ",
+    "NEM",
+    "NFLX",
+    "QCOM"
+   ],
+   "sample_removed": [
+    "CMI",
+    "META",
+    "MSFT",
+    "NUE",
+    "UNH",
+    "USB"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "C": 0.062426,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.059147,
+    "SGOV": 0.0403,
+    "SPY": 0.058022,
+    "TIP": 0.04824,
+    "XLE": 0.051726
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "reratingHalfLife",
+   "value": 7,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "sample_added": [
+    "HON",
+    "NEM",
+    "NFLX",
+    "QCOM"
+   ],
+   "sample_removed": [
+    "CMI",
+    "META",
+    "NUE",
+    "USB"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "C": 0.064576,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.061917,
+    "SGOV": 0.0403,
+    "SPY": 0.06022,
+    "TIP": 0.04824,
+    "XLE": 0.051997
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "reratingHalfLife",
+   "value": 14,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "sample_added": [
+    "SCHD"
+   ],
+   "sample_removed": [
+    "INTU"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "C": 0.066423,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.066326,
+    "SGOV": 0.0403,
+    "SPY": 0.063655,
+    "TIP": 0.04824,
+    "XLE": 0.05119
+   }
+  },
+  {
+   "kind": "reference",
+   "convention": "reratingHalfLife",
+   "value": 20,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "sample_added": [
+    "LLY",
+    "PGR",
+    "SCHD"
+   ],
+   "sample_removed": [
+    "C",
+    "CRM",
+    "INTU"
+   ],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562,
+    "QQQ": 0.067882,
+    "SGOV": 0.0403,
+    "SPY": 0.064869,
+    "TIP": 0.04824,
+    "XLE": 0.050276
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": null,
+   "value": null,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "priorReturn",
+   "value": 0.04,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "priorReturn",
+   "value": 0.05,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "priorReturn",
+   "value": 0.07,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "priorReturn",
+   "value": 0.08,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "confidence",
+   "value": 0.4,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "confidence",
+   "value": 0.5,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "confidence",
+   "value": 0.7,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "confidence",
+   "value": 0.8,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "reratingHalfLife",
+   "value": 5,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "reratingHalfLife",
+   "value": 7,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "reratingHalfLife",
+   "value": 14,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  },
+  {
+   "kind": "web-default",
+   "convention": "reratingHalfLife",
+   "value": 20,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "sample_added": [],
+   "sample_removed": [],
+   "anchors": {
+    "AGG": 0.0518,
+    "CASH": 0,
+    "IGSB": 0.0522,
+    "LQD": 0.0562
+   }
+  }
+ ],
+ "limits": "One sealed day, one seed per request and one convention at a time, each the same for every asset; the page lets a user set prior and confidence per stock, which this does not cover. It measures how the proposals depend on the conventions, not which values are right: that needs their forecast error measured with dated data."
+}

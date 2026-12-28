@@ -1,0 +1,1969 @@
+{
+ "schema": "cap-sensitivity-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "How do the sealed proposal and the page's default change when one unvalidated prudential cap moves while everything else stays as sealed?",
+ "engine_version": "0.35.0",
+ "date": "2026-11-30",
+ "sealed": [
+  {
+   "symbol": "IGSB",
+   "weight": 0.35
+  },
+  {
+   "symbol": "AGG",
+   "weight": 0.15
+  },
+  {
+   "symbol": "C",
+   "weight": 0.15
+  },
+  {
+   "symbol": "QQQ",
+   "weight": 0.1
+  },
+  {
+   "symbol": "SPY",
+   "weight": 0.1
+  },
+  {
+   "symbol": "XLE",
+   "weight": 0.1
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "seed": 20261024,
+ "market_commit": "6ca832e69702f0d6317092f9c838898289bad342",
+ "market_sha256": "ee87ceed329bed7fbd1371d3b3d5f67d42d711b03f42bff95abf349febe0682e",
+ "volatility_commit": "6ca832e69702f0d6317092f9c838898289bad342",
+ "volatility_sha256": "9b3100706b88294a7c23dab969c3d9603fef6e681fa62cf03f100874f4f56629",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "default_caps": {
+  "maxGlobal": 0.35,
+  "maxEquity": 0.5,
+  "maxTreasury": 0.6,
+  "maxRiskyCredit": 0.2
+ },
+ "steps": [
+  -0.1,
+  -0.05,
+  0.05,
+  0.1
+ ],
+ "base_reproduces_sealed": true,
+ "reference": {
+  "variants": 16,
+  "changed": 16,
+  "by_rule": {
+   "maxGlobal": [
+    {
+     "value": 0.25,
+     "turnover_vs_base": 0.7
+    },
+    {
+     "value": 0.3,
+     "turnover_vs_base": 0.6499999999999999
+    },
+    {
+     "value": 0.4,
+     "turnover_vs_base": 0.8500000000000001
+    },
+    {
+     "value": 0.45,
+     "turnover_vs_base": 0.8500000000000001
+    }
+   ],
+   "maxEquity": [
+    {
+     "value": 0.4,
+     "turnover_vs_base": 0.8500000000000001
+    },
+    {
+     "value": 0.45,
+     "turnover_vs_base": 0.8500000000000001
+    },
+    {
+     "value": 0.55,
+     "turnover_vs_base": 0.8500000000000001
+    },
+    {
+     "value": 0.6,
+     "turnover_vs_base": 0.8500000000000001
+    }
+   ],
+   "maxTreasury": [
+    {
+     "value": 0.5,
+     "turnover_vs_base": 0.15
+    },
+    {
+     "value": 0.55,
+     "turnover_vs_base": 0.6
+    },
+    {
+     "value": 0.65,
+     "turnover_vs_base": 0.8500000000000001
+    },
+    {
+     "value": 0.7,
+     "turnover_vs_base": 0.8500000000000001
+    }
+   ],
+   "maxRiskyCredit": [
+    {
+     "value": 0.1,
+     "turnover_vs_base": 0.8500000000000001
+    },
+    {
+     "value": 0.15,
+     "turnover_vs_base": 0.8500000000000001
+    },
+    {
+     "value": 0.25,
+     "turnover_vs_base": 0.6
+    },
+    {
+     "value": 0.3,
+     "turnover_vs_base": 0.8500000000000001
+    }
+   ]
+  }
+ },
+ "web": {
+  "variants": 16,
+  "changed": 2,
+  "by_rule": {
+   "maxGlobal": [
+    {
+     "value": 0.25,
+     "turnover_vs_base": 0.45
+    },
+    {
+     "value": 0.3,
+     "turnover_vs_base": 0.3
+    },
+    {
+     "value": 0.4,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.45,
+     "turnover_vs_base": 0
+    }
+   ],
+   "maxEquity": [
+    {
+     "value": 0.4,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.45,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.55,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.6,
+     "turnover_vs_base": 0
+    }
+   ],
+   "maxTreasury": [
+    {
+     "value": 0.5,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.55,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.65,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.7,
+     "turnover_vs_base": 0
+    }
+   ],
+   "maxRiskyCredit": [
+    {
+     "value": 0.1,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.15,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.25,
+     "turnover_vs_base": 0
+    },
+    {
+     "value": 0.3,
+     "turnover_vs_base": 0
+    }
+   ]
+  }
+ },
+ "census_of_sealed": {
+  "proposals": 38,
+  "a_fund_at_maxGlobal": 36,
+  "maxEquity": 1,
+  "maxTreasury": 10,
+  "maxRiskyCredit": 0,
+  "none": 1,
+  "days": [
+   {
+    "date": "2026-10-28",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-10-29",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-10-30",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-02",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-03",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-04",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-05",
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "SHY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": true,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-06",
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "SHY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": true,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-09",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-10",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-11",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-12",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-13",
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "SHY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": true,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-16",
+    "funds_at_maxGlobal": [
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-17",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-18",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-19",
+    "funds_at_maxGlobal": [],
+    "maxEquity": true,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-20",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-23",
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "SHY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": true,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-24",
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "SHY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": true,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-25",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-27",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-11-30",
+    "funds_at_maxGlobal": [
+     "IGSB"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-03",
+    "funds_at_maxGlobal": [
+     "IGSB"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-04",
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "SHY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": true,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-07",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-08",
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "SHY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": true,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-09",
+    "funds_at_maxGlobal": [],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-10",
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "SGOV"
+    ],
+    "maxEquity": false,
+    "maxTreasury": true,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-11",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-14",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-15",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-16",
+    "funds_at_maxGlobal": [
+     "IGSB"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-17",
+    "funds_at_maxGlobal": [
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-18",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-21",
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "TIP"
+    ],
+    "maxEquity": false,
+    "maxTreasury": true,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-23",
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "TIP"
+    ],
+    "maxEquity": false,
+    "maxTreasury": true,
+    "maxRiskyCredit": false
+   },
+   {
+    "date": "2026-12-24",
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false
+   }
+  ]
+ },
+ "runs": [
+  {
+   "kind": "reference",
+   "rule": null,
+   "value": null,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "AGG",
+     "weight": 0.15
+    },
+    {
+     "symbol": "C",
+     "weight": 0.15
+    },
+    {
+     "symbol": "QQQ",
+     "weight": 0.1
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.1
+    },
+    {
+     "symbol": "XLE",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "IGSB"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.44999999999999996,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxGlobal",
+   "value": 0.25,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "CASH",
+     "weight": 0.25
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.25
+    }
+   ],
+   "turnover_vs_base": 0.7,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "SHV",
+     "SHY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0.5,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxGlobal",
+   "value": 0.3,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.3
+    },
+    {
+     "symbol": "SGOV",
+     "weight": 0.3
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.15
+    }
+   ],
+   "turnover_vs_base": 0.6499999999999999,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "SGOV"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0.55,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxGlobal",
+   "value": 0.4,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "caps_reached": {
+    "funds_at_maxGlobal": [],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0.25,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxGlobal",
+   "value": 0.45,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "caps_reached": {
+    "funds_at_maxGlobal": [],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0.25,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxEquity",
+   "value": 0.4,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0.25,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxEquity",
+   "value": 0.45,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0.25,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxEquity",
+   "value": 0.55,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0.25,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxEquity",
+   "value": 0.6,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0.25,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxTreasury",
+   "value": 0.5,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "C",
+     "weight": 0.15
+    },
+    {
+     "symbol": "QQQ",
+     "weight": 0.1
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.1
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.1
+    },
+    {
+     "symbol": "XLE",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.15,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "IGSB"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.44999999999999996,
+     "treasury": 0.1,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxTreasury",
+   "value": 0.55,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.6,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxTreasury",
+   "value": 0.65,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0.25,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxTreasury",
+   "value": 0.7,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0.25,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxRiskyCredit",
+   "value": 0.1,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0.25,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxRiskyCredit",
+   "value": 0.15,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0.25,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxRiskyCredit",
+   "value": 0.25,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.6,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "reference",
+   "rule": "maxRiskyCredit",
+   "value": 0.3,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.8500000000000001,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "LQD",
+     "SPY"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.35,
+     "treasury": 0.25,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": null,
+   "value": null,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxGlobal",
+   "value": 0.25,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "AGG",
+     "weight": 0.2
+    },
+    {
+     "symbol": "IEF",
+     "weight": 0.15
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.05
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.45,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "IGSB",
+     "TIP"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0.45,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxGlobal",
+   "value": 0.3,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.25
+    },
+    {
+     "symbol": "AGG",
+     "weight": 0.2
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.2
+    },
+    {
+     "symbol": "IEI",
+     "weight": 0.15
+    },
+    {
+     "symbol": "QUAL",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "TLT",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0.3,
+   "caps_reached": {
+    "funds_at_maxGlobal": [],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0.1,
+     "treasury": 0.2,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxGlobal",
+   "value": 0.4,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxGlobal",
+   "value": 0.45,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxEquity",
+   "value": 0.4,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxEquity",
+   "value": 0.45,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxEquity",
+   "value": 0.55,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxEquity",
+   "value": 0.6,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxTreasury",
+   "value": 0.5,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxTreasury",
+   "value": 0.55,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxTreasury",
+   "value": 0.65,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxTreasury",
+   "value": 0.7,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxRiskyCredit",
+   "value": 0.1,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxRiskyCredit",
+   "value": 0.15,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxRiskyCredit",
+   "value": 0.25,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  },
+  {
+   "kind": "web-default",
+   "rule": "maxRiskyCredit",
+   "value": 0.3,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "turnover_vs_base": 0,
+   "caps_reached": {
+    "funds_at_maxGlobal": [
+     "AGG",
+     "LQD"
+    ],
+    "maxEquity": false,
+    "maxTreasury": false,
+    "maxRiskyCredit": false,
+    "sleeves": {
+     "equity": 0,
+     "treasury": 0,
+     "riskyCredit": 0
+    }
+   }
+  }
+ ],
+ "limits": "One sealed day, one seed per request and one cap at a time; caps that interact are not moved together. A cap the result does not reach can still change it, because the search and the reserve construction read the caps. The census reads weights only: a fund at 35 % is reported at the per-fund cap even if another rule also stops it there. It measures how much the caps shape the weights, not which caps are right."
+}
