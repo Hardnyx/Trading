@@ -812,8 +812,10 @@ actualizó el de flujos.
     la web fue una de esas combinaciones en 49 de los 54 años en que
     invirtió, 50 con el tope de acciones de la página, y en los 12 años con
     fondos reales ([censo](auditorias/combinaciones-fijas-1966-2022.json)).
-    El censo solo lee los pesos de las decisiones registradas: no dice si la
-    búsqueda sola las habría encontrado.
+    En la de 2011–2022 con acciones permitidas, lo fue en los 9 años en que
+    invirtió la página, con acciones o sin ellas, y en los 8 del motor
+    registrado. El censo solo lee los pesos de las decisiones registradas:
+    no dice si la búsqueda sola las habría encontrado.
     La coincidencia de semillas con la política nueva no prueba
     que los pesos estén identificados ni que generen mejores retornos.
 21. **Comparación robusta.** La selección ordinaria evalúa todas las

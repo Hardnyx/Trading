@@ -115,6 +115,7 @@ Diferencia de crecimiento al año, en puntos, con costos y corregida por las sei
 - **El motivo es el mismo:** la cartera tiene que resistir en el modelo más pesimista, que supone que las acciones rinden como una letra del Tesoro.
 - **Fue una época buena para las acciones**, y la mezcla del fondo lleva un 70 %. Por eso las dos carteras del motor quedan tan lejos. A igual riesgo la diferencia es pequeña.
 - **El último año salió al revés:** el motor quedó en efectivo y la mezcla perdió un 15 %.
+- **Los porcentajes los puso el código:** en los 9 años en que invirtió, la página con acciones permitidas propuso lo mismo que sin ellas, y siempre una de las combinaciones del código: dos fondos de bonos al 35 % y un tercero al 25 %, con un 5 % de efectivo. El motor registrado, también en sus 8 años ([censo](auditorias/combinaciones-fijas-1966-2022.json)).
 
 ## Qué no se puede afirmar
 

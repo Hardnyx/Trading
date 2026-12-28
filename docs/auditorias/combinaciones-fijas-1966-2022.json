@@ -1,8 +1,10 @@
 {
  "schema": "web-history-fixed-mix-census-v1",
  "research_only": true,
- "question": "In how many years of the registered 1966-2022 test of the page is the proposal one of the fund combinations whose weights are written in the page's code?",
+ "question": "In how many years of the registered historical tests is the proposal one of the fund combinations whose weights are written in the engine's code?",
  "design": "docs/estudio-propuesta-web-1966-2022-v1.json",
+ "cuts": "data/historical/web-proposal-history-v1/cuts.json",
+ "cuts_sha256": "3950402601d99aeea83f1f1f3b5024b08a157cc55702cb2bf602fc98ba2845e5",
  "fixed_weights": {
   "pair": 0.35,
   "third": 0.25
@@ -2690,6 +2692,351 @@
     ]
    }
   }
+ },
+ "stocks_allowed": {
+  "design": "docs/estudio-cartera-acciones-2011-2022-v1.json",
+  "readings": {
+   "page": {
+    "decisions": "data/historical/stock-proposal-history-v1/decisions.json",
+    "decisions_sha256": "d408f48ba241009330e5910dac22891fefa9c1aae0eedc9cf32166517960ef3e",
+    "record": "docs/auditorias/cartera-acciones-2011-2022.json",
+    "record_decisions_sha256": "d408f48ba241009330e5910dac22891fefa9c1aae0eedc9cf32166517960ef3e",
+    "series": [
+     "on",
+     "off"
+    ]
+   },
+   "engine": {
+    "decisions": "data/historical/stock-proposal-history-v1/decisions-reference.json",
+    "decisions_sha256": "81e39c7c897f1e032a3be14d2efc5a7cfef5572dce345b68105b6b78c18c7b17",
+    "record": "docs/auditorias/cartera-acciones-2011-2022-enmienda-1.json",
+    "record_decisions_sha256": "81e39c7c897f1e032a3be14d2efc5a7cfef5572dce345b68105b6b78c18c7b17",
+    "series": [
+     "reference"
+    ]
+   }
+  },
+  "summary": {
+   "on": {
+    "years": 11,
+    "invested": 9,
+    "hold": 2,
+    "trio": 9,
+    "pair": 0,
+    "fixed": 9,
+    "other": 0,
+    "fixed_funds": {
+     "AGG+IGSB+LQD": 7,
+     "AGG+LQD+TLT": 1,
+     "IGSB+LQD+TLT": 1
+    }
+   },
+   "off": {
+    "years": 11,
+    "invested": 9,
+    "hold": 2,
+    "trio": 9,
+    "pair": 0,
+    "fixed": 9,
+    "other": 0,
+    "fixed_funds": {
+     "AGG+IGSB+LQD": 7,
+     "AGG+LQD+TLT": 1,
+     "IGSB+LQD+TLT": 1
+    }
+   },
+   "reference": {
+    "years": 11,
+    "invested": 8,
+    "hold": 3,
+    "trio": 8,
+    "pair": 0,
+    "fixed": 8,
+    "other": 0,
+    "fixed_funds": {
+     "AGG+IGSB+LQD": 6,
+     "IGSB+SHV+SHY": 2
+    }
+   }
+  },
+  "years": {
+   "on": [
+    [
+     "2011-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2012-09-28",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2013-09-30",
+     "trio",
+     [
+      "IGSB",
+      "LQD",
+      "TLT"
+     ]
+    ],
+    [
+     "2014-09-30",
+     "trio",
+     [
+      "AGG",
+      "LQD",
+      "TLT"
+     ]
+    ],
+    [
+     "2015-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2016-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2017-09-29",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2018-09-28",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2019-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2020-09-30",
+     "hold",
+     []
+    ],
+    [
+     "2021-09-30",
+     "hold",
+     []
+    ]
+   ],
+   "off": [
+    [
+     "2011-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2012-09-28",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2013-09-30",
+     "trio",
+     [
+      "IGSB",
+      "LQD",
+      "TLT"
+     ]
+    ],
+    [
+     "2014-09-30",
+     "trio",
+     [
+      "AGG",
+      "LQD",
+      "TLT"
+     ]
+    ],
+    [
+     "2015-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2016-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2017-09-29",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2018-09-28",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2019-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2020-09-30",
+     "hold",
+     []
+    ],
+    [
+     "2021-09-30",
+     "hold",
+     []
+    ]
+   ],
+   "reference": [
+    [
+     "2011-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2012-09-28",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2013-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2014-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2015-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2016-09-30",
+     "trio",
+     [
+      "AGG",
+      "IGSB",
+      "LQD"
+     ]
+    ],
+    [
+     "2017-09-29",
+     "trio",
+     [
+      "IGSB",
+      "SHV",
+      "SHY"
+     ]
+    ],
+    [
+     "2018-09-28",
+     "hold",
+     []
+    ],
+    [
+     "2019-09-30",
+     "trio",
+     [
+      "IGSB",
+      "SHV",
+      "SHY"
+     ]
+    ],
+    [
+     "2020-09-30",
+     "hold",
+     []
+    ],
+    [
+     "2021-09-30",
+     "hold",
+     []
+    ]
+   ]
+  },
+  "same_weights_with_and_without_stocks": true
  },
  "limits": "Reads the weights of the registered decisions only, not prices, returns or scores. A bond fund is one with a bond profile at the cut. A fixed shape makes the proposal one of the code's combinations; it does not say whether the search alone would have found it, and it says nothing about returns."
 }
