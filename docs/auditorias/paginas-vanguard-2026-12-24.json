@@ -1,0 +1,1621 @@
+{
+ "schema": "vanguard-profile-page-fields-v1",
+ "collector": "scripts/issuer_page_distributions.py",
+ "url_prefix": "https://investor.vanguard.com/investment-products/etfs/profile/",
+ "summary": {
+  "funds": 23,
+  "bond": 7,
+  "equity": 16,
+  "saved_from": "2026-12-24T20:45:20Z",
+  "saved_to": "2026-12-24T20:46:13Z",
+  "close_dates": [
+   "2026-12-23"
+  ],
+  "nav_dates": [
+   "2026-12-23"
+  ],
+  "close_same_in_three_places": 23,
+  "history_sessions": [
+   21
+  ],
+  "history_kinds": [
+   "nav"
+  ],
+  "first_published": {
+   "equal": 22,
+   "yahoo_half_cent": 1,
+   "differs": 0
+  },
+  "archive": {
+   "equal": 23,
+   "yahoo_half_cent": 0,
+   "differs": 0
+  },
+  "not_equal_first_published": [
+   "BNDX"
+  ],
+  "bond_dates": [
+   "2026-11-30"
+  ],
+  "price_earnings_dates": [
+   "2026-11-30"
+  ],
+  "advisors_rows": 18,
+  "advisors_within_rounding": 18,
+  "advisors_max_difference": 0.046887,
+  "market_price_earnings": 1,
+  "market_within_rounding": 1
+ },
+ "funds": [
+  {
+   "symbol": "BND",
+   "cusip": "921937835",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/bnd",
+   "bytes": 228707,
+   "sha256": "325f2b1b0a96633a47e614325bc30f2da4fa2429c422dad207a0b6be6699b82b",
+   "saved_at": "2026-12-24T20:45:30Z",
+   "collector_distribution_rows": 19,
+   "close": {
+    "text": "$70.75",
+    "value": 70.75,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$70.71",
+    "value": 70.71,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-04-28"
+   },
+   "kind": "bond",
+   "bond": {
+    "yieldToMaturity": {
+     "text": "5.3",
+     "value": 0.053,
+     "date": "2026-11-30"
+    },
+    "averageDuration": {
+     "text": "5.7 years",
+     "value": 5.7,
+     "date": "2026-11-30"
+    },
+    "averageMaturity": {
+     "text": "8.3 years",
+     "value": 8.3,
+     "date": "2026-11-30"
+    }
+   },
+   "sec_yield": {
+    "text": "5.10%",
+    "value": 0.051,
+    "date": "2026-12-22"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 70.75,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/BND/2026.csv.gz",
+    "row": "2026-12-23,70.720001,70.760002,70.610001,70.75,14275200",
+    "previous_row": "2026-12-22,70.720001,70.769997,70.699997,70.739998,17445500",
+    "close": 70.75,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "BNDX",
+   "cusip": "92203J407",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/bndx",
+   "bytes": 237827,
+   "sha256": "457937449aa0348b29c60cfebe7f45f802bfe0ca723b1503a6840eed88731863",
+   "saved_at": "2026-12-24T20:45:54Z",
+   "collector_distribution_rows": 19,
+   "close": {
+    "text": "$46.93",
+    "value": 46.93,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$46.86",
+    "value": 46.86,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.07%",
+    "value": 0.0007,
+    "date": "2026-02-27"
+   },
+   "kind": "bond",
+   "bond": {
+    "yieldToMaturity": {
+     "text": "5.4",
+     "value": 0.054,
+     "date": "2026-11-30"
+    },
+    "averageDuration": {
+     "text": "6.5 years",
+     "value": 6.5,
+     "date": "2026-11-30"
+    },
+    "averageMaturity": {
+     "text": "8.3 years",
+     "value": 8.3,
+     "date": "2026-11-30"
+    }
+   },
+   "sec_yield": {
+    "text": "3.75%",
+    "value": 0.0375,
+    "date": "2026-12-22"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 46.925,
+    "class": "yahoo_half_cent"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/BNDX/2026.csv.gz",
+    "row": "2026-12-23,46.939999,46.970001,46.889999,46.93,9330400",
+    "previous_row": "2026-12-22,46.990002,47.0,46.939999,46.939999,7508300",
+    "close": 46.93,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VB",
+   "cusip": "922908751",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vb",
+   "bytes": 220031,
+   "sha256": "ff2c21e466d87f3d7cdb183edf87875fcb3b4ecd6089994019dbb403f25bd7ef",
+   "saved_at": "2026-12-24T20:46:04Z",
+   "collector_distribution_rows": 7,
+   "close": {
+    "text": "$283.73",
+    "value": 283.73,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$283.85",
+    "value": 283.85,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-04-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "18.8x",
+    "value": 18.8,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 283.73,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VB/2026.csv.gz",
+    "row": "2026-12-23,282.769989,283.950012,281.640015,283.730011,1078600",
+    "previous_row": "2026-12-22,282.980011,283.220001,281.049988,282.059998,598100",
+    "close": 283.730011,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VBK",
+   "cusip": "922908595",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vbk",
+   "bytes": 220802,
+   "sha256": "44cb41943c120f05953358befc7572efd4cdc9478cbad1b66bba3f32ad15a7d9",
+   "saved_at": "2026-12-24T20:46:13Z",
+   "collector_distribution_rows": 7,
+   "close": {
+    "text": "$329.05",
+    "value": 329.05,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$329.03",
+    "value": 329.03,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.05%",
+    "value": 0.0005,
+    "date": "2026-04-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "28.0x",
+    "value": 28.0,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 329.05,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VBK/2026.csv.gz",
+    "row": "2026-12-23,326.829987,329.26001,325.48999,329.049988,182000",
+    "previous_row": "2026-12-22,328.299988,329.230011,325.709991,326.75,164400",
+    "close": 329.049988,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VBR",
+   "cusip": "922908611",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vbr",
+   "bytes": 220893,
+   "sha256": "8694889fd1f6228d901e73c6a28f95c87b6663076de86392915dd99d0957e5dd",
+   "saved_at": "2026-12-24T20:46:06Z",
+   "collector_distribution_rows": 7,
+   "close": {
+    "text": "$234.61",
+    "value": 234.61,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$234.67",
+    "value": 234.67,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.05%",
+    "value": 0.0005,
+    "date": "2026-04-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "15.5x",
+    "value": 15.5,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 234.61,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VBR/2026.csv.gz",
+    "row": "2026-12-23,234.050003,234.75,233.320007,234.610001,581200",
+    "previous_row": "2026-12-22,233.699997,233.779999,232.490005,233.330002,413600",
+    "close": 234.610001,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VCIT",
+   "cusip": "92206C870",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vcit",
+   "bytes": 225263,
+   "sha256": "c786dc9c69c4af338d6b6bb94e77595fd7baa955267da24f2839416b7b7c809d",
+   "saved_at": "2026-12-24T20:45:49Z",
+   "collector_distribution_rows": 19,
+   "close": {
+    "text": "$78.71",
+    "value": 78.71,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$78.66",
+    "value": 78.66,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-12-18"
+   },
+   "kind": "bond",
+   "bond": {
+    "yieldToMaturity": {
+     "text": "5.9",
+     "value": 0.059,
+     "date": "2026-11-30"
+    },
+    "averageDuration": {
+     "text": "5.9 years",
+     "value": 5.9,
+     "date": "2026-11-30"
+    },
+    "averageMaturity": {
+     "text": "7.6 years",
+     "value": 7.6,
+     "date": "2026-11-30"
+    }
+   },
+   "sec_yield": {
+    "text": "5.98%",
+    "value": 0.0598,
+    "date": "2026-12-22"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 78.71,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VCIT/2026.csv.gz",
+    "row": "2026-12-23,78.690002,78.730003,78.550003,78.709999,8577400",
+    "previous_row": "2026-12-22,78.650002,78.739998,78.610001,78.68,8526700",
+    "close": 78.709999,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VCSH",
+   "cusip": "92206C409",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vcsh",
+   "bytes": 225070,
+   "sha256": "bb938e9ea40863e10df770a39d51c09494a13519c3c77e8cc3eea621beedabe2",
+   "saved_at": "2026-12-24T20:45:52Z",
+   "collector_distribution_rows": 19,
+   "close": {
+    "text": "$77.10",
+    "value": 77.1,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$77.07",
+    "value": 77.07,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-12-18"
+   },
+   "kind": "bond",
+   "bond": {
+    "yieldToMaturity": {
+     "text": "5.5",
+     "value": 0.055,
+     "date": "2026-11-30"
+    },
+    "averageDuration": {
+     "text": "2.7 years",
+     "value": 2.7,
+     "date": "2026-11-30"
+    },
+    "averageMaturity": {
+     "text": "3.1 years",
+     "value": 3.1,
+     "date": "2026-11-30"
+    }
+   },
+   "sec_yield": {
+    "text": "5.52%",
+    "value": 0.0552,
+    "date": "2026-12-22"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 77.1,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VCSH/2026.csv.gz",
+    "row": "2026-12-23,77.07,77.099998,77.029999,77.099998,4080800",
+    "previous_row": "2026-12-22,77.059998,77.110001,77.040001,77.080002,6319400",
+    "close": 77.099998,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VEA",
+   "cusip": "921943858",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vea",
+   "bytes": 221501,
+   "sha256": "35a146237b13d7f18092485967e765e5ee4955f08b484a8400a4d6696713af51",
+   "saved_at": "2026-12-24T20:45:25Z",
+   "collector_distribution_rows": 6,
+   "close": {
+    "text": "$65.97",
+    "value": 65.97,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$65.86",
+    "value": 65.86,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-04-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "14.6x",
+    "value": 14.6,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 65.97,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VEA/2026.csv.gz",
+    "row": "2026-12-23,65.610001,66.0,65.550003,65.970001,16077300",
+    "previous_row": "2026-12-22,65.25,65.480003,65.139999,65.449997,22248900",
+    "close": 65.970001,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VGIT",
+   "cusip": "92206C706",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vgit",
+   "bytes": 222516,
+   "sha256": "bfe4c6f991e7ef3e51ccd32e7e42bfc9ff5ed1a25c8f3944612aea67b2d5502e",
+   "saved_at": "2026-12-24T20:45:44Z",
+   "collector_distribution_rows": 19,
+   "close": {
+    "text": "$57.14",
+    "value": 57.14,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$57.14",
+    "value": 57.14,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-12-18"
+   },
+   "kind": "bond",
+   "bond": {
+    "yieldToMaturity": {
+     "text": "4.8",
+     "value": 0.048,
+     "date": "2026-11-30"
+    },
+    "averageDuration": {
+     "text": "4.8 years",
+     "value": 4.8,
+     "date": "2026-11-30"
+    },
+    "averageMaturity": {
+     "text": "5.6 years",
+     "value": 5.6,
+     "date": "2026-11-30"
+    }
+   },
+   "sec_yield": {
+    "text": "4.87%",
+    "value": 0.0487,
+    "date": "2026-12-22"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 57.14,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VGIT/2026.csv.gz",
+    "row": "2026-12-23,57.150002,57.16,57.09,57.139999,5892800",
+    "previous_row": "2026-12-22,57.150002,57.200001,57.130001,57.16,8483200",
+    "close": 57.139999,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VGLT",
+   "cusip": "92206C847",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vglt",
+   "bytes": 222807,
+   "sha256": "efbe4829603e05fd139a2630927f7e7813fee176bab62fd3423864d4bb80a0af",
+   "saved_at": "2026-12-24T20:45:47Z",
+   "collector_distribution_rows": 19,
+   "close": {
+    "text": "$51.39",
+    "value": 51.39,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$51.35",
+    "value": 51.35,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-12-18"
+   },
+   "kind": "bond",
+   "bond": {
+    "yieldToMaturity": {
+     "text": "5.3",
+     "value": 0.053,
+     "date": "2026-11-30"
+    },
+    "averageDuration": {
+     "text": "13.4 years",
+     "value": 13.4,
+     "date": "2026-11-30"
+    },
+    "averageMaturity": {
+     "text": "21.7 years",
+     "value": 21.7,
+     "date": "2026-11-30"
+    }
+   },
+   "sec_yield": {
+    "text": "5.45%",
+    "value": 0.0545,
+    "date": "2026-12-22"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 51.39,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VGLT/2026.csv.gz",
+    "row": "2026-12-23,51.419998,51.48,51.220001,51.389999,3293000",
+    "previous_row": "2026-12-22,51.43,51.5,51.330002,51.400002,3463700",
+    "close": 51.389999,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VGSH",
+   "cusip": "92206C102",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vgsh",
+   "bytes": 222603,
+   "sha256": "2fbedc009da130fb391e9a44e2692b66ab98843d9c85d9033cff6a2db06f221c",
+   "saved_at": "2026-12-24T20:45:42Z",
+   "collector_distribution_rows": 19,
+   "close": {
+    "text": "$57.46",
+    "value": 57.46,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$57.45",
+    "value": 57.45,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-12-18"
+   },
+   "kind": "bond",
+   "bond": {
+    "yieldToMaturity": {
+     "text": "4.7",
+     "value": 0.047,
+     "date": "2026-11-30"
+    },
+    "averageDuration": {
+     "text": "1.8 years",
+     "value": 1.8,
+     "date": "2026-11-30"
+    },
+    "averageMaturity": {
+     "text": "2.0 years",
+     "value": 2.0,
+     "date": "2026-11-30"
+    }
+   },
+   "sec_yield": {
+    "text": "4.81%",
+    "value": 0.0481,
+    "date": "2026-12-22"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 57.46,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VGSH/2026.csv.gz",
+    "row": "2026-12-23,57.450001,57.470001,57.439999,57.459999,7970400",
+    "previous_row": "2026-12-22,57.459999,57.490002,57.450001,57.470001,6524300",
+    "close": 57.459999,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VIG",
+   "cusip": "921908844",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vig",
+   "bytes": 218059,
+   "sha256": "53b090b938586a204fef03a154fdfba7d69bb352bdcfaa3894d946376397c65c",
+   "saved_at": "2026-12-24T20:45:40Z",
+   "collector_distribution_rows": 7,
+   "close": {
+    "text": "$243.08",
+    "value": 243.08,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$243.17",
+    "value": 243.17,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.04%",
+    "value": 0.0004,
+    "date": "2026-05-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "24.3x",
+    "value": 24.3,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 243.08,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VIG/2026.csv.gz",
+    "row": "2026-12-23,241.949997,243.240005,241.720001,243.080002,5648000",
+    "previous_row": "2026-12-22,241.899994,242.110001,240.559998,241.479996,1488700",
+    "close": 243.080002,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VNQ",
+   "cusip": "922908553",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vnq",
+   "bytes": 223961,
+   "sha256": "00dfb962a37d71e8fc625d9d4d8b345356656f59a225f4e86d324781740f0894",
+   "saved_at": "2026-12-24T20:45:32Z",
+   "collector_distribution_rows": 7,
+   "close": {
+    "text": "$96.93",
+    "value": 96.93,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$96.94",
+    "value": 96.94,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.13%",
+    "value": 0.0013,
+    "date": "2026-05-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "30.2x",
+    "value": 30.2,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 96.93,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VNQ/2026.csv.gz",
+    "row": "2026-12-23,96.43,96.980003,96.220001,96.93,3070800",
+    "previous_row": "2026-12-22,95.860001,96.190002,95.589996,96.059998,2850300",
+    "close": 96.93,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VO",
+   "cusip": "922908629",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vo",
+   "bytes": 220312,
+   "sha256": "75ce247deb7351875a255777524f3ffc669e0eeded7470fe17f5b390953c89ef",
+   "saved_at": "2026-12-24T20:46:01Z",
+   "collector_distribution_rows": 7,
+   "close": {
+    "text": "$80.54",
+    "value": 80.54,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$80.55",
+    "value": 80.55,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-04-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "20.3x",
+    "value": 20.3,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 80.54,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VO/2026.csv.gz",
+    "row": "2026-12-23,80.059998,80.550003,79.989998,80.540001,3334000",
+    "previous_row": "2026-12-22,79.959999,80.260002,79.589996,79.949997,3278200",
+    "close": 80.540001,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VOE",
+   "cusip": "922908512",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/voe",
+   "bytes": 219735,
+   "sha256": "89d110bce056161bd65b2c4cd2bd7f3709b3ce77a09f6619307da0e455670551",
+   "saved_at": "2026-12-24T20:46:08Z",
+   "collector_distribution_rows": 7,
+   "close": {
+    "text": "$204.12",
+    "value": 204.12,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$204.16",
+    "value": 204.16,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.05%",
+    "value": 0.0005,
+    "date": "2026-04-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "16.6x",
+    "value": 16.6,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 204.12,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VOE/2026.csv.gz",
+    "row": "2026-12-23,203.119995,204.179993,202.929993,204.119995,443400",
+    "previous_row": "2026-12-22,202.809998,203.119995,201.940002,202.679993,331500",
+    "close": 204.119995,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VOT",
+   "cusip": "922908538",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vot",
+   "bytes": 219844,
+   "sha256": "6ccd62fdd2861ee45a2d4f43c0accec9b2e0d5baf516cfbcc69274db9170acf6",
+   "saved_at": "2026-12-24T20:46:11Z",
+   "collector_distribution_rows": 7,
+   "close": {
+    "text": "$293.50",
+    "value": 293.5,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$293.43",
+    "value": 293.43,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.05%",
+    "value": 0.0005,
+    "date": "2026-04-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "31.6x",
+    "value": 31.6,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 293.5,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VOT/2026.csv.gz",
+    "row": "2026-12-23,291.049988,293.5,290.76001,293.5,173600",
+    "previous_row": "2026-12-22,292.179993,292.549988,289.589996,291.049988,225500",
+    "close": 293.5,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VT",
+   "cusip": "922042742",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vt",
+   "bytes": 224200,
+   "sha256": "c68e8972450e982f8a0017c7519e11fdcf84142e941dcfe3b83033c8358537e4",
+   "saved_at": "2026-12-24T20:45:56Z",
+   "collector_distribution_rows": 6,
+   "close": {
+    "text": "$149.89",
+    "value": 149.89,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$149.76",
+    "value": 149.76,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.06%",
+    "value": 0.0006,
+    "date": "2026-02-27"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "18.6x",
+    "value": 18.6,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 149.89,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VT/2026.csv.gz",
+    "row": "2026-12-23,148.830002,149.960007,148.570007,149.889999,3239700",
+    "previous_row": "2026-12-22,148.699997,148.889999,148.009995,148.800003,3696700",
+    "close": 149.889999,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VTI",
+   "cusip": "922908769",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vti",
+   "bytes": 222266,
+   "sha256": "b1528f0f60501220eae8d6ecd1a69bc6f9f8c0d47566f49f64ce8b1af365ceba",
+   "saved_at": "2026-12-24T20:45:20Z",
+   "collector_distribution_rows": 7,
+   "close": {
+    "text": "$362.11",
+    "value": 362.11,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$362.13",
+    "value": 362.13,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-04-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "22.0x",
+    "value": 22.0,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 362.11,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VTI/2026.csv.gz",
+    "row": "2026-12-23,359.450012,362.26001,358.589996,362.109985,3682400",
+    "previous_row": "2026-12-22,359.619995,359.75,357.230011,359.130005,3293300",
+    "close": 362.109985,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VTV",
+   "cusip": "922908744",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vtv",
+   "bytes": 221297,
+   "sha256": "6e1db3c087fd8259dbc9459e19180ae7e2d2b10fb281451b4938bf9822247709",
+   "saved_at": "2026-12-24T20:45:35Z",
+   "collector_distribution_rows": 7,
+   "close": {
+    "text": "$221.59",
+    "value": 221.59,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$221.61",
+    "value": 221.61,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-04-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "18.8x",
+    "value": 18.8,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 221.59,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VTV/2026.csv.gz",
+    "row": "2026-12-23,220.509995,221.699997,220.259995,221.589996,3290300",
+    "previous_row": "2026-12-22,220.399994,220.539993,219.429993,220.210007,3138000",
+    "close": 221.589996,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VUG",
+   "cusip": "922908736",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vug",
+   "bytes": 223251,
+   "sha256": "dfd76d83ac19e9e64d0a14c362a6431e639750a650cfcdb379dfb655badab8bb",
+   "saved_at": "2026-12-24T20:45:37Z",
+   "collector_distribution_rows": 7,
+   "close": {
+    "text": "$82.95",
+    "value": 82.95,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$82.96",
+    "value": 82.96,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-04-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "27.3x",
+    "value": 27.3,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 82.95,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VUG/2026.csv.gz",
+    "row": "2026-12-23,82.059998,82.989998,81.730003,82.949997,7453200",
+    "previous_row": "2026-12-22,82.139999,82.230003,81.519997,82.120003,8316400",
+    "close": 82.949997,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VV",
+   "cusip": "922908637",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vv",
+   "bytes": 220101,
+   "sha256": "869a8705d5490472b947116802578be9aaff4e27ab81b3c69cdab0e5bb1855f6",
+   "saved_at": "2026-12-24T20:45:59Z",
+   "collector_distribution_rows": 7,
+   "close": {
+    "text": "$339.22",
+    "value": 339.22,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$339.31",
+    "value": 339.31,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.03%",
+    "value": 0.0003,
+    "date": "2026-04-28"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "22.6x",
+    "value": 22.6,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 339.22,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VV/2026.csv.gz",
+    "row": "2026-12-23,336.410004,339.399994,335.899994,339.220001,307600",
+    "previous_row": "2026-12-22,336.559998,336.649994,333.690002,336.429993,361200",
+    "close": 339.220001,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VWO",
+   "cusip": "922042858",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vwo",
+   "bytes": 224593,
+   "sha256": "aae2e9cb3229e020281377f90ca80e0d55b5cd0eea3598f701ca65cc2a22c2f8",
+   "saved_at": "2026-12-24T20:45:28Z",
+   "collector_distribution_rows": 5,
+   "close": {
+    "text": "$52.36",
+    "value": 52.36,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$52.09",
+    "value": 52.09,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.06%",
+    "value": 0.0006,
+    "date": "2026-02-27"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "14.6x",
+    "value": 14.6,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 52.36,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VWO/2026.csv.gz",
+    "row": "2026-12-23,51.82,52.369999,51.75,52.360001,19100000",
+    "previous_row": "2026-12-22,52.02,52.380001,52.009998,52.349998,20165800",
+    "close": 52.360001,
+    "class": "equal"
+   }
+  },
+  {
+   "symbol": "VXUS",
+   "cusip": "921909768",
+   "url": "https://investor.vanguard.com/investment-products/etfs/profile/vxus",
+   "bytes": 225880,
+   "sha256": "de0aa706a7bdb13ac710538d94f3a1a9abb4c995b337de2c3c74f1353c8f4412",
+   "saved_at": "2026-12-24T20:45:22Z",
+   "collector_distribution_rows": 6,
+   "close": {
+    "text": "$77.96",
+    "value": 77.96,
+    "date": "2026-12-23"
+   },
+   "nav": {
+    "text": "$77.80",
+    "value": 77.8,
+    "date": "2026-12-23"
+   },
+   "close_same_in_three_places": true,
+   "nav_same_in_three_places": true,
+   "history": [
+    {
+     "span": "1m",
+     "kind": "nav",
+     "sessions": 21,
+     "first": "2026-11-24",
+     "last": "2026-12-23"
+    }
+   ],
+   "history_ends_with_nav": true,
+   "expense_ratio": {
+    "text": "0.05%",
+    "value": 0.0005,
+    "date": "2026-02-27"
+   },
+   "kind": "equity",
+   "price_earnings": {
+    "text": "14.6x",
+    "value": 14.6,
+    "date": "2026-11-30"
+   },
+   "yahoo_first_published": {
+    "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "close": 77.96,
+    "class": "equal"
+   },
+   "yahoo_archive": {
+    "path": "data/history/prices/VXUS/2026.csv.gz",
+    "row": "2026-12-23,77.470001,77.989998,77.370003,77.959999,9998500",
+    "previous_row": "2026-12-22,77.209999,77.559998,77.139999,77.550003,25191100",
+    "close": 77.959999,
+    "class": "equal"
+   }
+  }
+ ],
+ "advisors": {
+  "record": "docs/auditorias/perfiles-vanguard-2026-12-28.json",
+  "sha256": "00dba66abe9e84ca8b01399d7ea3f9c990e353d462b82911e8fbc4078042ae48",
+  "rows": [
+   {
+    "symbol": "BND",
+    "figure": "yieldToMaturity",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 5.3,
+    "advisors": 5.329223,
+    "difference": -0.029223,
+    "within_rounding": true
+   },
+   {
+    "symbol": "BND",
+    "figure": "averageDuration",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 5.7,
+    "advisors": 5.6992,
+    "difference": 0.0008,
+    "within_rounding": true
+   },
+   {
+    "symbol": "BND",
+    "figure": "averageMaturity",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 8.3,
+    "advisors": 8.254652,
+    "difference": 0.045348,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VCIT",
+    "figure": "yieldToMaturity",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 5.9,
+    "advisors": 5.906143,
+    "difference": -0.006143,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VCIT",
+    "figure": "averageDuration",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 5.9,
+    "advisors": 5.896617,
+    "difference": 0.003383,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VCIT",
+    "figure": "averageMaturity",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 7.6,
+    "advisors": 7.595467,
+    "difference": 0.004533,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VCSH",
+    "figure": "yieldToMaturity",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 5.5,
+    "advisors": 5.508154,
+    "difference": -0.008154,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VCSH",
+    "figure": "averageDuration",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 2.7,
+    "advisors": 2.659156,
+    "difference": 0.040844,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VCSH",
+    "figure": "averageMaturity",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 3.1,
+    "advisors": 3.126187,
+    "difference": -0.026187,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VGIT",
+    "figure": "yieldToMaturity",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 4.8,
+    "advisors": 4.803622,
+    "difference": -0.003622,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VGIT",
+    "figure": "averageDuration",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 4.8,
+    "advisors": 4.830582,
+    "difference": -0.030582,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VGIT",
+    "figure": "averageMaturity",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 5.6,
+    "advisors": 5.562711,
+    "difference": 0.037289,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VGLT",
+    "figure": "yieldToMaturity",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 5.3,
+    "advisors": 5.335532,
+    "difference": -0.035532,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VGLT",
+    "figure": "averageDuration",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 13.4,
+    "advisors": 13.41697,
+    "difference": -0.01697,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VGLT",
+    "figure": "averageMaturity",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 21.7,
+    "advisors": 21.688887,
+    "difference": 0.011113,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VGSH",
+    "figure": "yieldToMaturity",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 4.7,
+    "advisors": 4.742607,
+    "difference": -0.042607,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VGSH",
+    "figure": "averageDuration",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 1.8,
+    "advisors": 1.843104,
+    "difference": -0.043104,
+    "within_rounding": true
+   },
+   {
+    "symbol": "VGSH",
+    "figure": "averageMaturity",
+    "date": "2026-11-30",
+    "advisors_date": "2026-11-30",
+    "page": 2.0,
+    "advisors": 1.953113,
+    "difference": 0.046887,
+    "within_rounding": true
+   }
+  ]
+ },
+ "engine": {
+  "snapshot": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+  "sha256": "850fc382d29f56771e48fee85489412fc51d086543b5f2e4b673b44970c4b7b9",
+  "rows": [
+   {
+    "symbol": "VTI",
+    "page": 22.0,
+    "page_date": "2026-11-30",
+    "market": 22.04196,
+    "market_date": "2026-11-30",
+    "market_source_url": "https://advisors.vanguard.com/investments/products/vti/vanguard-total-stock-market-etf",
+    "market_source_sha256": "f8d5bc4434a2222ee1f3a5341b435f7f369b098d0b93a4060b8c7cd3885702ff",
+    "within_rounding": true
+   }
+  ]
+ },
+ "limits": [
+  "One read per fund on one day: the page states only its last close, and the refresh keeps none.",
+  "The pages were saved after the 24-dic early close and still stated the 23-dic close.",
+  "Yield to maturity is published to a tenth of a point and duration and maturity to a tenth of a year.",
+  "The page does not say how its P/E treats companies with losses.",
+  "The saved_at times are the copies' file times; the pages are not archived."
+ ]
+}

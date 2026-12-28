@@ -116,6 +116,15 @@ actualizó el de flujos.
   crecimiento ni ciclo de márgenes por región. La banda supone errores
   perfectamente correlacionados entre constituyentes; falta medir su
   diversificación. El umbral de 70% es operativo.
+- **P/E de Vanguard sin lecturas nuevas (28-dic-2026):** la misma ficha trae
+  el P/E de los 16 fondos de acciones de Vanguard, fechado al cierre de mes.
+  El de VTI, 22,0, es el 22,04 que el motor lee de la página para asesores,
+  redondeado. Entre ellos están 8 de los fondos de acciones sin composición
+  del pendiente 18 (VT, VV, VO, VB, VBR, VOE, VOT y VBK), que podrían tomar
+  la misma ancla que VTI. La página no dice cómo trata a las empresas con
+  pérdidas, que es por lo que IWM queda fuera, y VT es global. Usarlo es un
+  cambio de universo para después de la activación, con su auditoría de
+  entradas congeladas ([ficha](auditorias/paginas-vanguard-2026-12-24.json)).
 - **Terminado cuando:** todo ETF de renta variable comprable tiene ancla con
   fuente y fecha, neta de gastos, o queda en observación con el motivo.
 
@@ -183,6 +192,14 @@ actualizó el de flujos.
   una regla para cifras mensuales y corregir la de perfiles vencidos: es un
   cambio de universo y de modelo para después de la activación
   ([sondeo](auditorias/perfiles-vanguard-2026-12-28.json)).
+- **Sin lecturas nuevas (28-dic-2026):** la ficha que el refresco ya lee
+  para los repartos trae también la TIR, la duración y el vencimiento medio
+  de los 7 fondos de bonos de Vanguard, los seis y BNDX, con la fecha del
+  cierre de mes, redondeados a una décima. Las 18 cifras de los seis son
+  las del archivo de producto, redondeadas. Un colector podría tomarlas de
+  la ficha sin peticiones nuevas, con hasta 5 puntos básicos de redondeo en
+  la TIR, o del archivo, con una lectura más por fondo y todos sus decimales
+  ([ficha](auditorias/paginas-vanguard-2026-12-24.json)).
 - **Terminado cuando:** cada fondo de renta fija comprable separa carry,
   efecto de tasas, diferencial y pérdida esperada con fuente y fecha, y las
   convenciones se contrastan con historia de diferenciales e impagos.
@@ -405,14 +422,27 @@ actualizó el de flujos.
     que su archivo puede servir de segunda fuente para ellos, aunque también
     se queda quieto y la conciliación necesita su propia regla. No cubre las
     acciones ([conciliación](auditorias/cierres-vanguard-yahoo-2026-12-28.json)).
+    **La ficha que ya lee el refresco (28-dic-2026):** la página pública de
+    cada uno de los 23 fondos de Vanguard, que `issuer_page_distributions.py`
+    lee para los repartos como mucho una vez al día, trae también el último
+    cierre de mercado y el NAV, cada uno con su fecha. En las copias
+    guardadas el 24-dic entre las 20:45 y las 20:46 UTC, después del cierre
+    anticipado de ese día, los 23 cierres eran todavía los del 23-dic, y
+    coincidían al céntimo con los del archivo semanal de Yahoo. Con los que
+    el archivo diario publicó primero, que son los de la cuenta de v3,
+    coincidían 22: para BNDX publicó 46,925 $, con medio céntimo, y la
+    página da 46,93 $. La página solo trae el último cierre y un mes de NAV,
+    21 sesiones, no de cierres, así que la comparación exige guardar el
+    cierre en cada lectura; el archivo de producto solo hace falta para un
+    año de historia ([ficha](auditorias/paginas-vanguard-2026-12-24.json)).
     **Hacer, después de la activación de v3**, porque toca el refresco:
     anotar en los errores del mercado cada activo sin el cierre del día y
     repetir su descarga antes de publicar, y no publicar un mercado con una
     sesión anterior a la del publicado. Además,
     guardar ese cierre y su fecha en cada lectura, sin peticiones nuevas, y
     comparar cada cierre de Yahoo con el del emisor cuando lo haya. Cubriría
-    los fondos de iShares y de State Street y, con una lectura más por
-    fondo, los de Vanguard; no las acciones. No cambia la cuenta de v3, que
+    los fondos de iShares, de State Street y de Vanguard; no las acciones.
+    No cambia la cuenta de v3, que
     solo puede usar otra fuente con una enmienda.
     **Terminado cuando:** un mes de lecturas diga cuántos cierres coinciden
     y cada diferencia tenga explicación.
