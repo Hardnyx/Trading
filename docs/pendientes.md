@@ -143,6 +143,28 @@ actualizó el de flujos.
   propuesta por defecto de la web, que solo compra fondos, estudia esos 11 y
   los 14 de acciones que se pueden comprar: los 25 fondos comprables
   ([censo](auditorias/censo-elegibles-2026-12-24.json)).
+- **Perfiles vencidos (28-dic-2026):** cuando el perfil de un fondo del
+  Tesoro pasa de 45 días, el motor toma como su TIR la tasa a dos años si es
+  SHY y la de treinta años si es cualquier otro, y conserva la duración
+  vieja: a SGOV, SHV, IEI o IEF les daría el rendimiento de un bono a 30
+  años. Un fondo de crédito o de inflación con el perfil vencido se queda sin
+  precio. En los 136 mercados diarios archivados entre el 24-oct y el 27-dic
+  no pasó nunca: el perfil más viejo tenía 4 días. En los 26 cortes de
+  desarrollo, con 101 perfiles, pasó tres veces. IEI el 30-sep-2025, a los 47
+  días: tomó un 4,77 % cuando su propia TIR era un 3,83 % y la de cinco años,
+  un 3,76 %, y la decisión archivada lo compró con un 15 % de la cartera. IEF
+  (48 días, 31-dic-2025) y SHV (46 días, 31-mar-2026) no se compraron.
+  Repetidas con otra semilla, y con el fondo sin precio o con su propia TIR,
+  esas decisiones cambian sin una dirección: el 30-sep-2025, con su propia
+  TIR, IEI pasa del 15 al 25 %; sin precio, el motor se queda en efectivo, y
+  con la otra semilla el motor publicado no compra IEI. Solo el 31-dic-2025
+  dar a IEF su propia TIR deja igual las dos decisiones. El efecto del defecto
+  no se separa del ruido de la búsqueda. H4.2 y H5 no lo encuentran: la
+  historia 1966–2022 fecha cada perfil en su decisión. Corregirlo cambia
+  `research-model.mjs`, que no se toca hasta la activación; después será un
+  cambio de modelo, con su cohorte
+  ([auditoría](auditorias/perfiles-bonos-vencidos-2026-12-28.json),
+  [decisiones repetidas](auditorias/perfiles-bonos-vencidos-decisiones-2026-12-28.json)).
 - **Terminado cuando:** cada fondo de renta fija comprable separa carry,
   efecto de tasas, diferencial y pérdida esperada con fuente y fecha, y las
   convenciones se contrastan con historia de diferenciales e impagos.

@@ -1,0 +1,3651 @@
+{
+ "schema": "stale-bond-profiles-v1",
+ "engine_version": "0.35.0",
+ "rule": {
+  "module": "dist/assets/js/research-model.mjs",
+  "module_sha256": "e346e97a2b08a509047f77aa7247f18165f43d57dabb6e3bb4676430239f2eb5",
+  "stale_after_days": 45,
+  "curve_proxy": {
+   "SHY": "DGS2",
+   "other_treasury_funds": "DGS30"
+  },
+  "credit_and_inflation_funds": "not priced when stale"
+ },
+ "daily": {
+  "markets": 136,
+  "from": "2026-10-24",
+  "to": "2026-12-27",
+  "max_age_days": 4,
+  "stale": [],
+  "oldest_by_fund": {
+   "TLT": {
+    "age_days": 4,
+    "information_as_of": "2026-10-26",
+    "profile_date": "2026-10-22"
+   },
+   "SHY": {
+    "age_days": 4,
+    "information_as_of": "2026-10-26",
+    "profile_date": "2026-10-22"
+   },
+   "IEF": {
+    "age_days": 4,
+    "information_as_of": "2026-10-26",
+    "profile_date": "2026-10-22"
+   },
+   "IEI": {
+    "age_days": 4,
+    "information_as_of": "2026-10-26",
+    "profile_date": "2026-10-22"
+   },
+   "SGOV": {
+    "age_days": 4,
+    "information_as_of": "2026-10-26",
+    "profile_date": "2026-10-22"
+   },
+   "SHV": {
+    "age_days": 4,
+    "information_as_of": "2026-10-26",
+    "profile_date": "2026-10-22"
+   },
+   "AGG": {
+    "age_days": 4,
+    "information_as_of": "2026-10-27",
+    "profile_date": "2026-10-23"
+   },
+   "LQD": {
+    "age_days": 4,
+    "information_as_of": "2026-10-27",
+    "profile_date": "2026-10-23"
+   },
+   "IGSB": {
+    "age_days": 4,
+    "information_as_of": "2026-10-27",
+    "profile_date": "2026-10-23"
+   },
+   "TIP": {
+    "age_days": 4,
+    "information_as_of": "2026-11-10",
+    "profile_date": "2026-11-06"
+   },
+   "HYG": {
+    "age_days": 4,
+    "information_as_of": "2026-11-10",
+    "profile_date": "2026-11-06"
+   },
+   "EMB": {
+    "age_days": 4,
+    "information_as_of": "2026-11-10",
+    "profile_date": "2026-11-06"
+   }
+  },
+  "files": [
+   {
+    "path": "data/snapshots/2026-10/2026-10-24T173718452692Z.json",
+    "sha256": "a2a6a21ec1856ee9411ea02528ad78024f68e9e3bfccff7e1431f55d90b40dc4",
+    "information_as_of": "2026-10-24",
+    "profiles": 0,
+    "max_age_days": null,
+    "oldest": null,
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-24T175406678632Z.json",
+    "sha256": "1719f881a5978312a801f36fa7d694b8b8c403d163d0daada19f8e21aa9a3818",
+    "information_as_of": "2026-10-24",
+    "profiles": 0,
+    "max_age_days": null,
+    "oldest": null,
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-24T224133436572Z.json",
+    "sha256": "a413045e086c048f285d0599d97e8a2e6e061e87f55c4fe03c28d05ea45b2d18",
+    "information_as_of": "2026-10-24",
+    "profiles": 0,
+    "max_age_days": null,
+    "oldest": null,
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-24T224625088977Z.json",
+    "sha256": "67ff94021f6b05159263448492d16cf1f93d1918323e8f27401910b933332052",
+    "information_as_of": "2026-10-24",
+    "profiles": 0,
+    "max_age_days": null,
+    "oldest": null,
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T001412914238Z.json",
+    "sha256": "ca3e3d0e8461967f92a8c92a99def8c492f29fc99e52e323bba23d4c1f2b931e",
+    "information_as_of": "2026-10-24",
+    "profiles": 0,
+    "max_age_days": null,
+    "oldest": null,
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T012326285483Z.json",
+    "sha256": "693ab3e9c337ff562030b94755f2f382e861099207d920739a01294335f230c4",
+    "information_as_of": "2026-10-24",
+    "profiles": 0,
+    "max_age_days": null,
+    "oldest": null,
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T033218828918Z.json",
+    "sha256": "c5dd92f7215ef8a34f7c6501b38f1971c9c391ba73e7390d9514fae068b98c33",
+    "information_as_of": "2026-10-24",
+    "profiles": 2,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T033520838332Z.json",
+    "sha256": "309a86b7e41db57d80435ec1ddfc366de387e0856059c123e57c29400688f242",
+    "information_as_of": "2026-10-24",
+    "profiles": 2,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T035222788868Z.json",
+    "sha256": "9af459ed9920254773135fc6045784a2d2c573845623284e00c470e94df1688d",
+    "information_as_of": "2026-10-24",
+    "profiles": 2,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T040217441037Z.json",
+    "sha256": "bbbe00606d1197c731ed82ee941ec983b0d19c48a61bf10bf7d9a0bdfb0e25d5",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T155042823542Z.json",
+    "sha256": "a6e99c2c06852b0907e67c05912d46a588f79fd44a05d5418c58b01a1cf16cc6",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T160947910272Z.json",
+    "sha256": "1c6a4c0f97d2895a930292b73c6fd80723eab76d106f80cef0ed673d3f4a144c",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T161655050518Z.json",
+    "sha256": "ea0779969caf6d0c503c9ea40f6d455981d315689b3ee46fb78ba3bdf1cacedc",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T162942146489Z.json",
+    "sha256": "98a21a792cac309eb6cea1ffbce560835b9083cd8b7cbaf05a3f9210c6650242",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T163315450051Z.json",
+    "sha256": "d42de1a03efd70bf3ede4d6c5e1f28a2509a787f7bf255e912995169e599c77e",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T163618903684Z.json",
+    "sha256": "cc35da286a91ecba6490414d0b1ffac5e9c34b12dc6e557a4022d4b9c29b21da",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T163947135683Z.json",
+    "sha256": "21d22dbb16a57deb437a6c7a28f18b7d5d5bc4337baed523e9b22efb3401aa9a",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T164527752602Z.json",
+    "sha256": "c7994984e532c93b0ed652bb5c5ebb9ee8b750bf759d3cee90e8d533d2808bab",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T184918654044Z.json",
+    "sha256": "80f63bc29458321dbb2be072b08561f22c8160585fd2155311e9d1c10cdb29a5",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T185513424060Z.json",
+    "sha256": "014a24d441f89c4e3906e7bef11257ca0a56b58e543a420f83a959d360a8a1a2",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-25T234703495467Z.json",
+    "sha256": "8e0d58c3e51ed18b320eef9f23e801f31455768b174453ad410c9b0e134252e1",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T012947682981Z.json",
+    "sha256": "28dcdcecb54535a5c0822c59a2cfca3d1b4a14594a953fe35e57a5175cc260a8",
+    "information_as_of": "2026-10-25",
+    "profiles": 2,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T043606661958Z.json",
+    "sha256": "4af3b050b3acbf9eee7d19e23d745763a2679c45f1dd4b376d7edaa6139fa4c9",
+    "information_as_of": "2026-10-26",
+    "profiles": 2,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T112944450556Z.json",
+    "sha256": "fb40b36e73e6667f58fe362682fd4755e1f20432236ed6a7c3af4dc5d9b39b5d",
+    "information_as_of": "2026-10-26",
+    "profiles": 2,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T113820692517Z.json",
+    "sha256": "02ebf7722c14142dfb5d9bc857f28d406d132110b0f1877a214f63e46d54548e",
+    "information_as_of": "2026-10-26",
+    "profiles": 2,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T115112070077Z.json",
+    "sha256": "029a15d69ba1ba43b0984d3b433feeb84bbc136059df585e0cf6965ded4800ae",
+    "information_as_of": "2026-10-26",
+    "profiles": 2,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T120239438952Z.json",
+    "sha256": "d4d9b01f2fe68bc09a5ab6133d3960569d109e3b0f580a1d52968cf4ff35eed2",
+    "information_as_of": "2026-10-26",
+    "profiles": 2,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T172931614210Z.json",
+    "sha256": "9a2903dc035df43a3a6cd0e3701a62bbd38ea04ad4faa337fd5c048d1e5c1835",
+    "information_as_of": "2026-10-26",
+    "profiles": 2,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T184645081504Z.json",
+    "sha256": "7b30625b015594a08b83bc5870fcc6d5a2ee814251ec16726536d03a125c5c7e",
+    "information_as_of": "2026-10-26",
+    "profiles": 2,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T195353940048Z.json",
+    "sha256": "ac5c86a1bc76155eeb9dcc8fe1810e3c96ee5f29d24ccb6f436853e68dc557d4",
+    "information_as_of": "2026-10-26",
+    "profiles": 2,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T215327103821Z.json",
+    "sha256": "c8cd031fca6f76d7e93f858845ccc7db7c2128bd666ff96da7a6970cf981520e",
+    "information_as_of": "2026-10-26",
+    "profiles": 6,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T223527147951Z.json",
+    "sha256": "8735215a19cc4e75c9121e47ad396aefe97897acd41b6b07323c1d34b07146fc",
+    "information_as_of": "2026-10-26",
+    "profiles": 6,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T224857592437Z.json",
+    "sha256": "480089ff296b0810d06d3df18152a846d0d949bbed56181ae79a672499d59dcd",
+    "information_as_of": "2026-10-26",
+    "profiles": 6,
+    "max_age_days": 4,
+    "oldest": "IEF",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T231619302873Z.json",
+    "sha256": "de7bf286228ed0edc0f691283ff4d4f43d1bb92eaf89afa03b21af4b318915e7",
+    "information_as_of": "2026-10-26",
+    "profiles": 6,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T235123508417Z.json",
+    "sha256": "48c43997b82f6c4f04130a2c96863ead8021f093c0199296e51fc5ef7d149d10",
+    "information_as_of": "2026-10-26",
+    "profiles": 6,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-26T235943314028Z.json",
+    "sha256": "ef4dd5ca6faab46714c57332355433b3b9fe3b93f655f9832cb72eebeec6750f",
+    "information_as_of": "2026-10-26",
+    "profiles": 6,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-27T021948276296Z.json",
+    "sha256": "ea2de1c5728de3cbd4575a19d2994b5d44b8dd6233e62088bbdae6fc083ec305",
+    "information_as_of": "2026-10-26",
+    "profiles": 6,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-27T030350042543Z.json",
+    "sha256": "62fa3a99af5af9663786124069525243413d302599f1e1f9b89d6786a6fb7b3a",
+    "information_as_of": "2026-10-26",
+    "profiles": 6,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-27T033743342345Z.json",
+    "sha256": "9973c0a21c88b9d7618fa5955aa764dfa55a5407bbe57d969b27056175b100d6",
+    "information_as_of": "2026-10-26",
+    "profiles": 6,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-27T043227532960Z.json",
+    "sha256": "20817a615ce479589840878f526c167a87f53910fca40201163883d806e576de",
+    "information_as_of": "2026-10-27",
+    "profiles": 6,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-27T110210674501Z.json",
+    "sha256": "be2cf19de46b2cccfc4f9c76d800f97b886b83c317a81b64a4cac8050c759ab8",
+    "information_as_of": "2026-10-27",
+    "profiles": 6,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-27T120913755089Z.json",
+    "sha256": "777f290a1edbd82404c1340ae8aaad0f0b8f36aabf678ac97aeb23dc230eec3f",
+    "information_as_of": "2026-10-27",
+    "profiles": 6,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-27T170405435140Z.json",
+    "sha256": "ec9aeb353105ec6f13f15a562b72427f8a45e3a673f67fd6cd0a58460de013e7",
+    "information_as_of": "2026-10-27",
+    "profiles": 6,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-27T175236119288Z.json",
+    "sha256": "05521bef770ce68d6c626cf0abc1109ed86b9194605bbbd2fc95953f557e1653",
+    "information_as_of": "2026-10-27",
+    "profiles": 6,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-27T180503955086Z.json",
+    "sha256": "7fe39ecd4785166e43fbaea24746a571257d2a69569b897059c27857c1473ea9",
+    "information_as_of": "2026-10-27",
+    "profiles": 6,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-27T220504366914Z.json",
+    "sha256": "28732559f980f637de27253115a68f8d6b185c08ef9e17d6ce31b7a5e9c8e096",
+    "information_as_of": "2026-10-27",
+    "profiles": 9,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-28T001218560851Z.json",
+    "sha256": "4f130aaa87195eace235ff386ad552c902fc66995b34577a9a3fd7389681b526",
+    "information_as_of": "2026-10-27",
+    "profiles": 9,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-28T023417503792Z.json",
+    "sha256": "01450465adc74503ec8dfe071f786fc735425896bc4d24d8fd2bc309bb65e73f",
+    "information_as_of": "2026-10-27",
+    "profiles": 9,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-28T030622155194Z.json",
+    "sha256": "734a7ef1180f84a82d53098083d595811ad6744edd30f8ee9cd4ba1ec94731e8",
+    "information_as_of": "2026-10-27",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-28T032517095803Z.json",
+    "sha256": "bb1f797733ffabe688db7d5fd7324cc7b0052f7cb2570e522ec2982e0f0fe070",
+    "information_as_of": "2026-10-27",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-28T122753076354Z.json",
+    "sha256": "c6d8bdf29f8299e6d86295c26c019b9e9d6640f6d4b476135989f870e5fc7c42",
+    "information_as_of": "2026-10-28",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-28T190445339804Z.json",
+    "sha256": "ad37bac39ee651636e98d5ef1be30999a52999239293611e7a553df5cad36d4e",
+    "information_as_of": "2026-10-28",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "AGG",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-28T221531474601Z.json",
+    "sha256": "8e45f1ab58d57ac742c0d7454a4dd96bab9ef8bb098635dd4fc98de0cad0786f",
+    "information_as_of": "2026-10-28",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-29T024105259583Z.json",
+    "sha256": "00248d031a9d59e20625db7886bcf301e6f64f8f5eeb5afeefdca7d8f8a9760c",
+    "information_as_of": "2026-10-28",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-30T024955564974Z.json",
+    "sha256": "cb04103ecbad08a393fd40849f5bed32e847ce343ab482f0e79d0c7a904857ee",
+    "information_as_of": "2026-10-29",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-10/2026-10-31T024151124701Z.json",
+    "sha256": "b78b86a436f60a39d6c519c1953e33ce3436b6dcc808825aa723e48c088ac1a8",
+    "information_as_of": "2026-10-30",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-01T022925900531Z.json",
+    "sha256": "ba12e7fbe8efeb418db4303dae8c3c4e44bc98883d8e97e2a763ff35b712c7f7",
+    "information_as_of": "2026-10-31",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-02T024420964209Z.json",
+    "sha256": "05f5d33e03b3eea24eec74c99d94e5ee5516d977cbd698e4379f455fd374689c",
+    "information_as_of": "2026-11-01",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-03T040300581259Z.json",
+    "sha256": "ec8fa3dcf9b6f83806b6e6f9cc4af7b17acaaaea2d4b30b182b1f3513e00d3ab",
+    "information_as_of": "2026-11-02",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-04T030937738092Z.json",
+    "sha256": "671019c775afe6b79e89e6ef31d37b1bb116ba0f26695a6adb140184b14937c4",
+    "information_as_of": "2026-11-03",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-05T034031642867Z.json",
+    "sha256": "00cd6894ff5da14f88d6038f501274cc944abdf9e871fba7bed97e355f1bb273",
+    "information_as_of": "2026-11-04",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-06T033459660818Z.json",
+    "sha256": "0d934ddb1a4e6b66d850a7eb9d956e95ca223a2578bf50d67324e79671feb13f",
+    "information_as_of": "2026-11-05",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-07T030329641048Z.json",
+    "sha256": "7dd9ff27b81f6f08d5b1a4da339f73c93d42c08359c2aa0d4111d114296cebdd",
+    "information_as_of": "2026-11-06",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-08T024235390699Z.json",
+    "sha256": "8c38244944470628e5723b6d6963b7b790fc6a72f2a651e479fe976bf94226cf",
+    "information_as_of": "2026-11-07",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-08T053857569878Z.json",
+    "sha256": "068493cd813ecf7eae1318bd45b6db11fcfc7030b5c304d738e9f07954edb96b",
+    "information_as_of": "2026-11-08",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-08T153317472886Z.json",
+    "sha256": "9984e372fcb26055f93cc823f77a03c4a9415dc60cc598f8fb2506cd24487089",
+    "information_as_of": "2026-11-08",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-09T025608504107Z.json",
+    "sha256": "a573c2d9d52346aa63d494e7b25d136513350e206e67c82aa379556a300f0ff8",
+    "information_as_of": "2026-11-08",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-10T044741564362Z.json",
+    "sha256": "13a522c25bfeb4131180dca44dd0a1ffe30d70ea1af201d73a100a5ec385be28",
+    "information_as_of": "2026-11-09",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-10T074146358264Z.json",
+    "sha256": "773725c385e914a6b30ba1d2b1e87b8181863ef01db1a961c5b18751924249a7",
+    "information_as_of": "2026-11-10",
+    "profiles": 12,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-11T025854040208Z.json",
+    "sha256": "7658d82ddacde1c9d81999b6239404d5af8fe8d8c42ace8dfab1a4a5c0038471",
+    "information_as_of": "2026-11-10",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-11T154846032472Z.json",
+    "sha256": "7ba40e03f208c5083704f3f59923f3a872d49cdccdc192ec3ae8064f7028b390",
+    "information_as_of": "2026-11-11",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-12T040345582258Z.json",
+    "sha256": "d3b3b87f6bdd12cf2bc66ea7833021952e07bb0ce6b0db0f23bc9034c09cc695",
+    "information_as_of": "2026-11-11",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-13T033428633371Z.json",
+    "sha256": "1775dae1a20de75a5208deb8262e02a546bed298e889304ee6404ee9e10d4b88",
+    "information_as_of": "2026-11-12",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-14T033041967703Z.json",
+    "sha256": "7b4bbf04fdf37f0c4b78c37f6b9790ea1ab444f131317491117b6a351e8eab76",
+    "information_as_of": "2026-11-13",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-15T030055481488Z.json",
+    "sha256": "8565b79f259b34e36fa23902163868d292b19c4a5431fb8c55ac4c98d0b32859",
+    "information_as_of": "2026-11-14",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-16T030040491332Z.json",
+    "sha256": "15628ac55255200e20c3d9d3b273360cfac4919cb67a821d011be3d4e60620dd",
+    "information_as_of": "2026-11-15",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-17T035411362720Z.json",
+    "sha256": "e2949cec67ba9fbc5c260f4edd603eb46f0c062ddc9397a22d8a57c18127ec2e",
+    "information_as_of": "2026-11-16",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-17T051453517718Z.json",
+    "sha256": "b2e362f2684ae989bf489d0d3baf23a801299d4b48c314398a5f6e7b8a88bddb",
+    "information_as_of": "2026-11-17",
+    "profiles": 12,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-18T044252215950Z.json",
+    "sha256": "918ebc24aaa9389b59134b7a04489b9696c38b44fead7aa8c136470d20d1c704",
+    "information_as_of": "2026-11-17",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-19T042517597288Z.json",
+    "sha256": "598d6f38346a5e53e1618a7257dab761249f8474a516e1191929f8a5a3bacd7b",
+    "information_as_of": "2026-11-18",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-20T041316778318Z.json",
+    "sha256": "5f82994ee3375d1c0de273701767fdfa87526f5a4b26bd41fc18f1984b8506db",
+    "information_as_of": "2026-11-19",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-21T041239611690Z.json",
+    "sha256": "73d6c05fcc32d2e21993b0c11c21d29c7bfd787d2be708da165183abfe911893",
+    "information_as_of": "2026-11-20",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-21T181806203752Z.json",
+    "sha256": "a537528f25e933eb0266702e6d8efdf53b984e1e4509d66a31073557033f2d6b",
+    "information_as_of": "2026-11-21",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-22T032452083982Z.json",
+    "sha256": "d07d69a78bd46e0de3dbd1ec5aeeab860e8627e4db621380d22c835f1b7437e3",
+    "information_as_of": "2026-11-21",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-23T035710922366Z.json",
+    "sha256": "20c43970c72d07bd1f6cdefbf505dc30559fa086ad69ad703dae54982df25a8e",
+    "information_as_of": "2026-11-22",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-24T070516757105Z.json",
+    "sha256": "4c7e3657a92e25696be11387c431551232337e4a1ec4e1ef33762a8a7041baa7",
+    "information_as_of": "2026-11-24",
+    "profiles": 12,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-25T053903339863Z.json",
+    "sha256": "2e57114b4e0f4a7afa0368851237ab22bc98546e71636abf718f77c7817b9e1b",
+    "information_as_of": "2026-11-25",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-26T052053706444Z.json",
+    "sha256": "51ccc41fd8a0cf2551d37b5b7e2a2d89acd60dd58f5ce5775818955a6c5638f4",
+    "information_as_of": "2026-11-26",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-27T051841055907Z.json",
+    "sha256": "fddebfa46ab7a6f6031063eff9613f4dcabfbb1725000e7a3638c9b75383e459",
+    "information_as_of": "2026-11-27",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-28T045427719367Z.json",
+    "sha256": "9ec27c19d1f67396c084980a2d76d68346d941aa337215393372598a6cbdf72a",
+    "information_as_of": "2026-11-27",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-29T035721137908Z.json",
+    "sha256": "64a978f0aef1fa854b183922ef9695a0d0bab940758a415835fc26401899ba25",
+    "information_as_of": "2026-11-28",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-11/2026-11-30T042850898373Z.json",
+    "sha256": "46199fa4e64fb5ea805eb5ddd8740e8a47f237d28b1595be53d9d5917da4ffc1",
+    "information_as_of": "2026-11-29",
+    "profiles": 12,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-01T120404106416Z.json",
+    "sha256": "ba0326d29bb0b23558a2bc87ac8ef0f4bf90fc61dca1f7d09eead4151fca8a91",
+    "information_as_of": "2026-12-01",
+    "profiles": 12,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-02T182708846396Z.json",
+    "sha256": "481d46f217312db75c2eec0bc7b6af00e5274c5ee302526ff1a827f8a54c2867",
+    "information_as_of": "2026-12-02",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-03T221656883121Z.json",
+    "sha256": "c3bfed0116550594f5b7dd4569a57c8414e274150504c30f641983830bd9d8fb",
+    "information_as_of": "2026-12-03",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-04T114102897395Z.json",
+    "sha256": "f1c742975db45ab13137c6eb11958b20940490cd677b2c9be4af23f7d07b364f",
+    "information_as_of": "2026-12-04",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-05T044001652114Z.json",
+    "sha256": "2e4018ba9324a62cdca26ff60d1d43f8104526f34a3eb4c6cffd3f4d64f39ab9",
+    "information_as_of": "2026-12-04",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-06T041239973337Z.json",
+    "sha256": "289014abf207b38aedb1be1eed04c6d26fe047283e0504661a6cd236891640d7",
+    "information_as_of": "2026-12-05",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-07T042903695380Z.json",
+    "sha256": "e593cbe9a5c00d4d363e6999c0116d09ad72ac8d1d572899fb9230e4a4e0807d",
+    "information_as_of": "2026-12-06",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-08T082914337906Z.json",
+    "sha256": "f2df62cc4aed006bca69b5e01c4dd57d2e5781ed4c5cc7ac7e5f6657469aee8c",
+    "information_as_of": "2026-12-08",
+    "profiles": 12,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-09T075234911653Z.json",
+    "sha256": "77efe34b176c6bf25f06b9c13bccd0fe98afd489406e8acf864174f4b419734e",
+    "information_as_of": "2026-12-09",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-10T112908940236Z.json",
+    "sha256": "d342d52ad20a8a52ac619df8a079965b96d242db2ca0bc76923d9d7462021e67",
+    "information_as_of": "2026-12-10",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-11T121610545106Z.json",
+    "sha256": "9ca1497a745dc97e310e71f5619153a48fd3cca28ad07bf368448b9e3ec72027",
+    "information_as_of": "2026-12-11",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-12T122845572596Z.json",
+    "sha256": "e77ff04951aaa39711e3505b4c66ff5aef1c61d29065a0fbbeb0754d7e877324",
+    "information_as_of": "2026-12-12",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-13T014156746976Z.json",
+    "sha256": "6429143e69605c3919279b221a874d0dcb9a37f7a3f374801629dbc64693e56b",
+    "information_as_of": "2026-12-12",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-13T070441530417Z.json",
+    "sha256": "d4e79efe67d015c4b0497fda925f48cd0e5371904bef3a0b0e02c5f6acdd5531",
+    "information_as_of": "2026-12-13",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-13T080555440794Z.json",
+    "sha256": "71655a273c60d1f3d976d214cee6cfeb8688d2c069ea5b5e0ccc450000a2dc8f",
+    "information_as_of": "2026-12-13",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-13T114552857438Z.json",
+    "sha256": "49a0a94f7268d1b373be84b382abd35b3ccc53aae0fba3f1ce948ec37b094541",
+    "information_as_of": "2026-12-13",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-15T121957791482Z.json",
+    "sha256": "196847d723c18bb00ff49b2d03e8fb7381a6a655f4f0415902124c425a5707cd",
+    "information_as_of": "2026-12-15",
+    "profiles": 12,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-15T165923171127Z.json",
+    "sha256": "567cce14fbc89517d44deed0549d333ddf8e16f82a55a5f3a75fd44076e8e7fe",
+    "information_as_of": "2026-12-15",
+    "profiles": 12,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-15T221348380282Z.json",
+    "sha256": "ad3a0c04ebd48a8ae73e60c460903871f945fc2c67892518d0e65ba03c34cf60",
+    "information_as_of": "2026-12-15",
+    "profiles": 12,
+    "max_age_days": 4,
+    "oldest": "AGG",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-16T101919755008Z.json",
+    "sha256": "948eb93acc3a5f4e2f8454530d63a6dc0cc5c8ed4670c9de11fd08f2028e0691",
+    "information_as_of": "2026-12-16",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-17T004519234454Z.json",
+    "sha256": "7a284fab145008918a0735a2d2138cc1ce299d9537ab0dcca4d84826abcc39df",
+    "information_as_of": "2026-12-16",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-17T032730032506Z.json",
+    "sha256": "d4f8ac6e54c6a290116ff706345e34be46769cf82161106d8388f784a4d0b383",
+    "information_as_of": "2026-12-16",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-18T010715039122Z.json",
+    "sha256": "8044709e21c80f57e1806bac5ec7b360c9a3cece79846f075af4c60dbce3aeb7",
+    "information_as_of": "2026-12-17",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-18T023627075375Z.json",
+    "sha256": "428658868d8750d4f37c1aec3b5871d60ff802875b12e0737045378d9c98b895",
+    "information_as_of": "2026-12-17",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-18T223445887621Z.json",
+    "sha256": "d20a59fc490bb6ed355be2205c4df4858cb96d40792713c56a33f5cc92708f15",
+    "information_as_of": "2026-12-18",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-19T022958574499Z.json",
+    "sha256": "e0a63b31ca012547679f9cc33e5c0459eaf71aebbf6dc980de44a6279f33b617",
+    "information_as_of": "2026-12-18",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-22T010848491446Z.json",
+    "sha256": "d41d2aa87ea1a33475c8a2397bd1bd0879ed912e3977c1bec753c744957deec7",
+    "information_as_of": "2026-12-21",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-22T040441576575Z.json",
+    "sha256": "7e7b61b53b8e57e2311cc18108b93546333a9f68a49061d77316e7c3202b2965",
+    "information_as_of": "2026-12-21",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-23T015440140871Z.json",
+    "sha256": "99dee0406365859cc1fb038e52a2f8c1c2a6259648f0f588befca212978974f0",
+    "information_as_of": "2026-12-22",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-23T033245336312Z.json",
+    "sha256": "634d3506f7f0fdee7aa604d70c62aaa44c1a9fda7a34f3a61be4dd30acfebf0c",
+    "information_as_of": "2026-12-22",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-23T153933589759Z.json",
+    "sha256": "3a992d0308718e45810ecd07c301bfcd0ec39f1e1b2de26f2ba53118b47f53c8",
+    "information_as_of": "2026-12-23",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-23T170713399785Z.json",
+    "sha256": "f952762bbcd26dfd7c6e5bfbd00ad719a97d03218c8c2aa3fe7205a11e0e6757",
+    "information_as_of": "2026-12-23",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-23T200552742639Z.json",
+    "sha256": "6bb5e4ebf7adfb16821631c34d50a180dfba89a00c311be9ff6da305c5dc72ce",
+    "information_as_of": "2026-12-23",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-23T202201238544Z.json",
+    "sha256": "0ffdd533ee04bcd799163e0f0d57b29fbb8aabd447b5192c39fffd9ae539f1fa",
+    "information_as_of": "2026-12-23",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "AGG",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-23T203045191169Z.json",
+    "sha256": "c6bf82716bc7b9f7046109f04d33e496404edde3ff303c2530a89e97ec43f6f8",
+    "information_as_of": "2026-12-23",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "AGG",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-24T020429848688Z.json",
+    "sha256": "850fc382d29f56771e48fee85489412fc51d086543b5f2e4b673b44970c4b7b9",
+    "information_as_of": "2026-12-23",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-25T020116986035Z.json",
+    "sha256": "7b41248c7221fe812295a977be5a8dae382b03426c76e3515605332db0e29a7f",
+    "information_as_of": "2026-12-24",
+    "profiles": 12,
+    "max_age_days": 1,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-25T082457057281Z.json",
+    "sha256": "492cc48fbce949e716dbf50fa58812a00f175c6b0ba636f31db836511cfc56b5",
+    "information_as_of": "2026-12-25",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-25T084907882619Z.json",
+    "sha256": "cc77fc9978511a6d3a020162679941de1a0f3b585d627442778657a2f16f05dc",
+    "information_as_of": "2026-12-25",
+    "profiles": 12,
+    "max_age_days": 2,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-26T115104973060Z.json",
+    "sha256": "c2b909feb90ab66cf66de2113eee37abef682da236b5e5cf670b158dd86f88e7",
+    "information_as_of": "2026-12-26",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-26T122849928792Z.json",
+    "sha256": "fd8536c4a090e1a70f9c57fdab20fbc0bfffc7366413b3e889c2256c41186295",
+    "information_as_of": "2026-12-26",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-27T024905213355Z.json",
+    "sha256": "5b4841eebf807a0b54f5d0cff7bcc9b56178893a95dec7d5444f5155bd48bc0e",
+    "information_as_of": "2026-12-26",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-27T033219346998Z.json",
+    "sha256": "8522c311badaef597a8ec7cb0dfab64f3f957ee9e7994d894353815d864ce300",
+    "information_as_of": "2026-12-26",
+    "profiles": 12,
+    "max_age_days": 3,
+    "oldest": "TLT",
+    "stale": []
+   },
+   {
+    "path": "data/snapshots/2026-12/2026-12-28T031137683580Z.json",
+    "sha256": "6f3485566b64467c56ab922bc967fcdd4b635bf672f88d54cca2fefbc9f52477",
+    "information_as_of": "2026-12-27",
+    "profiles": 12,
+    "max_age_days": 4,
+    "oldest": "TLT",
+    "stale": []
+   }
+  ]
+ },
+ "historical": {
+  "cuts": 26,
+  "profiles": 101,
+  "stale": [
+   {
+    "cut": "2025-09-30",
+    "information_as_of": "2025-09-30",
+    "symbol": "IEI",
+    "class": "treasury",
+    "profile_date": "2025-08-14",
+    "age_days": 47,
+    "profile_yield": 0.0383,
+    "duration": 4.25,
+    "priced": true,
+    "yield_used": 0.04769999999999999,
+    "source": "Curva Treasury próxima / duración del perfil",
+    "held": 0.15,
+    "curve": {
+     "DGS3MO": 4.02,
+     "DGS2": 3.63,
+     "DGS5": 3.76,
+     "DGS10": 4.2,
+     "DGS30": 4.77,
+     "T10YIE": 2.35
+    }
+   },
+   {
+    "cut": "2025-12-31",
+    "information_as_of": "2025-12-31",
+    "symbol": "IEF",
+    "class": "treasury",
+    "profile_date": "2025-11-13",
+    "age_days": 48,
+    "profile_yield": 0.0401,
+    "duration": 6.95,
+    "priced": true,
+    "yield_used": 0.048,
+    "source": "Curva Treasury próxima / duración del perfil",
+    "held": 0,
+    "curve": {
+     "DGS3MO": 3.68,
+     "DGS2": 3.45,
+     "DGS5": 3.67,
+     "DGS10": 4.12,
+     "DGS30": 4.8,
+     "T10YIE": 2.24
+    }
+   },
+   {
+    "cut": "2026-03-31",
+    "information_as_of": "2026-03-31",
+    "symbol": "SHV",
+    "class": "treasury",
+    "profile_date": "2026-02-13",
+    "age_days": 46,
+    "profile_yield": 0.0365,
+    "duration": 0.27,
+    "priced": true,
+    "yield_used": 0.049800000000000004,
+    "source": "Curva Treasury próxima / duración del perfil",
+    "held": 0,
+    "curve": {
+     "DGS3MO": 3.73,
+     "DGS2": 3.88,
+     "DGS5": 4.06,
+     "DGS10": 4.44,
+     "DGS30": 4.98,
+     "T10YIE": 2.31
+    }
+   }
+  ],
+  "stale_held": [
+   {
+    "cut": "2025-09-30",
+    "information_as_of": "2025-09-30",
+    "symbol": "IEI",
+    "class": "treasury",
+    "profile_date": "2025-08-14",
+    "age_days": 47,
+    "profile_yield": 0.0383,
+    "duration": 4.25,
+    "priced": true,
+    "yield_used": 0.04769999999999999,
+    "source": "Curva Treasury próxima / duración del perfil",
+    "held": 0.15,
+    "curve": {
+     "DGS3MO": 4.02,
+     "DGS2": 3.63,
+     "DGS5": 3.76,
+     "DGS10": 4.2,
+     "DGS30": 4.77,
+     "T10YIE": 2.35
+    }
+   }
+  ],
+  "files": [
+   {
+    "cut": "2022-11-30",
+    "path": "data/historical/first-cut-snapshot-v1/2022-11-30.json.gz",
+    "sha256": "a993f50b1d2c04765b470ee37ec9b4c7a170a5e2dc028c1682b99802e57e4dab",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2022-11-30.decision.json",
+    "decision_sha256": "a9bbd2e4510052eb56884506e8679ab577ee81c18de1947948ee150cf6da058e",
+    "decision_status": "hold",
+    "price_as_of": "2022-11-30",
+    "information_as_of": "2022-11-30",
+    "curve": {
+     "DGS3MO": 4.41,
+     "DGS2": 4.46,
+     "DGS5": 3.88,
+     "DGS10": 3.69,
+     "DGS30": 3.74,
+     "T10YIE": 2.25
+    },
+    "funds": []
+   },
+   {
+    "cut": "2022-12-30",
+    "path": "data/historical/first-cut-snapshot-v1/2022-12-30.json.gz",
+    "sha256": "00cef6f55b1307d9cd1508e815dfc403daa1d785c59627700616db97266c393e",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2022-12-30.decision.json",
+    "decision_sha256": "8c2576b24c03b52aaa746fdbe6bb0e9d9f159514813ed73ef08dc562c7ed7441",
+    "decision_status": "hold",
+    "price_as_of": "2022-12-30",
+    "information_as_of": "2022-12-30",
+    "curve": {
+     "DGS3MO": 4.46,
+     "DGS2": 4.31,
+     "DGS5": 3.97,
+     "DGS10": 3.88,
+     "DGS30": 3.98,
+     "T10YIE": 2.27
+    },
+    "funds": []
+   },
+   {
+    "cut": "2023-03-31",
+    "path": "data/historical/first-cut-snapshot-v1/2023-03-31.json.gz",
+    "sha256": "e4b27547b6c67220ab9cfaaaed205a9732ee490d2270ef672bfdeabda08259fa",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2023-03-31.decision.json",
+    "decision_sha256": "2b1aac01699e4d023280454244a462017245960a45caca06a1093339afb6d9ab",
+    "decision_status": "hold",
+    "price_as_of": "2023-03-31",
+    "information_as_of": "2023-03-31",
+    "curve": {
+     "DGS3MO": 4.8,
+     "DGS2": 4.08,
+     "DGS5": 3.67,
+     "DGS10": 3.57,
+     "DGS30": 3.78,
+     "T10YIE": 2.34
+    },
+    "funds": []
+   },
+   {
+    "cut": "2023-04-28",
+    "path": "data/historical/first-cut-snapshot-v1/2023-04-28.json.gz",
+    "sha256": "517e96c7ae1e3f82401244da11abeb73dda2efc740742ef8756d36f8bdf318c2",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2023-04-28.decision.json",
+    "decision_sha256": "6b1b23e88586c219c0559a74c7968dfbbe5303f0b4c57ff499766168fb294d93",
+    "decision_status": "hold",
+    "price_as_of": "2023-04-28",
+    "information_as_of": "2023-04-28",
+    "curve": {
+     "DGS3MO": 5.16,
+     "DGS2": 3.9,
+     "DGS5": 3.46,
+     "DGS10": 3.43,
+     "DGS30": 3.7,
+     "T10YIE": 2.27
+    },
+    "funds": []
+   },
+   {
+    "cut": "2023-05-31",
+    "path": "data/historical/first-cut-snapshot-v1/2023-05-31.json.gz",
+    "sha256": "9985f9ba9ead0f8c5898f8e1438caed3a5bb6095b1138ce4d4ca2fe2cf3f1c29",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2023-05-31.decision.json",
+    "decision_sha256": "ba922f95b6bc0de2ca0839b1e5008a4eb85d0e2bfd6fe09088e5f3de6c709bc1",
+    "decision_status": "hold",
+    "price_as_of": "2023-05-31",
+    "information_as_of": "2023-05-31",
+    "curve": {
+     "DGS3MO": 5.34,
+     "DGS2": 4.54,
+     "DGS5": 3.92,
+     "DGS10": 3.8,
+     "DGS30": 3.96,
+     "T10YIE": 2.22
+    },
+    "funds": []
+   },
+   {
+    "cut": "2023-06-30",
+    "path": "data/historical/first-cut-snapshot-v1/2023-06-30.json.gz",
+    "sha256": "22d5115ae7af340ec2501dc6865ff6359cd7b069fda2cc4eaa28be81389b3247",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2023-06-30.decision.json",
+    "decision_sha256": "dd006ad366e378ff51f08a88a706ca2b5df7583ad46a8b7b95a33437918be710",
+    "decision_status": "hold",
+    "price_as_of": "2023-06-30",
+    "information_as_of": "2023-06-30",
+    "curve": {
+     "DGS3MO": 5.44,
+     "DGS2": 4.71,
+     "DGS5": 3.97,
+     "DGS10": 3.71,
+     "DGS30": 3.81,
+     "T10YIE": 2.2
+    },
+    "funds": []
+   },
+   {
+    "cut": "2023-08-31",
+    "path": "data/historical/first-cut-snapshot-v1/2023-08-31.json.gz",
+    "sha256": "7f3c0433510dacab2a33283b716c2fe11973154936492cccfba8d0903f435c22",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2023-08-31.decision.json",
+    "decision_sha256": "8298fa203eaf1baec2917cd3923e22aeed9e0e61dbfbeecf8cd36f53fb237eab",
+    "decision_status": "hold",
+    "price_as_of": "2023-08-31",
+    "information_as_of": "2023-08-31",
+    "curve": {
+     "DGS3MO": 5.56,
+     "DGS2": 4.87,
+     "DGS5": 4.26,
+     "DGS10": 4.12,
+     "DGS30": 4.23,
+     "T10YIE": 2.26
+    },
+    "funds": []
+   },
+   {
+    "cut": "2023-09-29",
+    "path": "data/historical/first-cut-snapshot-v1/2023-09-29.json.gz",
+    "sha256": "fda64b94c243f6c521a2197ba9ce2c26dd39e009f9ba79d6e4c5406fe93dc09d",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2023-09-29.decision.json",
+    "decision_sha256": "5675e60005bb45e2fd0f7f16ae0485e3eb5c2310863564b897df17242bc17dfe",
+    "decision_status": "hold",
+    "price_as_of": "2023-09-29",
+    "information_as_of": "2023-09-29",
+    "curve": {
+     "DGS3MO": 5.58,
+     "DGS2": 5.1,
+     "DGS5": 4.67,
+     "DGS10": 4.61,
+     "DGS30": 4.73,
+     "T10YIE": 2.39
+    },
+    "funds": []
+   },
+   {
+    "cut": "2023-11-30",
+    "path": "data/historical/first-cut-snapshot-v1/2023-11-30.json.gz",
+    "sha256": "03a48dce0cd038348c25beeb54d555ab811edbd748bf44bb59787fa6a072caee",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2023-11-30.decision.json",
+    "decision_sha256": "4ab77aa16790ead5c2a99a30f799ff461bccdbf985ce0c08e41b86237d5eb5a0",
+    "decision_status": "hold",
+    "price_as_of": "2023-11-30",
+    "information_as_of": "2023-11-30",
+    "curve": {
+     "DGS3MO": 5.47,
+     "DGS2": 4.73,
+     "DGS5": 4.29,
+     "DGS10": 4.34,
+     "DGS30": 4.52,
+     "T10YIE": 2.21
+    },
+    "funds": []
+   },
+   {
+    "cut": "2023-12-29",
+    "path": "data/historical/first-cut-snapshot-v1/2023-12-29.json.gz",
+    "sha256": "ee2e15a7fe3baa9b7615a5f798580985008f209e46c4c434ebe065d136c91271",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2023-12-29.decision.json",
+    "decision_sha256": "6386e5f5e9f8478a9446e7be3160d84f0f6a2052e70834e857db7d8855da5488",
+    "decision_status": "hold",
+    "price_as_of": "2023-12-29",
+    "information_as_of": "2023-12-29",
+    "curve": {
+     "DGS3MO": 5.44,
+     "DGS2": 4.2,
+     "DGS5": 3.78,
+     "DGS10": 3.79,
+     "DGS30": 3.95,
+     "T10YIE": 2.16
+    },
+    "funds": []
+   },
+   {
+    "cut": "2024-03-28",
+    "path": "data/historical/first-cut-snapshot-v1/2024-03-28.json.gz",
+    "sha256": "d790cd53c28e858cf97df1c9ac9887ddb6dfc2449d02326fdba7daaf9623dd10",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2024-03-28.decision.json",
+    "decision_sha256": "f86c7a82fed6bfc3f94f4ff74a4d851dc2c7a25df2208bf43c35008deff21b51",
+    "decision_status": "hold",
+    "price_as_of": "2024-03-28",
+    "information_as_of": "2024-03-28",
+    "curve": {
+     "DGS3MO": 5.46,
+     "DGS2": 4.56,
+     "DGS5": 4.22,
+     "DGS10": 4.24,
+     "DGS30": 4.4,
+     "T10YIE": 2.32
+    },
+    "funds": []
+   },
+   {
+    "cut": "2024-05-31",
+    "path": "data/historical/first-cut-snapshot-v1/2024-05-31.json.gz",
+    "sha256": "65c258e00822cce60be5a5853a019bb17810d99c5effbf994b5af2c57b4b92e2",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2024-05-31.decision.json",
+    "decision_sha256": "889dd895b196fabba0b6e66cbc2da799e27960dc8a2e8eb7892f617d66514f52",
+    "decision_status": "proposed",
+    "price_as_of": "2024-05-31",
+    "information_as_of": "2024-05-31",
+    "curve": {
+     "DGS3MO": 5.46,
+     "DGS2": 4.96,
+     "DGS5": 4.63,
+     "DGS10": 4.61,
+     "DGS30": 4.74,
+     "T10YIE": 2.36
+    },
+    "funds": [
+     {
+      "symbol": "SGOV",
+      "profile": {
+       "date": "2024-05-28",
+       "yieldToMaturity": 0.0536,
+       "duration": 0.09,
+       "expenseRatio": 0.0013
+      },
+      "age_days": 3,
+      "held": 0.3,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0536,
+      "carry": 0.0523,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "TLT",
+      "profile": {
+       "date": "2024-05-24",
+       "yieldToMaturity": 0.04650000000000001,
+       "duration": 16.42,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 7,
+      "held": 0.15,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.04650000000000001,
+      "carry": 0.045000000000000005,
+      "source": "iShares: TIR bruta menos gastos"
+     }
+    ]
+   },
+   {
+    "cut": "2024-06-28",
+    "path": "data/historical/first-cut-snapshot-v1/2024-06-28.json.gz",
+    "sha256": "cb0a547106a79b2e143207ffec5cfa6169508d3ce8ce161cf81d1352a5113a5c",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2024-06-28.decision.json",
+    "decision_sha256": "ee8cadafb67be63f09fcbaac1a537ad2a193b9953e585bdbea16ca34724161de",
+    "decision_status": "proposed",
+    "price_as_of": "2024-06-28",
+    "information_as_of": "2024-06-28",
+    "curve": {
+     "DGS3MO": 5.5,
+     "DGS2": 4.71,
+     "DGS5": 4.32,
+     "DGS10": 4.32,
+     "DGS30": 4.45,
+     "T10YIE": 2.26
+    },
+    "funds": [
+     {
+      "symbol": "HYG",
+      "profile": {
+       "date": "2024-06-21",
+       "yieldToMaturity": 0.0786,
+       "duration": 3.24,
+       "expenseRatio": 0.0049
+      },
+      "age_days": 7,
+      "held": 0.15,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0786,
+      "carry": 0.0537,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 2.00% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "SGOV",
+      "profile": {
+       "date": "2024-05-28",
+       "yieldToMaturity": 0.0536,
+       "duration": 0.09,
+       "expenseRatio": 0.0013
+      },
+      "age_days": 31,
+      "held": 0.3,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0536,
+      "carry": 0.0523,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "TLT",
+      "profile": {
+       "date": "2024-06-06",
+       "yieldToMaturity": 0.0451,
+       "duration": 16.67,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 22,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0451,
+      "carry": 0.0436,
+      "source": "iShares: TIR bruta menos gastos"
+     }
+    ]
+   },
+   {
+    "cut": "2024-08-30",
+    "path": "data/historical/first-cut-snapshot-v1/2024-08-30.json.gz",
+    "sha256": "b16b50a7d75008f2d93c3554b6fe84a06604f431cef785861ba7c2f11f22d6c6",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2024-08-30.decision.json",
+    "decision_sha256": "f6a331c27cdb8c81c7f6c2699004dfd4088c8ca3873ca382ca260ab6cf9bd442",
+    "decision_status": "proposed",
+    "price_as_of": "2024-08-30",
+    "information_as_of": "2024-08-30",
+    "curve": {
+     "DGS3MO": 5.21,
+     "DGS2": 3.83,
+     "DGS5": 3.63,
+     "DGS10": 3.84,
+     "DGS30": 4.13,
+     "T10YIE": 2.16
+    },
+    "funds": [
+     {
+      "symbol": "AGG",
+      "profile": {
+       "date": "2024-08-02",
+       "yieldToMaturity": 0.0435,
+       "duration": 6,
+       "expenseRatio": 0.0003
+      },
+      "age_days": 28,
+      "held": 0.15,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0435,
+      "carry": 0.04239999999999999,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.08% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "EMB",
+      "profile": {
+       "date": "2024-07-18",
+       "yieldToMaturity": 0.0684,
+       "duration": 7.04,
+       "expenseRatio": 0.0039000000000000003
+      },
+      "age_days": 43,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0684,
+      "carry": 0.057,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.75% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "HYG",
+      "profile": {
+       "date": "2024-08-28",
+       "yieldToMaturity": 0.0723,
+       "duration": 3,
+       "expenseRatio": 0.0049
+      },
+      "age_days": 2,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0723,
+      "carry": 0.0474,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 2.00% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "LQD",
+      "profile": {
+       "date": "2024-08-15",
+       "yieldToMaturity": 0.050199999999999995,
+       "duration": 8.44,
+       "expenseRatio": 0.0014000000000000002
+      },
+      "age_days": 15,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.050199999999999995,
+      "carry": 0.046299999999999994,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "SGOV",
+      "profile": {
+       "date": "2024-07-30",
+       "yieldToMaturity": 0.0537,
+       "duration": 0.09,
+       "expenseRatio": 0.0009
+      },
+      "age_days": 31,
+      "held": 0.3,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0537,
+      "carry": 0.0528,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHV",
+      "profile": {
+       "date": "2024-08-28",
+       "yieldToMaturity": 0.0507,
+       "duration": 0.26,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 2,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0507,
+      "carry": 0.0492,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHY",
+      "profile": {
+       "date": "2024-08-15",
+       "yieldToMaturity": 0.0416,
+       "duration": 1.82,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 15,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0416,
+      "carry": 0.0401,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "TLT",
+      "profile": {
+       "date": "2024-08-23",
+       "yieldToMaturity": 0.042199999999999994,
+       "duration": 16.65,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 7,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.042199999999999994,
+      "carry": 0.04069999999999999,
+      "source": "iShares: TIR bruta menos gastos"
+     }
+    ]
+   },
+   {
+    "cut": "2024-09-30",
+    "path": "data/historical/first-cut-snapshot-v1/2024-09-30.json.gz",
+    "sha256": "30b0f5b3e34887745d07f7c8385c893399e9840f4b2f50b61c7aa5cb6ca6044b",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2024-09-30.decision.json",
+    "decision_sha256": "096ea96fccff28f002ce28f63b8ad235445be8cb1cde5a088ce19f31da4a3f2c",
+    "decision_status": "proposed",
+    "price_as_of": "2024-09-30",
+    "information_as_of": "2024-09-30",
+    "curve": {
+     "DGS3MO": 4.68,
+     "DGS2": 3.6,
+     "DGS5": 3.55,
+     "DGS10": 3.79,
+     "DGS30": 4.12,
+     "T10YIE": 2.15
+    },
+    "funds": [
+     {
+      "symbol": "AGG",
+      "profile": {
+       "date": "2024-09-17",
+       "yieldToMaturity": 0.0414,
+       "duration": 6,
+       "expenseRatio": 0.0003
+      },
+      "age_days": 13,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0414,
+      "carry": 0.040299999999999996,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.08% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "HYG",
+      "profile": {
+       "date": "2024-09-24",
+       "yieldToMaturity": 0.0695,
+       "duration": 2.96,
+       "expenseRatio": 0.0049
+      },
+      "age_days": 6,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0695,
+      "carry": 0.0446,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 2.00% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "IEF",
+      "profile": {
+       "date": "2024-09-17",
+       "yieldToMaturity": 0.036000000000000004,
+       "duration": 7.26,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 13,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.036000000000000004,
+      "carry": 0.0345,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "LQD",
+      "profile": {
+       "date": "2024-09-17",
+       "yieldToMaturity": 0.0473,
+       "duration": 8.58,
+       "expenseRatio": 0.0014000000000000002
+      },
+      "age_days": 13,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0473,
+      "carry": 0.0434,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "SGOV",
+      "profile": {
+       "date": "2024-09-26",
+       "yieldToMaturity": 0.046900000000000004,
+       "duration": 0.11,
+       "expenseRatio": 0.0009
+      },
+      "age_days": 4,
+      "held": 0.25,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.046900000000000004,
+      "carry": 0.046000000000000006,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHV",
+      "profile": {
+       "date": "2024-09-25",
+       "yieldToMaturity": 0.0454,
+       "duration": 0.24,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 5,
+      "held": 0.2,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0454,
+      "carry": 0.0439,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHY",
+      "profile": {
+       "date": "2024-09-06",
+       "yieldToMaturity": 0.0374,
+       "duration": 1.86,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 24,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0374,
+      "carry": 0.0359,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "TIP",
+      "profile": {
+       "date": "2024-09-12",
+       "yieldToMaturity": 0.0364,
+       "realYield": 0.0172,
+       "inflationLinked": true,
+       "duration": 6.78,
+       "expenseRatio": 0.0019
+      },
+      "age_days": 18,
+      "held": 0,
+      "class": "inflation",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0387,
+      "carry": 0.0368,
+      "source": "iShares: rendimiento real más inflación implícita a 10 años al corte, menos gastos; la tasa real y la inflación cambian por escenario"
+     },
+     {
+      "symbol": "TLT",
+      "profile": {
+       "date": "2024-09-19",
+       "yieldToMaturity": 0.0415,
+       "duration": 16.79,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 11,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0415,
+      "carry": 0.04,
+      "source": "iShares: TIR bruta menos gastos"
+     }
+    ]
+   },
+   {
+    "cut": "2024-12-31",
+    "path": "data/historical/first-cut-snapshot-v1/2024-12-31.json.gz",
+    "sha256": "88e1f84b279acebca9fb0689436dac75d27c9f794dadb13ad6cfa9c47f4799dc",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2024-12-31.decision.json",
+    "decision_sha256": "ad3499571f4714bfebada54a164da6dd24480841249954969c552748b9c24479",
+    "decision_status": "proposed",
+    "price_as_of": "2024-12-31",
+    "information_as_of": "2024-12-31",
+    "curve": {
+     "DGS3MO": 4.31,
+     "DGS2": 4.31,
+     "DGS5": 4.45,
+     "DGS10": 4.62,
+     "DGS30": 4.82,
+     "T10YIE": 2.31
+    },
+    "funds": [
+     {
+      "symbol": "AGG",
+      "profile": {
+       "date": "2024-12-19",
+       "yieldToMaturity": 0.049400000000000006,
+       "duration": 5.88,
+       "expenseRatio": 0.0003
+      },
+      "age_days": 12,
+      "held": 0.15,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.049400000000000006,
+      "carry": 0.0483,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.08% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "EMB",
+      "profile": {
+       "date": "2024-12-05",
+       "yieldToMaturity": 0.0655,
+       "duration": 7.06,
+       "expenseRatio": 0.0039000000000000003
+      },
+      "age_days": 26,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0655,
+      "carry": 0.0541,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.75% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "HYG",
+      "profile": {
+       "date": "2024-12-27",
+       "yieldToMaturity": 0.0738,
+       "duration": 3.2,
+       "expenseRatio": 0.0049
+      },
+      "age_days": 4,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0738,
+      "carry": 0.0489,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 2.00% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "IEF",
+      "profile": {
+       "date": "2024-11-29",
+       "yieldToMaturity": 0.0418,
+       "duration": 7.18,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 32,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0418,
+      "carry": 0.040299999999999996,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "IEI",
+      "profile": {
+       "date": "2024-12-12",
+       "yieldToMaturity": 0.0421,
+       "duration": 4.3,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 19,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0421,
+      "carry": 0.0406,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "IGSB",
+      "profile": {
+       "date": "2024-12-04",
+       "yieldToMaturity": 0.0473,
+       "duration": 2.6,
+       "expenseRatio": 0.0004
+      },
+      "age_days": 27,
+      "held": 0.25,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0473,
+      "carry": 0.0444,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "LQD",
+      "profile": {
+       "date": "2024-11-27",
+       "yieldToMaturity": 0.0519,
+       "duration": 8.41,
+       "expenseRatio": 0.0014000000000000002
+      },
+      "age_days": 34,
+      "held": 0.05,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0519,
+      "carry": 0.048,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "SGOV",
+      "profile": {
+       "date": "2024-12-23",
+       "yieldToMaturity": 0.043,
+       "duration": 0.09,
+       "expenseRatio": 0.0009
+      },
+      "age_days": 8,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.043,
+      "carry": 0.0421,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHV",
+      "profile": {
+       "date": "2024-12-23",
+       "yieldToMaturity": 0.0429,
+       "duration": 0.26,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 8,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0429,
+      "carry": 0.0414,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHY",
+      "profile": {
+       "date": "2024-12-20",
+       "yieldToMaturity": 0.0432,
+       "duration": 1.82,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 11,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0432,
+      "carry": 0.0417,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "TIP",
+      "profile": {
+       "date": "2024-12-13",
+       "yieldToMaturity": 0.0432,
+       "realYield": 0.0195,
+       "inflationLinked": true,
+       "duration": 6.54,
+       "expenseRatio": 0.0019
+      },
+      "age_days": 18,
+      "held": 0,
+      "class": "inflation",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0426,
+      "carry": 0.0407,
+      "source": "iShares: rendimiento real más inflación implícita a 10 años al corte, menos gastos; la tasa real y la inflación cambian por escenario"
+     },
+     {
+      "symbol": "TLT",
+      "profile": {
+       "date": "2024-12-23",
+       "yieldToMaturity": 0.048799999999999996,
+       "duration": 16.12,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 8,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.048799999999999996,
+      "carry": 0.047299999999999995,
+      "source": "iShares: TIR bruta menos gastos"
+     }
+    ]
+   },
+   {
+    "cut": "2025-03-31",
+    "path": "data/historical/first-cut-snapshot-v1/2025-03-31.json.gz",
+    "sha256": "e26e4018cdb462c62962cf47854b744ec5bde2e2e5f3c53bd1127eb1537fe461",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2025-03-31.decision.json",
+    "decision_sha256": "eae9b0cc5df16c9fcc0c9cf001383bf605a55430a18b8fa3f22ecad743d0032c",
+    "decision_status": "proposed",
+    "price_as_of": "2025-03-31",
+    "information_as_of": "2025-03-31",
+    "curve": {
+     "DGS3MO": 4.33,
+     "DGS2": 3.97,
+     "DGS5": 4.09,
+     "DGS10": 4.38,
+     "DGS30": 4.73,
+     "T10YIE": 2.37
+    },
+    "funds": [
+     {
+      "symbol": "AGG",
+      "profile": {
+       "date": "2025-03-06",
+       "yieldToMaturity": 0.0467,
+       "duration": 5.89,
+       "expenseRatio": 0.0003
+      },
+      "age_days": 25,
+      "held": 0.25,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0467,
+      "carry": 0.045599999999999995,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.08% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "EMB",
+      "profile": {
+       "date": "2025-03-07",
+       "yieldToMaturity": 0.0674,
+       "duration": 6.94,
+       "expenseRatio": 0.0039000000000000003
+      },
+      "age_days": 24,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0674,
+      "carry": 0.056,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.75% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "IEI",
+      "profile": {
+       "date": "2025-02-21",
+       "yieldToMaturity": 0.042800000000000005,
+       "duration": 4.24,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 38,
+      "held": 0.2,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.042800000000000005,
+      "carry": 0.0413,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "LQD",
+      "profile": {
+       "date": "2025-03-27",
+       "yieldToMaturity": 0.0536,
+       "duration": 8.07,
+       "expenseRatio": 0.0014000000000000002
+      },
+      "age_days": 4,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0536,
+      "carry": 0.0497,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "SGOV",
+      "profile": {
+       "date": "2025-03-26",
+       "yieldToMaturity": 0.0429,
+       "duration": 0.09,
+       "expenseRatio": 0.0009
+      },
+      "age_days": 5,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0429,
+      "carry": 0.042,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHV",
+      "profile": {
+       "date": "2025-03-21",
+       "yieldToMaturity": 0.0426,
+       "duration": 0.26,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 10,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0426,
+      "carry": 0.0411,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHY",
+      "profile": {
+       "date": "2025-03-04",
+       "yieldToMaturity": 0.0397,
+       "duration": 1.88,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 27,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0397,
+      "carry": 0.0382,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "TIP",
+      "profile": {
+       "date": "2025-02-14",
+       "yieldToMaturity": 0.0437,
+       "realYield": 0.019299999999999998,
+       "inflationLinked": true,
+       "duration": 6.59,
+       "expenseRatio": 0.0019
+      },
+      "age_days": 45,
+      "held": 0,
+      "class": "inflation",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.043,
+      "carry": 0.0411,
+      "source": "iShares: rendimiento real más inflación implícita a 10 años al corte, menos gastos; la tasa real y la inflación cambian por escenario"
+     },
+     {
+      "symbol": "TLT",
+      "profile": {
+       "date": "2025-03-24",
+       "yieldToMaturity": 0.0475,
+       "duration": 16.07,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 7,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0475,
+      "carry": 0.046,
+      "source": "iShares: TIR bruta menos gastos"
+     }
+    ]
+   },
+   {
+    "cut": "2025-04-30",
+    "path": "data/historical/first-cut-snapshot-v1/2025-04-30.json.gz",
+    "sha256": "3ca9d12f5312fd72ffc37c82544d9750cdd8eaf562404569d2eac6eca689d6f3",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2025-04-30.decision.json",
+    "decision_sha256": "87e4f8321fd2d5b6bd342a3c4b44b3d7a197bca6629b73ec22e5e6c380d3e832",
+    "decision_status": "proposed",
+    "price_as_of": "2025-04-30",
+    "information_as_of": "2025-04-30",
+    "curve": {
+     "DGS3MO": 4.32,
+     "DGS2": 3.67,
+     "DGS5": 3.81,
+     "DGS10": 4.23,
+     "DGS30": 4.69,
+     "T10YIE": 2.23
+    },
+    "funds": [
+     {
+      "symbol": "AGG",
+      "profile": {
+       "date": "2025-04-01",
+       "yieldToMaturity": 0.045700000000000005,
+       "duration": 5.88,
+       "expenseRatio": 0.0003
+      },
+      "age_days": 29,
+      "held": 0.15,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.045700000000000005,
+      "carry": 0.0446,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.08% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "HYG",
+      "profile": {
+       "date": "2025-04-21",
+       "yieldToMaturity": 0.0812,
+       "duration": 3.22,
+       "expenseRatio": 0.0049
+      },
+      "age_days": 9,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0812,
+      "carry": 0.05629999999999999,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 2.00% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "IEF",
+      "profile": {
+       "date": "2025-04-14",
+       "yieldToMaturity": 0.0431,
+       "duration": 7.04,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 16,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0431,
+      "carry": 0.0416,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "IEI",
+      "profile": {
+       "date": "2025-04-22",
+       "yieldToMaturity": 0.039900000000000005,
+       "duration": 4.25,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 8,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.039900000000000005,
+      "carry": 0.038400000000000004,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "LQD",
+      "profile": {
+       "date": "2025-04-15",
+       "yieldToMaturity": 0.0552,
+       "duration": 8.04,
+       "expenseRatio": 0.0014000000000000002
+      },
+      "age_days": 15,
+      "held": 0.25,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0552,
+      "carry": 0.0513,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "SGOV",
+      "profile": {
+       "date": "2025-04-24",
+       "yieldToMaturity": 0.042699999999999995,
+       "duration": 0.11,
+       "expenseRatio": 0.0009
+      },
+      "age_days": 6,
+      "held": 0.25,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.042699999999999995,
+      "carry": 0.0418,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHV",
+      "profile": {
+       "date": "2025-04-17",
+       "yieldToMaturity": 0.039,
+       "duration": 0.3,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 13,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.039,
+      "carry": 0.0375,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHY",
+      "profile": {
+       "date": "2025-04-22",
+       "yieldToMaturity": 0.0387,
+       "duration": 1.82,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 8,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0387,
+      "carry": 0.0372,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "TIP",
+      "profile": {
+       "date": "2025-04-22",
+       "yieldToMaturity": 0.0412,
+       "realYield": 0.0174,
+       "inflationLinked": true,
+       "duration": 6.41,
+       "expenseRatio": 0.0018
+      },
+      "age_days": 8,
+      "held": 0,
+      "class": "inflation",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0397,
+      "carry": 0.037899999999999996,
+      "source": "iShares: rendimiento real más inflación implícita a 10 años al corte, menos gastos; la tasa real y la inflación cambian por escenario"
+     },
+     {
+      "symbol": "TLT",
+      "profile": {
+       "date": "2025-03-28",
+       "yieldToMaturity": 0.0472,
+       "duration": 16.06,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 33,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0472,
+      "carry": 0.0457,
+      "source": "iShares: TIR bruta menos gastos"
+     }
+    ]
+   },
+   {
+    "cut": "2025-06-30",
+    "path": "data/historical/first-cut-snapshot-v1/2025-06-30.json.gz",
+    "sha256": "dc6983d0fa8147bc62c53515e76301a2163088f84258a310dbdc0534d73ae952",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2025-06-30.decision.json",
+    "decision_sha256": "bbee3602f3cd060c6eb5096c14d576d3c045d93521e924c78748e6a2210abcdb",
+    "decision_status": "proposed",
+    "price_as_of": "2025-06-30",
+    "information_as_of": "2025-06-30",
+    "curve": {
+     "DGS3MO": 4.39,
+     "DGS2": 3.7,
+     "DGS5": 3.79,
+     "DGS10": 4.26,
+     "DGS30": 4.81,
+     "T10YIE": 2.29
+    },
+    "funds": [
+     {
+      "symbol": "AGG",
+      "profile": {
+       "date": "2025-05-19",
+       "yieldToMaturity": 0.0478,
+       "duration": 5.76,
+       "expenseRatio": 0.0003
+      },
+      "age_days": 42,
+      "held": 0.3,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0478,
+      "carry": 0.0467,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.08% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "EMB",
+      "profile": {
+       "date": "2025-06-17",
+       "yieldToMaturity": 0.0674,
+       "duration": 6.78,
+       "expenseRatio": 0.0039000000000000003
+      },
+      "age_days": 13,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0674,
+      "carry": 0.056,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.75% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "HYG",
+      "profile": {
+       "date": "2025-06-06",
+       "yieldToMaturity": 0.0722,
+       "duration": 2.94,
+       "expenseRatio": 0.0049
+      },
+      "age_days": 24,
+      "held": 0.15,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0722,
+      "carry": 0.047299999999999995,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 2.00% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "IEF",
+      "profile": {
+       "date": "2025-06-20",
+       "yieldToMaturity": 0.0429,
+       "duration": 7.05,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 10,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0429,
+      "carry": 0.0414,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "IEI",
+      "profile": {
+       "date": "2025-06-18",
+       "yieldToMaturity": 0.04,
+       "duration": 4.28,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 12,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.04,
+      "carry": 0.0385,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "LQD",
+      "profile": {
+       "date": "2025-06-12",
+       "yieldToMaturity": 0.0527,
+       "duration": 8.06,
+       "expenseRatio": 0.0014000000000000002
+      },
+      "age_days": 18,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0527,
+      "carry": 0.048799999999999996,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "SGOV",
+      "profile": {
+       "date": "2025-06-24",
+       "yieldToMaturity": 0.0424,
+       "duration": 0.09,
+       "expenseRatio": 0.0009
+      },
+      "age_days": 6,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0424,
+      "carry": 0.0415,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHV",
+      "profile": {
+       "date": "2025-06-05",
+       "yieldToMaturity": 0.042699999999999995,
+       "duration": 0.29,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 25,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.042699999999999995,
+      "carry": 0.041199999999999994,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHY",
+      "profile": {
+       "date": "2025-05-22",
+       "yieldToMaturity": 0.0404,
+       "duration": 1.81,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 39,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0404,
+      "carry": 0.0389,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "TIP",
+      "profile": {
+       "date": "2025-05-19",
+       "yieldToMaturity": 0.0421,
+       "realYield": 0.0179,
+       "inflationLinked": true,
+       "duration": 6.46,
+       "expenseRatio": 0.0018
+      },
+      "age_days": 42,
+      "held": 0,
+      "class": "inflation",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0408,
+      "carry": 0.039,
+      "source": "iShares: rendimiento real más inflación implícita a 10 años al corte, menos gastos; la tasa real y la inflación cambian por escenario"
+     },
+     {
+      "symbol": "TLT",
+      "profile": {
+       "date": "2025-06-13",
+       "yieldToMaturity": 0.049800000000000004,
+       "duration": 15.7,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 17,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.049800000000000004,
+      "carry": 0.0483,
+      "source": "iShares: TIR bruta menos gastos"
+     }
+    ]
+   },
+   {
+    "cut": "2025-09-30",
+    "path": "data/historical/first-cut-snapshot-v1/2025-09-30.json.gz",
+    "sha256": "dcf6cc6b6f1b6830a339e104c2d78cdd21769d957080cdeffbac1838a1fc04bb",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2025-09-30.decision.json",
+    "decision_sha256": "0d573a972979b63f2fe86963170324d5276f055d2f34425248e7cb1fc75ad0b8",
+    "decision_status": "proposed",
+    "price_as_of": "2025-09-30",
+    "information_as_of": "2025-09-30",
+    "curve": {
+     "DGS3MO": 4.02,
+     "DGS2": 3.63,
+     "DGS5": 3.76,
+     "DGS10": 4.2,
+     "DGS30": 4.77,
+     "T10YIE": 2.35
+    },
+    "funds": [
+     {
+      "symbol": "AGG",
+      "profile": {
+       "date": "2025-09-15",
+       "yieldToMaturity": 0.042800000000000005,
+       "duration": 5.85,
+       "expenseRatio": 0.0003
+      },
+      "age_days": 15,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.042800000000000005,
+      "carry": 0.0417,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.08% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "EMB",
+      "profile": {
+       "date": "2025-09-29",
+       "yieldToMaturity": 0.061500000000000006,
+       "duration": 6.84,
+       "expenseRatio": 0.0039000000000000003
+      },
+      "age_days": 1,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.061500000000000006,
+      "carry": 0.050100000000000006,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.75% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "HYG",
+      "profile": {
+       "date": "2025-09-11",
+       "yieldToMaturity": 0.0647,
+       "duration": 2.77,
+       "expenseRatio": 0.0049
+      },
+      "age_days": 19,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0647,
+      "carry": 0.03979999999999999,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 2.00% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "IEF",
+      "profile": {
+       "date": "2025-09-16",
+       "yieldToMaturity": 0.0391,
+       "duration": 7.06,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 14,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0391,
+      "carry": 0.0376,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "IEI",
+      "profile": {
+       "date": "2025-08-14",
+       "yieldToMaturity": 0.0383,
+       "duration": 4.25,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 47,
+      "held": 0.15,
+      "class": "treasury",
+      "priced": true,
+      "stale": true,
+      "yield_used": 0.04769999999999999,
+      "carry": 0.04619999999999999,
+      "source": "Curva Treasury próxima / duración del perfil"
+     },
+     {
+      "symbol": "IGSB",
+      "profile": {
+       "date": "2025-09-15",
+       "yieldToMaturity": 0.04190000000000001,
+       "duration": 2.66,
+       "expenseRatio": 0.0004
+      },
+      "age_days": 15,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.04190000000000001,
+      "carry": 0.03900000000000001,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "SGOV",
+      "profile": {
+       "date": "2025-09-29",
+       "yieldToMaturity": 0.0408,
+       "duration": 0.11,
+       "expenseRatio": 0.0009
+      },
+      "age_days": 1,
+      "held": 0.3,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0408,
+      "carry": 0.039900000000000005,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHV",
+      "profile": {
+       "date": "2025-09-08",
+       "yieldToMaturity": 0.04,
+       "duration": 0.3,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 22,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.04,
+      "carry": 0.0385,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHY",
+      "profile": {
+       "date": "2025-09-16",
+       "yieldToMaturity": 0.0356,
+       "duration": 1.86,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 14,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0356,
+      "carry": 0.0341,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "TIP",
+      "profile": {
+       "date": "2025-09-15",
+       "yieldToMaturity": 0.0379,
+       "realYield": 0.0141,
+       "inflationLinked": true,
+       "duration": 6.5,
+       "expenseRatio": 0.0018
+      },
+      "age_days": 15,
+      "held": 0,
+      "class": "inflation",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0376,
+      "carry": 0.0358,
+      "source": "iShares: rendimiento real más inflación implícita a 10 años al corte, menos gastos; la tasa real y la inflación cambian por escenario"
+     },
+     {
+      "symbol": "TLT",
+      "profile": {
+       "date": "2025-09-16",
+       "yieldToMaturity": 0.047,
+       "duration": 15.82,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 14,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.047,
+      "carry": 0.0455,
+      "source": "iShares: TIR bruta menos gastos"
+     }
+    ]
+   },
+   {
+    "cut": "2025-12-31",
+    "path": "data/historical/first-cut-snapshot-v1/2025-12-31.json.gz",
+    "sha256": "ec42337a8819ace542c869743aa7f4ac5a34b1af59b2c42d83e919b801369444",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2025-12-31.decision.json",
+    "decision_sha256": "dc3156ad017f7c97a3d006794336ee09f1b27a42d9be32b6e16981cb89c6455e",
+    "decision_status": "proposed",
+    "price_as_of": "2025-12-31",
+    "information_as_of": "2025-12-31",
+    "curve": {
+     "DGS3MO": 3.68,
+     "DGS2": 3.45,
+     "DGS5": 3.67,
+     "DGS10": 4.12,
+     "DGS30": 4.8,
+     "T10YIE": 2.24
+    },
+    "funds": [
+     {
+      "symbol": "AGG",
+      "profile": {
+       "date": "2025-12-05",
+       "yieldToMaturity": 0.0437,
+       "duration": 5.83,
+       "expenseRatio": 0.0003
+      },
+      "age_days": 26,
+      "held": 0.2,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0437,
+      "carry": 0.0426,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.08% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "EMB",
+      "profile": {
+       "date": "2025-12-03",
+       "yieldToMaturity": 0.0591,
+       "duration": 6.8,
+       "expenseRatio": 0.0039000000000000003
+      },
+      "age_days": 28,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0591,
+      "carry": 0.0477,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.75% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "HYG",
+      "profile": {
+       "date": "2025-12-12",
+       "yieldToMaturity": 0.0655,
+       "duration": 2.88,
+       "expenseRatio": 0.0049
+      },
+      "age_days": 19,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0655,
+      "carry": 0.0406,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 2.00% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "IEF",
+      "profile": {
+       "date": "2025-11-13",
+       "yieldToMaturity": 0.0401,
+       "duration": 6.95,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 48,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": true,
+      "yield_used": 0.048,
+      "carry": 0.0465,
+      "source": "Curva Treasury próxima / duración del perfil"
+     },
+     {
+      "symbol": "IGSB",
+      "profile": {
+       "date": "2025-12-11",
+       "yieldToMaturity": 0.0424,
+       "duration": 2.64,
+       "expenseRatio": 0.0004
+      },
+      "age_days": 20,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0424,
+      "carry": 0.0395,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "LQD",
+      "profile": {
+       "date": "2025-12-26",
+       "yieldToMaturity": 0.049800000000000004,
+       "duration": 8.01,
+       "expenseRatio": 0.0014000000000000002
+      },
+      "age_days": 5,
+      "held": 0.15,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.049800000000000004,
+      "carry": 0.0459,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "SGOV",
+      "profile": {
+       "date": "2025-12-29",
+       "yieldToMaturity": 0.0361,
+       "duration": 0.09,
+       "expenseRatio": 0.0009
+      },
+      "age_days": 2,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0361,
+      "carry": 0.0352,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHV",
+      "profile": {
+       "date": "2025-12-15",
+       "yieldToMaturity": 0.0364,
+       "duration": 0.28,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 16,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0364,
+      "carry": 0.0349,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHY",
+      "profile": {
+       "date": "2025-12-19",
+       "yieldToMaturity": 0.0351,
+       "duration": 1.85,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 12,
+      "held": 0.1,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0351,
+      "carry": 0.0336,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "TIP",
+      "profile": {
+       "date": "2025-12-26",
+       "yieldToMaturity": 0.0385,
+       "realYield": 0.0155,
+       "inflationLinked": true,
+       "duration": 6.38,
+       "expenseRatio": 0.0018
+      },
+      "age_days": 5,
+      "held": 0,
+      "class": "inflation",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0379,
+      "carry": 0.0361,
+      "source": "iShares: rendimiento real más inflación implícita a 10 años al corte, menos gastos; la tasa real y la inflación cambian por escenario"
+     },
+     {
+      "symbol": "TLT",
+      "profile": {
+       "date": "2025-12-12",
+       "yieldToMaturity": 0.049100000000000005,
+       "duration": 15.53,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 19,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.049100000000000005,
+      "carry": 0.0476,
+      "source": "iShares: TIR bruta menos gastos"
+     }
+    ]
+   },
+   {
+    "cut": "2026-03-31",
+    "path": "data/historical/first-cut-snapshot-v1/2026-03-31.json.gz",
+    "sha256": "d432326d0300b1792c060ae89e3483b1fd3c9e7a53e2860ba9fb4ddd5b7d255e",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2026-03-31.decision.json",
+    "decision_sha256": "9fdfc66d51be9383c612b50eb605a003382bc0991f6d3d7ad65a71b2090c7afe",
+    "decision_status": "hold",
+    "price_as_of": "2026-03-31",
+    "information_as_of": "2026-03-31",
+    "curve": {
+     "DGS3MO": 3.73,
+     "DGS2": 3.88,
+     "DGS5": 4.06,
+     "DGS10": 4.44,
+     "DGS30": 4.98,
+     "T10YIE": 2.31
+    },
+    "funds": [
+     {
+      "symbol": "AGG",
+      "profile": {
+       "date": "2026-03-11",
+       "yieldToMaturity": 0.0444,
+       "duration": 5.78,
+       "expenseRatio": 0.0003
+      },
+      "age_days": 20,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0444,
+      "carry": 0.0433,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.08% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "EMB",
+      "profile": {
+       "date": "2026-03-06",
+       "yieldToMaturity": 0.060700000000000004,
+       "duration": 6.75,
+       "expenseRatio": 0.0039000000000000003
+      },
+      "age_days": 25,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.060700000000000004,
+      "carry": 0.049300000000000004,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.75% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "HYG",
+      "profile": {
+       "date": "2026-03-02",
+       "yieldToMaturity": 0.0663,
+       "duration": 2.82,
+       "expenseRatio": 0.0049
+      },
+      "age_days": 29,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0663,
+      "carry": 0.04139999999999999,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 2.00% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "IEI",
+      "profile": {
+       "date": "2026-03-09",
+       "yieldToMaturity": 0.0371,
+       "duration": 4.31,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 22,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0371,
+      "carry": 0.0356,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "IGSB",
+      "profile": {
+       "date": "2026-03-06",
+       "yieldToMaturity": 0.043,
+       "duration": 2.65,
+       "expenseRatio": 0.0004
+      },
+      "age_days": 25,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.043,
+      "carry": 0.0401,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "LQD",
+      "profile": {
+       "date": "2026-03-18",
+       "yieldToMaturity": 0.0525,
+       "duration": 7.93,
+       "expenseRatio": 0.0014000000000000002
+      },
+      "age_days": 13,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0525,
+      "carry": 0.0486,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "SGOV",
+      "profile": {
+       "date": "2026-03-13",
+       "yieldToMaturity": 0.0369,
+       "duration": 0.11,
+       "expenseRatio": 0.0009
+      },
+      "age_days": 18,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0369,
+      "carry": 0.036000000000000004,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHV",
+      "profile": {
+       "date": "2026-02-13",
+       "yieldToMaturity": 0.0365,
+       "duration": 0.27,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 46,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": true,
+      "yield_used": 0.049800000000000004,
+      "carry": 0.0483,
+      "source": "Curva Treasury próxima / duración del perfil"
+     },
+     {
+      "symbol": "TIP",
+      "profile": {
+       "date": "2026-03-06",
+       "yieldToMaturity": 0.039,
+       "realYield": 0.014199999999999999,
+       "inflationLinked": true,
+       "duration": 6.51,
+       "expenseRatio": 0.0018
+      },
+      "age_days": 25,
+      "held": 0,
+      "class": "inflation",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0373,
+      "carry": 0.0355,
+      "source": "iShares: rendimiento real más inflación implícita a 10 años al corte, menos gastos; la tasa real y la inflación cambian por escenario"
+     },
+     {
+      "symbol": "TLT",
+      "profile": {
+       "date": "2026-02-26",
+       "yieldToMaturity": 0.047,
+       "duration": 15.52,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 33,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.047,
+      "carry": 0.0455,
+      "source": "iShares: TIR bruta menos gastos"
+     }
+    ]
+   },
+   {
+    "cut": "2026-04-30",
+    "path": "data/historical/first-cut-snapshot-v1/2026-04-30.json.gz",
+    "sha256": "361468e2bacb4acd93f81b43335ca8e9755541a6051dcc33c7f5d40ffc27e79b",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2026-04-30.decision.json",
+    "decision_sha256": "945009fd2f15b53865110f47b1d165b048339af3f75b367c58e39c244a95a98c",
+    "decision_status": "hold",
+    "price_as_of": "2026-04-30",
+    "information_as_of": "2026-04-30",
+    "curve": {
+     "DGS3MO": 3.68,
+     "DGS2": 3.84,
+     "DGS5": 3.97,
+     "DGS10": 4.36,
+     "DGS30": 4.94,
+     "T10YIE": 2.46
+    },
+    "funds": [
+     {
+      "symbol": "IEF",
+      "profile": {
+       "date": "2026-04-16",
+       "yieldToMaturity": 0.042199999999999994,
+       "duration": 6.96,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 14,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.042199999999999994,
+      "carry": 0.04069999999999999,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "LQD",
+      "profile": {
+       "date": "2026-03-18",
+       "yieldToMaturity": 0.0525,
+       "duration": 7.93,
+       "expenseRatio": 0.0014000000000000002
+      },
+      "age_days": 43,
+      "held": 0,
+      "class": "credit",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0525,
+      "carry": 0.0486,
+      "source": "iShares: TIR bruta menos gastos y pérdida esperada de crédito 0.25% (convención); diferencial por escenario"
+     },
+     {
+      "symbol": "SGOV",
+      "profile": {
+       "date": "2026-04-06",
+       "yieldToMaturity": 0.0335,
+       "duration": 0.09,
+       "expenseRatio": 0.0009
+      },
+      "age_days": 24,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0335,
+      "carry": 0.032600000000000004,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHV",
+      "profile": {
+       "date": "2026-04-16",
+       "yieldToMaturity": 0.0369,
+       "duration": 0.29,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 14,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.0369,
+      "carry": 0.0354,
+      "source": "iShares: TIR bruta menos gastos"
+     },
+     {
+      "symbol": "SHY",
+      "profile": {
+       "date": "2026-04-09",
+       "yieldToMaturity": 0.038,
+       "duration": 1.86,
+       "expenseRatio": 0.0015
+      },
+      "age_days": 21,
+      "held": 0,
+      "class": "treasury",
+      "priced": true,
+      "stale": false,
+      "yield_used": 0.038,
+      "carry": 0.0365,
+      "source": "iShares: TIR bruta menos gastos"
+     }
+    ]
+   },
+   {
+    "cut": "2026-06-30",
+    "path": "data/historical/first-cut-snapshot-v1/2026-06-30.json.gz",
+    "sha256": "afa295d13eb0f4d58960137be2c8f538063b6ef33a22347345686971cfcfe48a",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2026-06-30.decision.json",
+    "decision_sha256": "934d1aa6f04f461570da30b397b57d052d6a55f9d032f97a0b1eb9fcaee5e319",
+    "decision_status": "hold",
+    "price_as_of": "2026-06-30",
+    "information_as_of": "2026-06-30",
+    "curve": {
+     "DGS3MO": 3.83,
+     "DGS2": 4.07,
+     "DGS5": 4.12,
+     "DGS10": 4.38,
+     "DGS30": 4.87,
+     "T10YIE": 2.22
+    },
+    "funds": []
+   },
+   {
+    "cut": "2026-08-31",
+    "path": "data/historical/first-cut-snapshot-v1/2026-08-31.json.gz",
+    "sha256": "7d877e458b8f7df9ca85f7c82903e3d9f17166189dca0ae936a9b93e96426383",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2026-08-31.decision.json",
+    "decision_sha256": "714650bebe9650c323f6c16755f726ecf44134a3638fb9ffb3740a47316e4548",
+    "decision_status": "hold",
+    "price_as_of": "2026-08-31",
+    "information_as_of": "2026-08-31",
+    "curve": {
+     "DGS3MO": 3.84,
+     "DGS2": 4.2,
+     "DGS5": 4.38,
+     "DGS10": 4.67,
+     "DGS30": 5.19,
+     "T10YIE": 2.31
+    },
+    "funds": []
+   },
+   {
+    "cut": "2026-09-30",
+    "path": "data/historical/first-cut-snapshot-v1/2026-09-30.json.gz",
+    "sha256": "0122d3855098369a9f3a775777bdc4d92366f889cccb13b15cd6166f14fe49f6",
+    "decision_path": "data/historical/first-cut-snapshot-v1/2026-09-30.decision.json",
+    "decision_sha256": "6aa3b2e298fe5e40040484278fa7e87dc84b7330ff09d394b15e107764378da1",
+    "decision_status": "hold",
+    "price_as_of": "2026-09-30",
+    "information_as_of": "2026-09-30",
+    "curve": {
+     "DGS3MO": 4.28,
+     "DGS2": 4.92,
+     "DGS5": 5.06,
+     "DGS10": 5.24,
+     "DGS30": 5.56,
+     "T10YIE": 2.35
+    },
+    "funds": []
+   }
+  ]
+ },
+ "limits": [
+  "Ages count calendar days from the profile date to the information date, as the engine does.",
+  "The daily markets are the ones archived by the refresh; a market that was never archived is not read.",
+  "The historical cuts are development-period reconstructions; their decisions are not evidence of skill."
+ ]
+}

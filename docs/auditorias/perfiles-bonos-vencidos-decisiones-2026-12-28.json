@@ -1,0 +1,796 @@
+{
+ "schema": "stale-bond-profile-whatif-v1",
+ "audit": "docs/auditorias/perfiles-bonos-vencidos-2026-12-28.json",
+ "audit_sha256": "33bc9162f1fd759d4cf022d7844924b7efd2f76fbe661994b786e1f00a098eb0",
+ "engine_version": "0.35.0",
+ "search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "seeds": [
+  20261024,
+  20261025
+ ],
+ "variants": [
+  "as_published",
+  "unpriced",
+  "own_yield"
+ ],
+ "runs": [
+  {
+   "cut": "2025-09-30",
+   "symbol": "IEI",
+   "variant": "as_published",
+   "seed": 20261024,
+   "market_sha256": "6169fb1252184f76976e9336f3265e9d6f8a67cecbc87a3fb11213c47e0386af",
+   "information_as_of": "2025-09-30",
+   "yield_used": 0.04769999999999999,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "SGOV",
+     0.3
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "IEI",
+     0.15
+    ],
+    [
+     "TDG",
+     0.1
+    ],
+    [
+     "TROW",
+     0.15
+    ],
+    [
+     "ACGL",
+     0.15
+    ],
+    [
+     "LKQ",
+     0.1
+    ]
+   ],
+   "held": 0.15,
+   "seconds": 112
+  },
+  {
+   "cut": "2025-09-30",
+   "symbol": "IEI",
+   "variant": "unpriced",
+   "seed": 20261024,
+   "market_sha256": "6169fb1252184f76976e9336f3265e9d6f8a67cecbc87a3fb11213c47e0386af",
+   "information_as_of": "2025-09-30",
+   "yield_used": null,
+   "status": "hold",
+   "reason": "Mantener: transición descartada en Baja convicción (CVaR).",
+   "positions": [
+    [
+     "CASH",
+     1
+    ]
+   ],
+   "held": 0,
+   "seconds": 106
+  },
+  {
+   "cut": "2025-09-30",
+   "symbol": "IEI",
+   "variant": "own_yield",
+   "seed": 20261024,
+   "market_sha256": "6169fb1252184f76976e9336f3265e9d6f8a67cecbc87a3fb11213c47e0386af",
+   "information_as_of": "2025-09-30",
+   "yield_used": 0.0383,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "PFE",
+     0.05
+    ],
+    [
+     "SHV",
+     0.2
+    ],
+    [
+     "IEI",
+     0.25
+    ],
+    [
+     "F",
+     0.1
+    ],
+    [
+     "CAG",
+     0.05
+    ],
+    [
+     "QCOM",
+     0.15
+    ],
+    [
+     "LKQ",
+     0.15
+    ]
+   ],
+   "held": 0.25,
+   "seconds": 104
+  },
+  {
+   "cut": "2025-09-30",
+   "symbol": "IEI",
+   "variant": "as_published",
+   "seed": 20261025,
+   "market_sha256": "6169fb1252184f76976e9336f3265e9d6f8a67cecbc87a3fb11213c47e0386af",
+   "information_as_of": "2025-09-30",
+   "yield_used": 0.04769999999999999,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "AGG",
+     0.2
+    ],
+    [
+     "SGOV",
+     0.25
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "UPS",
+     0.1
+    ],
+    [
+     "MRK",
+     0.05
+    ],
+    [
+     "CTSH",
+     0.05
+    ],
+    [
+     "EOG",
+     0.2
+    ],
+    [
+     "T",
+     0.1
+    ]
+   ],
+   "held": 0,
+   "seconds": 110
+  },
+  {
+   "cut": "2025-09-30",
+   "symbol": "IEI",
+   "variant": "unpriced",
+   "seed": 20261025,
+   "market_sha256": "6169fb1252184f76976e9336f3265e9d6f8a67cecbc87a3fb11213c47e0386af",
+   "information_as_of": "2025-09-30",
+   "yield_used": null,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "AGG",
+     0.25
+    ],
+    [
+     "SGOV",
+     0.25
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "MO",
+     0.1
+    ],
+    [
+     "TROW",
+     0.2
+    ],
+    [
+     "ACGL",
+     0.1
+    ],
+    [
+     "USB",
+     0.05
+    ]
+   ],
+   "held": 0,
+   "seconds": 106
+  },
+  {
+   "cut": "2025-09-30",
+   "symbol": "IEI",
+   "variant": "own_yield",
+   "seed": 20261025,
+   "market_sha256": "6169fb1252184f76976e9336f3265e9d6f8a67cecbc87a3fb11213c47e0386af",
+   "information_as_of": "2025-09-30",
+   "yield_used": 0.0383,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "TLT",
+     0.25
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "UPS",
+     0.1
+    ],
+    [
+     "TIP",
+     0.2
+    ],
+    [
+     "TROW",
+     0.15
+    ],
+    [
+     "QCOM",
+     0.05
+    ],
+    [
+     "AES",
+     0.1
+    ],
+    [
+     "EOG",
+     0.1
+    ]
+   ],
+   "held": 0,
+   "seconds": 113
+  },
+  {
+   "cut": "2025-12-31",
+   "symbol": "IEF",
+   "variant": "as_published",
+   "seed": 20261024,
+   "market_sha256": "089b8cba75c22cef7047f9e8026f058ec29061eac247d0a364b1a885f9c96d3a",
+   "information_as_of": "2025-12-31",
+   "yield_used": 0.048,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "AGG",
+     0.2
+    ],
+    [
+     "LQD",
+     0.15
+    ],
+    [
+     "SHY",
+     0.1
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "VZ",
+     0.1
+    ],
+    [
+     "SWKS",
+     0.1
+    ],
+    [
+     "BBY",
+     0.1
+    ],
+    [
+     "MDT",
+     0.2
+    ]
+   ],
+   "held": 0,
+   "seconds": 115
+  },
+  {
+   "cut": "2025-12-31",
+   "symbol": "IEF",
+   "variant": "unpriced",
+   "seed": 20261024,
+   "market_sha256": "089b8cba75c22cef7047f9e8026f058ec29061eac247d0a364b1a885f9c96d3a",
+   "information_as_of": "2025-12-31",
+   "yield_used": null,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "TLT",
+     0.1
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "IGSB",
+     0.35
+    ],
+    [
+     "PFE",
+     0.05
+    ],
+    [
+     "UPS",
+     0.1
+    ],
+    [
+     "CDW",
+     0.15
+    ],
+    [
+     "MDT",
+     0.1
+    ],
+    [
+     "DVN",
+     0.1
+    ]
+   ],
+   "held": 0,
+   "seconds": 103
+  },
+  {
+   "cut": "2025-12-31",
+   "symbol": "IEF",
+   "variant": "own_yield",
+   "seed": 20261024,
+   "market_sha256": "089b8cba75c22cef7047f9e8026f058ec29061eac247d0a364b1a885f9c96d3a",
+   "information_as_of": "2025-12-31",
+   "yield_used": 0.0401,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "AGG",
+     0.2
+    ],
+    [
+     "LQD",
+     0.15
+    ],
+    [
+     "SHY",
+     0.1
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "VZ",
+     0.1
+    ],
+    [
+     "SWKS",
+     0.1
+    ],
+    [
+     "BBY",
+     0.1
+    ],
+    [
+     "MDT",
+     0.2
+    ]
+   ],
+   "held": 0,
+   "seconds": 119
+  },
+  {
+   "cut": "2025-12-31",
+   "symbol": "IEF",
+   "variant": "as_published",
+   "seed": 20261025,
+   "market_sha256": "089b8cba75c22cef7047f9e8026f058ec29061eac247d0a364b1a885f9c96d3a",
+   "information_as_of": "2025-12-31",
+   "yield_used": 0.048,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "LQD",
+     0.25
+    ],
+    [
+     "SGOV",
+     0.2
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "SWKS",
+     0.15
+    ],
+    [
+     "MDT",
+     0.1
+    ],
+    [
+     "EOG",
+     0.1
+    ],
+    [
+     "MRK",
+     0.15
+    ]
+   ],
+   "held": 0,
+   "seconds": 105
+  },
+  {
+   "cut": "2025-12-31",
+   "symbol": "IEF",
+   "variant": "unpriced",
+   "seed": 20261025,
+   "market_sha256": "089b8cba75c22cef7047f9e8026f058ec29061eac247d0a364b1a885f9c96d3a",
+   "information_as_of": "2025-12-31",
+   "yield_used": null,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "AGG",
+     0.15
+    ],
+    [
+     "LQD",
+     0.3
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "PFE",
+     0.1
+    ],
+    [
+     "MO",
+     0.1
+    ],
+    [
+     "TROW",
+     0.05
+    ],
+    [
+     "CDW",
+     0.2
+    ],
+    [
+     "T",
+     0.05
+    ]
+   ],
+   "held": 0,
+   "seconds": 106
+  },
+  {
+   "cut": "2025-12-31",
+   "symbol": "IEF",
+   "variant": "own_yield",
+   "seed": 20261025,
+   "market_sha256": "089b8cba75c22cef7047f9e8026f058ec29061eac247d0a364b1a885f9c96d3a",
+   "information_as_of": "2025-12-31",
+   "yield_used": 0.0401,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "LQD",
+     0.25
+    ],
+    [
+     "SGOV",
+     0.2
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "SWKS",
+     0.15
+    ],
+    [
+     "MDT",
+     0.1
+    ],
+    [
+     "EOG",
+     0.1
+    ],
+    [
+     "MRK",
+     0.15
+    ]
+   ],
+   "held": 0,
+   "seconds": 113
+  },
+  {
+   "cut": "2026-03-31",
+   "symbol": "SHV",
+   "variant": "as_published",
+   "seed": 20261024,
+   "market_sha256": "98693ed2e42f3369e3253b3525de3a3c3abc48fccf0230818fadb2103027be07",
+   "information_as_of": "2026-03-31",
+   "yield_used": 0.049800000000000004,
+   "status": "hold",
+   "reason": "Mantener: transición descartada en Baja convicción (Pérdida).",
+   "positions": [
+    [
+     "CASH",
+     1
+    ]
+   ],
+   "held": 0,
+   "seconds": 106
+  },
+  {
+   "cut": "2026-03-31",
+   "symbol": "SHV",
+   "variant": "unpriced",
+   "seed": 20261024,
+   "market_sha256": "98693ed2e42f3369e3253b3525de3a3c3abc48fccf0230818fadb2103027be07",
+   "information_as_of": "2026-03-31",
+   "yield_used": null,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "AGG",
+     0.1
+    ],
+    [
+     "LQD",
+     0.35
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "MO",
+     0.1
+    ],
+    [
+     "VZ",
+     0.05
+    ],
+    [
+     "CDW",
+     0.1
+    ],
+    [
+     "PRU",
+     0.2
+    ],
+    [
+     "GEN",
+     0.05
+    ]
+   ],
+   "held": 0,
+   "seconds": 107
+  },
+  {
+   "cut": "2026-03-31",
+   "symbol": "SHV",
+   "variant": "own_yield",
+   "seed": 20261024,
+   "market_sha256": "98693ed2e42f3369e3253b3525de3a3c3abc48fccf0230818fadb2103027be07",
+   "information_as_of": "2026-03-31",
+   "yield_used": 0.0365,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "AGG",
+     0.1
+    ],
+    [
+     "LQD",
+     0.25
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "SHV",
+     0.1
+    ],
+    [
+     "PFE",
+     0.2
+    ],
+    [
+     "CDW",
+     0.05
+    ],
+    [
+     "STE",
+     0.15
+    ],
+    [
+     "GEN",
+     0.1
+    ]
+   ],
+   "held": 0.1,
+   "seconds": 105
+  },
+  {
+   "cut": "2026-03-31",
+   "symbol": "SHV",
+   "variant": "as_published",
+   "seed": 20261025,
+   "market_sha256": "98693ed2e42f3369e3253b3525de3a3c3abc48fccf0230818fadb2103027be07",
+   "information_as_of": "2026-03-31",
+   "yield_used": 0.049800000000000004,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "LQD",
+     0.35
+    ],
+    [
+     "SGOV",
+     0.05
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "SHV",
+     0.05
+    ],
+    [
+     "MO",
+     0.1
+    ],
+    [
+     "UPS",
+     0.05
+    ],
+    [
+     "KMB",
+     0.15
+    ],
+    [
+     "PRU",
+     0.2
+    ]
+   ],
+   "held": 0.05,
+   "seconds": 105
+  },
+  {
+   "cut": "2026-03-31",
+   "symbol": "SHV",
+   "variant": "unpriced",
+   "seed": 20261025,
+   "market_sha256": "98693ed2e42f3369e3253b3525de3a3c3abc48fccf0230818fadb2103027be07",
+   "information_as_of": "2026-03-31",
+   "yield_used": null,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "AGG",
+     0.2
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "IGSB",
+     0.25
+    ],
+    [
+     "SWKS",
+     0.15
+    ],
+    [
+     "KMB",
+     0.15
+    ],
+    [
+     "STE",
+     0.15
+    ],
+    [
+     "T",
+     0.05
+    ]
+   ],
+   "held": 0,
+   "seconds": 95
+  },
+  {
+   "cut": "2026-03-31",
+   "symbol": "SHV",
+   "variant": "own_yield",
+   "seed": 20261025,
+   "market_sha256": "98693ed2e42f3369e3253b3525de3a3c3abc48fccf0230818fadb2103027be07",
+   "information_as_of": "2026-03-31",
+   "yield_used": 0.0365,
+   "status": "proposed",
+   "reason": null,
+   "positions": [
+    [
+     "AGG",
+     0.15
+    ],
+    [
+     "LQD",
+     0.25
+    ],
+    [
+     "TLT",
+     0.05
+    ],
+    [
+     "CASH",
+     0.05
+    ],
+    [
+     "PFE",
+     0.2
+    ],
+    [
+     "KMB",
+     0.15
+    ],
+    [
+     "VZ",
+     0.1
+    ],
+    [
+     "PRU",
+     0.05
+    ]
+   ],
+   "held": 0,
+   "seconds": 100
+  }
+ ],
+ "limits": [
+  "Two seeds show how much the search alone moves each decision; they do not bound it.",
+  "The variants change one fund of one market; they are not the fix, which is a model change after the v3 activation."
+ ]
+}
