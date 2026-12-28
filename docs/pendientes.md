@@ -393,15 +393,27 @@ actualizó el de flujos.
     14-dic tras la del 15-dic) y el 19-dic a las 02:30 (la del 17-dic tras
     la del 18-dic). Ningún sello usó esos mercados, y desde el 23-dic no ha
     vuelto a pasar.
+    **Vanguard como segundo proveedor (28-dic-2026):** el archivo de
+    producto de cada fondo de bonos de Vanguard leído para el pendiente 3
+    trae también un año de cierres de mercado y de NAV. En sus 250 sesiones,
+    del 29-dic-2025 al 24-dic-2026, los 1.500 cierres de los seis fondos
+    coinciden con los que el refresco archivó de Yahoo: 1.466 al céntimo y
+    29 en que Vanguard da medio céntimo y Yahoo lo redondea hacia arriba.
+    Los otros 5 son del 8-dic-2026, y el error es del emisor: ese día su
+    precio de mercado repite el del 7-dic en cinco fondos, mientras su NAV
+    baja como el cierre de Yahoo. Vanguard tiene 23 de los 100 fondos, así
+    que su archivo puede servir de segunda fuente para ellos, aunque también
+    se queda quieto y la conciliación necesita su propia regla. No cubre las
+    acciones ([conciliación](auditorias/cierres-vanguard-yahoo-2026-12-28.json)).
     **Hacer, después de la activación de v3**, porque toca el refresco:
     anotar en los errores del mercado cada activo sin el cierre del día y
     repetir su descarga antes de publicar, y no publicar un mercado con una
     sesión anterior a la del publicado. Además,
     guardar ese cierre y su fecha en cada lectura, sin peticiones nuevas, y
     comparar cada cierre de Yahoo con el del emisor cuando lo haya. Cubriría
-    los fondos de iShares y de State Street, no las acciones ni los fondos
-    de Vanguard. No cambia la cuenta de v3, que solo puede usar otra fuente
-    con una enmienda.
+    los fondos de iShares y de State Street y, con una lectura más por
+    fondo, los de Vanguard; no las acciones. No cambia la cuenta de v3, que
+    solo puede usar otra fuente con una enmienda.
     **Terminado cuando:** un mes de lecturas diga cuántos cierres coinciden
     y cada diferencia tenga explicación.
 18. **Holdings:** 49 de 100 ETF sin composición. Falta cobertura oficial del

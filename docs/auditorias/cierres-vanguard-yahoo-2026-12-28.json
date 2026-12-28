@@ -1,0 +1,176 @@
+{
+ "schema": "vanguard-yahoo-closes-v1",
+ "probe": "docs/auditorias/perfiles-vanguard-2026-12-28.json",
+ "probe_sha256": "05020a0a1ab6d0aa4f7192beb6e6a95806c4a5e8837b3da61c28459b61d5e86b",
+ "prices": "data/history/prices",
+ "summary": {
+  "funds": 6,
+  "compared": 1500,
+  "equal": 1466,
+  "half_cent_up": 29,
+  "half_cent_down": 0,
+  "differs": 5,
+  "differing_dates": [
+   "2026-12-08"
+  ],
+  "issuer_repeated_previous": 5
+ },
+ "funds": [
+  {
+   "symbol": "BND",
+   "api_sha256": "3ec6d4b4ef87c9057bb9dc4fdf4e68ae4c18a4590eead9421dc11398098e0c0a",
+   "from": "2025-12-29",
+   "to": "2026-12-24",
+   "issuer_sessions": 250,
+   "yahoo_sessions": 250,
+   "issuer_only": [],
+   "yahoo_only": [],
+   "compared": 250,
+   "equal": 248,
+   "half_cent_up": 1,
+   "half_cent_down": 0,
+   "differs": [
+    {
+     "date": "2026-12-08",
+     "issuer_close": 70.93,
+     "issuer_previous": 70.93,
+     "issuer_nav": 70.87,
+     "issuer_nav_previous": 70.94,
+     "yahoo_close": 70.879997,
+     "yahoo_previous": 70.93,
+     "issuer_repeated_previous": true
+    }
+   ],
+   "yahoo_rows_digest": "c6258351498cfc1ebaf524fdcdbe1bb3692ec7a00f3cdf9c2e5883660cce3067"
+  },
+  {
+   "symbol": "VCIT",
+   "api_sha256": "99909932b45a3bd4ed8c1c74ca012195212654b5f0b1cc39500cf73e86dfdf99",
+   "from": "2025-12-29",
+   "to": "2026-12-24",
+   "issuer_sessions": 250,
+   "yahoo_sessions": 250,
+   "issuer_only": [],
+   "yahoo_only": [],
+   "compared": 250,
+   "equal": 249,
+   "half_cent_up": 0,
+   "half_cent_down": 0,
+   "differs": [
+    {
+     "date": "2026-12-08",
+     "issuer_close": 78.92,
+     "issuer_previous": 78.92,
+     "issuer_nav": 78.87,
+     "issuer_nav_previous": 78.9,
+     "yahoo_close": 78.910004,
+     "yahoo_previous": 78.919998,
+     "issuer_repeated_previous": true
+    }
+   ],
+   "yahoo_rows_digest": "e740a4b2776225bd580b1e255fecf91c0819d5b58376d29f8eaf6a3139ed8a89"
+  },
+  {
+   "symbol": "VCSH",
+   "api_sha256": "4f6e8b61672780ac84e0f4ab67868aeac70e87327a7ca863bd411c9530f28e81",
+   "from": "2025-12-29",
+   "to": "2026-12-24",
+   "issuer_sessions": 250,
+   "yahoo_sessions": 250,
+   "issuer_only": [],
+   "yahoo_only": [],
+   "compared": 250,
+   "equal": 245,
+   "half_cent_up": 5,
+   "half_cent_down": 0,
+   "differs": [],
+   "yahoo_rows_digest": "61d3dbca440a5dc3d2c1ad6aa2c9cfe9d3a7421e36b9d5473aed1fd4ba928db5"
+  },
+  {
+   "symbol": "VGIT",
+   "api_sha256": "3c2dfbf78ee52d77d70ed854c5ad44e913ac34d66f6073cadf2f08f01bc6e31e",
+   "from": "2025-12-29",
+   "to": "2026-12-24",
+   "issuer_sessions": 250,
+   "yahoo_sessions": 250,
+   "issuer_only": [],
+   "yahoo_only": [],
+   "compared": 250,
+   "equal": 244,
+   "half_cent_up": 5,
+   "half_cent_down": 0,
+   "differs": [
+    {
+     "date": "2026-12-08",
+     "issuer_close": 57.29,
+     "issuer_previous": 57.29,
+     "issuer_nav": 57.23,
+     "issuer_nav_previous": 57.29,
+     "yahoo_close": 57.240002,
+     "yahoo_previous": 57.290001,
+     "issuer_repeated_previous": true
+    }
+   ],
+   "yahoo_rows_digest": "ed2b1e6a81b6deafd814eae08fb7e620a5dd95dbfab4eb160fffb0403556ac4a"
+  },
+  {
+   "symbol": "VGLT",
+   "api_sha256": "4e71c7fae0ddeeecb5622fc5322c0b443432c75801a3fa8ca1cc48ac12e6dc87",
+   "from": "2025-12-29",
+   "to": "2026-12-24",
+   "issuer_sessions": 250,
+   "yahoo_sessions": 250,
+   "issuer_only": [],
+   "yahoo_only": [],
+   "compared": 250,
+   "equal": 244,
+   "half_cent_up": 5,
+   "half_cent_down": 0,
+   "differs": [
+    {
+     "date": "2026-12-08",
+     "issuer_close": 51.78,
+     "issuer_previous": 51.78,
+     "issuer_nav": 51.62,
+     "issuer_nav_previous": 51.76,
+     "yahoo_close": 51.630001,
+     "yahoo_previous": 51.779999,
+     "issuer_repeated_previous": true
+    }
+   ],
+   "yahoo_rows_digest": "0ed4a633b718c9dce2ae83669976a2cb29a29ea68b2f7785bf0d201d387dcaec"
+  },
+  {
+   "symbol": "VGSH",
+   "api_sha256": "eb8df5d2720a0f8bc43bb22d7c02aa7cbce2e38a0e68cc74648eabc82470100b",
+   "from": "2025-12-29",
+   "to": "2026-12-24",
+   "issuer_sessions": 250,
+   "yahoo_sessions": 250,
+   "issuer_only": [],
+   "yahoo_only": [],
+   "compared": 250,
+   "equal": 236,
+   "half_cent_up": 13,
+   "half_cent_down": 0,
+   "differs": [
+    {
+     "date": "2026-12-08",
+     "issuer_close": 57.6,
+     "issuer_previous": 57.6,
+     "issuer_nav": 57.57,
+     "issuer_nav_previous": 57.59,
+     "yahoo_close": 57.580002,
+     "yahoo_previous": 57.599998,
+     "issuer_repeated_previous": true
+    }
+   ],
+   "yahoo_rows_digest": "4d4e1b873183473613e5d950d969e162d5698f8284b5046f1d22b02a839626f2"
+  }
+ ],
+ "limits": [
+  "Six bond ETFs and one year of sessions, read once; the issuer files are not archived and the comparison cannot be repeated from Git.",
+  "Yahoo's archived close and the issuer's market close are compared as published; neither is the exchange's official record.",
+  "A half cent is a close the issuer gives to the tenth of a cent and Yahoo to the cent."
+ ]
+}
