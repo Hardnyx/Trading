@@ -165,6 +165,24 @@ actualizó el de flujos.
   cambio de modelo, con su cohorte
   ([auditoría](auditorias/perfiles-bonos-vencidos-2026-12-28.json),
   [decisiones repetidas](auditorias/perfiles-bonos-vencidos-decisiones-2026-12-28.json)).
+- **Fuente de Vanguard (28-dic-2026):** la página pública de cada uno de los
+  seis fondos de bonos de Vanguard sin perfil (BND, VCIT, VCSH, VGIT, VGLT y
+  VGSH) carga un archivo con su TIR y su duración al cierre del mes, con
+  fecha, además de la rentabilidad SEC y el gasto. Se leyó una vez cada página
+  y cada archivo, con al menos 2 segundos entre lecturas; robots.txt lo
+  permite y solo se guardan sus SHA-256. El 28-dic, la última TIR era la del
+  30-nov. Frente a la curva del Tesoro de ese día, leída al vencimiento medio
+  de cada fondo con la regla de la historia 1966–2022, las TIR de VGSH, VGIT y
+  VGLT difieren entre −1,4 y 2,4 puntos básicos, y las de BND, VCIT y VCSH
+  quedan 46, 106 y 76 puntos por encima, cerca del diferencial ajustado por
+  opciones que publica Vanguard (33, 101 y 71). Si el motor leyera hoy esos
+  perfiles, trataría a los seis como fondos del Tesoro: a BND, VCIT y VCSH no
+  les restaría pérdida esperada ni les aplicaría saltos de diferencial, y
+  desde el 15-ene-2027, si no llega la cifra de diciembre, les daría a los
+  seis la tasa a 30 años. Usarlos exige un colector, convenciones de crédito,
+  una regla para cifras mensuales y corregir la de perfiles vencidos: es un
+  cambio de universo y de modelo para después de la activación
+  ([sondeo](auditorias/perfiles-vanguard-2026-12-28.json)).
 - **Terminado cuando:** cada fondo de renta fija comprable separa carry,
   efecto de tasas, diferencial y pérdida esperada con fuente y fecha, y las
   convenciones se contrastan con historia de diferenciales e impagos.

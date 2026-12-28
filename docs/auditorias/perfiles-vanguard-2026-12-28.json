@@ -1,0 +1,559 @@
+{
+ "schema": "vanguard-bond-profiles-v1",
+ "observed_on": "2026-12-28",
+ "month_end": "2026-11-30",
+ "fetch": {
+  "from": "2026-12-28T07:56:01Z",
+  "to": "2026-12-28T07:57:45Z",
+  "requests": 12,
+  "client": "Mozilla/5.0 (compatible; research-client)",
+  "pause_seconds": 2,
+  "before": "robots.txt, sitemap.xml and the product sitemap, read once at 07:54-07:55Z and not logged",
+  "robots": {
+   "url": "https://advisors.vanguard.com/robots.txt",
+   "sha256": "e1b17c6c410c7b58f044c3485a46a70d52b848d9d6e3ea2f7a07359db9bd4c14"
+  },
+  "product_sitemap": {
+   "url": "https://advisors.vanguard.com/sitemap-products.xml",
+   "sha256": "914f606c838d044cfc76bacf057bd5aa071c12232622e3a05fe74289d9a24dc1"
+  },
+  "kept": "SHA-256 only; the pages and files are not archived"
+ },
+ "funds": [
+  {
+   "symbol": "BND",
+   "page": {
+    "url": "https://advisors.vanguard.com/investments/products/bnd/vanguard-total-bond-market-etf",
+    "requested_at": "2026-12-28T07:56:01Z",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 178755,
+    "sha256": "bcd14781f86b0bbe103a56aad53b20a1948bd6b9301af4aae96887f786dd3237"
+   },
+   "api": {
+    "url": "https://advisors.vanguard.com/investments/products/api/product-details/0928",
+    "requested_at": "2026-12-28T07:57:27Z",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 7867550,
+    "sha256": "3ec6d4b4ef87c9057bb9dc4fdf4e68ae4c18a4590eead9421dc11398098e0c0a"
+   },
+   "port_id": "0928",
+   "benchmark": "Bloomberg U.S. Aggregate Float Adjusted Index",
+   "yield_to_maturity": {
+    "value": 0.053292227552,
+    "date": "2026-11-30"
+   },
+   "duration": {
+    "value": 5.6992004887,
+    "date": "2026-11-30"
+   },
+   "average_effective_maturity": {
+    "value": 8.254651747,
+    "date": "2026-11-30"
+   },
+   "option_adjusted_spread_bp": 33.0576427576,
+   "sec_yield": {
+    "value": 0.051,
+    "date": "2026-12-23"
+   },
+   "expense_ratio": {
+    "value": 0.0003,
+    "date": "2026-04-28"
+   },
+   "benchmark_yield_to_maturity": {
+    "value": 0.053236,
+    "date": "2026-11-30"
+   },
+   "kind": "credit",
+   "credit_convention_in_engine": false
+  },
+  {
+   "symbol": "VCIT",
+   "page": {
+    "url": "https://advisors.vanguard.com/investments/products/vcit/vanguard-intermediate-term-corporate-bond-etf",
+    "requested_at": "2026-12-28T07:56:05Z",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 179287,
+    "sha256": "456969428e26d114b7868a1f9bc2d141b7a738d60be87add605cba5d3fa060ee"
+   },
+   "api": {
+    "url": "https://advisors.vanguard.com/investments/products/api/product-details/3146",
+    "requested_at": "2026-12-28T07:57:31Z",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 1426898,
+    "sha256": "99909932b45a3bd4ed8c1c74ca012195212654b5f0b1cc39500cf73e86dfdf99"
+   },
+   "port_id": "3146",
+   "benchmark": "Bloomberg U.S. 5-10 Year Corporate Bond Index",
+   "yield_to_maturity": {
+    "value": 0.059061429954,
+    "date": "2026-11-30"
+   },
+   "duration": {
+    "value": 5.8966174531,
+    "date": "2026-11-30"
+   },
+   "average_effective_maturity": {
+    "value": 7.595467424,
+    "date": "2026-11-30"
+   },
+   "option_adjusted_spread_bp": 101.0607747453,
+   "sec_yield": {
+    "value": 0.0598,
+    "date": "2026-12-23"
+   },
+   "expense_ratio": {
+    "value": 0.0003,
+    "date": "2026-12-18"
+   },
+   "benchmark_yield_to_maturity": {
+    "value": 0.058981,
+    "date": "2026-11-30"
+   },
+   "kind": "credit",
+   "credit_convention_in_engine": false
+  },
+  {
+   "symbol": "VCSH",
+   "page": {
+    "url": "https://advisors.vanguard.com/investments/products/vcsh/vanguard-short-term-corporate-bond-etf",
+    "requested_at": "2026-12-28T07:56:08Z",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 179049,
+    "sha256": "893c7f26c5590ce301790cfd94fb82b371c28d2fd362af6268149a2554f7b0e2"
+   },
+   "api": {
+    "url": "https://advisors.vanguard.com/investments/products/api/product-details/3145",
+    "requested_at": "2026-12-28T07:57:35Z",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 1938696,
+    "sha256": "4f6e8b61672780ac84e0f4ab67868aeac70e87327a7ca863bd411c9530f28e81"
+   },
+   "port_id": "3145",
+   "benchmark": "Bloomberg U.S. 1-5 Year Corporate Bond Index",
+   "yield_to_maturity": {
+    "value": 0.055081539047,
+    "date": "2026-11-30"
+   },
+   "duration": {
+    "value": 2.6591562101,
+    "date": "2026-11-30"
+   },
+   "average_effective_maturity": {
+    "value": 3.1261867602,
+    "date": "2026-11-30"
+   },
+   "option_adjusted_spread_bp": 71.0863558027,
+   "sec_yield": {
+    "value": 0.0552,
+    "date": "2026-12-23"
+   },
+   "expense_ratio": {
+    "value": 0.0003,
+    "date": "2026-12-18"
+   },
+   "benchmark_yield_to_maturity": {
+    "value": 0.055105,
+    "date": "2026-11-30"
+   },
+   "kind": "credit",
+   "credit_convention_in_engine": false
+  },
+  {
+   "symbol": "VGIT",
+   "page": {
+    "url": "https://advisors.vanguard.com/investments/products/vgit/vanguard-intermediate-term-treasury-etf",
+    "requested_at": "2026-12-28T07:56:10Z",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 179051,
+    "sha256": "8911d1fcd573a5cb3ef8534f22d36af6999f4bc2c2590f5bac4e12003fb21db9"
+   },
+   "api": {
+    "url": "https://advisors.vanguard.com/investments/products/api/product-details/3143",
+    "requested_at": "2026-12-28T07:57:39Z",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 349521,
+    "sha256": "3c2dfbf78ee52d77d70ed854c5ad44e913ac34d66f6073cadf2f08f01bc6e31e"
+   },
+   "port_id": "3143",
+   "benchmark": "Bloomberg U.S. Treasury 3-10 Year Index",
+   "yield_to_maturity": {
+    "value": 0.048036222227,
+    "date": "2026-11-30"
+   },
+   "duration": {
+    "value": 4.8305816791,
+    "date": "2026-11-30"
+   },
+   "average_effective_maturity": {
+    "value": 5.5627106322,
+    "date": "2026-11-30"
+   },
+   "option_adjusted_spread_bp": null,
+   "sec_yield": {
+    "value": 0.0487,
+    "date": "2026-12-23"
+   },
+   "expense_ratio": {
+    "value": 0.0003,
+    "date": "2026-12-18"
+   },
+   "benchmark_yield_to_maturity": {
+    "value": 0.048043,
+    "date": "2026-11-30"
+   },
+   "kind": "treasury",
+   "credit_convention_in_engine": false
+  },
+  {
+   "symbol": "VGLT",
+   "page": {
+    "url": "https://advisors.vanguard.com/investments/products/vglt/vanguard-long-term-treasury-etf",
+    "requested_at": "2026-12-28T07:56:13Z",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 178799,
+    "sha256": "c4b9d242355ae10e69232e6d5061ab02bb04f6066bd2b9e66a9db3bd5019f536"
+   },
+   "api": {
+    "url": "https://advisors.vanguard.com/investments/products/api/product-details/3144",
+    "requested_at": "2026-12-28T07:57:42Z",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 351973,
+    "sha256": "4e71c7fae0ddeeecb5622fc5322c0b443432c75801a3fa8ca1cc48ac12e6dc87"
+   },
+   "port_id": "3144",
+   "benchmark": "Bloomberg U.S. Long Treasury Bond Index",
+   "yield_to_maturity": {
+    "value": 0.053355317668,
+    "date": "2026-11-30"
+   },
+   "duration": {
+    "value": 13.4169695452,
+    "date": "2026-11-30"
+   },
+   "average_effective_maturity": {
+    "value": 21.6888868505,
+    "date": "2026-11-30"
+   },
+   "option_adjusted_spread_bp": null,
+   "sec_yield": {
+    "value": 0.0545,
+    "date": "2026-12-23"
+   },
+   "expense_ratio": {
+    "value": 0.0003,
+    "date": "2026-12-18"
+   },
+   "benchmark_yield_to_maturity": {
+    "value": 0.053358,
+    "date": "2026-11-30"
+   },
+   "kind": "treasury",
+   "credit_convention_in_engine": false
+  },
+  {
+   "symbol": "VGSH",
+   "page": {
+    "url": "https://advisors.vanguard.com/investments/products/vgsh/vanguard-short-term-treasury-etf",
+    "requested_at": "2026-12-28T07:56:16Z",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 178830,
+    "sha256": "c04a8b46191c89535cd62c4d67ccf8a36320bf3f807692308374d78e3d4101af"
+   },
+   "api": {
+    "url": "https://advisors.vanguard.com/investments/products/api/product-details/3142",
+    "requested_at": "2026-12-28T07:57:45Z",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 343427,
+    "sha256": "eb8df5d2720a0f8bc43bb22d7c02aa7cbce2e38a0e68cc74648eabc82470100b"
+   },
+   "port_id": "3142",
+   "benchmark": "Bloomberg U.S. 1-3 Year Treasury Index",
+   "yield_to_maturity": {
+    "value": 0.047426065625,
+    "date": "2026-11-30"
+   },
+   "duration": {
+    "value": 1.8431035901,
+    "date": "2026-11-30"
+   },
+   "average_effective_maturity": {
+    "value": 1.9531132189,
+    "date": "2026-11-30"
+   },
+   "option_adjusted_spread_bp": null,
+   "sec_yield": {
+    "value": 0.0481,
+    "date": "2026-12-23"
+   },
+   "expense_ratio": {
+    "value": 0.0003,
+    "date": "2026-12-18"
+   },
+   "benchmark_yield_to_maturity": {
+    "value": 0.047433856494,
+    "date": "2026-11-30"
+   },
+   "kind": "treasury",
+   "credit_convention_in_engine": false
+  }
+ ],
+ "engine": {
+  "module": "dist/assets/js/research-model.mjs",
+  "module_sha256": "e346e97a2b08a509047f77aa7247f18165f43d57dabb6e3bb4676430239f2eb5",
+  "market": "data/snapshots/2026-12/2026-12-28T031137683580Z.json",
+  "sha256": "6f3485566b64467c56ab922bc967fcdd4b635bf672f88d54cca2fefbc9f52477",
+  "price_as_of": "2026-12-24",
+  "information_as_of": "2026-12-27",
+  "rows": [
+   {
+    "symbol": "BND",
+    "credit_convention": null,
+    "profile": {
+     "date": "2026-11-30",
+     "yieldToMaturity": 0.053292227552,
+     "duration": 5.6992004887,
+     "expenseRatio": 0.0003
+    },
+    "priced": true,
+    "stale": false,
+    "yield_used": 0.053292227552,
+    "carry": 0.052992227552,
+    "expected_loss": 0,
+    "spread_beta": 0,
+    "first_stale": {
+     "information_as_of": "2027-01-15",
+     "age_days": 46,
+     "priced": true
+    }
+   },
+   {
+    "symbol": "VCIT",
+    "credit_convention": null,
+    "profile": {
+     "date": "2026-11-30",
+     "yieldToMaturity": 0.059061429954,
+     "duration": 5.8966174531,
+     "expenseRatio": 0.0003
+    },
+    "priced": true,
+    "stale": false,
+    "yield_used": 0.059061429954,
+    "carry": 0.058761429954,
+    "expected_loss": 0,
+    "spread_beta": 0,
+    "first_stale": {
+     "information_as_of": "2027-01-15",
+     "age_days": 46,
+     "priced": true
+    }
+   },
+   {
+    "symbol": "VCSH",
+    "credit_convention": null,
+    "profile": {
+     "date": "2026-11-30",
+     "yieldToMaturity": 0.055081539047,
+     "duration": 2.6591562101,
+     "expenseRatio": 0.0003
+    },
+    "priced": true,
+    "stale": false,
+    "yield_used": 0.055081539047,
+    "carry": 0.054781539047,
+    "expected_loss": 0,
+    "spread_beta": 0,
+    "first_stale": {
+     "information_as_of": "2027-01-15",
+     "age_days": 46,
+     "priced": true
+    }
+   },
+   {
+    "symbol": "VGIT",
+    "credit_convention": null,
+    "profile": {
+     "date": "2026-11-30",
+     "yieldToMaturity": 0.048036222227,
+     "duration": 4.8305816791,
+     "expenseRatio": 0.0003
+    },
+    "priced": true,
+    "stale": false,
+    "yield_used": 0.048036222227,
+    "carry": 0.047736222227,
+    "expected_loss": 0,
+    "spread_beta": 0,
+    "first_stale": {
+     "information_as_of": "2027-01-15",
+     "age_days": 46,
+     "priced": true
+    }
+   },
+   {
+    "symbol": "VGLT",
+    "credit_convention": null,
+    "profile": {
+     "date": "2026-11-30",
+     "yieldToMaturity": 0.053355317668,
+     "duration": 13.4169695452,
+     "expenseRatio": 0.0003
+    },
+    "priced": true,
+    "stale": false,
+    "yield_used": 0.053355317668,
+    "carry": 0.053055317668,
+    "expected_loss": 0,
+    "spread_beta": 0,
+    "first_stale": {
+     "information_as_of": "2027-01-15",
+     "age_days": 46,
+     "priced": true
+    }
+   },
+   {
+    "symbol": "VGSH",
+    "credit_convention": null,
+    "profile": {
+     "date": "2026-11-30",
+     "yieldToMaturity": 0.047426065625,
+     "duration": 1.8431035901,
+     "expenseRatio": 0.0003
+    },
+    "priced": true,
+    "stale": false,
+    "yield_used": 0.047426065625,
+    "carry": 0.047126065625,
+    "expected_loss": 0,
+    "spread_beta": 0,
+    "first_stale": {
+     "information_as_of": "2027-01-15",
+     "age_days": 46,
+     "priced": true
+    }
+   }
+  ]
+ },
+ "par_curve": {
+  "date": "2026-11-30",
+  "curve": {
+   "DGS3MO": 0.0432,
+   "DGS1": 0.0464,
+   "DGS2": 0.0474,
+   "DGS5": 0.0476,
+   "DGS10": 0.0493,
+   "DGS20": 0.0535
+  },
+  "files": [
+   {
+    "id": "DGS3MO",
+    "path": "data/history/macro/DGS3MO/2026.csv.gz",
+    "sha256": "0cd130b1044609f8bad0a1db8a0d9bbdd42822b3e7c5b5fb8c894cada802d1bb",
+    "value": 0.0432
+   },
+   {
+    "id": "DGS1",
+    "path": "data/history/macro/DGS1/2026.csv.gz",
+    "sha256": "4e0ed76f58aaa4c9dcf45d705e9acf956e724557f9af3d5dc19f9fd1b58e8b46",
+    "value": 0.0464
+   },
+   {
+    "id": "DGS2",
+    "path": "data/history/macro/DGS2/2026.csv.gz",
+    "sha256": "d28231f2cea5eca1a32d651a1eaefad5a7721c9e3c505f3faf1b5cd6b2d38126",
+    "value": 0.0474
+   },
+   {
+    "id": "DGS5",
+    "path": "data/history/macro/DGS5/2026.csv.gz",
+    "sha256": "a5b74e01c6d315136ad88394570996e2fbd5da3c26e64311a55353a5063392e5",
+    "value": 0.0476
+   },
+   {
+    "id": "DGS10",
+    "path": "data/history/macro/DGS10/2026.csv.gz",
+    "sha256": "a1c4d201c1ccaa48aa6fa4aa2b94fb34be857d14c43190de2bfe0a160965f757",
+    "value": 0.0493
+   },
+   {
+    "id": "DGS20",
+    "path": "data/history/macro/DGS20/2026.csv.gz",
+    "sha256": "ce049006934fcf2f5844ee0a36bd9c2173369258fec95a0632c042af57cdfb0e",
+    "value": 0.0535
+   }
+  ]
+ },
+ "comparison": [
+  {
+   "symbol": "BND",
+   "kind": "credit",
+   "yield_to_maturity": 0.053292227552,
+   "maturity": 8.254651747,
+   "par_at_maturity": 0.04870658,
+   "gap_bp": 45.9,
+   "option_adjusted_spread_bp": 33.1
+  },
+  {
+   "symbol": "VCIT",
+   "kind": "credit",
+   "yield_to_maturity": 0.059061429954,
+   "maturity": 7.595467424,
+   "par_at_maturity": 0.04848246,
+   "gap_bp": 105.8,
+   "option_adjusted_spread_bp": 101.1
+  },
+  {
+   "symbol": "VCSH",
+   "kind": "credit",
+   "yield_to_maturity": 0.055081539047,
+   "maturity": 3.1261867602,
+   "par_at_maturity": 0.04747508,
+   "gap_bp": 76.1,
+   "option_adjusted_spread_bp": 71.1
+  },
+  {
+   "symbol": "VGIT",
+   "kind": "treasury",
+   "yield_to_maturity": 0.048036222227,
+   "maturity": 5.5627106322,
+   "par_at_maturity": 0.04779132,
+   "gap_bp": 2.4,
+   "option_adjusted_spread_bp": null
+  },
+  {
+   "symbol": "VGLT",
+   "kind": "treasury",
+   "yield_to_maturity": 0.053355317668,
+   "maturity": 21.6888868505,
+   "par_at_maturity": 0.0535,
+   "gap_bp": -1.4,
+   "option_adjusted_spread_bp": null
+  },
+  {
+   "symbol": "VGSH",
+   "kind": "treasury",
+   "yield_to_maturity": 0.047426065625,
+   "maturity": 1.9531132189,
+   "par_at_maturity": 0.04735311,
+   "gap_bp": 0.7,
+   "option_adjusted_spread_bp": null
+  }
+ ],
+ "limits": [
+  "One day of pages; the yield to maturity and the duration change once a month, the SEC yield daily.",
+  "The par curve is a yield of new issues at par, read at the average maturity; it is a plausibility check of the published yields, not their method.",
+  "No iShares yield in the archived markets is dated at this month end (they are dated 27-nov and 1-dic), so the issuers are not compared on the same day.",
+  "A Vanguard profile in the engine needs a collector, credit conventions for BND, VCIT and VCSH, a staleness rule for monthly figures and a universe change after the v3 activation."
+ ]
+}
