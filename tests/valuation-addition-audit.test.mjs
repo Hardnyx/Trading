@@ -4,26 +4,52 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { compare } from "../scripts/holdings_addition_audit.mjs";
-import { afterInformation, fundTable, LEFT_OUT, studiedFunds, valuations, withValuations } from "../scripts/valuation_addition_audit.mjs";
+import { afterInformation, fundTable, LEFT_OUT, recordDay, RECORDS, studiedFunds, valuations, withValuations }
+  from "../scripts/valuation_addition_audit.mjs";
 import { KINDS, sealedInputs, sorted } from "../scripts/cap_sensitivity_audit.mjs";
 import { SEEDS } from "../scripts/search_convergence_audit.mjs";
 import { valuationAnchor, VALUATION_MAX_AGE_DAYS } from "../dist/assets/js/return-model.mjs?v=0.35.0";
 
-const RECORD = "docs/auditorias/valoracion-anadida-2026-12-24.json";
-const PAGES = "docs/auditorias/paginas-ishares-2026-12-24.json";
+/** Each archived audit and the page record it read. */
+const AUDITS = [["docs/auditorias/valoracion-anadida-2026-12-24.json", "docs/auditorias/paginas-ishares-2026-12-24.json"],
+  ["docs/auditorias/valoracion-anadida-vanguard-2026-12-24.json", "docs/auditorias/paginas-vanguard-2026-12-24.json"]];
 
-const page = (symbol, accepted = true, read = false) => ({
-  symbol, url: `https://www.ishares.com/us/products/${symbol}`, sha256: symbol.padEnd(64, "0"), saved_at: "2026-12-24T20:37:44Z",
+const page = (symbol, accepted = true, read = false, saved = "2026-12-24T20:37:44Z") => ({
+  symbol, url: `https://www.ishares.com/us/products/${symbol}`, sha256: symbol.padEnd(64, "0"), saved_at: saved,
   engine_reads_valuation: read,
   valuation: accepted ? { accepted: true, priceEarnings: 26.3, date: "2026-12-23", expenseRatio: 0.0003 }
     : { accepted: false, error: "Issuer P/E missing or relabelled" } });
+const ishares = (...funds) => ({ schema: "ishares-product-page-fields-v1", funds });
+const vanguardPage = (symbol, kind = "equity", saved = "2026-12-24T20:45:59Z") => ({
+  symbol, kind, url: `https://investor.vanguard.com/investment-products/etfs/profile/${symbol.toLowerCase()}`,
+  sha256: symbol.padEnd(64, "1"), saved_at: saved, expense_ratio: { text: "0.03%", value: 0.0003, date: "2026-04-28" },
+  ...(kind === "equity" ? { price_earnings: { text: "22.6x", value: 22.6, date: "2026-11-30" } } : {}) });
 
 test("the readings the engine does not use become valuations, except the funds left out for a stated reason", () => {
-  const out = valuations({ funds: [page("ITOT"), page("EFA", true, true), page("MUB", false), page("IWM")] });
+  const out = valuations(ishares(page("ITOT"), page("EFA", true, true), page("MUB", false), page("IWM")));
   assert.deepEqual(Object.keys(out.valuations), ["ITOT"]);
   assert.deepEqual(out.valuations.ITOT, { priceEarnings: 26.3, date: "2026-12-23", expenseRatio: 0.0003,
     source_url: "https://www.ishares.com/us/products/ITOT", observed_at: "2026-12-24T20:37:44Z", source_sha256: "ITOT".padEnd(64, "0") });
   assert.deepEqual(out.left_out, { IWM: LEFT_OUT.IWM });
+});
+
+test("Vanguard pages give the P/E and the expense ratio they state, for their equity funds only", () => {
+  const out = valuations({ schema: "vanguard-profile-page-fields-v1", funds: [vanguardPage("VV"), vanguardPage("BND", "bond")] });
+  assert.deepEqual(out, { left_out: {}, valuations: { VV: { priceEarnings: 22.6, date: "2026-11-30", expenseRatio: 0.0003,
+    expense_date: "2026-04-28", issuer: "Vanguard", source_url: "https://investor.vanguard.com/investment-products/etfs/profile/vv",
+    observed_at: "2026-12-24T20:45:59Z", source_sha256: "VV".padEnd(64, "1") } } });
+  const anchor = valuationAnchor({ symbol: "VV", type: "etf", equity_valuation: out.valuations.VV },
+    { informationAsOf: "2026-12-24", yieldCurve: { T10YIE: 2.3 } });
+  assert.match(anchor.source, /^Vanguard, P\/E 22\.6 al 2026-11-30/);
+  assert.throws(() => valuations({ schema: "other-v1", funds: [] }), /unknown page record other-v1/);
+  assert.deepEqual(Object.keys(RECORDS).sort(), ["ishares-product-page-fields-v1", "vanguard-profile-page-fields-v1"]);
+});
+
+test("a record's pages give the sealed day only if they were all saved on one New York day, that of its census", () => {
+  assert.equal(recordDay(ishares(page("A"), page("B", true, false, "2026-12-25T04:59:00Z"))), "2026-12-24");
+  assert.throws(() => recordDay(ishares(page("A"), page("B", true, false, "2026-12-25T05:01:00Z"))), /pages saved on 2 days/);
+  assert.throws(() => recordDay({ ...ishares(page("A")), census: { date: "2026-12-23" } }), /census of 2026-12-23, pages of 2026-12-24/);
+  assert.equal(recordDay({ ...ishares(page("A")), census: { date: "2026-12-24" } }), "2026-12-24");
 });
 
 const market = () => ({ assets: [{ symbol: "ITOT", type: "etf" }, { symbol: "EFA", type: "etf", equity_valuation: { priceEarnings: 18.9 } },
@@ -70,13 +96,19 @@ test("the studied funds are the ETFs the engine may buy in its sample, with thei
   assert.deepEqual(Object.entries(studiedFunds(x)), [["AGG", 0.0531], ["SPY", 0.062232]]);
 });
 
+for (const [RECORD, PAGES] of AUDITS) {
 const archived = existsSync(RECORD) ? JSON.parse(readFileSync(RECORD, "utf8")) : null;
+const name = RECORD.split("/").at(-1);
 
-test("the archived audit names its inputs and recomputes from them", { skip: !archived && "no archived audit" }, () => {
+test(`${name}: the archived audit names its inputs and recomputes from them`, { skip: !archived && "no archived audit" }, () => {
   const pages = readFileSync(PAGES);
   assert.equal(archived.page_record, PAGES);
   assert.equal(archived.page_record_sha256, createHash("sha256").update(pages).digest("hex"));
-  const { valuations: found, left_out } = valuations(JSON.parse(pages));
+  const record = JSON.parse(pages);
+  assert.equal(archived.date, recordDay(record));
+  assert.match(archived.question, new RegExp(`P/E of the ${RECORDS[record.schema].issuer} equity funds`));
+  assert.ok(archived.limits.includes(`The engine treats each added P/E as it treats ${RECORDS[record.schema].reads}: `));
+  const { valuations: found, left_out } = valuations(record);
   assert.deepEqual(archived.valuations, found);
   assert.deepEqual(archived.left_out, left_out);
   const { seal, marketCommit, volatilityCommit, seed } = sealedInputs(archived.date);
@@ -93,7 +125,7 @@ test("the archived audit names its inputs and recomputes from them", { skip: !ar
   assert.deepEqual(archived.funds, Object.fromEntries(KINDS.map(kind => [kind, fundTable(kind, market, volatility, found)])));
 });
 
-test("the archived reruns are each seed with and without the readings, and the comparison is theirs",
+test(`${name}: the archived reruns are each seed with and without the readings, and the comparison is theirs`,
   { skip: !archived && "no archived audit" }, () => {
   const jobs = run => `${run.kind}:${run.seed}:${run.added}`;
   const webSeed = archived.runs.find(r => r.kind === "web-default").seed;
@@ -105,7 +137,8 @@ test("the archived reruns are each seed with and without the readings, and the c
   assert.deepEqual(archived.comparison, compare(archived.runs, archived.added));
 });
 
-test("before the readings, the engine does with each fund what the census of that day says", { skip: !archived && "no archived audit" }, () => {
+test(`${name}: before the readings, the engine does with each fund what the census of that day says`,
+  { skip: !archived && "no archived audit" }, () => {
   const census = JSON.parse(readFileSync("docs/auditorias/censo-elegibles-2026-12-24.json", "utf8"));
   assert.equal(census.date, archived.date);
   const rows = new Map(census.assets.map(a => [a.symbol, a]));
@@ -115,4 +148,6 @@ test("before the readings, the engine does with each fund what the census of tha
     assert.equal(row.equity_valuation_date, null, f.symbol);
     assert.equal(f.class, row.class, f.symbol);
   }
+  for (const symbol of archived.kept) assert.notEqual(rows.get(symbol).equity_valuation_date, null, symbol);
 });
+}

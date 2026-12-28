@@ -13,6 +13,10 @@
  * so that the change they make can be told apart from the search's (compare() of scripts/holdings_addition_audit.mjs).
  * Everything else stays as sealed. Nothing is sealed, scored or changed.
  *
+ * It reads in the same way the P/E of the Vanguard equity funds that scripts/vanguard_profile_page_audit.py archived
+ * from the investor pages the refresh reads for their distributions (docs/auditorias/paginas-vanguard-2026-12-24.json),
+ * with the expense ratio the same page states; the engine already reads VTI's from the advisors page.
+ *
  *   node scripts/valuation_addition_audit.mjs <output.json> <page-record.json> [workers]
  */
 import { execFileSync } from "node:child_process";
@@ -41,16 +45,43 @@ const TOLERANCE = 1e-9;
 export const LEFT_OUT = { IWM: "the issuer P/E leaves out the companies with losses, about 40 % of the Russell 2000 (docs/pendientes.md item 2)" };
 const show = (commit, path) => JSON.parse(execFileSync("git", ["show", `${commit}:${path}`], { cwd: ROOT, maxBuffer: 1 << 30 }));
 
+/** What each archived page record is, and how the audit words its question and limits for it. */
+export const RECORDS = {
+  "ishares-product-page-fields-v1": { issuer: "iShares",
+    reads: "the five it reads" },
+  "vanguard-profile-page-fields-v1": { issuer: "Vanguard",
+    reads: "VTI's, which it reads with two decimals from the advisors page (these pages give one)" },
+};
+
+/** The page readings of a record, as the valuation the collector would write for each fund. */
+function readings(record) {
+  if (record.schema === "vanguard-profile-page-fields-v1")
+    return record.funds.filter(f => f.kind === "equity" && f.price_earnings).map(f => [f.symbol, {
+      priceEarnings: f.price_earnings.value, date: f.price_earnings.date, expenseRatio: f.expense_ratio.value,
+      expense_date: f.expense_ratio.date, issuer: "Vanguard", source_url: f.url, observed_at: f.saved_at, source_sha256: f.sha256 }]);
+  if (record.schema !== "ishares-product-page-fields-v1") throw Error(`unknown page record ${record.schema}`);
+  return record.funds.filter(f => f.valuation.accepted && !f.engine_reads_valuation).map(f => {
+    const { priceEarnings, date, expenseRatio } = f.valuation;
+    return [f.symbol, { priceEarnings, date, expenseRatio, source_url: f.url, observed_at: f.saved_at, source_sha256: f.sha256 }];
+  });
+}
+
 /** The valuations the collector would write from the archived page readings the engine does not use yet. */
 export function valuations(record) {
   const out = {}, left = {};
-  for (const f of record.funds) {
-    if (!f.valuation.accepted || f.engine_reads_valuation) continue;
-    if (LEFT_OUT[f.symbol]) { left[f.symbol] = LEFT_OUT[f.symbol]; continue; }
-    const { priceEarnings, date, expenseRatio } = f.valuation;
-    out[f.symbol] = { priceEarnings, date, expenseRatio, source_url: f.url, observed_at: f.saved_at, source_sha256: f.sha256 };
+  for (const [symbol, valuation] of readings(record)) {
+    if (LEFT_OUT[symbol]) left[symbol] = LEFT_OUT[symbol];
+    else out[symbol] = valuation;
   }
   return { valuations: out, left_out: left };
+}
+
+/** The one New York day on which every page of a record was saved: the sealed day whose inputs get its readings. */
+export function recordDay(record) {
+  const days = [...new Set(record.funds.map(f => observationDate(f.saved_at)))];
+  if (days.length !== 1) throw Error(`pages saved on ${days.length} days`);
+  if (record.census && record.census.date !== days[0]) throw Error(`census of ${record.census.date}, pages of ${days[0]}`);
+  return days[0];
 }
 
 /** A copy of the market with each valuation on a fund that has none; what was added, kept or refused. */
@@ -126,7 +157,7 @@ function compute({ kind, seed, added, found, marketCommit, volatilityCommit }) {
 async function main(output, recordPath, workers = "4") {
   if (!output || !recordPath) throw Error("usage: node scripts/valuation_addition_audit.mjs <output.json> <page-record.json> [workers]");
   const bytes = readFileSync(resolve(ROOT, recordPath)), record = JSON.parse(bytes);
-  const date = record.census.date;
+  const date = recordDay(record), { issuer, reads } = RECORDS[record.schema];
   const { seal, marketCommit, volatilityCommit, seed } = sealedInputs(date);
   if (seed !== SEEDS[0]) throw Error(`sealed seed ${seed} is not the first convergence seed ${SEEDS[0]}`);
   const market = show(marketCommit, "dist/data/market.json"), volatility = show(volatilityCommit, "dist/data/volatility.json");
@@ -145,7 +176,7 @@ async function main(output, recordPath, workers = "4") {
   const sealedBase = runs.find(r => r.kind === "reference" && r.seed === seed && !r.added);
   const result = {
     schema: "valuation-addition-v1", research_only: true, frozen_inputs: true,
-    question: "What would the engine do on a sealed day if the collector also read the issuer P/E of the iShares equity funds whose pages the refresh already downloads?",
+    question: `What would the engine do on a sealed day if the collector also read the issuer P/E of the ${issuer} equity funds whose pages the refresh already downloads?`,
     ...inputFields(seal, seed, marketCommit, volatilityCommit),
     page_record: recordPath, page_record_sha256: createHash("sha256").update(bytes).digest("hex"),
     valuation_max_age_days: VALUATION_MAX_AGE_DAYS, seeds: SEEDS, search: SEARCH,
@@ -154,7 +185,7 @@ async function main(output, recordPath, workers = "4") {
     base_reproduces_sealed: turnover(sorted(seal.positions), sealedBase.positions) < TOLERANCE,
     comparison: compare(runs, added),
     runs,
-    limits: "One reading of each page, saved after the sealed day's close and before the refresh that made its market; the collector would have read the pages a few hours later and could have read other figures. The reruns keep the sealed day's prices, forecasts, holdings and seeds, so they isolate the added valuations, at the sealed search budget. Only the two requests of the census: a mandate open to other countries would also use the international and global funds. The engine treats each added P/E as it treats the five it reads: it does not know how the issuer treats companies with losses, nor whether an earnings yield anchors a sector or factor fund. It measures what the engine would do with these readings, not whether the anchors they give forecast returns.",
+    limits: `One reading of each page, saved after the sealed day's close and before the refresh that made its market; the collector would have read the pages a few hours later and could have read other figures. The reruns keep the sealed day's prices, forecasts, holdings and seeds, so they isolate the added valuations, at the sealed search budget. Only the two requests of the census: a mandate open to other countries would also use the international and global funds. The engine treats each added P/E as it treats ${reads}: it does not know how the issuer treats companies with losses, nor whether an earnings yield anchors a sector or factor fund. It measures what the engine would do with these readings, not whether the anchors they give forecast returns.`,
   };
   writeFileSync(resolve(ROOT, output), JSON.stringify(result, null, 1) + "\n");
   console.log(JSON.stringify({ base_reproduces_sealed: result.base_reproduces_sealed, added, kept, left_out: Object.keys(left_out),

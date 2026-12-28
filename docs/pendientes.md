@@ -160,6 +160,30 @@ actualizó el de flujos.
   el motor haría con esas cifras ese día, no si sus anclas pronostican
   retornos; usarlas sigue siendo un cambio de universo para después de la
   activación.
+- **Qué haría el motor con el P/E de Vanguard (28-dic-2026, mismo
+  mercado):** con la misma auditoría se añadieron las 15 lecturas de las
+  fichas de Vanguard de fondos de acciones que el motor no tiene; el de VTI
+  ya lo lee de la página para asesores. Las dos peticiones estudiarían 9
+  fondos de EE. UU. que no podían comprar: los 7 de Vanguard sin
+  composición del pendiente 18 (VB, VBK, VBR, VO, VOE, VOT y VV), y VNQ y
+  VTV, con menos del 70 % de su composición con pronóstico propio. En la
+  muestra de la sellada ocupan el lugar de 8 acciones y de XLE. Sus anclas
+  van del 5,55 % de VOT al 7,52 % de VBR: 6 pasan el 6,22 % de SPY, y VBR y
+  VOE, con un 7,52 y un 7,27 %, también el 7,00 % de IJR, la más alta que
+  el motor estudiaba. VIG y VUG conservan la de su composición, y VEA, VT,
+  VWO y VXUS siguen fuera del mandato. La sellada sale igual con su semilla
+  y con otra de las tres de la auditoría de convergencia; con la tercera,
+  AGG sustituye a LQD, un 35 %, y con la cuarta cambia un 70 %, a AGG 35 %,
+  LQD 25 %, VTI 20 %, VB 10 %, VBK 5 % y efectivo 5 %. Es la única de las
+  cinco corridas con las lecturas que compra fondos añadidos, los dos sin
+  composición, que el motor cuenta como emisor desconocido. La de la web
+  sale igual
+  ([auditoría](auditorias/valoracion-anadida-vanguard-2026-12-24.json)). La
+  ficha no dice cómo trata a las empresas con pérdidas, que es por lo que
+  IWM queda fuera, y VB, VBK y VBR son de empresas pequeñas, como IWM; y el
+  bloque de beneficios da las anclas más altas a los fondos de valor, VBR y
+  VOE, sin distinguir si están baratos por su riesgo. Mide lo que el motor
+  haría con esas cifras ese día, no si sus anclas pronostican retornos.
 - **Terminado cuando:** todo ETF de renta variable comprable tiene ancla con
   fuente y fecha, neta de gastos, o queda en observación con el motivo.
 

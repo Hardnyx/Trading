@@ -1,0 +1,1576 @@
+{
+ "schema": "valuation-addition-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "What would the engine do on a sealed day if the collector also read the issuer P/E of the Vanguard equity funds whose pages the refresh already downloads?",
+ "engine_version": "0.35.0",
+ "date": "2026-12-24",
+ "sealed": [
+  {
+   "symbol": "LQD",
+   "weight": 0.35
+  },
+  {
+   "symbol": "SPY",
+   "weight": 0.35
+  },
+  {
+   "symbol": "IGSB",
+   "weight": 0.25
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "seed": 20261024,
+ "market_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "market_sha256": "6cd1324c77860a5c0b662d675c66dd35adb63887c027da082e346f502b87bf09",
+ "volatility_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "volatility_sha256": "3ac48ba185de68be2e102cf0786d0556edaf7daf67d9851e560b421508c6de92",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "page_record": "docs/auditorias/paginas-vanguard-2026-12-24.json",
+ "page_record_sha256": "2180c6ccb0745448adead801f3a55262009ffb28fd2e38d585cb16907f20744b",
+ "valuation_max_age_days": 45,
+ "seeds": [
+  20261024,
+  20261025,
+  20261026,
+  20261027
+ ],
+ "search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "valuations": {
+  "VB": {
+   "priceEarnings": 18.8,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-04-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vb",
+   "observed_at": "2026-12-24T20:46:04Z",
+   "source_sha256": "ff2c21e466d87f3d7cdb183edf87875fcb3b4ecd6089994019dbb403f25bd7ef"
+  },
+  "VBK": {
+   "priceEarnings": 28,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0005,
+   "expense_date": "2026-04-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vbk",
+   "observed_at": "2026-12-24T20:46:13Z",
+   "source_sha256": "44cb41943c120f05953358befc7572efd4cdc9478cbad1b66bba3f32ad15a7d9"
+  },
+  "VBR": {
+   "priceEarnings": 15.5,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0005,
+   "expense_date": "2026-04-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vbr",
+   "observed_at": "2026-12-24T20:46:06Z",
+   "source_sha256": "8694889fd1f6228d901e73c6a28f95c87b6663076de86392915dd99d0957e5dd"
+  },
+  "VEA": {
+   "priceEarnings": 14.6,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-04-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vea",
+   "observed_at": "2026-12-24T20:45:25Z",
+   "source_sha256": "35a146237b13d7f18092485967e765e5ee4955f08b484a8400a4d6696713af51"
+  },
+  "VIG": {
+   "priceEarnings": 24.3,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0004,
+   "expense_date": "2026-05-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vig",
+   "observed_at": "2026-12-24T20:45:40Z",
+   "source_sha256": "53b090b938586a204fef03a154fdfba7d69bb352bdcfaa3894d946376397c65c"
+  },
+  "VNQ": {
+   "priceEarnings": 30.2,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0013,
+   "expense_date": "2026-05-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vnq",
+   "observed_at": "2026-12-24T20:45:32Z",
+   "source_sha256": "00dfb962a37d71e8fc625d9d4d8b345356656f59a225f4e86d324781740f0894"
+  },
+  "VO": {
+   "priceEarnings": 20.3,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-04-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vo",
+   "observed_at": "2026-12-24T20:46:01Z",
+   "source_sha256": "75ce247deb7351875a255777524f3ffc669e0eeded7470fe17f5b390953c89ef"
+  },
+  "VOE": {
+   "priceEarnings": 16.6,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0005,
+   "expense_date": "2026-04-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/voe",
+   "observed_at": "2026-12-24T20:46:08Z",
+   "source_sha256": "89d110bce056161bd65b2c4cd2bd7f3709b3ce77a09f6619307da0e455670551"
+  },
+  "VOT": {
+   "priceEarnings": 31.6,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0005,
+   "expense_date": "2026-04-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vot",
+   "observed_at": "2026-12-24T20:46:11Z",
+   "source_sha256": "6ccd62fdd2861ee45a2d4f43c0accec9b2e0d5baf516cfbcc69274db9170acf6"
+  },
+  "VT": {
+   "priceEarnings": 18.6,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0006,
+   "expense_date": "2026-02-27",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vt",
+   "observed_at": "2026-12-24T20:45:56Z",
+   "source_sha256": "c68e8972450e982f8a0017c7519e11fdcf84142e941dcfe3b83033c8358537e4"
+  },
+  "VTI": {
+   "priceEarnings": 22,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-04-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vti",
+   "observed_at": "2026-12-24T20:45:20Z",
+   "source_sha256": "b1528f0f60501220eae8d6ecd1a69bc6f9f8c0d47566f49f64ce8b1af365ceba"
+  },
+  "VTV": {
+   "priceEarnings": 18.8,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-04-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vtv",
+   "observed_at": "2026-12-24T20:45:35Z",
+   "source_sha256": "6e1db3c087fd8259dbc9459e19180ae7e2d2b10fb281451b4938bf9822247709"
+  },
+  "VUG": {
+   "priceEarnings": 27.3,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-04-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vug",
+   "observed_at": "2026-12-24T20:45:37Z",
+   "source_sha256": "dfd76d83ac19e9e64d0a14c362a6431e639750a650cfcdb379dfb655badab8bb"
+  },
+  "VV": {
+   "priceEarnings": 22.6,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0003,
+   "expense_date": "2026-04-28",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vv",
+   "observed_at": "2026-12-24T20:45:59Z",
+   "source_sha256": "869a8705d5490472b947116802578be9aaff4e27ab81b3c69cdab0e5bb1855f6"
+  },
+  "VWO": {
+   "priceEarnings": 14.6,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0006,
+   "expense_date": "2026-02-27",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vwo",
+   "observed_at": "2026-12-24T20:45:28Z",
+   "source_sha256": "aae2e9cb3229e020281377f90ca80e0d55b5cd0eea3598f701ca65cc2a22c2f8"
+  },
+  "VXUS": {
+   "priceEarnings": 14.6,
+   "date": "2026-11-30",
+   "expenseRatio": 0.0005,
+   "expense_date": "2026-02-27",
+   "issuer": "Vanguard",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vxus",
+   "observed_at": "2026-12-24T20:45:22Z",
+   "source_sha256": "de0aa706a7bdb13ac710538d94f3a1a9abb4c995b337de2c3c74f1353c8f4412"
+  }
+ },
+ "left_out": {},
+ "added": [
+  "VB",
+  "VBK",
+  "VBR",
+  "VEA",
+  "VIG",
+  "VNQ",
+  "VO",
+  "VOE",
+  "VOT",
+  "VT",
+  "VTV",
+  "VUG",
+  "VV",
+  "VWO",
+  "VXUS"
+ ],
+ "kept": [
+  "VTI"
+ ],
+ "missing": [],
+ "refused": {},
+ "funds": {
+  "reference": {
+   "information_as_of": "2026-12-24",
+   "sample_added": [
+    "VB",
+    "VBK",
+    "VBR",
+    "VNQ",
+    "VO",
+    "VOE",
+    "VOT",
+    "VTV",
+    "VV"
+   ],
+   "sample_removed": [
+    "C",
+    "GOOGL",
+    "HON",
+    "INTU",
+    "MSFT",
+    "NKE",
+    "TGT",
+    "UNH",
+    "XLE"
+   ],
+   "studied_funds_before": {
+    "AGG": 0.0531,
+    "DIA": 0.05976,
+    "HYG": 0.0559,
+    "IEF": 0.0483,
+    "IEI": 0.0472,
+    "IGSB": 0.0537,
+    "IJH": 0.064926,
+    "IJR": 0.070014,
+    "LQD": 0.057,
+    "QQQ": 0.064775,
+    "QUAL": 0.061934,
+    "SGOV": 0.0418,
+    "SHV": 0.0427,
+    "SHY": 0.0471,
+    "SPY": 0.062232,
+    "TIP": 0.047846,
+    "TLT": 0.0533,
+    "VIG": 0.056762,
+    "VTI": 0.063941,
+    "VUG": 0.068817,
+    "XLE": 0.052854
+   },
+   "studied_funds_after": {
+    "AGG": 0.0531,
+    "DIA": 0.05976,
+    "HYG": 0.0559,
+    "IEF": 0.0483,
+    "IEI": 0.0472,
+    "IGSB": 0.0537,
+    "IJH": 0.064926,
+    "IJR": 0.070014,
+    "LQD": 0.057,
+    "QQQ": 0.064775,
+    "QUAL": 0.061934,
+    "SGOV": 0.0418,
+    "SHV": 0.0427,
+    "SHY": 0.0471,
+    "SPY": 0.062232,
+    "TIP": 0.047846,
+    "TLT": 0.0533,
+    "VB": 0.068635,
+    "VBK": 0.057949,
+    "VBR": 0.07523,
+    "VIG": 0.056762,
+    "VNQ": 0.055588,
+    "VO": 0.066277,
+    "VOE": 0.072665,
+    "VOT": 0.055507,
+    "VTI": 0.063941,
+    "VTV": 0.068635,
+    "VUG": 0.068817,
+    "VV": 0.063269
+   },
+   "funds": [
+    {
+     "symbol": "VB",
+     "class": "us-equity",
+     "price_earnings": 18.8,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:46:04Z",
+     "expense_ratio": 0.0003,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.068635,
+      "low": -0.081365,
+      "high": 0.218635,
+      "source": "Vanguard, P/E 18.8 al 2026-11-30: rendimiento de beneficios 5.3% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.03% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VBK",
+     "class": "us-equity",
+     "price_earnings": 28,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:46:13Z",
+     "expense_ratio": 0.0005,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.057949,
+      "low": -0.092051,
+      "high": 0.207949,
+      "source": "Vanguard, P/E 28.0 al 2026-11-30: rendimiento de beneficios 3.6% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.05% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VBR",
+     "class": "us-equity",
+     "price_earnings": 15.5,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:46:06Z",
+     "expense_ratio": 0.0005,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.07523,
+      "low": -0.07477,
+      "high": 0.22523,
+      "source": "Vanguard, P/E 15.5 al 2026-11-30: rendimiento de beneficios 6.5% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.05% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VEA",
+     "class": "international-equity",
+     "price_earnings": 14.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:25Z",
+     "expense_ratio": 0.0003,
+     "holdings": {
+      "as_of": "2026-09-30"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VIG",
+     "class": "us-equity",
+     "price_earnings": 24.3,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:40Z",
+     "expense_ratio": 0.0004,
+     "holdings": {
+      "as_of": "2026-10-31"
+     },
+     "before": {
+      "status": "studied",
+      "reason": null
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.056762,
+      "low": -0.145996,
+      "high": 0.203036,
+      "source": "Holdings al 2026-10-31: 77% del peso con ancla propia de 74 acciones; resto con prior 6% ±15 pp; gastos del fondo 0.04% descontados"
+     }
+    },
+    {
+     "symbol": "VNQ",
+     "class": "us-equity",
+     "price_earnings": 30.2,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:32Z",
+     "expense_ratio": 0.0013,
+     "holdings": {
+      "as_of": "2026-10-31"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.055588,
+      "low": -0.094412,
+      "high": 0.205588,
+      "source": "Vanguard, P/E 30.2 al 2026-11-30: rendimiento de beneficios 3.3% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.13% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VO",
+     "class": "us-equity",
+     "price_earnings": 20.3,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:46:01Z",
+     "expense_ratio": 0.0003,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.066277,
+      "low": -0.083723,
+      "high": 0.216277,
+      "source": "Vanguard, P/E 20.3 al 2026-11-30: rendimiento de beneficios 4.9% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.03% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VOE",
+     "class": "us-equity",
+     "price_earnings": 16.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:46:08Z",
+     "expense_ratio": 0.0005,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.072665,
+      "low": -0.077335,
+      "high": 0.222665,
+      "source": "Vanguard, P/E 16.6 al 2026-11-30: rendimiento de beneficios 6.0% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.05% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VOT",
+     "class": "us-equity",
+     "price_earnings": 31.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:46:11Z",
+     "expense_ratio": 0.0005,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.055507,
+      "low": -0.094493,
+      "high": 0.205507,
+      "source": "Vanguard, P/E 31.6 al 2026-11-30: rendimiento de beneficios 3.2% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.05% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VT",
+     "class": "global-equity",
+     "price_earnings": 18.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:56Z",
+     "expense_ratio": 0.0006,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VTV",
+     "class": "us-equity",
+     "price_earnings": 18.8,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:35Z",
+     "expense_ratio": 0.0003,
+     "holdings": {
+      "as_of": "2026-09-30"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.068635,
+      "low": -0.081365,
+      "high": 0.218635,
+      "source": "Vanguard, P/E 18.8 al 2026-11-30: rendimiento de beneficios 5.3% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.03% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VUG",
+     "class": "us-equity",
+     "price_earnings": 27.3,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:37Z",
+     "expense_ratio": 0.0003,
+     "holdings": {
+      "as_of": "2026-09-30"
+     },
+     "before": {
+      "status": "studied",
+      "reason": null
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.068817,
+      "low": -0.153867,
+      "high": 0.247991,
+      "source": "Holdings al 2026-09-30: 76% del peso con ancla propia de 43 acciones; resto con prior 6% ±15 pp; gastos del fondo 0.03% descontados"
+     }
+    },
+    {
+     "symbol": "VV",
+     "class": "us-equity",
+     "price_earnings": 22.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:59Z",
+     "expense_ratio": 0.0003,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.063269,
+      "low": -0.086731,
+      "high": 0.213269,
+      "source": "Vanguard, P/E 22.6 al 2026-11-30: rendimiento de beneficios 4.4% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.03% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VWO",
+     "class": "international-equity",
+     "price_earnings": 14.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:28Z",
+     "expense_ratio": 0.0006,
+     "holdings": {
+      "as_of": "2026-10-31"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VXUS",
+     "class": "international-equity",
+     "price_earnings": 14.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:22Z",
+     "expense_ratio": 0.0005,
+     "holdings": {
+      "as_of": "2026-10-31"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    }
+   ]
+  },
+  "web-default": {
+   "information_as_of": "2026-12-24",
+   "sample_added": [
+    "VB",
+    "VBK",
+    "VBR",
+    "VNQ",
+    "VO",
+    "VOE",
+    "VOT",
+    "VTV",
+    "VV"
+   ],
+   "sample_removed": [],
+   "studied_funds_before": {
+    "AGG": 0.0531,
+    "DGRO": 0.058689,
+    "DIA": 0.0594,
+    "HYG": 0.0559,
+    "IEF": 0.0483,
+    "IEI": 0.0472,
+    "IGSB": 0.0537,
+    "IJH": 0.064926,
+    "IJR": 0.070014,
+    "LQD": 0.057,
+    "QQQ": 0.064324,
+    "QUAL": 0.06063,
+    "SCHD": 0.056617,
+    "SGOV": 0.0418,
+    "SHV": 0.0427,
+    "SHY": 0.0471,
+    "SPY": 0.062232,
+    "TIP": 0.047846,
+    "TLT": 0.0533,
+    "VIG": 0.05962,
+    "VTI": 0.063941,
+    "VUG": 0.066162,
+    "XLE": 0.055919,
+    "XLK": 0.067422,
+    "XLV": 0.05618
+   },
+   "studied_funds_after": {
+    "AGG": 0.0531,
+    "DGRO": 0.058689,
+    "DIA": 0.0594,
+    "HYG": 0.0559,
+    "IEF": 0.0483,
+    "IEI": 0.0472,
+    "IGSB": 0.0537,
+    "IJH": 0.064926,
+    "IJR": 0.070014,
+    "LQD": 0.057,
+    "QQQ": 0.064324,
+    "QUAL": 0.06063,
+    "SCHD": 0.056617,
+    "SGOV": 0.0418,
+    "SHV": 0.0427,
+    "SHY": 0.0471,
+    "SPY": 0.062232,
+    "TIP": 0.047846,
+    "TLT": 0.0533,
+    "VB": 0.068635,
+    "VBK": 0.057949,
+    "VBR": 0.07523,
+    "VIG": 0.05962,
+    "VNQ": 0.055588,
+    "VO": 0.066277,
+    "VOE": 0.072665,
+    "VOT": 0.055507,
+    "VTI": 0.063941,
+    "VTV": 0.068635,
+    "VUG": 0.066162,
+    "VV": 0.063269,
+    "XLE": 0.055919,
+    "XLK": 0.067422,
+    "XLV": 0.05618
+   },
+   "funds": [
+    {
+     "symbol": "VB",
+     "class": "us-equity",
+     "price_earnings": 18.8,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:46:04Z",
+     "expense_ratio": 0.0003,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.068635,
+      "low": -0.081365,
+      "high": 0.218635,
+      "source": "Vanguard, P/E 18.8 al 2026-11-30: rendimiento de beneficios 5.3% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.03% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VBK",
+     "class": "us-equity",
+     "price_earnings": 28,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:46:13Z",
+     "expense_ratio": 0.0005,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.057949,
+      "low": -0.092051,
+      "high": 0.207949,
+      "source": "Vanguard, P/E 28.0 al 2026-11-30: rendimiento de beneficios 3.6% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.05% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VBR",
+     "class": "us-equity",
+     "price_earnings": 15.5,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:46:06Z",
+     "expense_ratio": 0.0005,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.07523,
+      "low": -0.07477,
+      "high": 0.22523,
+      "source": "Vanguard, P/E 15.5 al 2026-11-30: rendimiento de beneficios 6.5% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.05% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VEA",
+     "class": "international-equity",
+     "price_earnings": 14.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:25Z",
+     "expense_ratio": 0.0003,
+     "holdings": {
+      "as_of": "2026-09-30"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VIG",
+     "class": "us-equity",
+     "price_earnings": 24.3,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:40Z",
+     "expense_ratio": 0.0004,
+     "holdings": {
+      "as_of": "2026-10-31"
+     },
+     "before": {
+      "status": "studied",
+      "reason": null
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.05962,
+      "low": -0.143138,
+      "high": 0.205894,
+      "source": "Holdings al 2026-10-31: 77% del peso con ancla propia de 74 acciones; resto con prior 6% ±15 pp; gastos del fondo 0.04% descontados"
+     }
+    },
+    {
+     "symbol": "VNQ",
+     "class": "us-equity",
+     "price_earnings": 30.2,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:32Z",
+     "expense_ratio": 0.0013,
+     "holdings": {
+      "as_of": "2026-10-31"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.055588,
+      "low": -0.094412,
+      "high": 0.205588,
+      "source": "Vanguard, P/E 30.2 al 2026-11-30: rendimiento de beneficios 3.3% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.13% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VO",
+     "class": "us-equity",
+     "price_earnings": 20.3,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:46:01Z",
+     "expense_ratio": 0.0003,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.066277,
+      "low": -0.083723,
+      "high": 0.216277,
+      "source": "Vanguard, P/E 20.3 al 2026-11-30: rendimiento de beneficios 4.9% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.03% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VOE",
+     "class": "us-equity",
+     "price_earnings": 16.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:46:08Z",
+     "expense_ratio": 0.0005,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.072665,
+      "low": -0.077335,
+      "high": 0.222665,
+      "source": "Vanguard, P/E 16.6 al 2026-11-30: rendimiento de beneficios 6.0% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.05% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VOT",
+     "class": "us-equity",
+     "price_earnings": 31.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:46:11Z",
+     "expense_ratio": 0.0005,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.055507,
+      "low": -0.094493,
+      "high": 0.205507,
+      "source": "Vanguard, P/E 31.6 al 2026-11-30: rendimiento de beneficios 3.2% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.05% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VT",
+     "class": "global-equity",
+     "price_earnings": 18.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:56Z",
+     "expense_ratio": 0.0006,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VTV",
+     "class": "us-equity",
+     "price_earnings": 18.8,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:35Z",
+     "expense_ratio": 0.0003,
+     "holdings": {
+      "as_of": "2026-09-30"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.068635,
+      "low": -0.081365,
+      "high": 0.218635,
+      "source": "Vanguard, P/E 18.8 al 2026-11-30: rendimiento de beneficios 5.3% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.03% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VUG",
+     "class": "us-equity",
+     "price_earnings": 27.3,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:37Z",
+     "expense_ratio": 0.0003,
+     "holdings": {
+      "as_of": "2026-09-30"
+     },
+     "before": {
+      "status": "studied",
+      "reason": null
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.066162,
+      "low": -0.156522,
+      "high": 0.245336,
+      "source": "Holdings al 2026-09-30: 76% del peso con ancla propia de 43 acciones; resto con prior 6% ±15 pp; gastos del fondo 0.03% descontados"
+     }
+    },
+    {
+     "symbol": "VV",
+     "class": "us-equity",
+     "price_earnings": 22.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:59Z",
+     "expense_ratio": 0.0003,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.063269,
+      "low": -0.086731,
+      "high": 0.213269,
+      "source": "Vanguard, P/E 22.6 al 2026-11-30: rendimiento de beneficios 4.4% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.03% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "VWO",
+     "class": "international-equity",
+     "price_earnings": 14.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:28Z",
+     "expense_ratio": 0.0006,
+     "holdings": {
+      "as_of": "2026-10-31"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VXUS",
+     "class": "international-equity",
+     "price_earnings": 14.6,
+     "date": "2026-11-30",
+     "observed_at": "2026-12-24T20:45:22Z",
+     "expense_ratio": 0.0005,
+     "holdings": {
+      "as_of": "2026-10-31"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    }
+   ]
+  }
+ },
+ "base_reproduces_sealed": true,
+ "comparison": {
+  "reference": {
+   "seeds": [
+    {
+     "seed": 20261024,
+     "base": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0,
+     "holds_added": [],
+     "portfolio_no_base_gives": false
+    },
+    {
+     "seed": 20261025,
+     "base": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0,
+     "holds_added": [],
+     "portfolio_no_base_gives": false
+    },
+    {
+     "seed": 20261026,
+     "base": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0.35,
+     "holds_added": [],
+     "portfolio_no_base_gives": true
+    },
+    {
+     "seed": 20261027,
+     "base": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.2
+      },
+      {
+       "symbol": "VB",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "VBK",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0.7,
+     "holds_added": [
+      "VB",
+      "VBK"
+     ],
+     "portfolio_no_base_gives": true
+    }
+   ],
+   "moved_by": "some_seeds",
+   "distinct_bases": 1
+  },
+  "web-default": {
+   "seeds": [
+    {
+     "seed": 20261024,
+     "base": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0,
+     "holds_added": [],
+     "portfolio_no_base_gives": false
+    }
+   ],
+   "moved_by": "no_seed",
+   "distinct_bases": 1
+  }
+ },
+ "runs": [
+  {
+   "kind": "reference",
+   "seed": 20261024,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261024,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261025,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261025,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261026,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261026,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261027,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261027,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.25
+    },
+    {
+     "symbol": "VTI",
+     "weight": 0.2
+    },
+    {
+     "symbol": "VB",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "VBK",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "web-default",
+   "seed": 20261024,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "web-default",
+   "seed": 20261024,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  }
+ ],
+ "limits": "One reading of each page, saved after the sealed day's close and before the refresh that made its market; the collector would have read the pages a few hours later and could have read other figures. The reruns keep the sealed day's prices, forecasts, holdings and seeds, so they isolate the added valuations, at the sealed search budget. Only the two requests of the census: a mandate open to other countries would also use the international and global funds. The engine treats each added P/E as it treats VTI's, which it reads with two decimals from the advisors page (these pages give one): it does not know how the issuer treats companies with losses, nor whether an earnings yield anchors a sector or factor fund. It measures what the engine would do with these readings, not whether the anchors they give forecast returns."
+}
