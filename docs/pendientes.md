@@ -142,6 +142,24 @@ actualizó el de flujos.
   Usarlos es un cambio de universo para después de la activación, con su
   auditoría de entradas congeladas
   ([fichas de iShares](auditorias/paginas-ishares-2026-12-24.json)).
+- **Qué haría el motor con ese P/E (28-dic-2026, mercado sellado del
+  24-dic):** a las entradas congeladas de la propuesta sellada ese día se
+  añadieron las 25 lecturas que el motor no usa, todas menos la de IWM. La
+  petición de la sellada estudiaría 6 (IBB, ITOT, IWB, IWD, MTUM y USMV),
+  que en su muestra ocupan el lugar de 6 acciones (C, GOOGL, HON, INTU, TGT
+  y UNH); IWF y SOXX serían comprables, pero quedan fuera de la muestra. La
+  de la web estudiaría los 8. Con su P/E, sus anclas van del 5,25 % de SOXX
+  al 6,10 % de IWD, por debajo del 6,22 % de SPY, y las de los fondos que
+  ya estudiaba no cambian: DGRO y QUAL conservan la de su composición, y
+  los 15 internacionales y globales siguen fuera del mandato. La sellada
+  sale igual con su semilla y con dos de las otras tres de la auditoría de
+  convergencia; con la otra, AGG sustituye a LQD, un 35 %, en una cartera
+  que ninguna de las cuatro da sin las lecturas. La de la web sale igual.
+  Con las lecturas, ninguna de las cinco corridas compra uno de esos fondos
+  ([auditoría](auditorias/valoracion-anadida-2026-12-24.json)). Mide lo que
+  el motor haría con esas cifras ese día, no si sus anclas pronostican
+  retornos; usarlas sigue siendo un cambio de universo para después de la
+  activación.
 - **Terminado cuando:** todo ETF de renta variable comprable tiene ancla con
   fuente y fecha, neta de gastos, o queda en observación con el motivo.
 

@@ -1,0 +1,1980 @@
+{
+ "schema": "valuation-addition-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "What would the engine do on a sealed day if the collector also read the issuer P/E of the iShares equity funds whose pages the refresh already downloads?",
+ "engine_version": "0.35.0",
+ "date": "2026-12-24",
+ "sealed": [
+  {
+   "symbol": "LQD",
+   "weight": 0.35
+  },
+  {
+   "symbol": "SPY",
+   "weight": 0.35
+  },
+  {
+   "symbol": "IGSB",
+   "weight": 0.25
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "seed": 20261024,
+ "market_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "market_sha256": "6cd1324c77860a5c0b662d675c66dd35adb63887c027da082e346f502b87bf09",
+ "volatility_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+ "volatility_sha256": "3ac48ba185de68be2e102cf0786d0556edaf7daf67d9851e560b421508c6de92",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "page_record": "docs/auditorias/paginas-ishares-2026-12-24.json",
+ "page_record_sha256": "9752703f11b3142c8beb1b25875b94f047c3987a3cd548f42633e2305f799fc9",
+ "valuation_max_age_days": 45,
+ "seeds": [
+  20261024,
+  20261025,
+  20261026,
+  20261027
+ ],
+ "search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "valuations": {
+  "ACWI": {
+   "priceEarnings": 23.42585,
+   "date": "2026-12-23",
+   "expenseRatio": 0.003,
+   "source_url": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf",
+   "observed_at": "2026-12-24T20:38:54Z",
+   "source_sha256": "480bbab282d69bddd0e1b6707218c2ab34589b0c367d70eb47cd7dc2e480a1ad"
+  },
+  "DGRO": {
+   "priceEarnings": 23.36164,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0008,
+   "source_url": "https://www.ishares.com/us/products/264623/ishares-core-dividend-growth-etf",
+   "observed_at": "2026-12-24T20:38:23Z",
+   "source_sha256": "c86f967d3019d0705f82a519bce13bc26cd80495a5a3688500454dd6e056465b"
+  },
+  "ECH": {
+   "priceEarnings": 12.51728,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0059,
+   "source_url": "https://www.ishares.com/us/products/239618/ishares-msci-chile-etf",
+   "observed_at": "2026-12-24T20:38:01Z",
+   "source_sha256": "3cbc0805cb16c30d6b5836f0846871a77de8f0e2ca9b6846cd5d36d7abfdd329"
+  },
+  "EPU": {
+   "priceEarnings": 13.24058,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0059,
+   "source_url": "https://www.ishares.com/us/products/239606/ishares-msci-peru-and-global-exposure-etf",
+   "observed_at": "2026-12-24T20:38:04Z",
+   "source_sha256": "651a0fd6be1393afcc1438f89ef7e6ba0005ad1a5a3c4e2f3585f4e211345733"
+  },
+  "EWA": {
+   "priceEarnings": 20.20698,
+   "date": "2026-12-23",
+   "expenseRatio": 0.005,
+   "source_url": "https://www.ishares.com/us/products/239607/ishares-msci-australia-etf",
+   "observed_at": "2026-12-24T20:38:45Z",
+   "source_sha256": "3959f114e5156f7a63a870f97e807649a9ad0127c14a7c85804a858be6b6be61"
+  },
+  "EWC": {
+   "priceEarnings": 20.47996,
+   "date": "2026-12-23",
+   "expenseRatio": 0.005,
+   "source_url": "https://www.ishares.com/us/products/239615/ishares-msci-canada-etf",
+   "observed_at": "2026-12-24T20:38:43Z",
+   "source_sha256": "3712634f6872b9df1f6940da2343c9e1761b966221385ab4f8d2727d552b5c4e"
+  },
+  "EWG": {
+   "priceEarnings": 17.99109,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0049,
+   "source_url": "https://www.ishares.com/us/products/239650/ishares-msci-germany-etf",
+   "observed_at": "2026-12-24T20:38:37Z",
+   "source_sha256": "a82aade5ee667d50080b74682e606113bf8154f677131e1d6e3a7fd4141e644d"
+  },
+  "EWJ": {
+   "priceEarnings": 18.37301,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0049,
+   "source_url": "https://www.ishares.com/us/products/239665/ishares-msci-japan-etf",
+   "observed_at": "2026-12-24T20:37:53Z",
+   "source_sha256": "d4f52a0749b68c1ac295c92bf938bc73d817c2f20070bfcd14445b3ec769c11f"
+  },
+  "EWT": {
+   "priceEarnings": 27.96344,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0059,
+   "source_url": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+   "observed_at": "2026-12-24T20:38:48Z",
+   "source_sha256": "dbf5c0912c4ce9faf751d60e4368036c143ee31af8f09885168b1285a9af13d0"
+  },
+  "EWU": {
+   "priceEarnings": 18.10107,
+   "date": "2026-12-23",
+   "expenseRatio": 0.005,
+   "source_url": "https://www.ishares.com/us/products/239690/ishares-msci-united-kingdom-etf",
+   "observed_at": "2026-12-24T20:38:40Z",
+   "source_sha256": "eefd093e60a16274717109216fb94258c8eb04de870b57ec917f191f9005e0da"
+  },
+  "EWW": {
+   "priceEarnings": 14.68568,
+   "date": "2026-12-23",
+   "expenseRatio": 0.005,
+   "source_url": "https://www.ishares.com/us/products/239670/ishares-msci-mexico-etf",
+   "observed_at": "2026-12-24T20:37:58Z",
+   "source_sha256": "88e83c35c8806cef44b72cc66aef5665bf4cb6b979ff39705694b7b2a18497dc"
+  },
+  "EWZ": {
+   "priceEarnings": 10.12037,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0059,
+   "source_url": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf",
+   "observed_at": "2026-12-24T20:37:55Z",
+   "source_sha256": "f6a9f16db3368b766760256d95825879252771562fda6e86dfb533a467fc29cc"
+  },
+  "FXI": {
+   "priceEarnings": 10.84418,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0074,
+   "source_url": "https://www.ishares.com/us/products/239536/ishares-china-large-cap-etf",
+   "observed_at": "2026-12-24T20:38:34Z",
+   "source_sha256": "a963e0f170b1ce63f6e00ea2e5a8bd78bf7e58077b45c2987892cdea1cbe8d63"
+  },
+  "IBB": {
+   "priceEarnings": 29.22597,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0044,
+   "source_url": "https://www.ishares.com/us/products/239699/ishares-biotechnology-etf",
+   "observed_at": "2026-12-24T20:38:51Z",
+   "source_sha256": "6e1de9b55772aa509cff40d1dfcd8c2418878358c5d74efb1a1fa97e901c2373"
+  },
+  "INDA": {
+   "priceEarnings": 23.58744,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0060999999999999995,
+   "source_url": "https://www.ishares.com/us/products/239659/ishares-msci-india-etf",
+   "observed_at": "2026-12-24T20:38:29Z",
+   "source_sha256": "c8b551418bb17d6f705e9887ae0b3b1fbaa44aead27749ff407ff29fc24457b7"
+  },
+  "ITOT": {
+   "priceEarnings": 26.34543,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0003,
+   "source_url": "https://www.ishares.com/us/products/239724/ishares-core-s-p-total-u-s-stock-market-etf",
+   "observed_at": "2026-12-24T20:39:02Z",
+   "source_sha256": "f17a5ce8ebf58bd0b8899e2c4c31ea6abe20132f4ba1ab070b34feb1ecdea749"
+  },
+  "IWB": {
+   "priceEarnings": 26.83513,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0015,
+   "source_url": "https://www.ishares.com/us/products/239707/ishares-russell-1000-etf",
+   "observed_at": "2026-12-24T20:39:10Z",
+   "source_sha256": "0e2e9857895f09de987d9fbb9e49e3baf1afa274d3b2b6736a3cad3497c5ac12"
+  },
+  "IWD": {
+   "priceEarnings": 23.23484,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0018,
+   "source_url": "https://www.ishares.com/us/products/239708/ishares-russell-1000-value-etf",
+   "observed_at": "2026-12-24T20:39:16Z",
+   "source_sha256": "1c391796475940d9210ab0cf7906e43ea663dc1e8011e99cd413b87c4a011647"
+  },
+  "IWF": {
+   "priceEarnings": 32.99988,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0018,
+   "source_url": "https://www.ishares.com/us/products/239706/ishares-russell-1000-growth-etf",
+   "observed_at": "2026-12-24T20:39:13Z",
+   "source_sha256": "5e6fe8dea193c39f185b79a476e3025f52ac1fdfcb2300508fcaf2323697d8a8"
+  },
+  "MCHI": {
+   "priceEarnings": 12.12098,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0059,
+   "source_url": "https://www.ishares.com/us/products/239619/ishares-msci-china-etf",
+   "observed_at": "2026-12-24T20:38:32Z",
+   "source_sha256": "46d5281c69ea21c97b7fce4d5f48b411781b4bffe0ca73c4533b18f872d3b861"
+  },
+  "MTUM": {
+   "priceEarnings": 28.66435,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0015,
+   "source_url": "https://www.ishares.com/us/products/251614/ishares-msci-usa-momentum-factor-etf",
+   "observed_at": "2026-12-24T20:38:20Z",
+   "source_sha256": "2d6711434f1bfeeddd1abbb77b0d9face7ffd8a7fa9922946a7a39953ce6a11a"
+  },
+  "QUAL": {
+   "priceEarnings": 28.43718,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0015,
+   "source_url": "https://www.ishares.com/us/products/256101/ishares-msci-usa-quality-factor-etf",
+   "observed_at": "2026-12-24T20:38:15Z",
+   "source_sha256": "76846d73838bbdbd14f666de4b4c8a8ea8dd2caf68dfd88fc57d53377f513b0d"
+  },
+  "SOXX": {
+   "priceEarnings": 31.9497,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0033,
+   "source_url": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf",
+   "observed_at": "2026-12-24T20:38:12Z",
+   "source_sha256": "d343df5fca1f89cb876f92dd4bc2158eb7f250fce63bb38286cc717adf5324ce"
+  },
+  "URTH": {
+   "priceEarnings": 24.51378,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0024,
+   "source_url": "https://www.ishares.com/us/products/239696/ishares-msci-world-etf",
+   "observed_at": "2026-12-24T20:38:59Z",
+   "source_sha256": "3da003d3f05ae7c5b2433e9561bfe17171e9e821af8746f90eb26b9f7106b467"
+  },
+  "USMV": {
+   "priceEarnings": 24.89251,
+   "date": "2026-12-23",
+   "expenseRatio": 0.0015,
+   "source_url": "https://www.ishares.com/us/products/239695/ishares-msci-usa-min-vol-factor-etf",
+   "observed_at": "2026-12-24T20:38:18Z",
+   "source_sha256": "6e2220b3ccf36d85666e63de47dfb1714e3adb1758874279ef5bbbc04589bfb5"
+  }
+ },
+ "left_out": {
+  "IWM": "the issuer P/E leaves out the companies with losses, about 40 % of the Russell 2000 (docs/pendientes.md item 2)"
+ },
+ "added": [
+  "ACWI",
+  "DGRO",
+  "ECH",
+  "EPU",
+  "EWA",
+  "EWC",
+  "EWG",
+  "EWJ",
+  "EWT",
+  "EWU",
+  "EWW",
+  "EWZ",
+  "FXI",
+  "IBB",
+  "INDA",
+  "ITOT",
+  "IWB",
+  "IWD",
+  "IWF",
+  "MCHI",
+  "MTUM",
+  "QUAL",
+  "SOXX",
+  "URTH",
+  "USMV"
+ ],
+ "kept": [],
+ "missing": [],
+ "refused": {},
+ "funds": {
+  "reference": {
+   "information_as_of": "2026-12-24",
+   "sample_added": [
+    "IBB",
+    "ITOT",
+    "IWB",
+    "IWD",
+    "MTUM",
+    "USMV"
+   ],
+   "sample_removed": [
+    "C",
+    "GOOGL",
+    "HON",
+    "INTU",
+    "TGT",
+    "UNH"
+   ],
+   "studied_funds_before": {
+    "AGG": 0.0531,
+    "DIA": 0.05976,
+    "HYG": 0.0559,
+    "IEF": 0.0483,
+    "IEI": 0.0472,
+    "IGSB": 0.0537,
+    "IJH": 0.064926,
+    "IJR": 0.070014,
+    "LQD": 0.057,
+    "QQQ": 0.064775,
+    "QUAL": 0.061934,
+    "SGOV": 0.0418,
+    "SHV": 0.0427,
+    "SHY": 0.0471,
+    "SPY": 0.062232,
+    "TIP": 0.047846,
+    "TLT": 0.0533,
+    "VIG": 0.056762,
+    "VTI": 0.063941,
+    "VUG": 0.068817,
+    "XLE": 0.052854
+   },
+   "studied_funds_after": {
+    "AGG": 0.0531,
+    "DIA": 0.05976,
+    "HYG": 0.0559,
+    "IBB": 0.05315,
+    "IEF": 0.0483,
+    "IEI": 0.0472,
+    "IGSB": 0.0537,
+    "IJH": 0.064926,
+    "IJR": 0.070014,
+    "ITOT": 0.059494,
+    "IWB": 0.057879,
+    "IWD": 0.061043,
+    "LQD": 0.057,
+    "MTUM": 0.056452,
+    "QQQ": 0.064775,
+    "QUAL": 0.061934,
+    "SGOV": 0.0418,
+    "SHV": 0.0427,
+    "SHY": 0.0471,
+    "SPY": 0.062232,
+    "TIP": 0.047846,
+    "TLT": 0.0533,
+    "USMV": 0.059624,
+    "VIG": 0.056762,
+    "VTI": 0.063941,
+    "VUG": 0.068817,
+    "XLE": 0.052854
+   },
+   "funds": [
+    {
+     "symbol": "ACWI",
+     "class": "global-equity",
+     "price_earnings": 23.42585,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:54Z",
+     "expense_ratio": 0.003,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "DGRO",
+     "class": "us-equity",
+     "price_earnings": 23.36164,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:23Z",
+     "expense_ratio": 0.0008,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "eligible",
+      "reason": null
+     },
+     "after": {
+      "status": "eligible",
+      "reason": null
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "ECH",
+     "class": "international-equity",
+     "price_earnings": 12.51728,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:01Z",
+     "expense_ratio": 0.0059,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EPU",
+     "class": "international-equity",
+     "price_earnings": 13.24058,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:04Z",
+     "expense_ratio": 0.0059,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWA",
+     "class": "international-equity",
+     "price_earnings": 20.20698,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:45Z",
+     "expense_ratio": 0.005,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWC",
+     "class": "international-equity",
+     "price_earnings": 20.47996,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:43Z",
+     "expense_ratio": 0.005,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWG",
+     "class": "international-equity",
+     "price_earnings": 17.99109,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:37Z",
+     "expense_ratio": 0.0049,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWJ",
+     "class": "international-equity",
+     "price_earnings": 18.37301,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:37:53Z",
+     "expense_ratio": 0.0049,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWT",
+     "class": "international-equity",
+     "price_earnings": 27.96344,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:48Z",
+     "expense_ratio": 0.0059,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWU",
+     "class": "international-equity",
+     "price_earnings": 18.10107,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:40Z",
+     "expense_ratio": 0.005,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWW",
+     "class": "international-equity",
+     "price_earnings": 14.68568,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:37:58Z",
+     "expense_ratio": 0.005,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWZ",
+     "class": "international-equity",
+     "price_earnings": 10.12037,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:37:55Z",
+     "expense_ratio": 0.0059,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "FXI",
+     "class": "international-equity",
+     "price_earnings": 10.84418,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:34Z",
+     "expense_ratio": 0.0074,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "IBB",
+     "class": "us-equity",
+     "price_earnings": 29.22597,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:51Z",
+     "expense_ratio": 0.0044,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.05315,
+      "low": -0.09685,
+      "high": 0.20315,
+      "source": "iShares, P/E 29.2 al 2026-12-23: rendimiento de beneficios 3.4% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.44% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "INDA",
+     "class": "international-equity",
+     "price_earnings": 23.58744,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:29Z",
+     "expense_ratio": 0.0060999999999999995,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "ITOT",
+     "class": "us-equity",
+     "price_earnings": 26.34543,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:39:02Z",
+     "expense_ratio": 0.0003,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.059494,
+      "low": -0.090506,
+      "high": 0.209494,
+      "source": "iShares, P/E 26.3 al 2026-12-23: rendimiento de beneficios 3.8% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.03% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "IWB",
+     "class": "us-equity",
+     "price_earnings": 26.83513,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:39:10Z",
+     "expense_ratio": 0.0015,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.057879,
+      "low": -0.092121,
+      "high": 0.207879,
+      "source": "iShares, P/E 26.8 al 2026-12-23: rendimiento de beneficios 3.7% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.15% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "IWD",
+     "class": "us-equity",
+     "price_earnings": 23.23484,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:39:16Z",
+     "expense_ratio": 0.0018,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.061043,
+      "low": -0.088957,
+      "high": 0.211043,
+      "source": "iShares, P/E 23.2 al 2026-12-23: rendimiento de beneficios 4.3% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.18% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "IWF",
+     "class": "us-equity",
+     "price_earnings": 32.99988,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:39:13Z",
+     "expense_ratio": 0.0018,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "eligible",
+      "reason": null
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "MCHI",
+     "class": "international-equity",
+     "price_earnings": 12.12098,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:32Z",
+     "expense_ratio": 0.0059,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "MTUM",
+     "class": "us-equity",
+     "price_earnings": 28.66435,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:20Z",
+     "expense_ratio": 0.0015,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.056452,
+      "low": -0.093548,
+      "high": 0.206452,
+      "source": "iShares, P/E 28.7 al 2026-12-23: rendimiento de beneficios 3.5% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.15% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "QUAL",
+     "class": "us-equity",
+     "price_earnings": 28.43718,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:15Z",
+     "expense_ratio": 0.0015,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "studied",
+      "reason": null
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.061934,
+      "low": -0.132632,
+      "high": 0.223067,
+      "source": "Holdings al 2026-12-22: 72% del peso con ancla propia de 52 acciones; resto con prior 6% ±15 pp; gastos del fondo 0.15% descontados"
+     }
+    },
+    {
+     "symbol": "SOXX",
+     "class": "us-equity",
+     "price_earnings": 31.9497,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:12Z",
+     "expense_ratio": 0.0033,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "eligible",
+      "reason": null
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "URTH",
+     "class": "global-equity",
+     "price_earnings": 24.51378,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:59Z",
+     "expense_ratio": 0.0024,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "USMV",
+     "class": "us-equity",
+     "price_earnings": 24.89251,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:18Z",
+     "expense_ratio": 0.0015,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.059624,
+      "low": -0.090376,
+      "high": 0.209624,
+      "source": "iShares, P/E 24.9 al 2026-12-23: rendimiento de beneficios 4.0% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.15% descontados; banda ±15 pp"
+     }
+    }
+   ]
+  },
+  "web-default": {
+   "information_as_of": "2026-12-24",
+   "sample_added": [
+    "IBB",
+    "ITOT",
+    "IWB",
+    "IWD",
+    "IWF",
+    "MTUM",
+    "SOXX",
+    "USMV"
+   ],
+   "sample_removed": [],
+   "studied_funds_before": {
+    "AGG": 0.0531,
+    "DGRO": 0.058689,
+    "DIA": 0.0594,
+    "HYG": 0.0559,
+    "IEF": 0.0483,
+    "IEI": 0.0472,
+    "IGSB": 0.0537,
+    "IJH": 0.064926,
+    "IJR": 0.070014,
+    "LQD": 0.057,
+    "QQQ": 0.064324,
+    "QUAL": 0.06063,
+    "SCHD": 0.056617,
+    "SGOV": 0.0418,
+    "SHV": 0.0427,
+    "SHY": 0.0471,
+    "SPY": 0.062232,
+    "TIP": 0.047846,
+    "TLT": 0.0533,
+    "VIG": 0.05962,
+    "VTI": 0.063941,
+    "VUG": 0.066162,
+    "XLE": 0.055919,
+    "XLK": 0.067422,
+    "XLV": 0.05618
+   },
+   "studied_funds_after": {
+    "AGG": 0.0531,
+    "DGRO": 0.058689,
+    "DIA": 0.0594,
+    "HYG": 0.0559,
+    "IBB": 0.05315,
+    "IEF": 0.0483,
+    "IEI": 0.0472,
+    "IGSB": 0.0537,
+    "IJH": 0.064926,
+    "IJR": 0.070014,
+    "ITOT": 0.059494,
+    "IWB": 0.057879,
+    "IWD": 0.061043,
+    "IWF": 0.053402,
+    "LQD": 0.057,
+    "MTUM": 0.056452,
+    "QQQ": 0.064324,
+    "QUAL": 0.06063,
+    "SCHD": 0.056617,
+    "SGOV": 0.0418,
+    "SHV": 0.0427,
+    "SHY": 0.0471,
+    "SOXX": 0.0525,
+    "SPY": 0.062232,
+    "TIP": 0.047846,
+    "TLT": 0.0533,
+    "USMV": 0.059624,
+    "VIG": 0.05962,
+    "VTI": 0.063941,
+    "VUG": 0.066162,
+    "XLE": 0.055919,
+    "XLK": 0.067422,
+    "XLV": 0.05618
+   },
+   "funds": [
+    {
+     "symbol": "ACWI",
+     "class": "global-equity",
+     "price_earnings": 23.42585,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:54Z",
+     "expense_ratio": 0.003,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "DGRO",
+     "class": "us-equity",
+     "price_earnings": 23.36164,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:23Z",
+     "expense_ratio": 0.0008,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "studied",
+      "reason": null
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.058689,
+      "low": -0.142308,
+      "high": 0.206643,
+      "source": "Holdings al 2026-12-22: 75% del peso con ancla propia de 100 acciones; resto con prior 6% ±15 pp; gastos del fondo 0.08% descontados"
+     }
+    },
+    {
+     "symbol": "ECH",
+     "class": "international-equity",
+     "price_earnings": 12.51728,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:01Z",
+     "expense_ratio": 0.0059,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EPU",
+     "class": "international-equity",
+     "price_earnings": 13.24058,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:04Z",
+     "expense_ratio": 0.0059,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWA",
+     "class": "international-equity",
+     "price_earnings": 20.20698,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:45Z",
+     "expense_ratio": 0.005,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWC",
+     "class": "international-equity",
+     "price_earnings": 20.47996,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:43Z",
+     "expense_ratio": 0.005,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWG",
+     "class": "international-equity",
+     "price_earnings": 17.99109,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:37Z",
+     "expense_ratio": 0.0049,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWJ",
+     "class": "international-equity",
+     "price_earnings": 18.37301,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:37:53Z",
+     "expense_ratio": 0.0049,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWT",
+     "class": "international-equity",
+     "price_earnings": 27.96344,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:48Z",
+     "expense_ratio": 0.0059,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWU",
+     "class": "international-equity",
+     "price_earnings": 18.10107,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:40Z",
+     "expense_ratio": 0.005,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWW",
+     "class": "international-equity",
+     "price_earnings": 14.68568,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:37:58Z",
+     "expense_ratio": 0.005,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "EWZ",
+     "class": "international-equity",
+     "price_earnings": 10.12037,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:37:55Z",
+     "expense_ratio": 0.0059,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "FXI",
+     "class": "international-equity",
+     "price_earnings": 10.84418,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:34Z",
+     "expense_ratio": 0.0074,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "IBB",
+     "class": "us-equity",
+     "price_earnings": 29.22597,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:51Z",
+     "expense_ratio": 0.0044,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.05315,
+      "low": -0.09685,
+      "high": 0.20315,
+      "source": "iShares, P/E 29.2 al 2026-12-23: rendimiento de beneficios 3.4% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.44% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "INDA",
+     "class": "international-equity",
+     "price_earnings": 23.58744,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:29Z",
+     "expense_ratio": 0.0060999999999999995,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "ITOT",
+     "class": "us-equity",
+     "price_earnings": 26.34543,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:39:02Z",
+     "expense_ratio": 0.0003,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.059494,
+      "low": -0.090506,
+      "high": 0.209494,
+      "source": "iShares, P/E 26.3 al 2026-12-23: rendimiento de beneficios 3.8% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.03% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "IWB",
+     "class": "us-equity",
+     "price_earnings": 26.83513,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:39:10Z",
+     "expense_ratio": 0.0015,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.057879,
+      "low": -0.092121,
+      "high": 0.207879,
+      "source": "iShares, P/E 26.8 al 2026-12-23: rendimiento de beneficios 3.7% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.15% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "IWD",
+     "class": "us-equity",
+     "price_earnings": 23.23484,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:39:16Z",
+     "expense_ratio": 0.0018,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.061043,
+      "low": -0.088957,
+      "high": 0.211043,
+      "source": "iShares, P/E 23.2 al 2026-12-23: rendimiento de beneficios 4.3% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.18% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "IWF",
+     "class": "us-equity",
+     "price_earnings": 32.99988,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:39:13Z",
+     "expense_ratio": 0.0018,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.053402,
+      "low": -0.096598,
+      "high": 0.203402,
+      "source": "iShares, P/E 33.0 al 2026-12-23: rendimiento de beneficios 3.0% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.18% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "MCHI",
+     "class": "international-equity",
+     "price_earnings": 12.12098,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:32Z",
+     "expense_ratio": 0.0059,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "MTUM",
+     "class": "us-equity",
+     "price_earnings": 28.66435,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:20Z",
+     "expense_ratio": 0.0015,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.056452,
+      "low": -0.093548,
+      "high": 0.206452,
+      "source": "iShares, P/E 28.7 al 2026-12-23: rendimiento de beneficios 3.5% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.15% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "QUAL",
+     "class": "us-equity",
+     "price_earnings": 28.43718,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:15Z",
+     "expense_ratio": 0.0015,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "studied",
+      "reason": null
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.06063,
+      "low": -0.133935,
+      "high": 0.221763,
+      "source": "Holdings al 2026-12-22: 72% del peso con ancla propia de 52 acciones; resto con prior 6% ±15 pp; gastos del fondo 0.15% descontados"
+     }
+    },
+    {
+     "symbol": "SOXX",
+     "class": "us-equity",
+     "price_earnings": 31.9497,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:12Z",
+     "expense_ratio": 0.0033,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.0525,
+      "low": -0.0975,
+      "high": 0.2025,
+      "source": "iShares, P/E 31.9 al 2026-12-23: rendimiento de beneficios 3.1% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.33% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "URTH",
+     "class": "global-equity",
+     "price_earnings": 24.51378,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:59Z",
+     "expense_ratio": 0.0024,
+     "holdings": null,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "USMV",
+     "class": "us-equity",
+     "price_earnings": 24.89251,
+     "date": "2026-12-23",
+     "observed_at": "2026-12-24T20:38:18Z",
+     "expense_ratio": 0.0015,
+     "holdings": {
+      "as_of": "2026-12-22"
+     },
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.059624,
+      "low": -0.090376,
+      "high": 0.209624,
+      "source": "iShares, P/E 24.9 al 2026-12-23: rendimiento de beneficios 4.0% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.15% descontados; banda ±15 pp"
+     }
+    }
+   ]
+  }
+ },
+ "base_reproduces_sealed": true,
+ "comparison": {
+  "reference": {
+   "seeds": [
+    {
+     "seed": 20261024,
+     "base": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0,
+     "holds_added": [],
+     "portfolio_no_base_gives": false
+    },
+    {
+     "seed": 20261025,
+     "base": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0.35,
+     "holds_added": [],
+     "portfolio_no_base_gives": true
+    },
+    {
+     "seed": 20261026,
+     "base": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0,
+     "holds_added": [],
+     "portfolio_no_base_gives": false
+    },
+    {
+     "seed": 20261027,
+     "base": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0,
+     "holds_added": [],
+     "portfolio_no_base_gives": false
+    }
+   ],
+   "moved_by": "some_seeds",
+   "distinct_bases": 1
+  },
+  "web-default": {
+   "seeds": [
+    {
+     "seed": 20261024,
+     "base": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0,
+     "holds_added": [],
+     "portfolio_no_base_gives": false
+    }
+   ],
+   "moved_by": "no_seed",
+   "distinct_bases": 1
+  }
+ },
+ "runs": [
+  {
+   "kind": "reference",
+   "seed": 20261024,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261024,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261025,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261025,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261026,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261026,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261027,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261027,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "web-default",
+   "seed": 20261024,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "web-default",
+   "seed": 20261024,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  }
+ ],
+ "limits": "One reading of each page, saved after the sealed day's close and before the refresh that made its market; the collector would have read the pages a few hours later and could have read other figures. The reruns keep the sealed day's prices, forecasts, holdings and seeds, so they isolate the added valuations, at the sealed search budget. Only the two requests of the census: a mandate open to other countries would also use the international and global funds. The engine treats each added P/E as it treats the five it reads: it does not know how the issuer treats companies with losses, nor whether an earnings yield anchors a sector or factor fund. It measures what the engine would do with these readings, not whether the anchors they give forecast returns."
+}
