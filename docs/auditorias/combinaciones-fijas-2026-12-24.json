@@ -1,0 +1,7795 @@
+{
+ "schema": "fixed-mix-audit-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "How often is the final choice one of the fund combinations whose weights are written in the code, and what does the same search's final choice pick without them?",
+ "engine_version": "0.35.0",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios",
+  "seed": 20261024,
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "fixed_weights": {
+  "pair": 0.35,
+  "third": 0.25
+ },
+ "first_date": "2026-10-28",
+ "last_date": "2026-12-24",
+ "days": 38,
+ "summary": {
+  "reference": {
+   "runs": 38,
+   "replica_reproduces": 38,
+   "chosen_fixed": 31,
+   "chosen_fixed_not_searched": 31,
+   "chosen_passive": 0,
+   "chosen_searched_only": 7,
+   "without_fixed": {
+    "changed": 31,
+    "hold": 1,
+    "mean_turnover": 0.582895,
+    "mean_turnover_changed": 0.714516,
+    "lower_worst_certainty_equivalent": 26,
+    "alternative_among_finalists_with_fixed": 12
+   }
+  },
+  "web-default": {
+   "runs": 38,
+   "replica_reproduces": 38,
+   "chosen_fixed": 38,
+   "chosen_fixed_not_searched": 38,
+   "chosen_passive": 0,
+   "chosen_searched_only": 0,
+   "without_fixed": {
+    "changed": 38,
+    "hold": 0,
+    "mean_turnover": 0.469737,
+    "mean_turnover_changed": 0.469737,
+    "lower_worst_certainty_equivalent": 38,
+    "alternative_among_finalists_with_fixed": 15
+   }
+  }
+ },
+ "rows": [
+  {
+   "date": "2026-10-28",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "46c9e4d47b119a78569aaf30f93ac2c43a11947c3b08ddcb3deddf5c84bc719e",
+   "volatility_sha256": "c73d17d76fddc2e51b707856642c9d1912520a7cfa7fec40fa9674ba118e89b8",
+   "market_commit": "2c4754405f8bb4f57b5c154b7528b798eff0fe20",
+   "volatility_commit": "2c4754405f8bb4f57b5c154b7528b798eff0fe20",
+   "reference": {
+    "date": "2026-10-28",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 944,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 974,
+      "with_fixed": 974,
+      "without_fixed": 823
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 11,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.2
+      },
+      {
+       "symbol": "NVDA",
+       "weight": 0.1
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.1
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.05
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "META",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.4
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104220.725212,
+     "without_fixed": 104235.30917
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-10-28",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 978,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1006,
+      "with_fixed": 1006,
+      "without_fixed": 873
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.15
+      },
+      {
+       "symbol": "QQQ",
+       "weight": 0.1
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.1
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.7
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104594.047689,
+     "without_fixed": 104312.770142
+    }
+   }
+  },
+  {
+   "date": "2026-10-29",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "cd4b8ad5997e7ba6c60640c42e47a950dae60f092a41843882918230e773c9e1",
+   "volatility_sha256": "11562716e3527fddcddccbbff6bbfa273c086ff8af0e7fa7aaa9ef447817f878",
+   "market_commit": "c1d2e5073de0a584d3ec10edff756c47d807f4ab",
+   "volatility_commit": "c1d2e5073de0a584d3ec10edff756c47d807f4ab",
+   "reference": {
+    "date": "2026-10-29",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 941,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 977,
+      "with_fixed": 977,
+      "without_fixed": 826
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 11,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IJR",
+       "weight": 0.1
+      },
+      {
+       "symbol": "META",
+       "weight": 0.1
+      },
+      {
+       "symbol": "ORCL",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "HYG",
+       "weight": 0.05
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.9
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104257.246023,
+     "without_fixed": 104004.388251
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-10-29",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 975,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1006,
+      "with_fixed": 1006,
+      "without_fixed": 873
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104610.979772,
+     "without_fixed": 104432.790451
+    }
+   }
+  },
+  {
+   "date": "2026-10-30",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "18c6cdcd238e2d27e9afd75c8a692e3e322e60be01d75e29f16fde5b3e00a602",
+   "volatility_sha256": "a2de9de52ebbccffb6103a3a9b69b2b663dc7070aae0b7fc3d6ab2fbe5aa1b88",
+   "market_commit": "f0f9eedf5009b68876ee260920251ba08e183793",
+   "volatility_commit": "f0f9eedf5009b68876ee260920251ba08e183793",
+   "reference": {
+    "date": "2026-10-30",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 944,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 982,
+      "with_fixed": 982,
+      "without_fixed": 831
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 14,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.2
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.1
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.05
+      },
+      {
+       "symbol": "USB",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.55
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104242.808324,
+     "without_fixed": 104126.466185
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-10-30",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 975,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1006,
+      "with_fixed": 1006,
+      "without_fixed": 873
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104578.554411,
+     "without_fixed": 104391.385411
+    }
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "3acc65d60fbede46d18d08633c08d4d06dea234e15d210c49ca2bc0d182f4efb",
+   "volatility_sha256": "1a92ca6d0102b3cbbdf7953ca682fe4ff3a9692f117bf7e1db53d3c6dce59842",
+   "market_commit": "e4774d746ada11a5fedea73baa0674cb943bfa84",
+   "volatility_commit": "e4774d746ada11a5fedea73baa0674cb943bfa84",
+   "reference": {
+    "date": "2026-11-02",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 943,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 980,
+      "with_fixed": 980,
+      "without_fixed": 829
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 10,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IEI",
+       "weight": 0.35
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.15
+      },
+      {
+       "symbol": "META",
+       "weight": 0.15
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.1
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "DGRO",
+       "weight": 0.05
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.85
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104289.665008,
+     "without_fixed": 103951.076285
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-02",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 965,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 996,
+      "with_fixed": 996,
+      "without_fixed": 863
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104553.354532,
+     "without_fixed": 104333.624701
+    }
+   }
+  },
+  {
+   "date": "2026-11-03",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "eab7c34df8f6e38bf35be8b7b2c58fea2d94ec5a4472a49d1cc4ab7b880f335f",
+   "volatility_sha256": "93d86044bb9a0756c28657ad947b634a541de3b1a98112b5fe47ed4eee44244d",
+   "market_commit": "2252bbefef7f3a7b010f59e67b48b2415bd794d9",
+   "volatility_commit": "2252bbefef7f3a7b010f59e67b48b2415bd794d9",
+   "reference": {
+    "date": "2026-11-03",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 929,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 966,
+      "with_fixed": 966,
+      "without_fixed": 815
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 9,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "META",
+       "weight": 0.15
+      },
+      {
+       "symbol": "UPS",
+       "weight": 0.15
+      },
+      {
+       "symbol": "VIG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.05
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SGOV",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.55
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104327.608112,
+     "without_fixed": 104139.794794
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-03",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 969,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 998,
+      "with_fixed": 998,
+      "without_fixed": 865
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104578.632669,
+     "without_fixed": 104371.627938
+    }
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "3e1021b99f223f207de6b7946d7550f0dce15224032d9cce23add1f0b4918993",
+   "volatility_sha256": "88a0d1b714170e5585ce63bb6db79fc292a7c209c2613bf8ce4f347095237139",
+   "market_commit": "043f3e2eda9b29fe455d97684d6a123b81226b6e",
+   "volatility_commit": "043f3e2eda9b29fe455d97684d6a123b81226b6e",
+   "reference": {
+    "date": "2026-11-04",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 922,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 959,
+      "with_fixed": 959,
+      "without_fixed": 808
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 9,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "META",
+       "weight": 0.15
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.15
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.1
+      },
+      {
+       "symbol": "NEM",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.6
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104269.640959,
+     "without_fixed": 104179.283422
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-04",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 980,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1010,
+      "with_fixed": 1010,
+      "without_fixed": 877
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104606.26606,
+     "without_fixed": 104401.753906
+    }
+   }
+  },
+  {
+   "date": "2026-11-05",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "d0621e7739440b3bdfcd662c831caa37d1038c0db24a8994d97cbb4d6c1db71f",
+   "volatility_sha256": "135433d1e91e19dab9264589b726ff83377f1859334cab5add7ed376170fa01c",
+   "market_commit": "664f0225a58902150fc4129e82a5564d562b33b5",
+   "volatility_commit": "664f0225a58902150fc4129e82a5564d562b33b5",
+   "reference": {
+    "date": "2026-11-05",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 904,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 945,
+      "with_fixed": 945,
+      "without_fixed": 794
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 4,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "CASH",
+       "weight": 0.65
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.15
+      }
+     ],
+     "turnover": 0.6
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104019.298175,
+     "without_fixed": 101559.028371
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-05",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 966,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1000,
+      "with_fixed": 1000,
+      "without_fixed": 867
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 19,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104544.36847,
+     "without_fixed": 104359.949196
+    }
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "a5c032247afc33476495d7a197a52b3e446eeab7815c545012a4830da72dc0a8",
+   "volatility_sha256": "25287c908e4bc707f4abb8238370a53683fc9fcca902365e280090e31e901bff",
+   "market_commit": "70a2f02f9aeb93d76a59b1d90c842c46393bfbd3",
+   "volatility_commit": "70a2f02f9aeb93d76a59b1d90c842c46393bfbd3",
+   "reference": {
+    "date": "2026-11-06",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 904,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 948,
+      "with_fixed": 948,
+      "without_fixed": 797
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 5,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.3
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.2
+      },
+      {
+       "symbol": "AMZN",
+       "weight": 0.1
+      },
+      {
+       "symbol": "EOG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "MSFT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "ORCL",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.75
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 103955.18938,
+     "without_fixed": 103758.450071
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-06",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 969,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1001,
+      "with_fixed": 1001,
+      "without_fixed": 868
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 19,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104502.909541,
+     "without_fixed": 104306.37692
+    }
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "f6b7e3578298edcd541d5362e4f04f1ba6e7edfd152c11be4e76df2677f3834b",
+   "volatility_sha256": "34630b721b4320b716ac9b1181ffa4357c29b8b44c2fee17b414860197ab4520",
+   "market_commit": "012d488ef32cb686bc1571a91b7b63c507c20e2e",
+   "volatility_commit": "012d488ef32cb686bc1571a91b7b63c507c20e2e",
+   "reference": {
+    "date": "2026-11-09",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 905,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 947,
+      "with_fixed": 947,
+      "without_fixed": 796
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 11,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "CASH",
+       "weight": 0.65
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.15
+      }
+     ],
+     "turnover": 0.95
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104192.061875,
+     "without_fixed": 101534.034186
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-09",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 956,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 988,
+      "with_fixed": 988,
+      "without_fixed": 855
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 19,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104522.172259,
+     "without_fixed": 104322.992681
+    }
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "86f651212ee6e718e57a384a007c090f9e36cafa74004a9fcd1bbfa0fe5814b3",
+   "volatility_sha256": "f199a4ccc52d2ec2da1cf1f88e5204efa7884b276e8b731a7d0a6b661654a412",
+   "market_commit": "9a22b75d5af520d3ca4181ee680ab86fd9aa36de",
+   "volatility_commit": "9a22b75d5af520d3ca4181ee680ab86fd9aa36de",
+   "reference": {
+    "date": "2026-11-10",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 887,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 929,
+      "with_fixed": 929,
+      "without_fixed": 778
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 10,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "DGRO",
+       "weight": 0.15
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.15
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.15
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "META",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.6
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104225.382174,
+     "without_fixed": 104362.284236
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-10",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 975,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1009,
+      "with_fixed": 1009,
+      "without_fixed": 876
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104512.682545,
+     "without_fixed": 104329.012541
+    }
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "d13f6ec1100c6bc783110188002e48ff7b4fc76a652e899f77e6cb4ac645edb3",
+   "volatility_sha256": "5a4fe517dac4ab16149b2921bb65413bc43b05dd491276e7263416ecf9795ea3",
+   "market_commit": "da40ae4e73781a78d45f300c22766fcc0509f5ea",
+   "volatility_commit": "da40ae4e73781a78d45f300c22766fcc0509f5ea",
+   "reference": {
+    "date": "2026-11-11",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 906,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 947,
+      "with_fixed": 947,
+      "without_fixed": 796
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 13,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.3
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CI",
+       "weight": 0.15
+      },
+      {
+       "symbol": "META",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "DGRO",
+       "weight": 0.05
+      },
+      {
+       "symbol": "USB",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.65
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104301.655363,
+     "without_fixed": 104225.64642
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-11",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 965,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 999,
+      "with_fixed": 999,
+      "without_fixed": 866
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 19,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104628.578961,
+     "without_fixed": 104458.866868
+    }
+   }
+  },
+  {
+   "date": "2026-11-12",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "bbe2a91a14454a8c8ea535c386d52513e166bd7725751fce1478d6d8aa12c877",
+   "volatility_sha256": "c0c3045ab411930a235bc7bbe513c9f70075f282517ce23391b4c7a73ebca2fd",
+   "market_commit": "193bd7e6ce6a8c43b1a9710333c7c1631b0fea39",
+   "volatility_commit": "193bd7e6ce6a8c43b1a9710333c7c1631b0fea39",
+   "reference": {
+    "date": "2026-11-12",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 912,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 954,
+      "with_fixed": 954,
+      "without_fixed": 803
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 13,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.15
+      },
+      {
+       "symbol": "META",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "NUE",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.75
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104273.902355,
+     "without_fixed": 104243.463656
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-12",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 959,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 993,
+      "with_fixed": 993,
+      "without_fixed": 860
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 19,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104619.030999,
+     "without_fixed": 104461.838921
+    }
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "05da6b0333e2a8ea0ed99f8b8133d388f3107ced6d5971d63322037cce5d9dff",
+   "volatility_sha256": "1b714c2435064c11edb2068a88af6a9d07601d507542009de0a744d31068da1c",
+   "market_commit": "163df7cb8b848c75bdd3a3e8975430c9861f3dd7",
+   "volatility_commit": "163df7cb8b848c75bdd3a3e8975430c9861f3dd7",
+   "reference": {
+    "date": "2026-11-13",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 917,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 954,
+      "with_fixed": 954,
+      "without_fixed": 803
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 5,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.3
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.15
+      },
+      {
+       "symbol": "MSFT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "ORCL",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.65
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104197.89503,
+     "without_fixed": 104093.899001
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-13",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 971,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1003,
+      "with_fixed": 1003,
+      "without_fixed": 870
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 19,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104730.920748,
+     "without_fixed": 104570.977966
+    }
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "C",
+     "weight": 0.15
+    },
+    {
+     "symbol": "DIA",
+     "weight": 0.15
+    },
+    {
+     "symbol": "HYG",
+     "weight": 0.1
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "CI",
+     "weight": 0.05
+    },
+    {
+     "symbol": "HON",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "c2c946426c6f58c45bc2f2422cf5b917114535f1ca4b22807f3c0030a0f91105",
+   "volatility_sha256": "afcef88e0e0703ac00f4a7bd1725ecb2f1e3a0b9a53e828cb93741b5c76a767c",
+   "market_commit": "f47e377d89d9cfec3fd04191bd7f3852f25b4f3d",
+   "volatility_commit": "f47e377d89d9cfec3fd04191bd7f3852f25b4f3d",
+   "reference": {
+    "date": "2026-11-16",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.15
+      },
+      {
+       "symbol": "HYG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "CI",
+       "weight": 0.05
+      },
+      {
+       "symbol": "HON",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 908,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 950,
+      "with_fixed": 950,
+      "without_fixed": 799
+     }
+    },
+    "chosen_in": {
+     "fixed": false,
+     "passive": false,
+     "searched": true
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 7,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.15
+      },
+      {
+       "symbol": "HYG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "CI",
+       "weight": 0.05
+      },
+      {
+       "symbol": "HON",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104387.095099,
+     "without_fixed": 104387.095099
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-16",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 973,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1005,
+      "with_fixed": 1005,
+      "without_fixed": 872
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 19,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104751.083541,
+     "without_fixed": 104578.604165
+    }
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "c00879d61797c78dd62cb1605be5c216856e425fe8b21a6c199d4ac4be5983a9",
+   "volatility_sha256": "55743869cb77805180727b1f79428a773d55be46004ab87020a6f1d904afdd24",
+   "market_commit": "4a4c5d55ada07ce182582f0875ee8b2894c94614",
+   "volatility_commit": "4a4c5d55ada07ce182582f0875ee8b2894c94614",
+   "reference": {
+    "date": "2026-11-17",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 901,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 940,
+      "with_fixed": 940,
+      "without_fixed": 789
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 8,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.15
+      },
+      {
+       "symbol": "HYG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "HON",
+       "weight": 0.05
+      },
+      {
+       "symbol": "UNH",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104346.796293,
+     "without_fixed": 104300.69583
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-17",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 959,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 990,
+      "with_fixed": 990,
+      "without_fixed": 857
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 19,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104731.820083,
+     "without_fixed": 104559.473575
+    }
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "179f1b52f03fdd197017e7f8e6659ea5722a043dd8989db24ae3013b434ef1c8",
+   "volatility_sha256": "657ec04166695a7f798570df75954c7caf9dfd26b1f52a0a029170182be57c85",
+   "market_commit": "024d11baac85cf17248f286e73244a17340e92ac",
+   "volatility_commit": "024d11baac85cf17248f286e73244a17340e92ac",
+   "reference": {
+    "date": "2026-11-18",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 902,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 941,
+      "with_fixed": 941,
+      "without_fixed": 790
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 10,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IEI",
+       "weight": 0.25
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "DGRO",
+       "weight": 0.15
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.15
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.15
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.05
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "CMI",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.8
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104320.802332,
+     "without_fixed": 104161.594629
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-18",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 968,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1001,
+      "with_fixed": 1001,
+      "without_fixed": 868
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 19,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104722.959421,
+     "without_fixed": 104528.837004
+    }
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "IEI",
+     "weight": 0.2
+    },
+    {
+     "symbol": "VIG",
+     "weight": 0.15
+    },
+    {
+     "symbol": "C",
+     "weight": 0.1
+    },
+    {
+     "symbol": "EOG",
+     "weight": 0.1
+    },
+    {
+     "symbol": "SCHD",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "VTI",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "8d6721947110ba8bca86d1c1001281139893e67bdf174902e31e1ecd5ff56c75",
+   "volatility_sha256": "aca31074d8270caafa7d4f38f07d631f164bb57d1e8d14a815e56171462af7aa",
+   "market_commit": "19a3a59fe05465e916c9e16690490f02bf738836",
+   "volatility_commit": "19a3a59fe05465e916c9e16690490f02bf738836",
+   "reference": {
+    "date": "2026-11-19",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "IEI",
+       "weight": 0.2
+      },
+      {
+       "symbol": "VIG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "EOG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "SCHD",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 839,
+     "passive": 1,
+     "fixed": 78,
+     "discovered": {
+      "engine": 835,
+      "with_fixed": 835,
+      "without_fixed": 757
+     }
+    },
+    "chosen_in": {
+     "fixed": false,
+     "passive": false,
+     "searched": true
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 3,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "IEI",
+       "weight": 0.2
+      },
+      {
+       "symbol": "VIG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "EOG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "SCHD",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104420.063241,
+     "without_fixed": 104420.063241
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-19",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 956,
+     "passive": 1,
+     "fixed": 64,
+     "discovered": {
+      "engine": 949,
+      "with_fixed": 949,
+      "without_fixed": 885
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 19,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.15
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.15
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJR",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.45
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104697.584575,
+     "without_fixed": 104523.628259
+    }
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "ecb044ebaaa6570bb2d2fb1725decac8a051d8d2c61fd3d7ebeb623071f7ef47",
+   "volatility_sha256": "fdbfe47f874b63b8377f5ccdde5cfb7c4fcd0be1bd8c37bcf8136507aacb8add",
+   "market_commit": "ba8db7ff0275f64030a39d9ca4a61f60f0277584",
+   "volatility_commit": "ba8db7ff0275f64030a39d9ca4a61f60f0277584",
+   "reference": {
+    "date": "2026-11-20",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 857,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 903,
+      "with_fixed": 903,
+      "without_fixed": 752
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 6,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.3
+      },
+      {
+       "symbol": "ORCL",
+       "weight": 0.1
+      },
+      {
+       "symbol": "PEP",
+       "weight": 0.1
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.7
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104265.418448,
+     "without_fixed": 104173.821207
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-20",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 963,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1001,
+      "with_fixed": 1001,
+      "without_fixed": 868
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104686.489795,
+     "without_fixed": 104482.822769
+    }
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "b3a1e23432b82b7a412c0f3752d5d713babafb4fc6032b50ac8473b8c2ec1c73",
+   "volatility_sha256": "97516400d2a0e97cbf7ce15241f724d2ecfd012709d7741f0e69006cbd2072c0",
+   "market_commit": "537173be1f6932e452300e8e86008d064479d4d6",
+   "volatility_commit": "537173be1f6932e452300e8e86008d064479d4d6",
+   "reference": {
+    "date": "2026-11-23",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 810,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 861,
+      "with_fixed": 861,
+      "without_fixed": 710
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 4,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "CASH",
+       "weight": 0.65
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.15
+      }
+     ],
+     "turnover": 0.6
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104064.894682,
+     "without_fixed": 101557.116256
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-23",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 958,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 998,
+      "with_fixed": 998,
+      "without_fixed": 865
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104606.469209,
+     "without_fixed": 104383.973598
+    }
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "3812136acc81750a0cb2b7e00b8aa5d8d81d252891f05df763def383ffa9ec34",
+   "volatility_sha256": "48cd71d17bdc79d8061abb028200581f7e3c01999944c1abedb328f07b32c8db",
+   "market_commit": "7d2f374bb48c739d88351e2ad7a3e7f737e451c1",
+   "volatility_commit": "7d2f374bb48c739d88351e2ad7a3e7f737e451c1",
+   "reference": {
+    "date": "2026-11-24",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 816,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 866,
+      "with_fixed": 866,
+      "without_fixed": 715
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 4,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "CASH",
+       "weight": 0.65
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.15
+      }
+     ],
+     "turnover": 0.6
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104094.413368,
+     "without_fixed": 101567.801926
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-24",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 940,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 984,
+      "with_fixed": 984,
+      "without_fixed": 851
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104609.133974,
+     "without_fixed": 104399.299729
+    }
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "d6a1f2c216a47b05cbf127717f1eda1c076f437828dce5a9ddb079831f7b00c0",
+   "volatility_sha256": "3a8929af85fd4e0f511f5e82c937f97dc012f05ab512a412a2b3c9da54bbf5e0",
+   "market_commit": "179a0205bf47799d3e425fb653bf97409c70bffb",
+   "volatility_commit": "179a0205bf47799d3e425fb653bf97409c70bffb",
+   "reference": {
+    "date": "2026-11-25",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 831,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 880,
+      "with_fixed": 880,
+      "without_fixed": 729
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 14,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.15
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "DGRO",
+       "weight": 0.1
+      },
+      {
+       "symbol": "VIG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.8
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104206.038173,
+     "without_fixed": 104023.174155
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-25",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 958,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 999,
+      "with_fixed": 999,
+      "without_fixed": 866
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.2
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.5
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104621.242104,
+     "without_fixed": 104406.950762
+    }
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "e61f69236204761108eac427f54da013be81417ccec41f4a28d66a520e80485d",
+   "volatility_sha256": "6f0e443930bfee71b2304908258911bb9eff176ee700dbb799352472fe101852",
+   "market_commit": "fa24fe4b31a1025e3a3c358cf971aded1ea4509c",
+   "volatility_commit": "fa24fe4b31a1025e3a3c358cf971aded1ea4509c",
+   "reference": {
+    "date": "2026-11-27",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 812,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 864,
+      "with_fixed": 864,
+      "without_fixed": 713
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 15,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.8
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104180.714898,
+     "without_fixed": 104195.988935
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-27",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 955,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 993,
+      "with_fixed": 993,
+      "without_fixed": 860
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 21,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.3
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.15
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.1
+      },
+      {
+       "symbol": "IJR",
+       "weight": 0.1
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.45
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104579.538145,
+     "without_fixed": 104305.556221
+    }
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "AGG",
+     "weight": 0.15
+    },
+    {
+     "symbol": "C",
+     "weight": 0.15
+    },
+    {
+     "symbol": "QQQ",
+     "weight": 0.1
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.1
+    },
+    {
+     "symbol": "XLE",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "ee87ceed329bed7fbd1371d3b3d5f67d42d711b03f42bff95abf349febe0682e",
+   "volatility_sha256": "9b3100706b88294a7c23dab969c3d9603fef6e681fa62cf03f100874f4f56629",
+   "market_commit": "6ca832e69702f0d6317092f9c838898289bad342",
+   "volatility_commit": "6ca832e69702f0d6317092f9c838898289bad342",
+   "reference": {
+    "date": "2026-11-30",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "QQQ",
+       "weight": 0.1
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.1
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 816,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 864,
+      "with_fixed": 864,
+      "without_fixed": 713
+     }
+    },
+    "chosen_in": {
+     "fixed": false,
+     "passive": false,
+     "searched": true
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 14,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "QQQ",
+       "weight": 0.1
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.1
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104238.735829,
+     "without_fixed": 104238.735829
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-11-30",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 953,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 994,
+      "with_fixed": 994,
+      "without_fixed": 861
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IEI",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SCHD",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SGOV",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.55
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104617.976821,
+     "without_fixed": 104353.573594
+    }
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "C",
+     "weight": 0.15
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.15
+    },
+    {
+     "symbol": "HON",
+     "weight": 0.1
+    },
+    {
+     "symbol": "USB",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "QUAL",
+     "weight": 0.05
+    },
+    {
+     "symbol": "XLE",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "06a8b74600977f0966ba3072a9ffb5dbd67144f1546f09022dc215b089f13dff",
+   "volatility_sha256": "efd1475bdd23cfe70dafe38698ee3714cf1ef6dbb2a0e509ba9cf3969df9dbc3",
+   "market_commit": "583aa31a698f8d38e862946260ab3aa8c1ef2887",
+   "volatility_commit": "583aa31a698f8d38e862946260ab3aa8c1ef2887",
+   "reference": {
+    "date": "2026-12-03",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.15
+      },
+      {
+       "symbol": "HON",
+       "weight": 0.1
+      },
+      {
+       "symbol": "USB",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "QUAL",
+       "weight": 0.05
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 856,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 893,
+      "with_fixed": 893,
+      "without_fixed": 742
+     }
+    },
+    "chosen_in": {
+     "fixed": false,
+     "passive": false,
+     "searched": true
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 9,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.15
+      },
+      {
+       "symbol": "HON",
+       "weight": 0.1
+      },
+      {
+       "symbol": "USB",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "QUAL",
+       "weight": 0.05
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104334.713783,
+     "without_fixed": 104334.713783
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-03",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 955,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 988,
+      "with_fixed": 988,
+      "without_fixed": 855
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IEI",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SCHD",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SGOV",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.55
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104751.318025,
+     "without_fixed": 104472.269332
+    }
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "db6a958ae554944b8d1c45f74ffc689e8c2f976da755f90180271d7c2dc838f9",
+   "volatility_sha256": "8d8f471aa89a0365110631a8e3636c9abca85e4e30bfe1783a2b5c1e164e763b",
+   "market_commit": "824c97fc11e36b78cd7e1fa61736768ed65602de",
+   "volatility_commit": "824c97fc11e36b78cd7e1fa61736768ed65602de",
+   "reference": {
+    "date": "2026-12-04",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 895,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 930,
+      "with_fixed": 930,
+      "without_fixed": 779
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 4,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IEF",
+       "weight": 0.35
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.15
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "USB",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "PEP",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.95
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104234.259695,
+     "without_fixed": 103691.621647
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-04",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 955,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 986,
+      "with_fixed": 986,
+      "without_fixed": 853
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IEI",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SCHD",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SGOV",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.55
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104742.922169,
+     "without_fixed": 104477.296291
+    }
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "c95e6744639d9db984b5471f54dfaf3e089816314809b9c22e9b868a4ec79a67",
+   "volatility_sha256": "be487cbf47a3173ffef746d197687d337aa7a42a003ebba297aa70960c6f8637",
+   "market_commit": "de6d90ad9501b3037f8c87bdf00a92f36310e886",
+   "volatility_commit": "de6d90ad9501b3037f8c87bdf00a92f36310e886",
+   "reference": {
+    "date": "2026-12-07",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 881,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 920,
+      "with_fixed": 920,
+      "without_fixed": 769
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 7,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.15
+      },
+      {
+       "symbol": "MSFT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.9
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104320.572083,
+     "without_fixed": 104074.781294
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-07",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 960,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 991,
+      "with_fixed": 991,
+      "without_fixed": 858
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IEI",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SCHD",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SGOV",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.55
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104689.063017,
+     "without_fixed": 104434.294563
+    }
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "a575c138f0d117a9c428b56ceb9d23240dedf933026e5a5d768b2fefe1d10a6c",
+   "volatility_sha256": "67319c34effab39d4713d3183b3d584d34f415599a140435241a4a0c5bdd9793",
+   "market_commit": "97ccb072aa8b473c219e50f641a4beec14cc55bb",
+   "volatility_commit": "97ccb072aa8b473c219e50f641a4beec14cc55bb",
+   "reference": {
+    "date": "2026-12-08",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 886,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 924,
+      "with_fixed": 924,
+      "without_fixed": 773
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 4,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.2
+      },
+      {
+       "symbol": "HYG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.15
+      },
+      {
+       "symbol": "ORCL",
+       "weight": 0.1
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.9
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104194.441329,
+     "without_fixed": 103513.234188
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-08",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 971,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1004,
+      "with_fixed": 1004,
+      "without_fixed": 871
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IEI",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SCHD",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SGOV",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.55
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104690.090519,
+     "without_fixed": 104432.174948
+    }
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.25
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.25
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.2
+    },
+    {
+     "symbol": "C",
+     "weight": 0.15
+    },
+    {
+     "symbol": "SGOV",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "93a194763367f1d9a97aad69e39e77c4c9d7eba7a9865886f7617445ecec5e01",
+   "volatility_sha256": "b675f3193f11d246cd7150a2b12268151012819d324feda2fcf81234726c8a74",
+   "market_commit": "a0918903da41ca2e36aed2e266f245d5ad723fdd",
+   "volatility_commit": "a0918903da41ca2e36aed2e266f245d5ad723fdd",
+   "reference": {
+    "date": "2026-12-09",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.25
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "SGOV",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 880,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 918,
+      "with_fixed": 918,
+      "without_fixed": 767
+     }
+    },
+    "chosen_in": {
+     "fixed": false,
+     "passive": false,
+     "searched": true
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 16,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.25
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.25
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "SGOV",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104335.076479,
+     "without_fixed": 104335.076479
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-09",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 971,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1004,
+      "with_fixed": 1004,
+      "without_fixed": 871
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 21,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IEI",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SCHD",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SGOV",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.55
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104709.9252,
+     "without_fixed": 104445.083534
+    }
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SGOV",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "e18f690c422f2cb9d320fdd089c4619ab7afaef10f144063160aa899af8fa38f",
+   "volatility_sha256": "16c889ce690bb1087eb584d06434cd0019b768568aecfb272224edf7f89fa656",
+   "market_commit": "92878a3724a1b36dba2bcee35d0ceea4789fda46",
+   "volatility_commit": "92878a3724a1b36dba2bcee35d0ceea4789fda46",
+   "reference": {
+    "date": "2026-12-10",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SGOV",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 892,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 929,
+      "with_fixed": 929,
+      "without_fixed": 778
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 6,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IEF",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "MDT",
+       "weight": 0.2
+      },
+      {
+       "symbol": "META",
+       "weight": 0.1
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.85
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104208.831989,
+     "without_fixed": 103693.768654
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-10",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 965,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 995,
+      "with_fixed": 995,
+      "without_fixed": 862
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 21,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IEI",
+       "weight": 0.25
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "DIA",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SCHD",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SGOV",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.55
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104666.510803,
+     "without_fixed": 104408.603319
+    }
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "a788f70f32277236c2900b0f9a00b3a968deb5f8c40d275bb796a7b5e6c76601",
+   "volatility_sha256": "4d805a5fb96949b69e57fa744be5d1a640e3cf0cbfb18632992f6252c9fa26ea",
+   "market_commit": "7d27ac7372722cfa6c37609182b5559082d0959d",
+   "volatility_commit": "7d27ac7372722cfa6c37609182b5559082d0959d",
+   "reference": {
+    "date": "2026-12-11",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 890,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 928,
+      "with_fixed": 928,
+      "without_fixed": 777
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 12,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "SHY",
+       "weight": 0.25
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.15
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.8
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104208.463103,
+     "without_fixed": 104079.761981
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-11",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 960,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 992,
+      "with_fixed": 992,
+      "without_fixed": 859
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 21,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "IEI",
+       "weight": 0.15
+      },
+      {
+       "symbol": "HYG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJR",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.35
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104651.434965,
+     "without_fixed": 104417.03038
+    }
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "25a0619cc8c40b7f8f20d20261ee7f97e219f42d7bc732a9b8b603242d39fcc5",
+   "volatility_sha256": "eef3452e105e50458fde0305e5f716a406b0b322b526c7dc7fcd53fa8d94ab27",
+   "market_commit": "d9e69db50d926019b87c87cd1ae004d315fa22a2",
+   "volatility_commit": "d9e69db50d926019b87c87cd1ae004d315fa22a2",
+   "reference": {
+    "date": "2026-12-14",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 888,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 926,
+      "with_fixed": 926,
+      "without_fixed": 775
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 9,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "SHY",
+       "weight": 0.25
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.15
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.8
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104230.609248,
+     "without_fixed": 104097.297568
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-14",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 975,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1006,
+      "with_fixed": 1006,
+      "without_fixed": 873
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 21,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.15
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.35
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104651.082522,
+     "without_fixed": 104379.001963
+    }
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "1d8aa63464c6bcf6fe8f4507556c209d8757d7f847c56317e06b6f0302ff7dad",
+   "volatility_sha256": "49541fff46206ecd45f158766c3e408c2790d7e633a87689655997bb5da68b3b",
+   "market_commit": "c3bb5a35bc9e72a0111c9f3e1c7fcb88841490f5",
+   "volatility_commit": "c3bb5a35bc9e72a0111c9f3e1c7fcb88841490f5",
+   "reference": {
+    "date": "2026-12-15",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 907,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 948,
+      "with_fixed": 948,
+      "without_fixed": 797
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 11,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.3
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.2
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "COST",
+       "weight": 0.1
+      },
+      {
+       "symbol": "MS",
+       "weight": 0.1
+      },
+      {
+       "symbol": "MSFT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.45
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104205.154473,
+     "without_fixed": 103744.165771
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-15",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 965,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 998,
+      "with_fixed": 998,
+      "without_fixed": 865
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 21,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.2
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "HYG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "IEI",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IEF",
+       "weight": 0.05
+      },
+      {
+       "symbol": "XLK",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.3
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104620.641588,
+     "without_fixed": 104401.898454
+    }
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.2
+    },
+    {
+     "symbol": "C",
+     "weight": 0.15
+    },
+    {
+     "symbol": "META",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "NFLX",
+     "weight": 0.05
+    },
+    {
+     "symbol": "NUE",
+     "weight": 0.05
+    },
+    {
+     "symbol": "XLE",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "8d8ecf8d3a3b24fd1d04e03e11d26ac463e2953c6a34d67a1a781ee170eedf68",
+   "volatility_sha256": "032939a42baaac40ea17982c0d8a1f95f410d2137947decb99aaa6ad37efee9e",
+   "market_commit": "74935755e6682730ac2af4e310709ca9090780c4",
+   "volatility_commit": "74935755e6682730ac2af4e310709ca9090780c4",
+   "reference": {
+    "date": "2026-12-16",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "META",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "NFLX",
+       "weight": 0.05
+      },
+      {
+       "symbol": "NUE",
+       "weight": 0.05
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 857,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 898,
+      "with_fixed": 898,
+      "without_fixed": 747
+     }
+    },
+    "chosen_in": {
+     "fixed": false,
+     "passive": false,
+     "searched": true
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 9,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "META",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "NFLX",
+       "weight": 0.05
+      },
+      {
+       "symbol": "NUE",
+       "weight": 0.05
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104361.017824,
+     "without_fixed": 104361.017824
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-16",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 976,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 1009,
+      "with_fixed": 1009,
+      "without_fixed": 876
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 21,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.3
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.1
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.05
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.25
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104611.326638,
+     "without_fixed": 104379.783916
+    }
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "C",
+     "weight": 0.15
+    },
+    {
+     "symbol": "HYG",
+     "weight": 0.15
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.15
+    },
+    {
+     "symbol": "AEP",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "NEM",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "a938783f2c04cc9a6d69d681b34024e56f00ae57ff67dab2e01adc45fb06dc3a",
+   "volatility_sha256": "168913b9a67ede7f6cfa51b70d3b7d9061689af13c1d18d31b7c537273bff8a7",
+   "market_commit": "f534f20ab85fe3a4b212918cf1296948c149737d",
+   "volatility_commit": "f534f20ab85fe3a4b212918cf1296948c149737d",
+   "reference": {
+    "date": "2026-12-17",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "HYG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.15
+      },
+      {
+       "symbol": "AEP",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "NEM",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 833,
+     "passive": 1,
+     "fixed": 78,
+     "discovered": {
+      "engine": 821,
+      "with_fixed": 821,
+      "without_fixed": 743
+     }
+    },
+    "chosen_in": {
+     "fixed": false,
+     "passive": false,
+     "searched": true
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 4,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "HYG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.15
+      },
+      {
+       "symbol": "AEP",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "NEM",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104352.241868,
+     "without_fixed": 104352.241868
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-17",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 966,
+     "passive": 1,
+     "fixed": 64,
+     "discovered": {
+      "engine": 963,
+      "with_fixed": 963,
+      "without_fixed": 899
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 17,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.3
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.2
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.1
+      },
+      {
+       "symbol": "XLK",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.35
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104653.342239,
+     "without_fixed": 104467.231582
+    }
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "1e85655545396936a47215426fffc252fd1c79240da763e30be7375591aa46c3",
+   "volatility_sha256": "aa32a1b26351d0e4360c07347a88d27de497e2e4da092ef26f625652746defbb",
+   "market_commit": "76ed99541ebda3667e91d6ba6f6849638ef80532",
+   "volatility_commit": "76ed99541ebda3667e91d6ba6f6849638ef80532",
+   "reference": {
+    "date": "2026-12-18",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 858,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 898,
+      "with_fixed": 898,
+      "without_fixed": 747
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 14,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.3
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.2
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.15
+      },
+      {
+       "symbol": "SHY",
+       "weight": 0.15
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "VUG",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.45
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104330.181599,
+     "without_fixed": 104284.288879
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-18",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 965,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 998,
+      "with_fixed": 998,
+      "without_fixed": 865
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 21,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.2
+      },
+      {
+       "symbol": "IJR",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.35
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104740.402778,
+     "without_fixed": 104549.263963
+    }
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "ae62944b0bdf7ac40dd7f2eee059a1220f5e50670dd75fdb7072f82715becc62",
+   "volatility_sha256": "cfb61652e87f1f7b6391ea195a0cf913ea338dda0533c39150a1afb3ffe04fb6",
+   "market_commit": "7ea2f9e3698b9e7ce8d9ad67902dab998090d2e1",
+   "volatility_commit": "7ea2f9e3698b9e7ce8d9ad67902dab998090d2e1",
+   "reference": {
+    "date": "2026-12-21",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 841,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 883,
+      "with_fixed": 883,
+      "without_fixed": 732
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 8,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "hold",
+     "positions": [
+      {
+       "symbol": "CASH",
+       "weight": 1
+      }
+     ],
+     "turnover": 0.95
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104324.357985,
+     "without_fixed": 104074.926845
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-21",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 957,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 992,
+      "with_fixed": 992,
+      "without_fixed": 859
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 11,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.05
+      },
+      {
+       "symbol": "XLK",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.3
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104721.358048,
+     "without_fixed": 104636.268303
+    }
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.35
+    },
+    {
+     "symbol": "TIP",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SHV",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "bf005e693fbea6750444e59f9d66b759347601b26f3c947a6e24549c5e8a94a3",
+   "volatility_sha256": "2dacb378dce6f84672b385f32290eb14d2decf544fd6229803e9165c6cf478b7",
+   "market_commit": "d37f16d89e20633c0283f452ffde9a8743dceb59",
+   "volatility_commit": "d37f16d89e20633c0283f452ffde9a8743dceb59",
+   "reference": {
+    "date": "2026-12-23",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SHV",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 882,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 921,
+      "with_fixed": 921,
+      "without_fixed": 770
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 15,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IEI",
+       "weight": 0.25
+      },
+      {
+       "symbol": "C",
+       "weight": 0.2
+      },
+      {
+       "symbol": "COST",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "SGOV",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.95
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104320.39783,
+     "without_fixed": 104324.673931
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-23",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 965,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 998,
+      "with_fixed": 998,
+      "without_fixed": 865
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 21,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.3
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.1
+      },
+      {
+       "symbol": "XLE",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.05
+      },
+      {
+       "symbol": "VTI",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.3
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104752.129584,
+     "without_fixed": 104615.168967
+    }
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "seed": 20261024,
+   "sealed": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ],
+   "market_sha256": "6cd1324c77860a5c0b662d675c66dd35adb63887c027da082e346f502b87bf09",
+   "volatility_sha256": "3ac48ba185de68be2e102cf0786d0556edaf7daf67d9851e560b421508c6de92",
+   "market_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+   "volatility_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+   "reference": {
+    "date": "2026-12-24",
+    "kind": "reference",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 896,
+     "passive": 10,
+     "fixed": 151,
+     "discovered": {
+      "engine": 935,
+      "with_fixed": 935,
+      "without_fixed": 784
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 11,
+     "without_fixed": 23,
+     "alternative_among_them": false
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.3
+      },
+      {
+       "symbol": "AGG",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.15
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.15
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "NEM",
+       "weight": 0.05
+      },
+      {
+       "symbol": "ORCL",
+       "weight": 0.05
+      },
+      {
+       "symbol": "QUAL",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.55
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104351.981522,
+     "without_fixed": 104449.65977
+    },
+    "reproduces_seal": true
+   },
+   "web-default": {
+    "date": "2026-12-24",
+    "kind": "web-default",
+    "seed": 20261024,
+    "final_choice": true,
+    "engine": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ]
+    },
+    "replica_reproduces": true,
+    "pool": {
+     "searched": 958,
+     "passive": 10,
+     "fixed": 133,
+     "discovered": {
+      "engine": 988,
+      "with_fixed": 988,
+      "without_fixed": 855
+     }
+    },
+    "chosen_in": {
+     "fixed": true,
+     "passive": false,
+     "searched": false
+    },
+    "finalists": {
+     "with_fixed": 23,
+     "fixed_among_them": 20,
+     "without_fixed": 23,
+     "alternative_among_them": true
+    },
+    "without_fixed": {
+     "status": "proposed",
+     "positions": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.15
+      },
+      {
+       "symbol": "TIP",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJR",
+       "weight": 0.05
+      }
+     ],
+     "turnover": 0.35
+    },
+    "worst_certainty_equivalent": {
+     "with_fixed": 104756.886022,
+     "without_fixed": 104612.453886
+    }
+   }
+  }
+ ],
+ "limits": "Replays of each sealed day's frozen inputs with today's code, one seed per request: the seal's for the reference request and the page's for its default. The counterfactual leaves out only the pairs and trios; the passive mixes, the search's candidates and the final choice's decision paths are the same, so a different choice comes from the fixed combinations alone. Certainty equivalents are the engine's own worst-model estimates on its decision paths, not validated returns. Nothing here says which weights would be right."
+}

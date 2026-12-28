@@ -784,6 +784,28 @@ actualizó el de flujos.
     cartera de la víspera con los datos nuevos
     ([elección final](auditorias/eleccion-final-propuesta-sellada-2026-12-24.json),
     [censo](auditorias/censo-elegibles-2026-12-24.json)).
+    **Combinaciones fijas (28-dic-2026, entradas congeladas):** la elección
+    final no elige solo entre lo que encuentra la búsqueda: el código le
+    añade carteras con los pesos escritos, cada par de fondos de bonos o SPY
+    al 35 %, solo o con un tercero al 25 %, y el resto en efectivo.
+    [`fixed_mix_audit.mjs`](../scripts/fixed_mix_audit.mjs) repitió las 38
+    propuestas selladas con esta versión del motor, y la que la web propone
+    por defecto esos días, con sus entradas congeladas; su copia de la
+    elección final dio la del motor en las 76 corridas. La sellada es una de
+    esas combinaciones en 31 de los 38 días y la de la web en los 38, y la
+    búsqueda no había encontrado ninguna. Con la misma búsqueda y sin ellas,
+    la sellada cambia esos 31 días, un 71 % de media, y el 21-dic se queda
+    en efectivo; la de la web cambia los 38, un 47 %. Con sus propios
+    modelos, sin validar, el motor valora la combinación fija por encima de
+    lo que elige sin ella en 26 de esos 31 días y en los 38 de la web: la
+    búsqueda no llega a esas carteras sencillas. Los otros 5 días, lo que
+    elige sin ellas vale para el motor hasta un 0,14 % del capital más, pero
+    con ellas no llega a la ronda final, en la que ocupan entre 10 y 15 de
+    las 23 plazas
+    ([auditoría](auditorias/combinaciones-fijas-2026-12-24.json)). En esos
+    días el modelo elige los fondos y el código pone los porcentajes. No
+    dice qué pesos serían los correctos: quitar o cambiar esas combinaciones
+    sería un cambio de modelo, con su cohorte.
     La coincidencia de semillas con la política nueva no prueba
     que los pesos estén identificados ni que generen mejores retornos.
 21. **Comparación robusta.** La selección ordinaria evalúa todas las
@@ -891,6 +913,11 @@ actualizó el de flujos.
     las entradas del 24-dic, su comprobación de topes rechaza TLT 35 %,
     IEF 30 %, SHY 30 % y efectivo 5 %, y acepta LQD 35 %, IGSB 35 %,
     HYG 20 %, AGG 5 % y efectivo 5 %, un 90 % en fondos de crédito.
+    **Pesos escritos en el código (28-dic-2026):** el 35 % de la sellada del
+    24-dic es el peso que el código da a cada fondo de las combinaciones que
+    la elección final añade, y no depende del tope por fondo mientras este
+    no baje del 35 %. La sellada es una de esas combinaciones en 31 de los
+    38 días con esta versión del motor (pendiente 20).
     **Falta:** que el propietario confirme los topes y el rendimiento del
     efectivo o una validación de cada uno. Tres días y cuatro semillas
     describen cuánto mueve cada supuesto la propuesta; no dicen qué valor
