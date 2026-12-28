@@ -1,0 +1,195 @@
+{
+ "schema": "holdings-responses-v1",
+ "purpose": "docs/pendientes.md item 18: the equity funds of the universe that are not in EQUITY_ETFS of scripts/etf_holdings.py, so the collector asks the holdings source for none of them",
+ "source": "the public API scripts/etf_holdings.py reads (API constant), one request per fund, 2 s apart, with a generic User-Agent; robots.txt allows all paths",
+ "attribution": "TickerInside (https://tickerinside.com/), CC BY 4.0; filings or issuer holdings",
+ "observed_from": "2026-12-28T06:28:19Z",
+ "observed_to": "2026-12-28T06:29:12Z",
+ "files": "each response's original bytes, gzip-compressed with mtime 0; sha256 and bytes are those of the original",
+ "responses": {
+  "VT": {
+   "file": "VT.json.gz",
+   "sha256": "e3a8fb739f95a6b9aec2fb2baf43299e8b7d74c61ecf8f2e18cf31bf07206e90",
+   "bytes": 175638,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:19Z",
+   "url": "https://tickerinside.com/api/v1/fund/vt.json"
+  },
+  "ACWI": {
+   "file": "ACWI.json.gz",
+   "sha256": "128f16d30a575e8412108597ef84920de92dc751a340d0cccba02e7fd4e52067",
+   "bytes": 40742,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:22Z",
+   "url": "https://tickerinside.com/api/v1/fund/acwi.json"
+  },
+  "ACWX": {
+   "file": "ACWX.json.gz",
+   "sha256": "c4bdb582be45ba86e17d5706a63e546fcc4db3d98d9143d118bc89769ba90bb5",
+   "bytes": 37770,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:24Z",
+   "url": "https://tickerinside.com/api/v1/fund/acwx.json"
+  },
+  "URTH": {
+   "file": "URTH.json.gz",
+   "sha256": "7d56710d5875bcb2b75f155b61982f8cf3a575ef567a94ace42c4136bb2b679b",
+   "bytes": 23892,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:27Z",
+   "url": "https://tickerinside.com/api/v1/fund/urth.json"
+  },
+  "SCHB": {
+   "file": "SCHB.json.gz",
+   "sha256": "701fac1d1f1af8fb7a8b6a32af4088034ed01450beb4d9accd1ae1c35e2cdbb7",
+   "bytes": 36529,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:29Z",
+   "url": "https://tickerinside.com/api/v1/fund/schb.json"
+  },
+  "ITOT": {
+   "file": "ITOT.json.gz",
+   "sha256": "466ee3b6d32295876d8127501aefc6622103e6ac0308e53bbd8e13c083402cc5",
+   "bytes": 37761,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:31Z",
+   "url": "https://tickerinside.com/api/v1/fund/itot.json"
+  },
+  "SCHX": {
+   "file": "SCHX.json.gz",
+   "sha256": "fd07c94ad0623c252a49cfa18a73157beeacc8ad0cd90a1d03a1d03e46187154",
+   "bytes": 14571,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:34Z",
+   "url": "https://tickerinside.com/api/v1/fund/schx.json"
+  },
+  "VV": {
+   "file": "VV.json.gz",
+   "sha256": "2cdcc43c39495f637f1ae7b383337f0ad1464e7a23647cd8c98069936862961d",
+   "bytes": 10290,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:36Z",
+   "url": "https://tickerinside.com/api/v1/fund/vv.json"
+  },
+  "VO": {
+   "file": "VO.json.gz",
+   "sha256": "4d2625ad2ec45a2747dc7e36d5e2dad94b3978cecd08d5c26683157e0c34ba08",
+   "bytes": 8295,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:38Z",
+   "url": "https://tickerinside.com/api/v1/fund/vo.json"
+  },
+  "VB": {
+   "file": "VB.json.gz",
+   "sha256": "c38a6bd3204a5a378a7f6a6e93328f59ec037831b691fc2b0d23820dd3ef0f93",
+   "bytes": 22149,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:41Z",
+   "url": "https://tickerinside.com/api/v1/fund/vb.json"
+  },
+  "IJR": {
+   "file": "IJR.json.gz",
+   "sha256": "70e76f1c33cfe85e93171c1bc88714a49b013552a05170dbe9a70881e37e57da",
+   "bytes": 13536,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:43Z",
+   "url": "https://tickerinside.com/api/v1/fund/ijr.json"
+  },
+  "IJH": {
+   "file": "IJH.json.gz",
+   "sha256": "4baa2fc4da94d41b9985f249cb8a1511730aa4c7a2c0e36b69b4d7f110f3cfef",
+   "bytes": 9916,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:46Z",
+   "url": "https://tickerinside.com/api/v1/fund/ijh.json"
+  },
+  "IWB": {
+   "file": "IWB.json.gz",
+   "sha256": "21aa43dc18a41fffafd1d07d00a9d0248c34e995ebea5e0e1c68dfa851903338",
+   "bytes": 18057,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:48Z",
+   "url": "https://tickerinside.com/api/v1/fund/iwb.json"
+  },
+  "IWF": {
+   "file": "IWF.json.gz",
+   "sha256": "ab442899423a23cefcfa3191466267c349273596ac90f115c5822a35d4b64821",
+   "bytes": 9908,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:51Z",
+   "url": "https://tickerinside.com/api/v1/fund/iwf.json"
+  },
+  "IWD": {
+   "file": "IWD.json.gz",
+   "sha256": "e79ce5cca269a40a8bdf65c84b3ad8c0a1f79ed2fa7c984689eaea9fc144970a",
+   "bytes": 16309,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:53Z",
+   "url": "https://tickerinside.com/api/v1/fund/iwd.json"
+  },
+  "VBR": {
+   "file": "VBR.json.gz",
+   "sha256": "8db8f3f391ea0ef36b677d831229aa30bcee67dfa1e84f630de68868f601a2ae",
+   "bytes": 15674,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:55Z",
+   "url": "https://tickerinside.com/api/v1/fund/vbr.json"
+  },
+  "VOE": {
+   "file": "VOE.json.gz",
+   "sha256": "8a5306d983cae0ba5ffc911bb985995739ab3dd0ccf25cc7e128db0402dab7bf",
+   "bytes": 6932,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:28:58Z",
+   "url": "https://tickerinside.com/api/v1/fund/voe.json"
+  },
+  "VOT": {
+   "file": "VOT.json.gz",
+   "sha256": "a08053cd738849248f72d79709e335316bb9456457a1f7a28fe095767174b96f",
+   "bytes": 6349,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:29:00Z",
+   "url": "https://tickerinside.com/api/v1/fund/vot.json"
+  },
+  "VBK": {
+   "file": "VBK.json.gz",
+   "sha256": "fb47be9c2240a01ac63de97f63e05a257b7e4ef88ab49caa83e5ef1b2b965b9a",
+   "bytes": 12253,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:29:02Z",
+   "url": "https://tickerinside.com/api/v1/fund/vbk.json"
+  },
+  "SPDW": {
+   "file": "SPDW.json.gz",
+   "sha256": "0b7ce6ef070f26f9321a5874b919851c6f8f41bf6df276ec9c21e6283556c659",
+   "bytes": 46123,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:29:05Z",
+   "url": "https://tickerinside.com/api/v1/fund/spdw.json"
+  },
+  "SPEM": {
+   "file": "SPEM.json.gz",
+   "sha256": "8bb37533fc4b3c853db0e627fd138df842d15d7bbceefeee55e440153340e226",
+   "bytes": 53060,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:29:07Z",
+   "url": "https://tickerinside.com/api/v1/fund/spem.json"
+  },
+  "SPSM": {
+   "file": "SPSM.json.gz",
+   "sha256": "9a1f7de3693b10ca3a6a53349ade6fa5b25230bf3162a1fee89996665dbfe6f3",
+   "bytes": 13641,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:29:10Z",
+   "url": "https://tickerinside.com/api/v1/fund/spsm.json"
+  },
+  "SPTM": {
+   "file": "SPTM.json.gz",
+   "sha256": "5e38f9882996615a597efbe6658eebe89926545aeb7f34d69c02bc0fcc32e63a",
+   "bytes": 25586,
+   "http_status": 200,
+   "observed_at": "2026-12-28T06:29:12Z",
+   "url": "https://tickerinside.com/api/v1/fund/sptm.json"
+  }
+ }
+}

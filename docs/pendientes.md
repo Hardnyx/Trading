@@ -410,6 +410,20 @@ actualizó el de flujos.
     fondo. Es la regla del motor congelado y no se cambia antes de la
     activación: un límite que cubra el calendario del N-PORT sería un
     cambio de modelo, con cohorte nueva.
+    **Fuente (28-dic-2026):** la fuente sirve la composición de los 23.
+    Sus respuestas del 28-dic, pedidas una a una con 2 s de pausa entre
+    las 06:28 y las 06:29 UTC, están
+    [archivadas](auditorias/respuestas-composicion-2026-12-28/manifest.json)
+    con su SHA-256, y las 23 pasan las reglas con que el recolector acepta
+    una composición (`parse_fund`, que
+    [`holdings_records.py`](../scripts/holdings_records.py) aplica a las
+    archivadas). 13 la transcriben del emisor, al 23 o al 24-dic, y 10 del
+    N-PORT de la SEC: VT al 31-oct, VB, VBK, VBR, VO, VOE, VOT y VV al
+    30-sep, y SCHB y SCHX al 31-ago. Si se añaden después de la
+    activación, el primer corte de fin de mes que puede usarlas es el del
+    29-ene: con el límite de 120 días, y si no llega otra más reciente,
+    ese corte no usaría las 9 del N-PORT al 30-sep o al 31-ago (121 y 151
+    días).
 19. **Flujos y fiscalidad:** desde el 23-dic-2026 los cierres ajustados
     descuentan los pagos que ya publica el emisor y Yahoo aún no lista en 12
     ETF de renta fija de iShares y 21 SPDR; los demás dependen del índice de
