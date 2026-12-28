@@ -68,14 +68,14 @@ export function archivedRuns(audit, date, inputs, root = ROOT) {
 }
 
 /** Run jobs in worker threads of a module, keeping each result next to the job it answers and telling `done` of each. */
-export async function pool(module, jobs, workers, done = () => {}) {
+export async function pool(module, jobs, workers, onResult = () => {}) {
   const out = new Array(jobs.length);
   let next = 0;
-  await Promise.all(Array.from({ length: Math.min(Number(workers), jobs.length) }, () => new Promise((done, fail) => {
+  await Promise.all(Array.from({ length: Math.min(Number(workers), jobs.length) }, () => new Promise((finish, fail) => {
     const worker = new Worker(module, { workerData: { module } });
     let current = -1, started = 0;
     const feed = () => {
-      if (next >= jobs.length) return worker.terminate().then(done);
+      if (next >= jobs.length) return worker.terminate().then(finish);
       current = next++;
       started = Date.now();
       worker.postMessage(jobs[current]);
@@ -83,7 +83,7 @@ export async function pool(module, jobs, workers, done = () => {}) {
     worker.on("message", result => {
       out[current] = { ...result, seconds: Math.round((Date.now() - started) / 1000) };
       process.stderr.write(`${out.filter(Boolean).length}/${jobs.length} ${result.rule ?? "base"} ${result.value ?? ""} ${out[current].seconds}s\n`);
-      done(current, out[current]);
+      onResult(current, out[current]);
       feed();
     }).on("error", fail);
     feed();

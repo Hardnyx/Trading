@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, write
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { AUDITS, archivedRuns, assemble, classify, plan, resultKey, resumable, summarize } from "../scripts/assumption_seed_audit.mjs";
+import { AUDITS, archivedRuns, assemble, classify, plan, pool, resultKey, resumable, summarize } from "../scripts/assumption_seed_audit.mjs";
 import { sealedInputs, sorted } from "../scripts/cap_sensitivity_audit.mjs";
 import { SEEDS } from "../scripts/search_convergence_audit.mjs";
 import { turnover } from "../scripts/seal_stability_audit.mjs";
@@ -129,6 +129,26 @@ test("assembling refuses a missing or mislabelled run", () => {
   const wrong = new Map(results);
   wrong.set(resultKey(planned[1], SEEDS[3]), { ...fill(planned[1]), value: 0.3 });
   assert.throws(() => assemble(planned, archives, wrong, SEEDS[0], extra, sealed), /no run of/);
+});
+
+test("the pool returns only after every job, and reports each result once as it arrives", async () => {
+  // A worker that answers each job after a pause that shrinks with its index, so later jobs can finish first.
+  const dir = mkdtempSync(join(tmpdir(), "seed-pool-"));
+  const module = join(dir, "echo.mjs");
+  writeFileSync(module, 'import { parentPort } from "node:worker_threads";\n' +
+    'parentPort.on("message", job => setTimeout(() => parentPort.postMessage({ rule: job.rule, value: job.value }), 60 - 5 * job.value));\n');
+  try {
+    const jobs = Array.from({ length: 11 }, (_, i) => ({ rule: "r", value: i }));
+    const seen = [];
+    const out = await pool(module, jobs, 3, (index, result) => seen.push([index, result.value]));
+    assert.deepEqual(out.map(r => r.value), jobs.map(j => j.value));
+    assert.equal(seen.length, jobs.length);
+    assert.deepEqual(seen.map(([index]) => index).sort((x, y) => x - y), jobs.map((_, i) => i));
+    assert.ok(seen.every(([index, value]) => index === value));
+    assert.deepEqual(await pool(module, [], 3, () => assert.fail("no job, no result")), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("finished runs resume only for the same inputs and seeds", () => {
