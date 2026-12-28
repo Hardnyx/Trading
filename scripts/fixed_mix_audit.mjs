@@ -120,37 +120,49 @@ export function pageMixes(x) {
   return { passive, fixed };
 }
 
-/** The search's candidates, the mixes and a final choice over any list of candidates, for one request on one day. */
-function decision(kind, market, volatility, seed) {
+/** The search's starts, the composition inputs and the code's mixes, for one request on one day. */
+export function searches(kind, market, volatility, seed) {
   if (kind === "reference") {
     const preset = referenceRequest({ ...market, volatility });
     preset.settings.seed = seed;
     const settings = { ...preset.settings, seed: seed >>> 0 };
     const proposals = startSeeds(settings.seed, MULTI_START_COUNT).map(start =>
       composePortfolio(market, { ...settings, seed: start }, preset.overrides, preset.rules, { ...SEARCH, deferRobustDecision: true }));
-    const engine = reconcileStarts(market, settings, preset.overrides, preset.rules, proposals, SEARCH.finalPaths);
     const x = prepareComposition(market, settings, preset.overrides, preset.rules);
-    const { candidate_pool: _pool, ...prototype } = proposals.find(p => p?.model_inputs) || proposals.find(p => p?.positions?.length) || proposals[0];
-    const paths = Math.max(100, Math.min(1000, SEARCH.finalPaths));
-    const choose = candidates => {
-      const s = selectReliableCandidate(x, candidates, { paths, validWeights, starts: proposals.length });
-      return { final: finalizeCompositionDecision({ ...prototype, status: "proposed", positions: s.positions }, x, SEARCH.finalPaths), selection: s.selection };
-    };
-    return { proposals, engine, x, mixes: engineMixes(x), choose };
+    return { data: market, preset, settings, proposals, x, mixes: engineMixes(x) };
   }
   const preset = pageDefaultRequest(market, volatility), data = { ...market, volatility };
   if (preset.settings.seed !== seed) throw Error(`the page searches with seed ${preset.settings.seed}, not ${seed}`);
   const proposals = startSeeds(seed >>> 0).map(start =>
     composePortfolio(data, { ...preset.settings, seed: start }, preset.overrides, preset.rules, { deferRobustDecision: true }));
-  const engine = reconcileSession(data, preset.settings, preset.overrides, preset.rules, proposals);
   const x = prepareComposition(data, preset.settings, preset.overrides, preset.rules);
+  return { data, preset, settings: preset.settings, proposals, x, mixes: pageMixes(x) };
+}
+
+/** The search's candidates, the mixes and a final choice over any list of candidates, for one request on one day.
+ * reconcileStarts and reconcileSession prepare their own composition inputs, so preparing x first changes nothing. */
+function decision(kind, market, volatility, seed) {
+  const { data, preset, settings, proposals, x, mixes } = searches(kind, market, volatility, seed);
   const { candidate_pool: _pool, ...prototype } = proposals.find(p => p?.model_inputs) || proposals.find(p => p?.positions?.length) || proposals[0];
+  if (kind === "reference") {
+    const engine = reconcileStarts(data, settings, preset.overrides, preset.rules, proposals, SEARCH.finalPaths);
+    const paths = Math.max(100, Math.min(1000, SEARCH.finalPaths));
+    const choose = candidates => {
+      const s = selectReliableCandidate(x, candidates, { paths, validWeights, starts: proposals.length });
+      return { final: finalizeCompositionDecision({ ...prototype, status: "proposed", positions: s.positions }, x, SEARCH.finalPaths), selection: s.selection };
+    };
+    return { proposals, engine, x, mixes, choose };
+  }
+  const engine = reconcileSession(data, preset.settings, preset.overrides, preset.rules, proposals);
   const choose = candidates => {
     const s = selectWithoutSampleLuck(x, candidates, { starts: proposals.length });
     return { final: finalizeCompositionDecision({ ...prototype, status: "proposed", positions: s.positions }, x, 1000), selection: s.selection };
   };
-  return { proposals, engine, x, mixes: pageMixes(x), choose };
+  return { proposals, engine, x, mixes, choose };
 }
+
+/** Every start's own proposal and candidate pool, duplicates included: what the final choice receives from the search. */
+export const searchedOf = proposals => proposals.flatMap(p => [p?.positions, ...(p?.candidate_pool || [])]).filter(Boolean);
 
 const worst = selection => selection.candidates.find(c => c.selected)?.worstCertaintyEquivalent ?? null;
 const round = v => Number.isFinite(v) ? Math.round(v * 1e6) / 1e6 : v;
@@ -159,7 +171,7 @@ export function compute({ date, kind, seed, marketCommit, volatilityCommit }) {
   const market = JSON.parse(show(marketCommit, "dist/data/market.json"));
   const volatility = JSON.parse(show(volatilityCommit, "dist/data/volatility.json"));
   const { proposals, engine, mixes, choose } = decision(kind, market, volatility, seed);
-  const searched = proposals.flatMap(p => [p?.positions, ...(p?.candidate_pool || [])]).filter(Boolean);
+  const searched = searchedOf(proposals);
   const engineSelection = engine.diagnostics?.reliableSelection;
   if (!engineSelection || !proposals.some(p => p?.candidate_pool?.length))
     return { date, kind, seed, engine: { status: engine.status, positions: sorted(engine.positions || []) }, final_choice: false };

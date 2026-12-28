@@ -828,6 +828,27 @@ actualizó el de flujos.
     con 28 $ como estimación central, y el umbral de indiferencia es de
     100 $ ([auditoría](auditorias/convergencia-busqueda-2026-12-24.json)).
     Cuatro veces el presupuesto no es el límite de la búsqueda.
+    **Alcance (28-dic-2026, entradas congeladas):** además de una posición
+    del 20 % en cada activo que puede comprar, la búsqueda prueba carteras
+    que reparten el capital, salvo el efectivo mínimo, en pasos de 5 % entre
+    hasta 7 activos elegidos al azar, hasta completar el 65 % de su
+    presupuesto, y gasta el resto en intercambios de un 5 % a partir de una
+    de sus 8 mejores candidatas.
+    [`search_reach_audit.mjs`](../scripts/search_reach_audit.mjs) repitió
+    las búsquedas de la auditoría de combinaciones fijas, los 38 días de la
+    sellada y de la web, y describió las candidatas que entregan a la
+    elección final, sin las mezclas pasivas: 29.084 y 32.563. El 90 % y el
+    93 % llevan 6 o 7 posiciones además del efectivo, y la mediana pone un
+    25 % en la mayor. Solo 25 y 63 llevan dos al 35 %, el tope por activo,
+    como las combinaciones fijas. La más cercana a la combinación fija
+    elegida lleva de 4 a 7 posiciones y difiere de ella en entre un 20 % y
+    un 50 % de la cartera en la sellada, con mediana del 35 %, y en entre un
+    25 % y un 35 % en la de la web
+    ([auditoría](auditorias/alcance-busqueda-2026-12-24.json)). La búsqueda
+    explora sobre todo carteras repartidas, y las concentradas que elige el
+    motor le llegan por las combinaciones del código. Describe dónde busca,
+    no dónde están las buenas carteras ni qué rinden; cambiar el generador
+    sería un cambio de modelo, con su cohorte.
     **Falta:** cobertura de toda incertidumbre de parámetros y
     dependencia, demostración de convergencia o alcance de la búsqueda,
     extensión del panel y validación económica fuera de muestra. Se retira

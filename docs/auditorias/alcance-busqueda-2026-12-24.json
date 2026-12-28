@@ -1,0 +1,4368 @@
+{
+ "schema": "search-reach-audit-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "What do the search's own candidates look like, and how far is the nearest of them from the portfolio the final choice picks, on the days the fixed-mix audit replayed?",
+ "engine_version": "0.35.0",
+ "fixed_mix_record": "docs/auditorias/combinaciones-fijas-2026-12-24.json",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios",
+  "seed": 20261024,
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "thresholds": {
+  "pair": 0.35,
+  "third": 0.25
+ },
+ "first_date": "2026-10-28",
+ "last_date": "2026-12-24",
+ "days": 38,
+ "summary": {
+  "reference": {
+   "runs": 38,
+   "searched_as_recorded": 38,
+   "own": 29084,
+   "own_per_run": {
+    "min": 700,
+    "max": 821
+   },
+   "positions": {
+    "min": 2,
+    "median": 7,
+    "max": 7
+   },
+   "largest_weight_percent": {
+    "median": 25,
+    "max": 35
+   },
+   "one_at_35": 7593,
+   "two_at_35": 25,
+   "three_or_fewer": 1217,
+   "chosen_fixed": 31,
+   "nearest_to_chosen_fixed": {
+    "min": 0.2,
+    "median": 0.35,
+    "max": 0.5
+   },
+   "nearest_zero_when_searched": true
+  },
+  "web-default": {
+   "runs": 38,
+   "searched_as_recorded": 38,
+   "own": 32563,
+   "own_per_run": {
+    "min": 841,
+    "max": 898
+   },
+   "positions": {
+    "min": 2,
+    "median": 7,
+    "max": 7
+   },
+   "largest_weight_percent": {
+    "median": 25,
+    "max": 35
+   },
+   "one_at_35": 6315,
+   "two_at_35": 63,
+   "three_or_fewer": 861,
+   "chosen_fixed": 38,
+   "nearest_to_chosen_fixed": {
+    "min": 0.25,
+    "median": 0.3,
+    "max": 0.35
+   },
+   "nearest_zero_when_searched": true
+  }
+ },
+ "rows": [
+  {
+   "date": "2026-10-28",
+   "seed": 20261024,
+   "market_commit": "2c4754405f8bb4f57b5c154b7528b798eff0fe20",
+   "volatility_commit": "2c4754405f8bb4f57b5c154b7528b798eff0fe20",
+   "reference": {
+    "date": "2026-10-28",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 944,
+    "distinct": 823,
+    "own": 813,
+    "positions": {
+     "2": 35,
+     "4": 8,
+     "5": 47,
+     "6": 206,
+     "7": 517
+    },
+    "largest_weight_percent": {
+     "10": 12,
+     "15": 19,
+     "20": 123,
+     "25": 202,
+     "30": 211,
+     "35": 246
+    },
+    "one_at_35": 246,
+    "two_at_35": 1,
+    "three_or_fewer": 35,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 7,
+     "portfolio": "AEP:15000000|AGG:5000000|CASH:5000000|LQD:20000000|NKE:5000000|SPY:25000000|TIP:20000000|TLT:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-10-28",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 978,
+    "distinct": 873,
+    "own": 863,
+    "positions": {
+     "2": 24,
+     "3": 1,
+     "4": 2,
+     "5": 35,
+     "6": 222,
+     "7": 579
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 10,
+     "20": 165,
+     "25": 331,
+     "30": 190,
+     "35": 166
+    },
+    "one_at_35": 166,
+    "two_at_35": 1,
+    "three_or_fewer": 25,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:35000000|CASH:5000000|IGSB:15000000|LQD:10000000|QUAL:10000000|SCHD:5000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-10-29",
+   "seed": 20261024,
+   "market_commit": "c1d2e5073de0a584d3ec10edff756c47d807f4ab",
+   "volatility_commit": "c1d2e5073de0a584d3ec10edff756c47d807f4ab",
+   "reference": {
+    "date": "2026-10-29",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 941,
+    "distinct": 826,
+    "own": 816,
+    "positions": {
+     "2": 33,
+     "4": 5,
+     "5": 53,
+     "6": 220,
+     "7": 505
+    },
+    "largest_weight_percent": {
+     "10": 12,
+     "15": 25,
+     "20": 158,
+     "25": 216,
+     "30": 146,
+     "35": 259
+    },
+    "one_at_35": 259,
+    "two_at_35": 0,
+    "three_or_fewer": 33,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 7,
+     "portfolio": "AMZN:10000000|CASH:5000000|IEI:5000000|IGSB:20000000|IJH:5000000|LQD:20000000|MDT:10000000|SPY:25000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-10-29",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 975,
+    "distinct": 873,
+    "own": 863,
+    "positions": {
+     "2": 23,
+     "4": 6,
+     "5": 33,
+     "6": 231,
+     "7": 570
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 10,
+     "20": 199,
+     "25": 353,
+     "30": 160,
+     "35": 140
+    },
+    "one_at_35": 140,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:30000000|CASH:5000000|IEF:15000000|IJR:5000000|LQD:30000000|VTI:5000000|XLK:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-10-30",
+   "seed": 20261024,
+   "market_commit": "f0f9eedf5009b68876ee260920251ba08e183793",
+   "volatility_commit": "f0f9eedf5009b68876ee260920251ba08e183793",
+   "reference": {
+    "date": "2026-10-30",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 944,
+    "distinct": 831,
+    "own": 821,
+    "positions": {
+     "2": 31,
+     "3": 1,
+     "4": 8,
+     "5": 41,
+     "6": 207,
+     "7": 533
+    },
+    "largest_weight_percent": {
+     "10": 10,
+     "15": 24,
+     "20": 145,
+     "25": 337,
+     "30": 147,
+     "35": 158
+    },
+    "one_at_35": 158,
+    "two_at_35": 0,
+    "three_or_fewer": 32,
+    "nearest": {
+     "turnover": 0.25,
+     "positions": 6,
+     "portfolio": "AMZN:10000000|CASH:5000000|IEI:10000000|IGSB:15000000|LQD:25000000|ORCL:5000000|SPY:30000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-10-30",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 975,
+    "distinct": 873,
+    "own": 863,
+    "positions": {
+     "2": 23,
+     "4": 7,
+     "5": 44,
+     "6": 242,
+     "7": 547
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 10,
+     "20": 215,
+     "25": 324,
+     "30": 164,
+     "35": 149
+    },
+    "one_at_35": 149,
+    "two_at_35": 3,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 5,
+     "portfolio": "AGG:25000000|CASH:5000000|IGSB:20000000|IJH:10000000|LQD:20000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "seed": 20261024,
+   "market_commit": "e4774d746ada11a5fedea73baa0674cb943bfa84",
+   "volatility_commit": "e4774d746ada11a5fedea73baa0674cb943bfa84",
+   "reference": {
+    "date": "2026-11-02",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 943,
+    "distinct": 829,
+    "own": 819,
+    "positions": {
+     "2": 32,
+     "3": 1,
+     "4": 4,
+     "5": 48,
+     "6": 271,
+     "7": 463
+    },
+    "largest_weight_percent": {
+     "10": 10,
+     "15": 19,
+     "20": 222,
+     "25": 230,
+     "30": 101,
+     "35": 237
+    },
+    "one_at_35": 237,
+    "two_at_35": 0,
+    "three_or_fewer": 33,
+    "nearest": {
+     "turnover": 0.45,
+     "positions": 6,
+     "portfolio": "AGG:15000000|CASH:5000000|DGRO:10000000|LQD:30000000|QUAL:10000000|SPY:20000000|UPS:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-02",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 965,
+    "distinct": 863,
+    "own": 853,
+    "positions": {
+     "2": 23,
+     "4": 4,
+     "5": 36,
+     "6": 257,
+     "7": 533
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 10,
+     "20": 184,
+     "25": 336,
+     "30": 167,
+     "35": 155
+    },
+    "one_at_35": 155,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:25000000|CASH:5000000|HYG:5000000|IGSB:10000000|IJH:10000000|LQD:25000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-03",
+   "seed": 20261024,
+   "market_commit": "2252bbefef7f3a7b010f59e67b48b2415bd794d9",
+   "volatility_commit": "2252bbefef7f3a7b010f59e67b48b2415bd794d9",
+   "reference": {
+    "date": "2026-11-03",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 929,
+    "distinct": 815,
+    "own": 805,
+    "positions": {
+     "2": 31,
+     "3": 2,
+     "4": 3,
+     "5": 51,
+     "6": 239,
+     "7": 479
+    },
+    "largest_weight_percent": {
+     "10": 9,
+     "15": 18,
+     "20": 131,
+     "25": 320,
+     "30": 146,
+     "35": 181
+    },
+    "one_at_35": 181,
+    "two_at_35": 1,
+    "three_or_fewer": 33,
+    "nearest": {
+     "turnover": 0.25,
+     "positions": 7,
+     "portfolio": "CASH:5000000|IGSB:25000000|LQD:25000000|NFLX:5000000|NVDA:5000000|ORCL:10000000|PGR:5000000|SPY:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-03",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 969,
+    "distinct": 865,
+    "own": 855,
+    "positions": {
+     "2": 23,
+     "4": 4,
+     "5": 28,
+     "6": 230,
+     "7": 570
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 9,
+     "20": 173,
+     "25": 366,
+     "30": 145,
+     "35": 161
+    },
+    "one_at_35": 161,
+    "two_at_35": 3,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:30000000|CASH:5000000|IEF:15000000|IJR:5000000|LQD:30000000|VTI:5000000|XLK:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "seed": 20261024,
+   "market_commit": "043f3e2eda9b29fe455d97684d6a123b81226b6e",
+   "volatility_commit": "043f3e2eda9b29fe455d97684d6a123b81226b6e",
+   "reference": {
+    "date": "2026-11-04",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 922,
+    "distinct": 808,
+    "own": 798,
+    "positions": {
+     "2": 30,
+     "4": 4,
+     "5": 45,
+     "6": 225,
+     "7": 494
+    },
+    "largest_weight_percent": {
+     "10": 8,
+     "15": 18,
+     "20": 137,
+     "25": 204,
+     "30": 174,
+     "35": 257
+    },
+    "one_at_35": 257,
+    "two_at_35": 1,
+    "three_or_fewer": 30,
+    "nearest": {
+     "turnover": 0.2,
+     "positions": 7,
+     "portfolio": "CASH:5000000|IEI:5000000|IGSB:15000000|IJH:5000000|IJR:5000000|LQD:25000000|SO:5000000|SPY:35000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-04",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 980,
+    "distinct": 877,
+    "own": 867,
+    "positions": {
+     "2": 23,
+     "4": 4,
+     "5": 26,
+     "6": 241,
+     "7": 573
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 9,
+     "20": 251,
+     "25": 297,
+     "30": 148,
+     "35": 161
+    },
+    "one_at_35": 161,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:30000000|CASH:5000000|IEF:15000000|IJR:5000000|LQD:30000000|VTI:5000000|XLK:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-05",
+   "seed": 20261024,
+   "market_commit": "664f0225a58902150fc4129e82a5564d562b33b5",
+   "volatility_commit": "664f0225a58902150fc4129e82a5564d562b33b5",
+   "reference": {
+    "date": "2026-11-05",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 904,
+    "distinct": 794,
+    "own": 784,
+    "positions": {
+     "2": 30,
+     "3": 1,
+     "4": 7,
+     "5": 46,
+     "6": 207,
+     "7": 493
+    },
+    "largest_weight_percent": {
+     "10": 11,
+     "15": 16,
+     "20": 98,
+     "25": 213,
+     "30": 147,
+     "35": 299
+    },
+    "one_at_35": 299,
+    "two_at_35": 1,
+    "three_or_fewer": 31,
+    "nearest": {
+     "turnover": 0.45,
+     "positions": 6,
+     "portfolio": "CASH:5000000|EOG:10000000|IJR:10000000|META:10000000|SHV:30000000|SHY:25000000|TGT:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-05",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 966,
+    "distinct": 867,
+    "own": 857,
+    "positions": {
+     "2": 23,
+     "4": 8,
+     "5": 36,
+     "6": 241,
+     "7": 549
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 10,
+     "20": 192,
+     "25": 335,
+     "30": 153,
+     "35": 166
+    },
+    "one_at_35": 166,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 4,
+     "portfolio": "AGG:35000000|CASH:5000000|IJH:10000000|LQD:30000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "seed": 20261024,
+   "market_commit": "70a2f02f9aeb93d76a59b1d90c842c46393bfbd3",
+   "volatility_commit": "70a2f02f9aeb93d76a59b1d90c842c46393bfbd3",
+   "reference": {
+    "date": "2026-11-06",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 904,
+    "distinct": 797,
+    "own": 787,
+    "positions": {
+     "2": 29,
+     "4": 2,
+     "5": 65,
+     "6": 242,
+     "7": 449
+    },
+    "largest_weight_percent": {
+     "10": 4,
+     "15": 19,
+     "20": 223,
+     "25": 198,
+     "30": 141,
+     "35": 202
+    },
+    "one_at_35": 202,
+    "two_at_35": 1,
+    "three_or_fewer": 29,
+    "nearest": {
+     "turnover": 0.5,
+     "positions": 7,
+     "portfolio": "AEP:15000000|CASH:5000000|IGSB:20000000|IJR:5000000|META:15000000|NFLX:5000000|SHY:25000000|USB:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-06",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 969,
+    "distinct": 868,
+    "own": 858,
+    "positions": {
+     "2": 23,
+     "4": 5,
+     "5": 34,
+     "6": 230,
+     "7": 566
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 10,
+     "20": 242,
+     "25": 324,
+     "30": 137,
+     "35": 144
+    },
+    "one_at_35": 144,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:30000000|CASH:5000000|IEF:15000000|IJR:5000000|LQD:30000000|VTI:5000000|XLK:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "seed": 20261024,
+   "market_commit": "012d488ef32cb686bc1571a91b7b63c507c20e2e",
+   "volatility_commit": "012d488ef32cb686bc1571a91b7b63c507c20e2e",
+   "reference": {
+    "date": "2026-11-09",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 905,
+    "distinct": 796,
+    "own": 786,
+    "positions": {
+     "2": 32,
+     "5": 42,
+     "6": 226,
+     "7": 486
+    },
+    "largest_weight_percent": {
+     "10": 4,
+     "15": 29,
+     "20": 183,
+     "25": 191,
+     "30": 145,
+     "35": 234
+    },
+    "one_at_35": 234,
+    "two_at_35": 1,
+    "three_or_fewer": 32,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 5,
+     "portfolio": "CASH:5000000|HON:10000000|LQD:35000000|NVDA:15000000|TIP:25000000|VIG:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-09",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 956,
+    "distinct": 855,
+    "own": 845,
+    "positions": {
+     "2": 23,
+     "4": 6,
+     "5": 39,
+     "6": 232,
+     "7": 545
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 9,
+     "20": 204,
+     "25": 316,
+     "30": 163,
+     "35": 152
+    },
+    "one_at_35": 152,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 5,
+     "portfolio": "AGG:25000000|CASH:5000000|HYG:5000000|IJH:10000000|LQD:35000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "seed": 20261024,
+   "market_commit": "9a22b75d5af520d3ca4181ee680ab86fd9aa36de",
+   "volatility_commit": "9a22b75d5af520d3ca4181ee680ab86fd9aa36de",
+   "reference": {
+    "date": "2026-11-10",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 887,
+    "distinct": 778,
+    "own": 768,
+    "positions": {
+     "2": 34,
+     "4": 3,
+     "5": 39,
+     "6": 208,
+     "7": 484
+    },
+    "largest_weight_percent": {
+     "10": 3,
+     "15": 15,
+     "20": 176,
+     "25": 166,
+     "30": 235,
+     "35": 173
+    },
+    "one_at_35": 173,
+    "two_at_35": 0,
+    "three_or_fewer": 34,
+    "nearest": {
+     "turnover": 0.4,
+     "positions": 7,
+     "portfolio": "CASH:5000000|CRM:5000000|HYG:5000000|IJH:10000000|LQD:30000000|SHV:5000000|SPY:25000000|TLT:15000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-10",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 975,
+    "distinct": 876,
+    "own": 866,
+    "positions": {
+     "2": 23,
+     "4": 4,
+     "5": 44,
+     "6": 232,
+     "7": 563
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 12,
+     "20": 232,
+     "25": 326,
+     "30": 139,
+     "35": 156
+    },
+    "one_at_35": 156,
+    "two_at_35": 3,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 5,
+     "portfolio": "AGG:35000000|CASH:5000000|IGSB:15000000|IJH:10000000|LQD:15000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "seed": 20261024,
+   "market_commit": "da40ae4e73781a78d45f300c22766fcc0509f5ea",
+   "volatility_commit": "da40ae4e73781a78d45f300c22766fcc0509f5ea",
+   "reference": {
+    "date": "2026-11-11",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 906,
+    "distinct": 796,
+    "own": 786,
+    "positions": {
+     "2": 33,
+     "4": 6,
+     "5": 42,
+     "6": 209,
+     "7": 496
+    },
+    "largest_weight_percent": {
+     "10": 11,
+     "15": 20,
+     "20": 182,
+     "25": 210,
+     "30": 125,
+     "35": 238
+    },
+    "one_at_35": 238,
+    "two_at_35": 0,
+    "three_or_fewer": 33,
+    "nearest": {
+     "turnover": 0.4,
+     "positions": 7,
+     "portfolio": "CASH:5000000|IEI:5000000|IGSB:15000000|IJH:10000000|LQD:25000000|ORCL:5000000|SPY:30000000|UNH:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-11",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 965,
+    "distinct": 866,
+    "own": 856,
+    "positions": {
+     "2": 23,
+     "4": 6,
+     "5": 34,
+     "6": 244,
+     "7": 549
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 8,
+     "20": 210,
+     "25": 312,
+     "30": 153,
+     "35": 172
+    },
+    "one_at_35": 172,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 4,
+     "portfolio": "AGG:30000000|CASH:5000000|IJH:10000000|LQD:35000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-12",
+   "seed": 20261024,
+   "market_commit": "193bd7e6ce6a8c43b1a9710333c7c1631b0fea39",
+   "volatility_commit": "193bd7e6ce6a8c43b1a9710333c7c1631b0fea39",
+   "reference": {
+    "date": "2026-11-12",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 912,
+    "distinct": 803,
+    "own": 793,
+    "positions": {
+     "2": 31,
+     "4": 8,
+     "5": 53,
+     "6": 282,
+     "7": 419
+    },
+    "largest_weight_percent": {
+     "10": 12,
+     "15": 17,
+     "20": 145,
+     "25": 190,
+     "30": 194,
+     "35": 235
+    },
+    "one_at_35": 235,
+    "two_at_35": 7,
+    "three_or_fewer": 31,
+    "nearest": {
+     "turnover": 0.4,
+     "positions": 7,
+     "portfolio": "CASH:5000000|CI:5000000|IEI:5000000|IGSB:15000000|IJH:10000000|LQD:25000000|ORCL:5000000|SPY:30000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-12",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 959,
+    "distinct": 860,
+    "own": 850,
+    "positions": {
+     "2": 23,
+     "4": 6,
+     "5": 35,
+     "6": 238,
+     "7": 548
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 8,
+     "20": 222,
+     "25": 320,
+     "30": 149,
+     "35": 150
+    },
+    "one_at_35": 150,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 5,
+     "portfolio": "AGG:35000000|CASH:5000000|IGSB:5000000|IJH:10000000|LQD:25000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "seed": 20261024,
+   "market_commit": "163df7cb8b848c75bdd3a3e8975430c9861f3dd7",
+   "volatility_commit": "163df7cb8b848c75bdd3a3e8975430c9861f3dd7",
+   "reference": {
+    "date": "2026-11-13",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 917,
+    "distinct": 803,
+    "own": 793,
+    "positions": {
+     "2": 31,
+     "4": 5,
+     "5": 49,
+     "6": 233,
+     "7": 475
+    },
+    "largest_weight_percent": {
+     "10": 12,
+     "15": 19,
+     "20": 154,
+     "25": 247,
+     "30": 158,
+     "35": 203
+    },
+    "one_at_35": 203,
+    "two_at_35": 0,
+    "three_or_fewer": 31,
+    "nearest": {
+     "turnover": 0.4,
+     "positions": 6,
+     "portfolio": "CASH:5000000|IGSB:30000000|IJR:10000000|NUE:10000000|NVDA:10000000|SHV:25000000|TFC:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-13",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 971,
+    "distinct": 870,
+    "own": 860,
+    "positions": {
+     "2": 23,
+     "3": 1,
+     "4": 10,
+     "5": 31,
+     "6": 232,
+     "7": 563
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 9,
+     "20": 190,
+     "25": 333,
+     "30": 149,
+     "35": 178
+    },
+    "one_at_35": 178,
+    "two_at_35": 2,
+    "three_or_fewer": 24,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 4,
+     "portfolio": "AGG:30000000|CASH:5000000|IJH:10000000|LQD:35000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "seed": 20261024,
+   "market_commit": "f47e377d89d9cfec3fd04191bd7f3852f25b4f3d",
+   "volatility_commit": "f47e377d89d9cfec3fd04191bd7f3852f25b4f3d",
+   "reference": {
+    "date": "2026-11-16",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 908,
+    "distinct": 799,
+    "own": 789,
+    "positions": {
+     "2": 34,
+     "3": 1,
+     "4": 5,
+     "5": 56,
+     "6": 246,
+     "7": 447
+    },
+    "largest_weight_percent": {
+     "10": 9,
+     "15": 16,
+     "20": 181,
+     "25": 270,
+     "30": 150,
+     "35": 163
+    },
+    "one_at_35": 163,
+    "two_at_35": 1,
+    "three_or_fewer": 35,
+    "nearest": {
+     "turnover": 0,
+     "positions": 7,
+     "portfolio": "C:15000000|CASH:5000000|CI:5000000|DIA:15000000|HON:5000000|HYG:10000000|IGSB:10000000|LQD:35000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "DIA",
+      "weight": 0.15
+     },
+     {
+      "symbol": "HYG",
+      "weight": 0.1
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.1
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "CI",
+      "weight": 0.05
+     },
+     {
+      "symbol": "HON",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": false,
+    "chosen_searched": true,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-16",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 973,
+    "distinct": 872,
+    "own": 862,
+    "positions": {
+     "2": 23,
+     "3": 1,
+     "4": 9,
+     "5": 32,
+     "6": 243,
+     "7": 554
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 10,
+     "20": 222,
+     "25": 308,
+     "30": 150,
+     "35": 171
+    },
+    "one_at_35": 171,
+    "two_at_35": 2,
+    "three_or_fewer": 24,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 5,
+     "portfolio": "AGG:30000000|CASH:5000000|IGSB:10000000|IJH:10000000|LQD:25000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "seed": 20261024,
+   "market_commit": "4a4c5d55ada07ce182582f0875ee8b2894c94614",
+   "volatility_commit": "4a4c5d55ada07ce182582f0875ee8b2894c94614",
+   "reference": {
+    "date": "2026-11-17",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 901,
+    "distinct": 789,
+    "own": 779,
+    "positions": {
+     "2": 33,
+     "3": 1,
+     "4": 4,
+     "5": 50,
+     "6": 241,
+     "7": 450
+    },
+    "largest_weight_percent": {
+     "10": 10,
+     "15": 18,
+     "20": 200,
+     "25": 234,
+     "30": 138,
+     "35": 179
+    },
+    "one_at_35": 179,
+    "two_at_35": 2,
+    "three_or_fewer": 34,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 7,
+     "portfolio": "AMZN:10000000|CASH:5000000|CI:10000000|IEI:5000000|IGSB:20000000|IJR:5000000|LQD:20000000|SPY:25000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-17",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 959,
+    "distinct": 857,
+    "own": 847,
+    "positions": {
+     "2": 23,
+     "4": 4,
+     "5": 28,
+     "6": 232,
+     "7": 560
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 11,
+     "20": 227,
+     "25": 281,
+     "30": 141,
+     "35": 186
+    },
+    "one_at_35": 186,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 6,
+     "portfolio": "AGG:30000000|CASH:5000000|HYG:5000000|IGSB:5000000|IJH:5000000|LQD:30000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "seed": 20261024,
+   "market_commit": "024d11baac85cf17248f286e73244a17340e92ac",
+   "volatility_commit": "024d11baac85cf17248f286e73244a17340e92ac",
+   "reference": {
+    "date": "2026-11-18",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 902,
+    "distinct": 790,
+    "own": 780,
+    "positions": {
+     "2": 33,
+     "4": 2,
+     "5": 39,
+     "6": 229,
+     "7": 477
+    },
+    "largest_weight_percent": {
+     "10": 4,
+     "15": 17,
+     "20": 163,
+     "25": 225,
+     "30": 162,
+     "35": 209
+    },
+    "one_at_35": 209,
+    "two_at_35": 0,
+    "three_or_fewer": 33,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "CASH:5000000|CMI:10000000|IEI:5000000|LQD:35000000|NVDA:10000000|TIP:25000000|VIG:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-18",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 968,
+    "distinct": 868,
+    "own": 858,
+    "positions": {
+     "2": 23,
+     "4": 8,
+     "5": 36,
+     "6": 241,
+     "7": 550
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 11,
+     "20": 266,
+     "25": 261,
+     "30": 147,
+     "35": 172
+    },
+    "one_at_35": 172,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 5,
+     "portfolio": "AGG:30000000|CASH:5000000|IGSB:5000000|IJH:10000000|LQD:30000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "seed": 20261024,
+   "market_commit": "19a3a59fe05465e916c9e16690490f02bf738836",
+   "volatility_commit": "19a3a59fe05465e916c9e16690490f02bf738836",
+   "reference": {
+    "date": "2026-11-19",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 839,
+    "distinct": 757,
+    "own": 756,
+    "positions": {
+     "2": 29,
+     "3": 1,
+     "4": 1,
+     "5": 39,
+     "6": 184,
+     "7": 502
+    },
+    "largest_weight_percent": {
+     "10": 7,
+     "15": 14,
+     "20": 118,
+     "25": 268,
+     "30": 178,
+     "35": 171
+    },
+    "one_at_35": 171,
+    "two_at_35": 1,
+    "three_or_fewer": 30,
+    "nearest": {
+     "turnover": 0,
+     "positions": 7,
+     "portfolio": "C:10000000|CASH:5000000|EOG:10000000|IEI:20000000|IGSB:25000000|SCHD:10000000|VIG:15000000|VTI:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "IEI",
+      "weight": 0.2
+     },
+     {
+      "symbol": "VIG",
+      "weight": 0.15
+     },
+     {
+      "symbol": "C",
+      "weight": 0.1
+     },
+     {
+      "symbol": "EOG",
+      "weight": 0.1
+     },
+     {
+      "symbol": "SCHD",
+      "weight": 0.1
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "VTI",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": false,
+    "chosen_searched": true,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-19",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 956,
+    "distinct": 885,
+    "own": 884,
+    "positions": {
+     "2": 16,
+     "5": 41,
+     "6": 253,
+     "7": 574
+    },
+    "largest_weight_percent": {
+     "15": 10,
+     "20": 257,
+     "25": 306,
+     "30": 177,
+     "35": 134
+    },
+    "one_at_35": 134,
+    "two_at_35": 1,
+    "three_or_fewer": 16,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 5,
+     "portfolio": "AGG:5000000|CASH:5000000|IGSB:35000000|IJH:15000000|LQD:35000000|VTI:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "seed": 20261024,
+   "market_commit": "ba8db7ff0275f64030a39d9ca4a61f60f0277584",
+   "volatility_commit": "ba8db7ff0275f64030a39d9ca4a61f60f0277584",
+   "reference": {
+    "date": "2026-11-20",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 857,
+    "distinct": 752,
+    "own": 742,
+    "positions": {
+     "2": 32,
+     "3": 1,
+     "4": 6,
+     "5": 49,
+     "6": 202,
+     "7": 452
+    },
+    "largest_weight_percent": {
+     "10": 5,
+     "15": 9,
+     "20": 123,
+     "25": 189,
+     "30": 208,
+     "35": 208
+    },
+    "one_at_35": 208,
+    "two_at_35": 0,
+    "three_or_fewer": 33,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 7,
+     "portfolio": "AMGN:10000000|CASH:5000000|IEI:5000000|IGSB:20000000|IJR:5000000|LQD:20000000|NKE:10000000|SPY:25000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-20",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 963,
+    "distinct": 868,
+    "own": 858,
+    "positions": {
+     "2": 23,
+     "4": 8,
+     "5": 35,
+     "6": 234,
+     "7": 558
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 8,
+     "20": 239,
+     "25": 295,
+     "30": 143,
+     "35": 172
+    },
+    "one_at_35": 172,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 5,
+     "portfolio": "AGG:35000000|CASH:5000000|IGSB:5000000|IJH:10000000|LQD:25000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "seed": 20261024,
+   "market_commit": "537173be1f6932e452300e8e86008d064479d4d6",
+   "volatility_commit": "537173be1f6932e452300e8e86008d064479d4d6",
+   "reference": {
+    "date": "2026-11-23",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 810,
+    "distinct": 710,
+    "own": 700,
+    "positions": {
+     "2": 31,
+     "3": 1,
+     "4": 4,
+     "5": 23,
+     "6": 175,
+     "7": 466
+    },
+    "largest_weight_percent": {
+     "10": 4,
+     "15": 8,
+     "20": 94,
+     "25": 296,
+     "30": 135,
+     "35": 163
+    },
+    "one_at_35": 163,
+    "two_at_35": 1,
+    "three_or_fewer": 32,
+    "nearest": {
+     "turnover": 0.4,
+     "positions": 7,
+     "portfolio": "CASH:5000000|DGRO:10000000|IEF:5000000|NVDA:10000000|SHV:20000000|SHY:35000000|UNH:10000000|VTI:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-23",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 958,
+    "distinct": 865,
+    "own": 855,
+    "positions": {
+     "2": 22,
+     "4": 5,
+     "5": 43,
+     "6": 206,
+     "7": 579
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 8,
+     "20": 233,
+     "25": 306,
+     "30": 143,
+     "35": 164
+    },
+    "one_at_35": 164,
+    "two_at_35": 2,
+    "three_or_fewer": 22,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 4,
+     "portfolio": "AGG:30000000|CASH:5000000|IJH:10000000|LQD:35000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "seed": 20261024,
+   "market_commit": "7d2f374bb48c739d88351e2ad7a3e7f737e451c1",
+   "volatility_commit": "7d2f374bb48c739d88351e2ad7a3e7f737e451c1",
+   "reference": {
+    "date": "2026-11-24",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 816,
+    "distinct": 715,
+    "own": 705,
+    "positions": {
+     "2": 31,
+     "3": 2,
+     "4": 2,
+     "5": 36,
+     "6": 176,
+     "7": 458
+    },
+    "largest_weight_percent": {
+     "10": 9,
+     "15": 12,
+     "20": 166,
+     "25": 255,
+     "30": 122,
+     "35": 141
+    },
+    "one_at_35": 141,
+    "two_at_35": 0,
+    "three_or_fewer": 33,
+    "nearest": {
+     "turnover": 0.4,
+     "positions": 6,
+     "portfolio": "CASH:5000000|IGSB:15000000|MSFT:10000000|QQQ:20000000|SHV:30000000|SHY:15000000|VTI:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-24",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 940,
+    "distinct": 851,
+    "own": 841,
+    "positions": {
+     "2": 22,
+     "4": 3,
+     "5": 33,
+     "6": 212,
+     "7": 571
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 10,
+     "20": 232,
+     "25": 286,
+     "30": 144,
+     "35": 168
+    },
+    "one_at_35": 168,
+    "two_at_35": 2,
+    "three_or_fewer": 22,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 6,
+     "portfolio": "AGG:25000000|CASH:5000000|IGSB:5000000|IJH:5000000|IJR:5000000|LQD:35000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "seed": 20261024,
+   "market_commit": "179a0205bf47799d3e425fb653bf97409c70bffb",
+   "volatility_commit": "179a0205bf47799d3e425fb653bf97409c70bffb",
+   "reference": {
+    "date": "2026-11-25",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 831,
+    "distinct": 729,
+    "own": 719,
+    "positions": {
+     "2": 30,
+     "3": 1,
+     "4": 3,
+     "5": 31,
+     "6": 178,
+     "7": 476
+    },
+    "largest_weight_percent": {
+     "10": 5,
+     "15": 12,
+     "20": 154,
+     "25": 172,
+     "30": 151,
+     "35": 225
+    },
+    "one_at_35": 225,
+    "two_at_35": 0,
+    "three_or_fewer": 31,
+    "nearest": {
+     "turnover": 0.45,
+     "positions": 6,
+     "portfolio": "AGG:15000000|CASH:5000000|LQD:30000000|META:10000000|NKE:10000000|SPY:20000000|USB:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-25",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 958,
+    "distinct": 866,
+    "own": 856,
+    "positions": {
+     "2": 22,
+     "4": 3,
+     "5": 37,
+     "6": 242,
+     "7": 552
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 8,
+     "20": 224,
+     "25": 285,
+     "30": 132,
+     "35": 206
+    },
+    "one_at_35": 206,
+    "two_at_35": 2,
+    "three_or_fewer": 22,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 5,
+     "portfolio": "AGG:30000000|CASH:5000000|IGSB:10000000|IJH:10000000|LQD:25000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "seed": 20261024,
+   "market_commit": "fa24fe4b31a1025e3a3c358cf971aded1ea4509c",
+   "volatility_commit": "fa24fe4b31a1025e3a3c358cf971aded1ea4509c",
+   "reference": {
+    "date": "2026-11-27",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 812,
+    "distinct": 713,
+    "own": 703,
+    "positions": {
+     "2": 31,
+     "3": 1,
+     "4": 2,
+     "5": 35,
+     "6": 189,
+     "7": 445
+    },
+    "largest_weight_percent": {
+     "10": 2,
+     "15": 15,
+     "20": 88,
+     "25": 250,
+     "30": 191,
+     "35": 157
+    },
+    "one_at_35": 157,
+    "two_at_35": 1,
+    "three_or_fewer": 32,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 7,
+     "portfolio": "AEP:15000000|AGG:5000000|CASH:5000000|LQD:20000000|MSFT:5000000|SPY:25000000|TIP:20000000|TLT:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-27",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 955,
+    "distinct": 860,
+    "own": 850,
+    "positions": {
+     "2": 23,
+     "3": 1,
+     "4": 2,
+     "5": 36,
+     "6": 237,
+     "7": 551
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 9,
+     "20": 150,
+     "25": 321,
+     "30": 206,
+     "35": 163
+    },
+    "one_at_35": 163,
+    "two_at_35": 0,
+    "three_or_fewer": 24,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:20000000|CASH:5000000|DGRO:10000000|IGSB:20000000|LQD:20000000|SPY:15000000|XLK:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "seed": 20261024,
+   "market_commit": "6ca832e69702f0d6317092f9c838898289bad342",
+   "volatility_commit": "6ca832e69702f0d6317092f9c838898289bad342",
+   "reference": {
+    "date": "2026-11-30",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 816,
+    "distinct": 713,
+    "own": 703,
+    "positions": {
+     "2": 31,
+     "3": 1,
+     "4": 2,
+     "5": 42,
+     "6": 192,
+     "7": 435
+    },
+    "largest_weight_percent": {
+     "10": 2,
+     "15": 12,
+     "20": 78,
+     "25": 248,
+     "30": 143,
+     "35": 220
+    },
+    "one_at_35": 220,
+    "two_at_35": 1,
+    "three_or_fewer": 32,
+    "nearest": {
+     "turnover": 0,
+     "positions": 6,
+     "portfolio": "AGG:15000000|C:15000000|CASH:5000000|IGSB:35000000|QQQ:10000000|SPY:10000000|XLE:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "AGG",
+      "weight": 0.15
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "QQQ",
+      "weight": 0.1
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.1
+     },
+     {
+      "symbol": "XLE",
+      "weight": 0.1
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": false,
+    "chosen_searched": true,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-11-30",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 953,
+    "distinct": 861,
+    "own": 851,
+    "positions": {
+     "2": 22,
+     "4": 4,
+     "5": 23,
+     "6": 237,
+     "7": 565
+    },
+    "largest_weight_percent": {
+     "15": 9,
+     "20": 177,
+     "25": 306,
+     "30": 167,
+     "35": 192
+    },
+    "one_at_35": 192,
+    "two_at_35": 1,
+    "three_or_fewer": 22,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:25000000|CASH:5000000|HYG:5000000|IGSB:5000000|IJH:10000000|LQD:30000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "seed": 20261024,
+   "market_commit": "583aa31a698f8d38e862946260ab3aa8c1ef2887",
+   "volatility_commit": "583aa31a698f8d38e862946260ab3aa8c1ef2887",
+   "reference": {
+    "date": "2026-12-03",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 856,
+    "distinct": 742,
+    "own": 732,
+    "positions": {
+     "2": 33,
+     "4": 3,
+     "5": 34,
+     "6": 175,
+     "7": 487
+    },
+    "largest_weight_percent": {
+     "10": 3,
+     "15": 12,
+     "20": 148,
+     "25": 272,
+     "30": 118,
+     "35": 179
+    },
+    "one_at_35": 179,
+    "two_at_35": 0,
+    "three_or_fewer": 33,
+    "nearest": {
+     "turnover": 0,
+     "positions": 7,
+     "portfolio": "C:15000000|CASH:5000000|HON:10000000|IGSB:35000000|LQD:15000000|QUAL:5000000|USB:10000000|XLE:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.15
+     },
+     {
+      "symbol": "HON",
+      "weight": 0.1
+     },
+     {
+      "symbol": "USB",
+      "weight": 0.1
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "QUAL",
+      "weight": 0.05
+     },
+     {
+      "symbol": "XLE",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": false,
+    "chosen_searched": true,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-03",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 955,
+    "distinct": 855,
+    "own": 845,
+    "positions": {
+     "2": 23,
+     "4": 5,
+     "5": 24,
+     "6": 230,
+     "7": 563
+    },
+    "largest_weight_percent": {
+     "15": 10,
+     "20": 166,
+     "25": 283,
+     "30": 175,
+     "35": 211
+    },
+    "one_at_35": 211,
+    "two_at_35": 1,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 4,
+     "portfolio": "AGG:30000000|CASH:5000000|IJH:10000000|LQD:35000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "seed": 20261024,
+   "market_commit": "824c97fc11e36b78cd7e1fa61736768ed65602de",
+   "volatility_commit": "824c97fc11e36b78cd7e1fa61736768ed65602de",
+   "reference": {
+    "date": "2026-12-04",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 895,
+    "distinct": 779,
+    "own": 769,
+    "positions": {
+     "2": 33,
+     "3": 2,
+     "4": 5,
+     "5": 44,
+     "6": 205,
+     "7": 480
+    },
+    "largest_weight_percent": {
+     "10": 6,
+     "15": 15,
+     "20": 161,
+     "25": 288,
+     "30": 135,
+     "35": 164
+    },
+    "one_at_35": 164,
+    "two_at_35": 1,
+    "three_or_fewer": 35,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "CASH:5000000|IEF:15000000|IGSB:30000000|IJR:10000000|SHV:10000000|SHY:20000000|USB:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-04",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 955,
+    "distinct": 853,
+    "own": 843,
+    "positions": {
+     "2": 23,
+     "4": 4,
+     "5": 18,
+     "6": 227,
+     "7": 571
+    },
+    "largest_weight_percent": {
+     "15": 10,
+     "20": 162,
+     "25": 340,
+     "30": 155,
+     "35": 176
+    },
+    "one_at_35": 176,
+    "two_at_35": 1,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:35000000|CASH:5000000|HYG:5000000|IJH:10000000|LQD:25000000|TIP:5000000|XLE:15000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "seed": 20261024,
+   "market_commit": "de6d90ad9501b3037f8c87bdf00a92f36310e886",
+   "volatility_commit": "de6d90ad9501b3037f8c87bdf00a92f36310e886",
+   "reference": {
+    "date": "2026-12-07",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 881,
+    "distinct": 769,
+    "own": 759,
+    "positions": {
+     "2": 30,
+     "3": 1,
+     "4": 1,
+     "5": 30,
+     "6": 206,
+     "7": 491
+    },
+    "largest_weight_percent": {
+     "10": 8,
+     "15": 20,
+     "20": 159,
+     "25": 270,
+     "30": 126,
+     "35": 176
+    },
+    "one_at_35": 176,
+    "two_at_35": 0,
+    "three_or_fewer": 31,
+    "nearest": {
+     "turnover": 0.45,
+     "positions": 6,
+     "portfolio": "AGG:15000000|C:10000000|CASH:5000000|LQD:30000000|NKE:10000000|QUAL:10000000|SPY:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-07",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 960,
+    "distinct": 858,
+    "own": 848,
+    "positions": {
+     "2": 23,
+     "4": 4,
+     "5": 23,
+     "6": 241,
+     "7": 557
+    },
+    "largest_weight_percent": {
+     "15": 10,
+     "20": 169,
+     "25": 314,
+     "30": 162,
+     "35": 193
+    },
+    "one_at_35": 193,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 5,
+     "portfolio": "AGG:30000000|CASH:5000000|IJH:5000000|LQD:35000000|VUG:5000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "seed": 20261024,
+   "market_commit": "97ccb072aa8b473c219e50f641a4beec14cc55bb",
+   "volatility_commit": "97ccb072aa8b473c219e50f641a4beec14cc55bb",
+   "reference": {
+    "date": "2026-12-08",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 886,
+    "distinct": 773,
+    "own": 763,
+    "positions": {
+     "2": 31,
+     "3": 1,
+     "4": 4,
+     "5": 39,
+     "6": 227,
+     "7": 461
+    },
+    "largest_weight_percent": {
+     "10": 5,
+     "15": 14,
+     "20": 205,
+     "25": 267,
+     "30": 116,
+     "35": 156
+    },
+    "one_at_35": 156,
+    "two_at_35": 0,
+    "three_or_fewer": 32,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "CASH:5000000|COST:15000000|IGSB:15000000|LQD:10000000|SHV:20000000|SHY:25000000|TGT:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-08",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 971,
+    "distinct": 871,
+    "own": 861,
+    "positions": {
+     "2": 23,
+     "4": 7,
+     "5": 34,
+     "6": 240,
+     "7": 557
+    },
+    "largest_weight_percent": {
+     "15": 9,
+     "20": 171,
+     "25": 321,
+     "30": 155,
+     "35": 205
+    },
+    "one_at_35": 205,
+    "two_at_35": 1,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 5,
+     "portfolio": "AGG:30000000|CASH:5000000|HYG:10000000|IJH:5000000|LQD:30000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "seed": 20261024,
+   "market_commit": "a0918903da41ca2e36aed2e266f245d5ad723fdd",
+   "volatility_commit": "a0918903da41ca2e36aed2e266f245d5ad723fdd",
+   "reference": {
+    "date": "2026-12-09",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 880,
+    "distinct": 767,
+    "own": 757,
+    "positions": {
+     "2": 31,
+     "4": 7,
+     "5": 34,
+     "6": 170,
+     "7": 515
+    },
+    "largest_weight_percent": {
+     "10": 5,
+     "15": 15,
+     "20": 103,
+     "25": 214,
+     "30": 223,
+     "35": 197
+    },
+    "one_at_35": 197,
+    "two_at_35": 0,
+    "three_or_fewer": 31,
+    "nearest": {
+     "turnover": 0,
+     "positions": 5,
+     "portfolio": "C:15000000|CASH:5000000|IGSB:20000000|LQD:25000000|SGOV:10000000|SPY:25000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.25
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.25
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.2
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "SGOV",
+      "weight": 0.1
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": false,
+    "chosen_searched": true,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-09",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 971,
+    "distinct": 871,
+    "own": 861,
+    "positions": {
+     "2": 23,
+     "4": 4,
+     "5": 27,
+     "6": 244,
+     "7": 563
+    },
+    "largest_weight_percent": {
+     "15": 9,
+     "20": 207,
+     "25": 299,
+     "30": 155,
+     "35": 191
+    },
+    "one_at_35": 191,
+    "two_at_35": 1,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 5,
+     "portfolio": "AGG:30000000|CASH:5000000|IJH:5000000|LQD:35000000|VUG:5000000|XLE:20000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "seed": 20261024,
+   "market_commit": "92878a3724a1b36dba2bcee35d0ceea4789fda46",
+   "volatility_commit": "92878a3724a1b36dba2bcee35d0ceea4789fda46",
+   "reference": {
+    "date": "2026-12-10",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 892,
+    "distinct": 778,
+    "own": 768,
+    "positions": {
+     "2": 32,
+     "4": 4,
+     "5": 48,
+     "6": 191,
+     "7": 493
+    },
+    "largest_weight_percent": {
+     "10": 7,
+     "15": 16,
+     "20": 225,
+     "25": 250,
+     "30": 115,
+     "35": 155
+    },
+    "one_at_35": 155,
+    "two_at_35": 0,
+    "three_or_fewer": 32,
+    "nearest": {
+     "turnover": 0.4,
+     "positions": 7,
+     "portfolio": "CASH:5000000|IGSB:15000000|ORCL:10000000|SGOV:15000000|SHV:5000000|TFC:15000000|TIP:25000000|UPS:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SGOV",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-10",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 965,
+    "distinct": 862,
+    "own": 852,
+    "positions": {
+     "2": 23,
+     "4": 4,
+     "5": 33,
+     "6": 269,
+     "7": 523
+    },
+    "largest_weight_percent": {
+     "15": 9,
+     "20": 197,
+     "25": 339,
+     "30": 146,
+     "35": 161
+    },
+    "one_at_35": 161,
+    "two_at_35": 1,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:25000000|CASH:5000000|HYG:5000000|IJH:10000000|LQD:35000000|TLT:5000000|XLE:15000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "seed": 20261024,
+   "market_commit": "7d27ac7372722cfa6c37609182b5559082d0959d",
+   "volatility_commit": "7d27ac7372722cfa6c37609182b5559082d0959d",
+   "reference": {
+    "date": "2026-12-11",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 890,
+    "distinct": 777,
+    "own": 767,
+    "positions": {
+     "2": 32,
+     "4": 4,
+     "5": 47,
+     "6": 170,
+     "7": 514
+    },
+    "largest_weight_percent": {
+     "10": 7,
+     "15": 15,
+     "20": 148,
+     "25": 228,
+     "30": 175,
+     "35": 194
+    },
+    "one_at_35": 194,
+    "two_at_35": 0,
+    "three_or_fewer": 32,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 7,
+     "portfolio": "CASH:5000000|IGSB:20000000|IJH:5000000|LQD:20000000|NKE:10000000|SCHD:10000000|SPY:25000000|TIP:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-11",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 960,
+    "distinct": 859,
+    "own": 849,
+    "positions": {
+     "2": 23,
+     "4": 4,
+     "5": 23,
+     "6": 248,
+     "7": 551
+    },
+    "largest_weight_percent": {
+     "15": 13,
+     "20": 217,
+     "25": 344,
+     "30": 140,
+     "35": 135
+    },
+    "one_at_35": 135,
+    "two_at_35": 1,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 5,
+     "portfolio": "CASH:10000000|HYG:10000000|IEI:15000000|IGSB:25000000|IJR:5000000|LQD:35000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "seed": 20261024,
+   "market_commit": "d9e69db50d926019b87c87cd1ae004d315fa22a2",
+   "volatility_commit": "d9e69db50d926019b87c87cd1ae004d315fa22a2",
+   "reference": {
+    "date": "2026-12-14",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 888,
+    "distinct": 775,
+    "own": 765,
+    "positions": {
+     "2": 32,
+     "4": 6,
+     "5": 45,
+     "6": 171,
+     "7": 511
+    },
+    "largest_weight_percent": {
+     "10": 6,
+     "15": 17,
+     "20": 157,
+     "25": 238,
+     "30": 155,
+     "35": 192
+    },
+    "one_at_35": 192,
+    "two_at_35": 0,
+    "three_or_fewer": 32,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 7,
+     "portfolio": "CASH:5000000|IEI:5000000|IGSB:20000000|IJH:5000000|LQD:20000000|MSFT:10000000|SCHD:10000000|SPY:25000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-14",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 975,
+    "distinct": 873,
+    "own": 863,
+    "positions": {
+     "2": 23,
+     "4": 8,
+     "5": 29,
+     "6": 248,
+     "7": 555
+    },
+    "largest_weight_percent": {
+     "15": 10,
+     "20": 232,
+     "25": 302,
+     "30": 147,
+     "35": 172
+    },
+    "one_at_35": 172,
+    "two_at_35": 2,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 4,
+     "portfolio": "AGG:35000000|CASH:5000000|IJH:15000000|LQD:30000000|XLE:15000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "seed": 20261024,
+   "market_commit": "c3bb5a35bc9e72a0111c9f3e1c7fcb88841490f5",
+   "volatility_commit": "c3bb5a35bc9e72a0111c9f3e1c7fcb88841490f5",
+   "reference": {
+    "date": "2026-12-15",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 907,
+    "distinct": 797,
+    "own": 787,
+    "positions": {
+     "2": 33,
+     "4": 4,
+     "5": 39,
+     "6": 180,
+     "7": 531
+    },
+    "largest_weight_percent": {
+     "10": 7,
+     "15": 7,
+     "20": 103,
+     "25": 227,
+     "30": 251,
+     "35": 192
+    },
+    "one_at_35": 192,
+    "two_at_35": 0,
+    "three_or_fewer": 33,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 7,
+     "portfolio": "CASH:5000000|IEI:5000000|IGSB:20000000|IJH:5000000|LQD:20000000|NKE:10000000|SCHD:10000000|SPY:25000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-15",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 965,
+    "distinct": 865,
+    "own": 855,
+    "positions": {
+     "2": 23,
+     "4": 4,
+     "5": 20,
+     "6": 253,
+     "7": 555
+    },
+    "largest_weight_percent": {
+     "15": 8,
+     "20": 225,
+     "25": 309,
+     "30": 162,
+     "35": 151
+    },
+    "one_at_35": 151,
+    "two_at_35": 1,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 7,
+     "portfolio": "AGG:10000000|CASH:5000000|HYG:10000000|IEF:5000000|IEI:10000000|IGSB:20000000|LQD:35000000|XLK:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "seed": 20261024,
+   "market_commit": "74935755e6682730ac2af4e310709ca9090780c4",
+   "volatility_commit": "74935755e6682730ac2af4e310709ca9090780c4",
+   "reference": {
+    "date": "2026-12-16",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 857,
+    "distinct": 747,
+    "own": 737,
+    "positions": {
+     "2": 31,
+     "4": 3,
+     "5": 39,
+     "6": 168,
+     "7": 496
+    },
+    "largest_weight_percent": {
+     "10": 6,
+     "15": 17,
+     "20": 187,
+     "25": 181,
+     "30": 136,
+     "35": 210
+    },
+    "one_at_35": 210,
+    "two_at_35": 1,
+    "three_or_fewer": 31,
+    "nearest": {
+     "turnover": 0,
+     "positions": 7,
+     "portfolio": "C:15000000|CASH:5000000|IGSB:35000000|LQD:20000000|META:10000000|NFLX:5000000|NUE:5000000|XLE:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.2
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "META",
+      "weight": 0.1
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "NFLX",
+      "weight": 0.05
+     },
+     {
+      "symbol": "NUE",
+      "weight": 0.05
+     },
+     {
+      "symbol": "XLE",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": false,
+    "chosen_searched": true,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-16",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 976,
+    "distinct": 876,
+    "own": 866,
+    "positions": {
+     "2": 23,
+     "4": 4,
+     "5": 19,
+     "6": 250,
+     "7": 570
+    },
+    "largest_weight_percent": {
+     "15": 9,
+     "20": 216,
+     "25": 310,
+     "30": 152,
+     "35": 179
+    },
+    "one_at_35": 179,
+    "two_at_35": 1,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.25,
+     "positions": 6,
+     "portfolio": "AGG:30000000|CASH:5000000|IGSB:5000000|IJH:10000000|LQD:35000000|VTI:5000000|XLE:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "seed": 20261024,
+   "market_commit": "f534f20ab85fe3a4b212918cf1296948c149737d",
+   "volatility_commit": "f534f20ab85fe3a4b212918cf1296948c149737d",
+   "reference": {
+    "date": "2026-12-17",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 833,
+    "distinct": 743,
+    "own": 742,
+    "positions": {
+     "2": 31,
+     "4": 3,
+     "5": 36,
+     "6": 189,
+     "7": 483
+    },
+    "largest_weight_percent": {
+     "10": 9,
+     "15": 14,
+     "20": 144,
+     "25": 232,
+     "30": 117,
+     "35": 226
+    },
+    "one_at_35": 226,
+    "two_at_35": 2,
+    "three_or_fewer": 31,
+    "nearest": {
+     "turnover": 0,
+     "positions": 6,
+     "portfolio": "AEP:10000000|C:15000000|CASH:5000000|HYG:15000000|IGSB:15000000|LQD:35000000|NEM:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "C",
+      "weight": 0.15
+     },
+     {
+      "symbol": "HYG",
+      "weight": 0.15
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.15
+     },
+     {
+      "symbol": "AEP",
+      "weight": 0.1
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     },
+     {
+      "symbol": "NEM",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": false,
+    "chosen_searched": true,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-17",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 966,
+    "distinct": 899,
+    "own": 898,
+    "positions": {
+     "2": 15,
+     "4": 3,
+     "5": 45,
+     "6": 221,
+     "7": 614
+    },
+    "largest_weight_percent": {
+     "15": 14,
+     "20": 311,
+     "25": 304,
+     "30": 192,
+     "35": 77
+    },
+    "one_at_35": 77,
+    "two_at_35": 1,
+    "three_or_fewer": 15,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:20000000|CASH:5000000|HYG:15000000|IGSB:10000000|IJH:10000000|LQD:30000000|SHV:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "seed": 20261024,
+   "market_commit": "76ed99541ebda3667e91d6ba6f6849638ef80532",
+   "volatility_commit": "76ed99541ebda3667e91d6ba6f6849638ef80532",
+   "reference": {
+    "date": "2026-12-18",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 858,
+    "distinct": 747,
+    "own": 737,
+    "positions": {
+     "2": 31,
+     "4": 5,
+     "5": 31,
+     "6": 176,
+     "7": 494
+    },
+    "largest_weight_percent": {
+     "10": 5,
+     "15": 6,
+     "20": 109,
+     "25": 244,
+     "30": 131,
+     "35": 242
+    },
+    "one_at_35": 242,
+    "two_at_35": 1,
+    "three_or_fewer": 31,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 7,
+     "portfolio": "AMZN:10000000|CASH:5000000|IEI:10000000|IGSB:15000000|LQD:20000000|NFLX:5000000|NVDA:5000000|SPY:30000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-18",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 965,
+    "distinct": 865,
+    "own": 855,
+    "positions": {
+     "2": 23,
+     "4": 8,
+     "5": 35,
+     "6": 257,
+     "7": 532
+    },
+    "largest_weight_percent": {
+     "15": 9,
+     "20": 172,
+     "25": 366,
+     "30": 189,
+     "35": 119
+    },
+    "one_at_35": 119,
+    "two_at_35": 1,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:10000000|CASH:5000000|HYG:10000000|IEI:15000000|IGSB:25000000|IJH:10000000|LQD:25000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "seed": 20261024,
+   "market_commit": "7ea2f9e3698b9e7ce8d9ad67902dab998090d2e1",
+   "volatility_commit": "7ea2f9e3698b9e7ce8d9ad67902dab998090d2e1",
+   "reference": {
+    "date": "2026-12-21",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 841,
+    "distinct": 732,
+    "own": 722,
+    "positions": {
+     "2": 29,
+     "4": 5,
+     "5": 26,
+     "6": 186,
+     "7": 476
+    },
+    "largest_weight_percent": {
+     "10": 4,
+     "15": 10,
+     "20": 103,
+     "25": 220,
+     "30": 157,
+     "35": 228
+    },
+    "one_at_35": 228,
+    "two_at_35": 0,
+    "three_or_fewer": 29,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "CASH:5000000|HYG:10000000|IJH:15000000|SHV:25000000|TGT:5000000|TIP:35000000|UNH:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-21",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 957,
+    "distinct": 859,
+    "own": 849,
+    "positions": {
+     "2": 22,
+     "4": 1,
+     "5": 37,
+     "6": 237,
+     "7": 552
+    },
+    "largest_weight_percent": {
+     "15": 4,
+     "20": 171,
+     "25": 267,
+     "30": 255,
+     "35": 152
+    },
+    "one_at_35": 152,
+    "two_at_35": 2,
+    "three_or_fewer": 22,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 6,
+     "portfolio": "AGG:15000000|CASH:5000000|IGSB:25000000|LQD:25000000|QQQ:10000000|SHY:10000000|VTI:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "seed": 20261024,
+   "market_commit": "d37f16d89e20633c0283f452ffde9a8743dceb59",
+   "volatility_commit": "d37f16d89e20633c0283f452ffde9a8743dceb59",
+   "reference": {
+    "date": "2026-12-23",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 882,
+    "distinct": 770,
+    "own": 760,
+    "positions": {
+     "2": 30,
+     "4": 3,
+     "5": 41,
+     "6": 174,
+     "7": 512
+    },
+    "largest_weight_percent": {
+     "10": 7,
+     "15": 12,
+     "20": 187,
+     "25": 209,
+     "30": 198,
+     "35": 147
+    },
+    "one_at_35": 147,
+    "two_at_35": 0,
+    "three_or_fewer": 30,
+    "nearest": {
+     "turnover": 0.4,
+     "positions": 7,
+     "portfolio": "CASH:5000000|IEF:15000000|IGSB:20000000|ORCL:10000000|SHV:25000000|TIP:10000000|TLT:10000000|VTI:5000000"
+    },
+    "chosen": [
+     {
+      "symbol": "IGSB",
+      "weight": 0.35
+     },
+     {
+      "symbol": "TIP",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SHV",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-23",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 965,
+    "distinct": 865,
+    "own": 855,
+    "positions": {
+     "2": 23,
+     "4": 6,
+     "5": 29,
+     "6": 265,
+     "7": 532
+    },
+    "largest_weight_percent": {
+     "15": 8,
+     "20": 160,
+     "25": 326,
+     "30": 166,
+     "35": 195
+    },
+    "one_at_35": 195,
+    "two_at_35": 3,
+    "three_or_fewer": 23,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 6,
+     "portfolio": "AGG:10000000|CASH:5000000|IGSB:35000000|LQD:30000000|TLT:5000000|VTI:5000000|XLE:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "seed": 20261024,
+   "market_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+   "volatility_commit": "310c72b0431c0828424ab31f5b15be919cf382b0",
+   "reference": {
+    "date": "2026-12-24",
+    "kind": "reference",
+    "seed": 20261024,
+    "searched": 896,
+    "distinct": 784,
+    "own": 774,
+    "positions": {
+     "2": 32,
+     "4": 6,
+     "5": 37,
+     "6": 185,
+     "7": 514
+    },
+    "largest_weight_percent": {
+     "10": 4,
+     "15": 18,
+     "20": 146,
+     "25": 267,
+     "30": 162,
+     "35": 177
+    },
+    "one_at_35": 177,
+    "two_at_35": 0,
+    "three_or_fewer": 32,
+    "nearest": {
+     "turnover": 0.3,
+     "positions": 7,
+     "portfolio": "AMZN:10000000|CASH:5000000|IEI:5000000|IGSB:20000000|IJH:5000000|LQD:20000000|SPY:25000000|UNH:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "SPY",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   },
+   "web-default": {
+    "date": "2026-12-24",
+    "kind": "web-default",
+    "seed": 20261024,
+    "searched": 958,
+    "distinct": 855,
+    "own": 845,
+    "positions": {
+     "2": 24,
+     "3": 1,
+     "4": 2,
+     "5": 33,
+     "6": 233,
+     "7": 552
+    },
+    "largest_weight_percent": {
+     "10": 1,
+     "15": 7,
+     "20": 149,
+     "25": 249,
+     "30": 219,
+     "35": 220
+    },
+    "one_at_35": 220,
+    "two_at_35": 0,
+    "three_or_fewer": 25,
+    "nearest": {
+     "turnover": 0.35,
+     "positions": 6,
+     "portfolio": "AGG:20000000|CASH:5000000|DGRO:10000000|IGSB:20000000|LQD:20000000|SPY:15000000|XLK:10000000"
+    },
+    "chosen": [
+     {
+      "symbol": "AGG",
+      "weight": 0.35
+     },
+     {
+      "symbol": "LQD",
+      "weight": 0.35
+     },
+     {
+      "symbol": "IGSB",
+      "weight": 0.25
+     },
+     {
+      "symbol": "CASH",
+      "weight": 0.05
+     }
+    ],
+    "chosen_fixed": true,
+    "chosen_searched": false,
+    "searched_as_recorded": true
+   }
+  }
+ ],
+ "limits": "Reruns of the searches of the fixed-mix audit, same inputs, seeds and code, and its record's choices. Shape counts are over each run's distinct candidates without the passive mixes; the distance is over all of them. They describe where this search looks, not where good portfolios are, and say nothing about returns."
+}
