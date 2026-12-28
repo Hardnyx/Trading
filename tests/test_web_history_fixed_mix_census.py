@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import web_history_fixed_mix_census as census  # noqa: E402
 
 RECORD = ROOT / "docs/auditorias/combinaciones-fijas-1966-2022.json"
+MONTHS = "ene feb mar abr may jun jul ago sep oct nov dic".split()
 
 
 def flat(path):
@@ -112,7 +113,9 @@ class WebHistoryFixedMixCensus(unittest.TestCase):
             self.assertEqual(series["years"], 11)
             self.assertEqual(series["fixed"], series["invested"])
             self.assertEqual(series["fixed"], series["trio"])
-        return {"invested": deployed["invested"], "fixed": deployed["fixed"], "trio": deployed["trio"], "pair": deployed["pair"],
+        year, month, day = today["rows"][-1]["date"].split("-")
+        return {"day": f"{int(day)}-{MONTHS[int(month) - 1]}-{year}",
+                "invested": deployed["invested"], "fixed": deployed["fixed"], "trio": deployed["trio"], "pair": deployed["pair"],
                 "limit": limit["fixed"], "same": deployed["fixed_funds"]["AGG+IGSB+LQD"], "real": real[0]["fixed"],
                 "stocks_page": on["fixed"], "stocks_engine": engine["fixed"]}
 
@@ -122,8 +125,8 @@ class WebHistoryFixedMixCensus(unittest.TestCase):
             f"- **Que el motor eligiera los porcentajes.** En {n['fixed']} de los {n['invested']} años en que invirtió, "
             f"{n['limit']} con el tope de la página, la propuesta automática fue una de las combinaciones que el código añade a "
             f"su elección final, con los pesos escritos en él: dos fondos de bonos al 35 % y un tercero al 25 %, con un 5 % de "
-            f"efectivo, en {n['trio']}, y dos al 35 % con el resto en efectivo en {n['pair']}. AGG, IGSB y LQD, los fondos de "
-            f"la propuesta de hoy, salieron en {n['same']} años. Con los fondos reales, en los {n['real']} años en que invirtió. "
+            f"efectivo, en {n['trio']}, y dos al 35 % con el resto en efectivo en {n['pair']}. AGG, IGSB y LQD, los fondos que "
+            f"la web proponía por defecto el {n['day']}, salieron en {n['same']} años. Con los fondos reales, en los {n['real']} años en que invirtió. "
             f"La prueba midió sobre todo qué fondos elige el motor con esos pesos "
             f"([censo](auditorias/combinaciones-fijas-1966-2022.json)).",
             flat("docs/resultados-economicos-integrales.md"))
@@ -135,7 +138,7 @@ class WebHistoryFixedMixCensus(unittest.TestCase):
             flat("docs/resultados-economicos-integrales.md"))
         self.assertIn(
             f"En la prueba de 1966 a 2022, la propuesta de la web fue una de ellas en {n['fixed']} de los {n['invested']} años "
-            f"en que invirtió, y AGG, IGSB y LQD, los fondos de la de hoy, en {n['same']}: esa prueba midió sobre todo qué "
+            f"en que invirtió, y AGG, IGSB y LQD, los de la que proponía por defecto el {n['day']}, en {n['same']}: esa prueba midió sobre todo qué "
             f"fondos elige el motor con esos pesos ([censo](auditorias/combinaciones-fijas-1966-2022.json)). En la de 2011 a "
             f"2022 con acciones permitidas, la web y el motor registrado eligieron una de ellas en todos los años en que "
             f"invirtieron, {n['stocks_page']} y {n['stocks_engine']}.",
