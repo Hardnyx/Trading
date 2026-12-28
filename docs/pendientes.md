@@ -808,6 +808,12 @@ actualizó el de flujos.
     días el modelo elige los fondos y el código pone los porcentajes. No
     dice qué pesos serían los correctos: quitar o cambiar esas combinaciones
     sería un cambio de modelo, con su cohorte.
+    **En la prueba de 1966–2022 (28-dic-2026):** la propuesta automática de
+    la web fue una de esas combinaciones en 49 de los 54 años en que
+    invirtió, 50 con el tope de acciones de la página, y en los 12 años con
+    fondos reales ([censo](auditorias/combinaciones-fijas-1966-2022.json)).
+    El censo solo lee los pesos de las decisiones registradas: no dice si la
+    búsqueda sola las habría encontrado.
     La coincidencia de semillas con la política nueva no prueba
     que los pesos estén identificados ni que generen mejores retornos.
 21. **Comparación robusta.** La selección ordinaria evalúa todas las
