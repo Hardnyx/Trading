@@ -262,9 +262,19 @@ actualizó el de flujos.
     al 7 % y la vida media de 14 años, que no la cambiaban, la cambian con
     alguna de las otras
     ([semillas](auditorias/semillas-supuestos-2026-12-24.json)).
-    **Falta:** medir el error de cada convención con datos fechados, y la
-    sensibilidad en otros días, también con varias semillas por variante
-    (véase el pendiente 22).
+    En los dos cierres de mes sellados con esta versión (véase el pendiente
+    22), el 30-oct, en que las cuatro semillas dan la sellada sin mover
+    nada, la cambian con su semilla 7 de los 12, y 4 con las cuatro: el
+    prior al 4 %, a IGSB 35 %, SGOV 35 %, TIP 25 % y efectivo 5 %, y la
+    confianza en 0,7 u 0,8 y la vida media de 5 años, que ponen TIP en vez
+    de IGSB. El 30-nov, en que las otras semillas ya dan otra cartera sin
+    mover nada, solo la cambian con las cuatro, cada una frente a su
+    corrida sin cambios, el prior al 4 % o 5 % y la vida media de 5 años,
+    las tres a esa cartera de IGSB, SGOV y TIP. La de la web, con una
+    semilla, sale igual con los 12 los dos días
+    ([30-oct](auditorias/semillas-supuestos-2026-10-30.json),
+    [30-nov](auditorias/semillas-supuestos-2026-11-30.json)).
+    **Falta:** medir el error de cada convención con datos fechados.
 13. **Acciones con BPA negativo sin valoración.** INTC, GILD, APD, CRWD,
     TEAM y NET quedan excluidas. Falta una ruta por ventas, margen objetivo y
     dilución con su incertidumbre.
@@ -424,6 +434,17 @@ actualizó el de flujos.
     cambia igual: con el 20 % dan las cuatro semillas esa cartera, y con el
     15 % y el 30 %, tres de las cuatro
     ([semillas](auditorias/semillas-supuestos-2026-12-24.json)).
+    En los dos cierres de mes sellados con esta versión (véase el pendiente
+    22), el 30-oct, en que las cuatro semillas dan la sellada sin mover
+    nada, los cuatro tipos la cambian con las cuatro semillas, cada uno a
+    una sola cartera: con el 10 %, 15 % o 20 %, TIP sustituye a IGSB, un
+    25 % de la cartera, y con el 30 % sale AGG 35 %, SPY 35 %, LQD 25 % y
+    efectivo 5 %, un 35 %. El 30-nov, en que las otras semillas ya dan otra
+    cartera sin mover nada, solo el 15 % la cambia con las cuatro, cada una
+    frente a su corrida sin cambios, y a tres carteras distintas. La de la
+    web, con una semilla, sale igual con los cuatro los dos días
+    ([30-oct](auditorias/semillas-supuestos-2026-10-30.json),
+    [30-nov](auditorias/semillas-supuestos-2026-11-30.json)).
     **Falta:** la fiscalidad por instrumento y jurisdicción, y que el
     propietario declare la retención de su cuenta.
 
@@ -512,6 +533,23 @@ actualizó el de flujos.
     esos 17 dan las cuatro la misma cartera. Con 20 activos dan IGSB, TIP y
     SHV, y con 50 solo la semilla sellada deja todo en efectivo
     ([semillas](auditorias/semillas-supuestos-2026-12-24.json)).
+    **Otros días (28-dic-2026):** se repitió todo, también con las cuatro
+    semillas, en los dos cierres de mes sellados con esta versión del motor,
+    el 30-oct y el 30-nov, elegidos por esa regla antes de correr (véase el
+    pendiente 22). El 30-oct, en que las cuatro semillas dan la sellada sin
+    mover nada, la cambian con su semilla 16 de las 40 variantes, 13 con las
+    cuatro, y otra semilla cambia 6 de las 24 restantes. El 30-nov las otras
+    tres ya dan otras carteras sin mover nada, y las 40 la cambian con su
+    semilla, 31 hacia una de esas carteras; frente a la corrida sin cambios
+    de cada semilla, solo 7 la cambian con las cuatro, y en 23 las cuatro
+    dan solo carteras que alguna semilla ya da sin mover nada. Estudiar 20
+    o 50 activos la cambia el 30-oct con las cuatro semillas; el 30-nov,
+    ningún tamaño. Seis variantes la cambian con las cuatro semillas los
+    tres días: el tope por fondo en 25 % o 30 %, el efectivo al 4 %, la
+    retención del 15 %, el prior al 4 % y la vida media de 5 años; ninguna
+    da una misma cartera los tres días
+    ([30-oct](auditorias/semillas-supuestos-2026-10-30.json),
+    [30-nov](auditorias/semillas-supuestos-2026-11-30.json)).
     **Atribución de los cambios de un día a otro (27-dic-2026):** de los 26
     cambios entre días seguidos con esta versión del motor, en 21 la
     cartera de la víspera seguía siendo admisible y la elección final no la
@@ -592,13 +630,38 @@ actualizó el de flujos.
     las cuatro semillas. La de la web sale igual con los cuatro. En ninguna corrida pasa el efectivo
     del mínimo del 5 %, aunque las letras a tres meses rendían ese día un
     4,46 % ([auditoría del efectivo](auditorias/sensibilidad-efectivo-2026-12-24.json)).
-    **Falta:** que el propietario confirme los topes y el rendimiento del
-    efectivo o una validación de cada uno, y medir otros días con varias
-    semillas por variante: en 20 de los 38 días con esta versión del motor,
-    otra semilla ya cambia la sellada, y esos días mover un supuesto no se
-    distingue del azar de la búsqueda. El 24-dic no: las 4 semillas de la
+    **Otros días (28-dic-2026):** en 20 de los 38 días con esta versión del
+    motor, otra semilla ya cambia la sellada sin mover nada, y esos días
+    mover un supuesto se confunde con el azar de la búsqueda. El 24-dic no:
+    las 4 semillas de la
     [auditoría de convergencia](auditorias/convergencia-busqueda-2026-12-24.json)
-    dan la sellada.
+    dan la sellada. Por eso se repitieron las cinco auditorías, con las
+    cuatro semillas, en los dos cierres de mes sellados con esta versión,
+    elegidos por esa regla antes de correr: el 30-oct, en que las cuatro
+    dan la sellada, y el 30-nov, en que no. El 30-oct la sellada es la del
+    24-dic, y solo la cambia el tope por fondo en 25 % o 30 %, con las
+    cuatro semillas y otra cartera con cada una; los otros 14 topes la
+    dejan igual con su semilla, y con las otras tres, en 39 de 42 corridas.
+    El 30-nov, sin mover nada, las otras tres dan LQD 35 %, SPY 35 % y
+    TIP 25 % o IGSB 25 %, con efectivo 5 %, y cambian el 85 % o el 60 % de
+    la sellada. Ese día los 16 topes la cambian con su semilla, 13 hacia
+    una de esas carteras; frente a la corrida sin cambios de cada semilla,
+    solo el tope por fondo en 25 % o 30 % la cambia con las cuatro. El
+    efectivo al 4 %, menos de lo que rendían las letras a tres meses
+    (4,16 % y 4,32 %), la cambia los dos días con las cuatro semillas y deja
+    un 30 % sin invertir: IGSB 35 % y TIP 35 % el 30-oct, e IGSB 35 % y
+    SHY 35 % el 30-nov. Del 1 % al 3 % no la cambia el 30-oct con ninguna
+    semilla, y el 30-nov solo con la sellada. La de la web, con una
+    semilla, cambia los dos días solo con el tope por fondo en 25 % o 30 %,
+    un 45 % y un 30 %
+    ([30-oct](auditorias/semillas-supuestos-2026-10-30.json),
+    [30-nov](auditorias/semillas-supuestos-2026-11-30.json),
+    [topes del 30-oct](auditorias/sensibilidad-topes-2026-10-30.json) y
+    [del 30-nov](auditorias/sensibilidad-topes-2026-11-30.json)).
+    **Falta:** que el propietario confirme los topes y el rendimiento del
+    efectivo o una validación de cada uno. Tres días y cuatro semillas
+    describen cuánto mueve cada supuesto la propuesta; no dicen qué valor
+    es el correcto.
 23. **Operativa.** Faltan lotes enteros y precios ejecutables, conciliación
     con el broker, una política integrada de salida/reentrada por tesis
     invalidada y deshacer cambios de composición.

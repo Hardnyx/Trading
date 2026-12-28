@@ -313,7 +313,7 @@ def sealed_days(positions, engine_version, until):
 
 
 class OtherDays(unittest.TestCase):
-    """Why the backlog asks for several seeds per variant before measuring the assumptions on other days."""
+    """Why the backlog measured the assumptions on other days with several seeds per variant."""
 
     def test_the_backlog_counts_the_days_another_seed_already_changes(self):
         stability = json.loads(STABILITY.read_text(encoding="utf-8"))["same_day_other_seed"]
@@ -324,11 +324,10 @@ class OtherDays(unittest.TestCase):
         sealed = [r for r in convergence["runs"] if r["budget"] == "sealed"]
         self.assertEqual(len(sealed), 4)
         self.assertTrue(all(r["turnover_vs_sealed"] < 1e-9 for r in sealed))
-        self.assertIn(f"y medir otros días con varias semillas por variante: en {changed} de los {stability['days']} días con esta "
-                      "versión del motor, otra semilla ya cambia la sellada, y esos días mover un supuesto no se distingue del azar de "
-                      f"la búsqueda. El 24-dic no: las {len(sealed)} semillas de la [auditoría de convergencia]"
+        self.assertIn(f"**Otros días (28-dic-2026):** en {changed} de los {stability['days']} días con esta versión del motor, otra "
+                      "semilla ya cambia la sellada sin mover nada, y esos días mover un supuesto se confunde con el azar de la "
+                      f"búsqueda. El 24-dic no: las {len(sealed)} semillas de la [auditoría de convergencia]"
                       "(auditorias/convergencia-busqueda-2026-12-24.json) dan la sellada.", backlog)
-        self.assertIn("y la sensibilidad en otros días, también con varias semillas por variante (véase el pendiente 22).", backlog)
 
 
 class UniverseAudit(unittest.TestCase):
