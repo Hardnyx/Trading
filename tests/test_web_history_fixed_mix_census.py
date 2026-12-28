@@ -148,6 +148,13 @@ class WebHistoryFixedMixCensus(unittest.TestCase):
             f"y en los {n['stocks_engine']} del motor registrado. El censo solo lee los pesos de las decisiones registradas: no "
             f"dice si la búsqueda sola las habría encontrado.",
             flat("docs/pendientes.md"))
+        stocks = self.record["stocks_allowed"]["summary"]
+        self.assertTrue(all(stocks[k]["fixed"] == stocks[k]["invested"] for k in ("on", "off", "reference")))
+        self.assertIn(
+            f"En las pruebas con el pasado también: la propuesta de la web fue una de ellas en {n['fixed']} de los "
+            f"{n['invested']} años en que invirtió de 1966 a 2022, y la web y el motor registrado, con acciones permitidas, en "
+            f"todos los años en que invirtieron de 2011 a 2022 ([censo](docs/auditorias/combinaciones-fijas-1966-2022.json)).",
+            flat("README.md"))
 
 
 if __name__ == "__main__":
