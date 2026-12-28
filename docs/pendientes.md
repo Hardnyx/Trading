@@ -424,6 +424,25 @@ actualizó el de flujos.
     29-ene: con el límite de 120 días, y si no llega otra más reciente,
     ese corte no usaría las 9 del N-PORT al 30-sep o al 31-ago (121 y 151
     días).
+    **Transcripción (28-dic-2026):** de los 50 fondos cuya composición la
+    fuente transcribe de iShares (31) o de SPDR (19), los 37 del mercado
+    generado el 28-dic y 13 de los 23, el emisor servía el 28-dic, entre
+    las 07:14 y las 07:16 UTC, el mismo archivo que la fuente dice haber
+    leído: el mismo SHA-256 en los 50. En los 30 de acciones de EE. UU.,
+    cada posición está en el archivo con su ticker («BRK.B» donde el
+    archivo escribe «BRK B»), con un peso que difiere en menos de 0,0001
+    puntos porcentuales: la fuente da cuatro decimales. Solo en IJH copia
+    el peso que muestra el archivo, redondeado a centésimas. Deja fuera
+    las líneas que el archivo muestra sin peso, de menos de 0,005 % cada
+    una: en IWB, IWD e IWF suman un 0,26, un 0,12 y un 0,14 %. En los 20
+    internacionales y globales, cuyos tickers la fuente reescribe, cada
+    peso tiene en el archivo una línea que difiere en menos de 0,0002
+    puntos, y quedan fuera de 0 a 3 líneas por fondo, con un 0,12 % como
+    mucho (una línea sin ticker de EWZ)
+    ([auditoría](auditorias/transcripcion-composicion-2026-12-28.json); de
+    los archivos solo se guarda el SHA-256). Es una copia fiel de los
+    archivos de ese día; no muestra que el archivo del emisor sea correcto
+    ni dice nada de ningún pronóstico.
 19. **Flujos y fiscalidad:** desde el 23-dic-2026 los cierres ajustados
     descuentan los pagos que ya publica el emisor y Yahoo aún no lista en 12
     ETF de renta fija de iShares y 21 SPDR; los demás dependen del índice de

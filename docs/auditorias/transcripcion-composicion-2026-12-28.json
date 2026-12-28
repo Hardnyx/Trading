@@ -1,0 +1,1713 @@
+{
+ "schema": "holdings-transcription-v1",
+ "research_only": true,
+ "question": "Does the holdings source give the positions and weights of the issuer files it says it transcribed?",
+ "market_commit": "7b62907193f2d6ef4af5b81adc2baa176c5fe82e",
+ "responses_dirs": [
+  "docs/auditorias/respuestas-composicion-2026-12-28"
+ ],
+ "fetch": {
+  "from": "2026-12-28T07:14:19Z",
+  "to": "2026-12-28T07:16:09Z",
+  "client": "generic research user agent, one request per file, 2 s apart; the robots.txt of both hosts, read first, does not disallow these paths",
+  "kept": "size and SHA-256 of each file; the files are not archived"
+ },
+ "summary": {
+  "files": 50,
+  "same_bytes": 50,
+  "by_publisher": {
+   "SPDR": 19,
+   "iShares": 31
+  },
+  "us_equity": {
+   "funds": 30,
+   "every_position_in_file": true,
+   "weights_from": {
+    "displayed weight": 1,
+    "filed weight": 17,
+    "market value": 12
+   },
+   "max_diff_pp": 5.05e-05,
+   "file_only_weight_pp": [
+    0,
+    0.256102
+   ],
+   "file_only_largest_line_pp": 0.004992,
+   "other_weight_pp": [
+    0.021091,
+    1.490134
+   ]
+  },
+  "others": {
+   "funds": 20,
+   "every_position_paired": true,
+   "weights_from": {
+    "filed weight": 2,
+    "market value": 18
+   },
+   "max_diff_pp": 0.0001273,
+   "left_out_lines": [
+    0,
+    3
+   ],
+   "left_out_weight_pp": [
+    0,
+    0.120922
+   ],
+   "other_weight_pp": [
+    0.13722,
+    2.553192
+   ]
+  }
+ },
+ "funds": {
+  "ACWI": {
+   "class": "global-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:05:01Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/ACWI.json.gz",
+    "sha256": "128f16d30a575e8412108597ef84920de92dc751a340d0cccba02e7fd4e52067"
+   },
+   "fetched_at": "2026-12-28T07:14:19Z",
+   "bytes": 370813,
+   "sha256": "355f30c90045bb3b5d9f5389b562ddb090ef5ce365081aec969526a0b482c2cc",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 2124,
+   "file_lines": 2127,
+   "file_weight_pp": 99.754402,
+   "other_weight_pp": 0.245598,
+   "source_weight_pp": 99.754,
+   "paired": 2124,
+   "unpaired_positions": 0,
+   "max_diff_pp": 0.0001273,
+   "left_out": {
+    "lines": 3,
+    "weight_pp": 0.000679,
+    "largest_line_pp": 0.000369,
+    "without_ticker": 1
+   }
+  },
+  "ACWX": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239594/ishares-msci-acwi-ex-u-s-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:05:03Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/ACWX.json.gz",
+    "sha256": "c4bdb582be45ba86e17d5706a63e546fcc4db3d98d9143d118bc89769ba90bb5"
+   },
+   "fetched_at": "2026-12-28T07:14:22Z",
+   "bytes": 325284,
+   "sha256": "c1e6cdc88b21353c76293dd4fd18ef9ff0b0b07a8724163a8d2beb096250d56c",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 1817,
+   "file_lines": 1820,
+   "file_weight_pp": 99.850834,
+   "other_weight_pp": 0.149166,
+   "source_weight_pp": 99.8484,
+   "paired": 1817,
+   "unpaired_positions": 0,
+   "max_diff_pp": 5.05e-05,
+   "left_out": {
+    "lines": 3,
+    "weight_pp": 0.001159,
+    "largest_line_pp": 0.00095,
+    "without_ticker": 2
+   }
+  },
+  "DGRO": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/264623/ishares-core-dividend-growth-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:05:28Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/DGRO-26b30428927b3a50.json.gz",
+    "sha256": "26b30428927b3a5002a5854cbc7fa5aea2b90032214f7a45e62425d40768a78a"
+   },
+   "fetched_at": "2026-12-28T07:14:24Z",
+   "bytes": 69774,
+   "sha256": "0f7f440e775ade3184601f1da3ad16501404ae6974838b18cf9b76eb70469b74",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 407,
+   "file_lines": 407,
+   "file_weight_pp": 99.777299,
+   "other_weight_pp": 0.222701,
+   "source_weight_pp": 99.7782,
+   "matched": 407,
+   "renamed": [
+    "BF.A",
+    "BF.B",
+    "HEI.A",
+    "MOG.A"
+   ],
+   "source_only": [],
+   "max_diff_pp": 5.01e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "DIA": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-dia.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:05:04Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/DIA-ac696103bec07322.json.gz",
+    "sha256": "ac696103bec073229b884a140dad7e3f06ee8b423caed050d355612cacd75451"
+   },
+   "fetched_at": "2026-12-28T07:15:30Z",
+   "bytes": 19260,
+   "sha256": "75c76038c53cbc3433db71e03cf15d01a83836ce5dfdc094a57e101315fbf441",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 30,
+   "file_lines": 30,
+   "file_weight_pp": 99.96719,
+   "other_weight_pp": 0.209069,
+   "source_weight_pp": 99.9672,
+   "matched": 30,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 4.8e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "ECH": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239618/ishares-msci-chile-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:05:37Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/ECH-e7645e634c335120.json.gz",
+    "sha256": "e7645e634c335120818b890aa6fd6d0daeea8c2d7c9a48e8edd1bf9ccbaff18a"
+   },
+   "fetched_at": "2026-12-28T07:14:27Z",
+   "bytes": 10488,
+   "sha256": "5a2a93c0f722e1a23ca673220b7533d0e8693d0ca0da05363039bca2d6f25d41",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 27,
+   "file_lines": 27,
+   "file_weight_pp": 99.592712,
+   "other_weight_pp": 0.407288,
+   "source_weight_pp": 99.5926,
+   "paired": 27,
+   "unpaired_positions": 0,
+   "max_diff_pp": 4.44e-05,
+   "left_out": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 0
+   }
+  },
+  "EEM": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:05:40Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/EEM-8306284a58926261.json.gz",
+    "sha256": "8306284a58926261d922dca3e1f06fa29ca4dca8d50c02b7b9e030c8243177a6"
+   },
+   "fetched_at": "2026-12-28T07:14:29Z",
+   "bytes": 222731,
+   "sha256": "2b45d07e86a0bfb521a401a56a0c9dc87a283431f0c646e8a897d67f347aebfc",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 1125,
+   "file_lines": 1128,
+   "file_weight_pp": 99.794143,
+   "other_weight_pp": 0.205857,
+   "source_weight_pp": 99.7902,
+   "paired": 1125,
+   "unpaired_positions": 0,
+   "max_diff_pp": 5.05e-05,
+   "left_out": {
+    "lines": 3,
+    "weight_pp": 0.003502,
+    "largest_line_pp": 0.002761,
+    "without_ticker": 2
+   }
+  },
+  "EFA": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239623/ishares-msci-eafe-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:05:44Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/EFA-42827c5b5e89e6b5.json.gz",
+    "sha256": "42827c5b5e89e6b598a059e205077637fc2d65f098ba07793ba7c2b5de0b0c2a"
+   },
+   "fetched_at": "2026-12-28T07:14:31Z",
+   "bytes": 117358,
+   "sha256": "a1f153689fb3799c3d9191ec0526b40fbfc949216d81021e7f05c873322b014b",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 638,
+   "file_lines": 638,
+   "file_weight_pp": 99.564903,
+   "other_weight_pp": 0.435097,
+   "source_weight_pp": 99.5648,
+   "paired": 638,
+   "unpaired_positions": 0,
+   "max_diff_pp": 5.03e-05,
+   "left_out": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 0
+   }
+  },
+  "EPU": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239606/ishares-msci-peru-and-global-exposure-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:06:07Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/EPU-58e1e6a215c7ddc2.json.gz",
+    "sha256": "58e1e6a215c7ddc2eec6cd628d82d4a0f785bcd51055770ae54918399f2a248b"
+   },
+   "fetched_at": "2026-12-28T07:14:33Z",
+   "bytes": 10907,
+   "sha256": "2629b9510f2ca21c09998fdf999444fea3373f89c94a58d1878a663a961ad38c",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 27,
+   "file_lines": 27,
+   "file_weight_pp": 99.811322,
+   "other_weight_pp": 0.188678,
+   "source_weight_pp": 99.8114,
+   "paired": 27,
+   "unpaired_positions": 0,
+   "max_diff_pp": 4.65e-05,
+   "left_out": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 0
+   }
+  },
+  "EWA": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239607/ishares-msci-australia-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:06:20Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/EWA-bd7cdebe6fd7f77a.json.gz",
+    "sha256": "bd7cdebe6fd7f77a75aa6c67c37bfae217b3361e5bcf3f33dd160caa2a8f8028"
+   },
+   "fetched_at": "2026-12-28T07:14:36Z",
+   "bytes": 12652,
+   "sha256": "c383de260974eb039146836bb5f6f861b3734d6ae80f72210f81c7439db448b9",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 41,
+   "file_lines": 41,
+   "file_weight_pp": 99.834034,
+   "other_weight_pp": 0.165966,
+   "source_weight_pp": 99.834,
+   "paired": 41,
+   "unpaired_positions": 0,
+   "max_diff_pp": 4.95e-05,
+   "left_out": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 0
+   }
+  },
+  "EWC": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239615/ishares-msci-canada-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:06:21Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/EWC-235a140553c1d5ad.json.gz",
+    "sha256": "235a140553c1d5ad1eea406c643c5598ade9f3be7d3a9e39ecc52703355a6a98"
+   },
+   "fetched_at": "2026-12-28T07:14:38Z",
+   "bytes": 19507,
+   "sha256": "a177ce1b4501da03c1afd691c8227128ed54c9dced40a232726997517bfc0148",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 82,
+   "file_lines": 82,
+   "file_weight_pp": 99.738268,
+   "other_weight_pp": 0.261732,
+   "source_weight_pp": 99.7381,
+   "paired": 82,
+   "unpaired_positions": 0,
+   "max_diff_pp": 5.01e-05,
+   "left_out": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 0
+   }
+  },
+  "EWG": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239650/ishares-msci-germany-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:06:23Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/EWG-2f798a85c7b72548.json.gz",
+    "sha256": "2f798a85c7b7254830d00ed9df68861b84a58c0299f55e3fe267e18a3e457e0a"
+   },
+   "fetched_at": "2026-12-28T07:14:40Z",
+   "bytes": 13321,
+   "sha256": "f6e967aae150682bba47335a3a54e3d05a0c07d6b9d6685a27a464badf0f8a78",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 51,
+   "file_lines": 51,
+   "file_weight_pp": 99.86278,
+   "other_weight_pp": 0.13722,
+   "source_weight_pp": 99.8629,
+   "paired": 51,
+   "unpaired_positions": 0,
+   "max_diff_pp": 5.01e-05,
+   "left_out": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 0
+   }
+  },
+  "EWJ": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239665/ishares-msci-japan-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:06:26Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/EWJ-4e1da3caac4d0ce2.json.gz",
+    "sha256": "4e1da3caac4d0ce29543f7745b5ac6a0cee0a588aa7bbd51b448f51a2300a3eb"
+   },
+   "fetched_at": "2026-12-28T07:14:42Z",
+   "bytes": 33105,
+   "sha256": "c86d00670b201b467459a9afab945f5ee3933954c39f2bc077a6aeae957ba245",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 162,
+   "file_lines": 162,
+   "file_weight_pp": 99.805709,
+   "other_weight_pp": 0.194291,
+   "source_weight_pp": 99.8059,
+   "paired": 162,
+   "unpaired_positions": 0,
+   "max_diff_pp": 5.01e-05,
+   "left_out": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 0
+   }
+  },
+  "EWT": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:06:36Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/EWT-48fdc2ca49591066.json.gz",
+    "sha256": "48fdc2ca49591066cda17bc3a2dc5ec121646c8c89e7688e394e78ba15f11826"
+   },
+   "fetched_at": "2026-12-28T07:14:44Z",
+   "bytes": 19335,
+   "sha256": "5820ce7e4681000127d6cf1292201e1b80b56ce1cca954b86d1c72333c64b0a3",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 74,
+   "file_lines": 75,
+   "file_weight_pp": 99.767776,
+   "other_weight_pp": 0.232224,
+   "source_weight_pp": 99.7628,
+   "paired": 74,
+   "unpaired_positions": 0,
+   "max_diff_pp": 4.98e-05,
+   "left_out": {
+    "lines": 1,
+    "weight_pp": 0.005384,
+    "largest_line_pp": 0.005384,
+    "without_ticker": 1
+   }
+  },
+  "EWU": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239690/ishares-msci-united-kingdom-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:06:37Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/EWU-ed2dfe069cbcd846.json.gz",
+    "sha256": "ed2dfe069cbcd84665f11abb6580a05915f6d2aa88a49f4736dea5e02ee317ec"
+   },
+   "fetched_at": "2026-12-28T07:14:47Z",
+   "bytes": 17490,
+   "sha256": "d176c9c122051e4dbf0862fbaed1938aca4fb1a47c9496f0c1d41153b5f924ec",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 65,
+   "file_lines": 65,
+   "file_weight_pp": 99.289617,
+   "other_weight_pp": 0.710383,
+   "source_weight_pp": 99.2895,
+   "paired": 65,
+   "unpaired_positions": 0,
+   "max_diff_pp": 4.7e-05,
+   "left_out": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 0
+   }
+  },
+  "EWW": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239670/ishares-msci-mexico-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:06:39Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/EWW-4104f658d6ab6b33.json.gz",
+    "sha256": "4104f658d6ab6b33d3e7fc773e7ce32490c26b04833b147cb22d5c61dfafa87e"
+   },
+   "fetched_at": "2026-12-28T07:14:49Z",
+   "bytes": 12669,
+   "sha256": "def7565d48f78ebbdecdb9123c2b5423faaaf54afc51d9aa5c08cc5ac83fbbd5",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 39,
+   "file_lines": 39,
+   "file_weight_pp": 99.652653,
+   "other_weight_pp": 0.347347,
+   "source_weight_pp": 99.6526,
+   "paired": 39,
+   "unpaired_positions": 0,
+   "max_diff_pp": 4.93e-05,
+   "left_out": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 0
+   }
+  },
+  "EWZ": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:06:41Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/EWZ-ed9da5964c923395.json.gz",
+    "sha256": "ed9da5964c9233954a067654466faa6cf344496ffee6ba5a356b3051f047070f"
+   },
+   "fetched_at": "2026-12-28T07:14:51Z",
+   "bytes": 12784,
+   "sha256": "8a51cf9fc011da5daa4aef17c99ecd26eb213278ae388bcc2b1cd5b56551f604",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 44,
+   "file_lines": 45,
+   "file_weight_pp": 97.446808,
+   "other_weight_pp": 2.553192,
+   "source_weight_pp": 97.3258,
+   "paired": 44,
+   "unpaired_positions": 0,
+   "max_diff_pp": 4.64e-05,
+   "left_out": {
+    "lines": 1,
+    "weight_pp": 0.120922,
+    "largest_line_pp": 0.120922,
+    "without_ticker": 1
+   }
+  },
+  "FXI": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239536/ishares-china-largecap-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:06:46Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/FXI-dd7adfe78265e746.json.gz",
+    "sha256": "dd7adfe78265e746bc9cf7f7beb339165335665f676e032d4c968feaa54dede0"
+   },
+   "fetched_at": "2026-12-28T07:14:54Z",
+   "bytes": 15805,
+   "sha256": "464591db416a990c0cd5a4ecf4ef5808389d468c59f6db6ed17879864c379c2c",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 50,
+   "file_lines": 50,
+   "file_weight_pp": 99.421647,
+   "other_weight_pp": 0.578353,
+   "source_weight_pp": 99.4216,
+   "paired": 50,
+   "unpaired_positions": 0,
+   "max_diff_pp": 4.51e-05,
+   "left_out": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 0
+   }
+  },
+  "IBB": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239699/ishares-biotechnology-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:07:03Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/IBB-50a53e9b09996de4.json.gz",
+    "sha256": "50a53e9b09996de49888f5ba5d625cc80fc6b2d5da845b4f181ea3af48558fff"
+   },
+   "fetched_at": "2026-12-28T07:14:56Z",
+   "bytes": 45674,
+   "sha256": "071156ee0d9c5f978445f1cd881b95944219c6e71f3b9403a3e915dfcf0f3732",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 244,
+   "file_lines": 250,
+   "file_weight_pp": 99.879965,
+   "other_weight_pp": 0.120035,
+   "source_weight_pp": 99.8802,
+   "matched": 244,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 5.04e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 6,
+    "weight_pp": 0.000671,
+    "largest_line_pp": 0.000451,
+    "without_displayed_weight": 0
+   }
+  },
+  "IJH": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239763/ishares-core-s-p-mid-cap-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:07:39Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/IJH.json.gz",
+    "sha256": "4baa2fc4da94d41b9985f249cb8a1511730aa4c7a2c0e36b69b4d7f110f3cfef"
+   },
+   "fetched_at": "2026-12-28T07:14:58Z",
+   "bytes": 79079,
+   "sha256": "40b8869c2d6f3597fd96f812cbb6d1b9f38cfaba137a360cc110287a512aaf6a",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "displayed weight",
+   "positions": 400,
+   "file_lines": 407,
+   "file_weight_pp": 99.828745,
+   "other_weight_pp": 0.171255,
+   "source_weight_pp": 99.81,
+   "matched": 400,
+   "renamed": [
+    "MOG.A"
+   ],
+   "source_only": [],
+   "max_diff_pp": 0.0,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "IJR": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239774/ishares-core-s-p-small-cap-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:07:42Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/IJR.json.gz",
+    "sha256": "70e76f1c33cfe85e93171c1bc88714a49b013552a05170dbe9a70881e37e57da"
+   },
+   "fetched_at": "2026-12-28T07:15:00Z",
+   "bytes": 126227,
+   "sha256": "f486d4f0505a26dfe7c80cb2071ae796d6f862c067c7e644a2bb67beaf248a02",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 602,
+   "file_lines": 674,
+   "file_weight_pp": 98.509866,
+   "other_weight_pp": 1.490134,
+   "source_weight_pp": 98.5086,
+   "matched": 602,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 5.03e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 3,
+    "weight_pp": 0.0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 3
+   }
+  },
+  "INDA": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239659/ishares-msci-india-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:07:53Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/INDA-07686fda3089c4b7.json.gz",
+    "sha256": "07686fda3089c4b773891b0d57be81cf2917424a058d2a0d3549d0408baefd81"
+   },
+   "fetched_at": "2026-12-28T07:15:03Z",
+   "bytes": 75365,
+   "sha256": "3c23715f4b85b902e66265db3c814c9ddd747f3a1495edadb6fda1fabd9ec2ea",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 168,
+   "file_lines": 168,
+   "file_weight_pp": 99.419447,
+   "other_weight_pp": 0.580553,
+   "source_weight_pp": 99.4195,
+   "paired": 168,
+   "unpaired_positions": 0,
+   "max_diff_pp": 4.84e-05,
+   "left_out": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 0
+   }
+  },
+  "ITOT": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239724/ishares-core-s-p-total-u-s-stock-market-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:08:07Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/ITOT.json.gz",
+    "sha256": "466ee3b6d32295876d8127501aefc6622103e6ac0308e53bbd8e13c083402cc5"
+   },
+   "fetched_at": "2026-12-28T07:15:05Z",
+   "bytes": 387478,
+   "sha256": "68f47042b41ef1216f539d4771aa295af1ad92913affe3da0f5231a4a2f2695c",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 2413,
+   "file_lines": 2424,
+   "file_weight_pp": 99.842555,
+   "other_weight_pp": 0.157445,
+   "source_weight_pp": 99.8419,
+   "matched": 2413,
+   "renamed": [
+    "BF.A",
+    "BF.B",
+    "BRK.B",
+    "GEF.B",
+    "HEI.A",
+    "LEN.B",
+    "MOG.A",
+    "UHAL.B"
+   ],
+   "source_only": [],
+   "max_diff_pp": 5.05e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 10,
+    "weight_pp": 1.1e-05,
+    "largest_line_pp": 7e-06,
+    "without_displayed_weight": 0
+   }
+  },
+  "IWB": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239707/ishares-russell-1000-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:08:17Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/IWB.json.gz",
+    "sha256": "21aa43dc18a41fffafd1d07d00a9d0248c34e995ebea5e0e1c68dfa851903338"
+   },
+   "fetched_at": "2026-12-28T07:15:07Z",
+   "bytes": 183963,
+   "sha256": "4a9634a46b1dacaf1f64172cefed9f6eac2bd948eb8c241b10af902efa5a04d6",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 945,
+   "file_lines": 1028,
+   "file_weight_pp": 99.830824,
+   "other_weight_pp": 0.169176,
+   "source_weight_pp": 99.5754,
+   "matched": 945,
+   "renamed": [
+    "BF.B",
+    "BRK.B",
+    "HEI.A",
+    "MOG.A",
+    "UHAL.B"
+   ],
+   "source_only": [],
+   "max_diff_pp": 5.05e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 83,
+    "weight_pp": 0.256102,
+    "largest_line_pp": 0.004992,
+    "without_displayed_weight": 83
+   }
+  },
+  "IWD": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239708/ishares-russell-1000-value-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:08:19Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/IWD.json.gz",
+    "sha256": "e79ce5cca269a40a8bdf65c84b3ad8c0a1f79ed2fa7c984689eaea9fc144970a"
+   },
+   "fetched_at": "2026-12-28T07:15:09Z",
+   "bytes": 156399,
+   "sha256": "f137da57360bd6558a46b824625aea2842994eb40b7bc23359514b9d0a4e09be",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 817,
+   "file_lines": 865,
+   "file_weight_pp": 99.755829,
+   "other_weight_pp": 0.244171,
+   "source_weight_pp": 99.6343,
+   "matched": 817,
+   "renamed": [
+    "BF.B",
+    "BRK.B",
+    "MOG.A",
+    "UHAL.B"
+   ],
+   "source_only": [],
+   "max_diff_pp": 5.05e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 48,
+    "weight_pp": 0.120494,
+    "largest_line_pp": 0.004988,
+    "without_displayed_weight": 48
+   }
+  },
+  "IWF": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239706/ishares-russell-1000-growth-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:08:20Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/IWF.json.gz",
+    "sha256": "ab442899423a23cefcfa3191466267c349273596ac90f115c5822a35d4b64821"
+   },
+   "fetched_at": "2026-12-28T07:15:12Z",
+   "bytes": 72616,
+   "sha256": "78285335d98e6ee4dabce8b5c6967854132104935083c7292d99d89d6072cf0b",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 323,
+   "file_lines": 380,
+   "file_weight_pp": 99.895542,
+   "other_weight_pp": 0.104458,
+   "source_weight_pp": 99.7594,
+   "matched": 323,
+   "renamed": [
+    "HEI.A"
+   ],
+   "source_only": [],
+   "max_diff_pp": 5.01e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 57,
+    "weight_pp": 0.136679,
+    "largest_line_pp": 0.004911,
+    "without_displayed_weight": 57
+   }
+  },
+  "IWM": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:08:22Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/IWM-bf37d08eb881e919.json.gz",
+    "sha256": "bf37d08eb881e919ca844961888787ea52d3e0016fafa83043f0468fce1fae4f"
+   },
+   "fetched_at": "2026-12-28T07:15:14Z",
+   "bytes": 324229,
+   "sha256": "5b11b85fce2ae92da3941943b021bdb2b2a10155201246824372832f5b26814a",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 1973,
+   "file_lines": 1978,
+   "file_weight_pp": 99.699636,
+   "other_weight_pp": 0.300364,
+   "source_weight_pp": 99.7003,
+   "matched": 1973,
+   "renamed": [
+    "BH.A",
+    "CRD.A",
+    "GEF.B"
+   ],
+   "source_only": [],
+   "max_diff_pp": 5.05e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 4,
+    "weight_pp": 0.000129,
+    "largest_line_pp": 8.9e-05,
+    "without_displayed_weight": 0
+   }
+  },
+  "KRE": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-kre.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:05:22Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/KRE-c05daa436fb2e5fe.json.gz",
+    "sha256": "c05daa436fb2e5fe070c0221a6abba6acb55a24d8f9597002fde57db2221538d"
+   },
+   "fetched_at": "2026-12-28T07:15:32Z",
+   "bytes": 30262,
+   "sha256": "18b0771fe5e6622d1e3161dccc59afd8cc60c5b92a59914e5c14b09d8708d34c",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 172,
+   "file_lines": 172,
+   "file_weight_pp": 99.784728,
+   "other_weight_pp": 0.03406,
+   "source_weight_pp": 99.7848,
+   "matched": 172,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 4.9e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "MCHI": {
+   "class": "international-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239619/ishares-msci-china-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:09:05Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/MCHI-e946b9419e5d40ae.json.gz",
+    "sha256": "e946b9419e5d40ae0af81fa36999fc3e3e102901db7484723b59cebdff524dec"
+   },
+   "fetched_at": "2026-12-28T07:15:16Z",
+   "bytes": 104516,
+   "sha256": "bd05e6ab4357e4abfe7688a3d88c5b94216b54fd5d28ff50de6322a47be541fc",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 541,
+   "file_lines": 542,
+   "file_weight_pp": 99.455905,
+   "other_weight_pp": 0.544095,
+   "source_weight_pp": 99.456,
+   "paired": 541,
+   "unpaired_positions": 0,
+   "max_diff_pp": 5.03e-05,
+   "left_out": {
+    "lines": 1,
+    "weight_pp": 0.0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 1
+   }
+  },
+  "MTUM": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/251614/ishares-msci-usa-momentum-factor-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:09:10Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/MTUM-0aa9e1c6adb605f1.json.gz",
+    "sha256": "0aa9e1c6adb605f1513bb5378f7922bc8325fd66b348c54d109182eb971da3fd"
+   },
+   "fetched_at": "2026-12-28T07:15:18Z",
+   "bytes": 25541,
+   "sha256": "f8560a5c66bdbfaa57ad4bfa07ec582359a51f04b2ca39c8aaac7e3d768557c7",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 125,
+   "file_lines": 125,
+   "file_weight_pp": 99.875373,
+   "other_weight_pp": 0.124627,
+   "source_weight_pp": 99.8756,
+   "matched": 125,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 4.87e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "QUAL": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/256101/ishares-msci-usa-quality-factor-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:09:21Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/QUAL-ba2af7d0eb20937e.json.gz",
+    "sha256": "ba2af7d0eb20937e291d60b98430b4c92f63496160cc60a38b4a74634a4c18cf"
+   },
+   "fetched_at": "2026-12-28T07:15:21Z",
+   "bytes": 25453,
+   "sha256": "5645815d4e80a153f1d27afc8ddc749678b1767d6109199c66c404406886c0cf",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 125,
+   "file_lines": 125,
+   "file_weight_pp": 99.86767,
+   "other_weight_pp": 0.13233,
+   "source_weight_pp": 99.8675,
+   "matched": 125,
+   "renamed": [
+    "BRK.B"
+   ],
+   "source_only": [],
+   "max_diff_pp": 5.04e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "SOXX": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239705/ishares-phlx-semiconductor-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:09:41Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/SOXX-2fa80fff9919aca5.json.gz",
+    "sha256": "2fa80fff9919aca519a05ef652f7797c7009cef44503b7e3c4221e93b83fa4b0"
+   },
+   "fetched_at": "2026-12-28T07:15:23Z",
+   "bytes": 11025,
+   "sha256": "c8679f6d0a7ed12a896154d026d774d4bcb4460bc2c20a7c6f7325cc41268181",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 30,
+   "file_lines": 30,
+   "file_weight_pp": 99.91511,
+   "other_weight_pp": 0.08489,
+   "source_weight_pp": 99.9152,
+   "matched": 30,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 4.87e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "SPDW": {
+   "class": "international-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spdw.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:05:48Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/SPDW.json.gz",
+    "sha256": "0b7ce6ef070f26f9321a5874b919851c6f8f41bf6df276ec9c21e6283556c659"
+   },
+   "fetched_at": "2026-12-28T07:15:34Z",
+   "bytes": 188113,
+   "sha256": "1daa38c761b05ae21ac2334168922721770d8595b654efa1fab36b28f3ebfa3c",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 2425,
+   "file_lines": 2427,
+   "file_weight_pp": 99.66991,
+   "other_weight_pp": 1.25352,
+   "source_weight_pp": 99.6691,
+   "paired": 2425,
+   "unpaired_positions": 0,
+   "max_diff_pp": 5.5e-05,
+   "left_out": {
+    "lines": 2,
+    "weight_pp": 9.3e-05,
+    "largest_line_pp": 4.7e-05,
+    "without_ticker": 0
+   }
+  },
+  "SPEM": {
+   "class": "international-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spem.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:05:49Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/SPEM.json.gz",
+    "sha256": "8bb37533fc4b3c853db0e627fd138df842d15d7bbceefeee55e440153340e226"
+   },
+   "fetched_at": "2026-12-28T07:15:37Z",
+   "bytes": 212552,
+   "sha256": "571157fd53ae71fe7fccff374a70075cc58c18407f169062e5bae1902e9fced6",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 2695,
+   "file_lines": 2696,
+   "file_weight_pp": 100.34817,
+   "other_weight_pp": 1.747684,
+   "source_weight_pp": 100.3462,
+   "paired": 2695,
+   "unpaired_positions": 0,
+   "max_diff_pp": 6.2e-05,
+   "left_out": {
+    "lines": 1,
+    "weight_pp": 0.000953,
+    "largest_line_pp": 0.000953,
+    "without_ticker": 0
+   }
+  },
+  "SPSM": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spsm.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:05:54Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/SPSM.json.gz",
+    "sha256": "9a1f7de3693b10ca3a6a53349ade6fa5b25230bf3162a1fee89996665dbfe6f3"
+   },
+   "fetched_at": "2026-12-28T07:15:39Z",
+   "bytes": 61457,
+   "sha256": "aec2b67cd9ffc18e47e2085df05924229e995dd784d048650bb25ffe7c1f8870",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 606,
+   "file_lines": 606,
+   "file_weight_pp": 99.802111,
+   "other_weight_pp": 0.123601,
+   "source_weight_pp": 99.8012,
+   "matched": 606,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 5e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "SPTM": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-sptm.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:05:55Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/SPTM.json.gz",
+    "sha256": "5e38f9882996615a597efbe6658eebe89926545aeb7f34d69c02bc0fcc32e63a"
+   },
+   "fetched_at": "2026-12-28T07:15:41Z",
+   "bytes": 122412,
+   "sha256": "90ed89fb4616ee05698e5d559f3d0a935de79a66c91ae3d5e7deae221ceb7f13",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 1512,
+   "file_lines": 1513,
+   "file_weight_pp": 99.766193,
+   "other_weight_pp": 0.170992,
+   "source_weight_pp": 99.7678,
+   "matched": 1512,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 5e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "SPY": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:05:56Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/SPY-cfa31531f1e8116c.json.gz",
+    "sha256": "cfa31531f1e8116ced5188f21bc07a636bfa4cd9026b569bbdf4376c5f1e4e4e"
+   },
+   "fetched_at": "2026-12-28T07:15:43Z",
+   "bytes": 54519,
+   "sha256": "4150e80197c74533bd46627a707d5c729daa7c108fa53783ab756905ba50d984",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 504,
+   "file_lines": 504,
+   "file_weight_pp": 100.007705,
+   "other_weight_pp": 0.262379,
+   "source_weight_pp": 100.0091,
+   "matched": 504,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 5e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "URTH": {
+   "class": "global-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239696/ishares-msci-world-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:10:08Z",
+   "source_response": {
+    "path": "docs/auditorias/respuestas-composicion-2026-12-28/URTH.json.gz",
+    "sha256": "7d56710d5875bcb2b75f155b61982f8cf3a575ef567a94ace42c4136bb2b679b"
+   },
+   "fetched_at": "2026-12-28T07:15:25Z",
+   "bytes": 202850,
+   "sha256": "12d4d9c5764f0712683636cc8303bb2854e3a7bdcf5078c3ef71ba6402189dbf",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 1211,
+   "file_lines": 1211,
+   "file_weight_pp": 99.724519,
+   "other_weight_pp": 0.275481,
+   "source_weight_pp": 99.7243,
+   "paired": 1211,
+   "unpaired_positions": 0,
+   "max_diff_pp": 5.05e-05,
+   "left_out": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_ticker": 0
+   }
+  },
+  "USMV": {
+   "class": "us-equity",
+   "publisher": "iShares",
+   "url": "https://www.ishares.com/us/products/239695/ishares-msci-usa-minimum-volatility-etf/latest-holdings.csv",
+   "source_file_date": "2026-12-24",
+   "source_fetched_at": "2026-12-26T02:10:10Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-24/USMV-706c5e1efb628a3d.json.gz",
+    "sha256": "706c5e1efb628a3d5e1dc51374f7ed71dd99db6a575a57ef2634667e2b3daf2e"
+   },
+   "fetched_at": "2026-12-28T07:15:28Z",
+   "bytes": 33731,
+   "sha256": "eadfb8874a22c001c8140d1e5acc3602545fd2ef2cf3c415494be8d5da092050",
+   "same_bytes": true,
+   "file_says": "Dec 24, 2026",
+   "weights_from": "market value",
+   "positions": 174,
+   "file_lines": 174,
+   "file_weight_pp": 99.835953,
+   "other_weight_pp": 0.164047,
+   "source_weight_pp": 99.8361,
+   "matched": 174,
+   "renamed": [
+    "BRK.B"
+   ],
+   "source_only": [],
+   "max_diff_pp": 5.04e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "XBI": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xbi.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:06:08Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/XBI-ad8394f3fd52123a.json.gz",
+    "sha256": "ad8394f3fd52123a9bbd691e4f6905519e2fd6e5cdbfe515afcbf66148901e9c"
+   },
+   "fetched_at": "2026-12-28T07:15:45Z",
+   "bytes": 29180,
+   "sha256": "b3b3251dbf3a9eccb5f2277cace97b7021cf587d2d947c4be978a15093cbe54e",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 152,
+   "file_lines": 152,
+   "file_weight_pp": 99.859382,
+   "other_weight_pp": 0.152492,
+   "source_weight_pp": 99.859,
+   "matched": 152,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 5e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "XLB": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlb.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:06:15Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/XLB-22a6d56cb369be7f.json.gz",
+    "sha256": "22a6d56cb369be7fee1debded219970a44eb871390c2f4bbe8ce2d893e6b5c56"
+   },
+   "fetched_at": "2026-12-28T07:15:48Z",
+   "bytes": 19035,
+   "sha256": "934e074b38afca8ea8fb903b986605954f4c7b7e3eee5381e389c10b7dedbd5e",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 24,
+   "file_lines": 24,
+   "file_weight_pp": 99.853909,
+   "other_weight_pp": 0.109116,
+   "source_weight_pp": 99.8539,
+   "matched": 24,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 5e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "XLC": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlc.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:06:19Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/XLC-44894952205fd3a1.json.gz",
+    "sha256": "44894952205fd3a1643515f3b48b7de4a6cc6147aca4bfc327caab7b5730a5ab"
+   },
+   "fetched_at": "2026-12-28T07:15:50Z",
+   "bytes": 18921,
+   "sha256": "718f0b67d742aef465bf7557dbcceda0fe0b082db6ba53cded56ec59d252fa54",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 23,
+   "file_lines": 23,
+   "file_weight_pp": 99.85187,
+   "other_weight_pp": 0.083518,
+   "source_weight_pp": 99.852,
+   "matched": 23,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 4.9e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "XLE": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xle.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:06:23Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/XLE-ffd93e3ea7c65a7c.json.gz",
+    "sha256": "ffd93e3ea7c65a7cb0942973b9697cf2fdffd77847b761a47a96f394db8c135b"
+   },
+   "fetched_at": "2026-12-28T07:15:52Z",
+   "bytes": 18936,
+   "sha256": "dbcfc8614b43101dfaa913d0d98a6ef3a53cc3dc9bcd9816bcc3c2ee2a5577cb",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 23,
+   "file_lines": 23,
+   "file_weight_pp": 99.70677,
+   "other_weight_pp": 0.216413,
+   "source_weight_pp": 99.7067,
+   "matched": 23,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 4.9e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "XLF": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlf.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:06:30Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/XLF-0bbcd778b09b2225.json.gz",
+    "sha256": "0bbcd778b09b22257012ba46387a6fb6fec5cf7109adffda89f14be8d6088890"
+   },
+   "fetched_at": "2026-12-28T07:15:54Z",
+   "bytes": 23412,
+   "sha256": "e31633b356e3e9e0c061352504606e50c308c8ad6b13dc93680954e08dad96e8",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 78,
+   "file_lines": 78,
+   "file_weight_pp": 99.834108,
+   "other_weight_pp": 0.099102,
+   "source_weight_pp": 99.834,
+   "matched": 78,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 4.8e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "XLI": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:06:34Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/XLI-d39dd67d141bfd4a.json.gz",
+    "sha256": "d39dd67d141bfd4a6eb3155dfdfb3782b39646ab9865ab0530274ac35f063e28"
+   },
+   "fetched_at": "2026-12-28T07:15:56Z",
+   "bytes": 23754,
+   "sha256": "9232bc53925f91adc141bf8c69e3e1635981239104b18cd2acf9e820220fd740",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 84,
+   "file_lines": 84,
+   "file_weight_pp": 99.905522,
+   "other_weight_pp": 0.021091,
+   "source_weight_pp": 99.9052,
+   "matched": 84,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 5e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "XLK": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:06:38Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/XLK-e9f7f641b6e7270c.json.gz",
+    "sha256": "e9f7f641b6e7270c529f69e86e60fb03e31dde04c2a51173ca693c3432640728"
+   },
+   "fetched_at": "2026-12-28T07:15:59Z",
+   "bytes": 23200,
+   "sha256": "8e8592e0e8bbe6cdb0776bf51f2167558286e32ee9289fe09fa21f5d3d40bd84",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 77,
+   "file_lines": 77,
+   "file_weight_pp": 99.945456,
+   "other_weight_pp": 0.038278,
+   "source_weight_pp": 99.9451,
+   "matched": 77,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 5e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "XLP": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlp.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:06:45Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/XLP-cf9ea62ed057732c.json.gz",
+    "sha256": "cf9ea62ed057732c28bf87c4655ff68d6a89adca7014ade5d4f97c5ae823b9ee"
+   },
+   "fetched_at": "2026-12-28T07:16:01Z",
+   "bytes": 19992,
+   "sha256": "8569a0a698f2791f0c59cb9f76cfa30292332104e15df212a987c444b76f2015",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 34,
+   "file_lines": 34,
+   "file_weight_pp": 99.686484,
+   "other_weight_pp": 0.15534,
+   "source_weight_pp": 99.6866,
+   "matched": 34,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 5e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "XLRE": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlre.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:06:49Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/XLRE-61c8f0a2353b22eb.json.gz",
+    "sha256": "61c8f0a2353b22ebb32cef121a3e1465dc6105769f799af79f39f3fc1e2c1545"
+   },
+   "fetched_at": "2026-12-28T07:16:03Z",
+   "bytes": 19517,
+   "sha256": "956729ac992c6f2dae78538e5ef183fa57ac49b73bcd0c93f4dabd8fa612a89a",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 30,
+   "file_lines": 30,
+   "file_weight_pp": 99.552816,
+   "other_weight_pp": 0.063749,
+   "source_weight_pp": 99.5529,
+   "matched": 30,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 5e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "XLU": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlu.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:06:57Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/XLU-d5cea4fc4c8fb02f.json.gz",
+    "sha256": "d5cea4fc4c8fb02fe8fd87c0fa64e500101d0e14d39acc2503374d393d369137"
+   },
+   "fetched_at": "2026-12-28T07:16:05Z",
+   "bytes": 19574,
+   "sha256": "011d3187e10ecd5d4c657303659123ccea7a63bc922a4fd19e8ef4d7283c397b",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 31,
+   "file_lines": 31,
+   "file_weight_pp": 99.440399,
+   "other_weight_pp": 0.434947,
+   "source_weight_pp": 99.4405,
+   "matched": 31,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 4.9e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "XLV": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlv.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:07:01Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/XLV-124b99a16bfd2495.json.gz",
+    "sha256": "124b99a16bfd2495643c6ab5b9981d07277443f60aae2782bd5d2f5d5defc365"
+   },
+   "fetched_at": "2026-12-28T07:16:07Z",
+   "bytes": 22040,
+   "sha256": "1de9fb5b08483711812726b51e520c2d9e4801153b77aba8ac15caf1237ed22a",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 62,
+   "file_lines": 62,
+   "file_weight_pp": 99.760718,
+   "other_weight_pp": 0.172,
+   "source_weight_pp": 99.7604,
+   "matched": 62,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 5e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  },
+  "XLY": {
+   "class": "us-equity",
+   "publisher": "SPDR",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xly.xlsx",
+   "source_file_date": "2026-12-23",
+   "source_fetched_at": "2026-12-26T02:07:05Z",
+   "source_response": {
+    "path": "data/holdings/2026-12-23/XLY-b236be09f85f5f32.json.gz",
+    "sha256": "b236be09f85f5f322b6ad6f904ba74fc3632b0705ac913bbdb97aeb0844099eb"
+   },
+   "fetched_at": "2026-12-28T07:16:09Z",
+   "bytes": 21062,
+   "sha256": "641b5534a216fa9580907d4a0bdbdf946ea76b33a4623efab51b6f953fbf42da",
+   "same_bytes": true,
+   "file_says": "As of 23-Dec-2026",
+   "weights_from": "filed weight",
+   "positions": 49,
+   "file_lines": 49,
+   "file_weight_pp": 99.860546,
+   "other_weight_pp": 0.095031,
+   "source_weight_pp": 99.8607,
+   "matched": 49,
+   "renamed": [],
+   "source_only": [],
+   "max_diff_pp": 4.9e-05,
+   "kept_without_displayed_weight": 0,
+   "file_only": {
+    "lines": 0,
+    "weight_pp": 0,
+    "largest_line_pp": 0.0,
+    "without_displayed_weight": 0
+   }
+  }
+ },
+ "limits": "One day's files, which the issuers replace after each session. Only the iShares and SPDR files the source names are compared: its SEC N-PORT layer and the funds whose response names no file are not. Outside the US funds the source rewrites the local tickers, so only the weights are compared, not which securities they belong to. A faithful transcription says nothing about whether the issuer's file is right, nor about any forecast."
+}
