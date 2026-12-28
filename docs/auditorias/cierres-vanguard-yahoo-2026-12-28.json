@@ -1,7 +1,7 @@
 {
  "schema": "vanguard-yahoo-closes-v1",
  "probe": "docs/auditorias/perfiles-vanguard-2026-12-28.json",
- "probe_sha256": "05020a0a1ab6d0aa4f7192beb6e6a95806c4a5e8837b3da61c28459b61d5e86b",
+ "probe_sha256": "00dba66abe9e84ca8b01399d7ea3f9c990e353d462b82911e8fbc4078042ae48",
  "prices": "data/history/prices",
  "summary": {
   "funds": 6,

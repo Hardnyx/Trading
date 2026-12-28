@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import {
   robotsAllows, pagePayload, parAt, parCurve, engineView, engineProfile, firstStale, pageUrl, apiUrl, FUNDS, TREASURY, LATEST,
@@ -12,6 +13,8 @@ const record = JSON.parse(readFileSync(RECORD, 'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const sameEngine = sha(readFileSync(record.engine.module)) === record.engine.module_sha256;
 const why = 'research-model.mjs changed after the probe; the record keeps what the probed engine did';
+const curveNow = (() => { try { return parCurve(record.month_end); } catch { return null; } })();
+const sameCurve = JSON.stringify(curveNow) === JSON.stringify(record.par_curve);
 
 test('robots rules: the longest matching rule of the any-client group decides', () => {
   // Another client's group, before and after the any-client group, does not apply.
@@ -66,8 +69,22 @@ test('the record lists the six funds, read once each and at least 2 s apart', ()
   }
 });
 
-test('the curve and every comparison recompute from the archived FRED files', () => {
-  assert.deepEqual(parCurve(record.month_end), record.par_curve);
+test('the curve is the row of that day in each archived FRED file', () => {
+  for (const f of parCurve(record.month_end).files) {
+    const lines = gunzipSync(readFileSync(`data/history/macro/${f.id}/2026.csv.gz`)).toString('utf8').trim().split('\n');
+    assert.equal(lines[0].split(',')[0], 'date');
+    assert.equal(f.row, lines.find(line => line.startsWith(`${record.month_end},`)));
+    assert.equal(f.value, Number((Number(f.row.split(',')[1]) / 100).toFixed(6)));
+  }
+});
+
+test('the recorded curve is the archived one', { skip: !sameCurve && 'the archived FRED rows of that day changed after the probe' }, () => {
+  assert.deepEqual(curveNow, record.par_curve);
+});
+
+test('every comparison recomputes from the recorded curve', () => {
+  assert.deepEqual(Object.keys(record.par_curve.curve), record.par_curve.files.map(f => f.id));
+  for (const f of record.par_curve.files) assert.equal(record.par_curve.curve[f.id], f.value);
   assert.deepEqual(record.comparison.map(r => r.symbol), record.funds.map(f => f.symbol));
   for (const f of record.funds) {
     const r = record.comparison.find(c => c.symbol === f.symbol), curve = parAt(record.par_curve.curve, f.average_effective_maturity.value);

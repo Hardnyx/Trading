@@ -459,37 +459,37 @@
    {
     "id": "DGS3MO",
     "path": "data/history/macro/DGS3MO/2026.csv.gz",
-    "sha256": "0cd130b1044609f8bad0a1db8a0d9bbdd42822b3e7c5b5fb8c894cada802d1bb",
+    "row": "2026-11-30,4.32",
     "value": 0.0432
    },
    {
     "id": "DGS1",
     "path": "data/history/macro/DGS1/2026.csv.gz",
-    "sha256": "4e0ed76f58aaa4c9dcf45d705e9acf956e724557f9af3d5dc19f9fd1b58e8b46",
+    "row": "2026-11-30,4.64",
     "value": 0.0464
    },
    {
     "id": "DGS2",
     "path": "data/history/macro/DGS2/2026.csv.gz",
-    "sha256": "d28231f2cea5eca1a32d651a1eaefad5a7721c9e3c505f3faf1b5cd6b2d38126",
+    "row": "2026-11-30,4.74",
     "value": 0.0474
    },
    {
     "id": "DGS5",
     "path": "data/history/macro/DGS5/2026.csv.gz",
-    "sha256": "a5b74e01c6d315136ad88394570996e2fbd5da3c26e64311a55353a5063392e5",
+    "row": "2026-11-30,4.76",
     "value": 0.0476
    },
    {
     "id": "DGS10",
     "path": "data/history/macro/DGS10/2026.csv.gz",
-    "sha256": "a1c4d201c1ccaa48aa6fa4aa2b94fb34be857d14c43190de2bfe0a160965f757",
+    "row": "2026-11-30,4.93",
     "value": 0.0493
    },
    {
     "id": "DGS20",
     "path": "data/history/macro/DGS20/2026.csv.gz",
-    "sha256": "ce049006934fcf2f5844ee0a36bd9c2173369258fec95a0632c042af57cdfb0e",
+    "row": "2026-11-30,5.35",
     "value": 0.0535
    }
   ]

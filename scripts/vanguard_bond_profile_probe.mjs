@@ -81,12 +81,13 @@ export function parAt(curve, maturity) {
 /** The par curve of one day, from the FRED files archived in data/history/macro. */
 export function parCurve(date) {
   const files = NODES.map(([, id]) => {
-    const path = `data/history/macro/${id}/${date.slice(0, 4)}.csv.gz`, bytes = readFileSync(resolve(ROOT, path));
-    const row = gunzipSync(bytes).toString('utf8').trim().split('\n').slice(1).map(line => line.split(','))
-      .find(([day]) => day === date);
-    const value = Number(row?.[1]);
+    // The weekly archive rewrites the yearly file, so the record keeps the day's row, not the file's hash.
+    const path = `data/history/macro/${id}/${date.slice(0, 4)}.csv.gz`;
+    const row = gunzipSync(readFileSync(resolve(ROOT, path))).toString('utf8').trim().split('\n').slice(1)
+      .find(line => line.split(',')[0] === date);
+    const value = Number(row?.split(',')[1]);
     if (!Number.isFinite(value)) throw Error(`${id}: no value on ${date}`);
-    return { id, path, sha256: sha(bytes), value: Number((value / 100).toFixed(6)) };
+    return { id, path, row, value: Number((value / 100).toFixed(6)) };
   });
   return { date, curve: Object.fromEntries(files.map(f => [f.id, f.value])), files };
 }
