@@ -3,16 +3,19 @@ import gzip
 import hashlib
 import json
 import shutil
+import subprocess
 import tempfile
 import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 try:
-    from scripts import etf_holdings, holdings_records
+    from scripts import etf_holdings, holdings_records, web_history_fixed_mix_census
 except ImportError:  # run from inside tests/
     import etf_holdings
     import holdings_records
+    import web_history_fixed_mix_census
 
 ROOT = Path(__file__).resolve().parents[1]
 RESPONSES = ROOT / "docs/auditorias/respuestas-composicion-2026-12-28"
@@ -135,6 +138,193 @@ class Responses(unittest.TestCase):
             f"{short('2026-09-30')} o al {short('2026-08-31')} ({ages['VV']} y {ages['SCHB']} días).", quote)
         self.assertEqual({ages[s] for s in by_date["2026-09-30"]}, {ages["VV"]})
         self.assertEqual({ages[s] for s in by_date["2026-08-31"]}, {ages["SCHB"]})
+
+
+AUDIT = ROOT / "docs/auditorias/composicion-anadida-2026-12-28.json"
+SEAL = ROOT / "data/forecasts/2026-12-28.json"
+KINDS = ("reference", "web-default")
+SEEDS = [20261024, 20261025, 20261026, 20261027]  # scripts/search_convergence_audit.mjs
+CUTS = ["2026-12-31", "2027-01-29", "2027-02-26", "2027-03-31"]  # scripts/holdings_expiry_audit.mjs
+MIN_COVERAGE = 0.7  # HOLDINGS_ANCHOR_MIN_COVERAGE of dist/assets/js/return-model.mjs
+TOLERANCE = 1e-9
+
+
+def turnover(a, b):
+    x, y = ({p["symbol"]: p["weight"] for p in side} for side in (a, b))
+    return sum(abs(x.get(s, 0) - y.get(s, 0)) for s in set(x) | set(y)) / 2
+
+
+def key(positions):
+    return " ".join(f"{p['symbol']}:{p['weight']:.6f}" for p in positions)
+
+
+def new_york_date(stamp):
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).date().isoformat()
+
+
+def days(later, earlier):
+    return (date.fromisoformat(later) - date.fromisoformat(earlier)).days
+
+
+def es(value, decimals):
+    return f"{value:.{decimals}f}".replace(".", ",")
+
+
+def percent(value):
+    return es(value * 100, 0)
+
+
+def portfolio(positions):
+    order = sorted(positions, key=lambda p: (-p["weight"], p["symbol"] == "CASH", p["symbol"]))
+    parts = [f"{'efectivo' if p['symbol'] == 'CASH' else p['symbol']} {percent(p['weight'])} %" for p in order]
+    return ", ".join(parts[:-1]) + " y " + parts[-1]
+
+
+class Audit(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = json.loads(AUDIT.read_text(encoding="utf-8"))
+        cls.seal = json.loads(SEAL.read_text(encoding="utf-8"))
+        cls.records = holdings_records.records(RESPONSES, cls.r["price_cut"])
+        cls.rows = {kind: {f["symbol"]: f for f in cls.r["funds"][kind]["funds"]} for kind in KINDS}
+
+    def test_the_inputs_are_the_sealed_day(self):
+        r, seal = self.r, self.seal
+        self.assertEqual([r["schema"], r["research_only"], r["frozen_inputs"]], ["holdings-addition-v1", True, True])
+        self.assertEqual([r["date"], r["engine_version"]], ["2026-12-28", seal["engine_version"]])
+        self.assertEqual([r["market_sha256"], r["volatility_sha256"], r["seed"]],
+                         [seal["market_sha256"], seal["volatility_sha256"], seal["model_settings"]["seed"]])
+        for path, commit, digest in (("dist/data/market.json", r["market_commit"], r["market_sha256"]),
+                                     ("dist/data/volatility.json", r["volatility_commit"], r["volatility_sha256"])):
+            raw = subprocess.run(["git", "show", f"{commit}:{path}"], cwd=ROOT, check=True, capture_output=True).stdout
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+        self.assertEqual({p["symbol"]: p["weight"] for p in r["sealed"]}, {p["symbol"]: p["weight"] for p in seal["positions"]})
+        self.assertTrue(r["base_reproduces_sealed"])
+        base = next(x for x in r["runs"] if x["kind"] == "reference" and x["seed"] == r["seed"] and not x["added"])
+        self.assertLess(turnover(base["positions"], seal["positions"]), TOLERANCE)
+        self.assertEqual(r["responses"], RESPONSES.relative_to(ROOT).as_posix())
+        self.assertEqual(r["responses_manifest_sha256"], hashlib.sha256((RESPONSES / "manifest.json").read_bytes()).hexdigest())
+        self.assertEqual([r["seeds"], r["cuts"], r["holdings_max_age_days"], r["holdings_anchor_min_coverage"]],
+                         [SEEDS, CUTS, LIMIT, MIN_COVERAGE])
+
+    def test_every_response_is_added_and_none_was_observed_after_the_information_date(self):
+        r = self.r
+        self.assertEqual(r["records"]["added"], sorted(self.records))
+        self.assertEqual([r["records"]["kept"], r["records"]["missing"], r["records"]["refused"]], [[], [], {}])
+        for kind in KINDS:
+            info = r["funds"][kind]["information_as_of"]
+            self.assertEqual(sorted(self.rows[kind]), sorted(self.records))
+            for symbol, record in self.records.items():
+                self.assertLessEqual(new_york_date(record["observed_at"]), info, (kind, symbol))
+
+    def test_ages_and_usability_follow_the_new_york_calendar_and_the_age_limit(self):
+        for kind in KINDS:
+            info = self.r["funds"][kind]["information_as_of"]
+            for symbol, f in self.rows[kind].items():
+                record = self.records[symbol]
+                self.assertEqual([f["as_of"], f["observed_at"], f["source_layer"]],
+                                 [record["as_of"], record["observed_at"], record["source_layer"]])
+                self.assertEqual(f["age_days"], days(info, f["as_of"]))
+                self.assertEqual(f["age_at_cuts"], {c: days(c, f["as_of"]) for c in CUTS})
+                self.assertEqual(f["usable"], f["age_days"] <= LIMIT and new_york_date(f["observed_at"]) <= info)
+                if f["anchor"] and f["anchor"]["source"].startswith("Holdings"):
+                    self.assertTrue(f["usable"])
+                    self.assertGreaterEqual(f["covered_weight"], MIN_COVERAGE)
+
+    def test_the_comparison_is_recomputed_from_the_runs(self):
+        r, added = self.r, self.r["records"]["added"]
+        for kind in KINDS:
+            own = [x for x in r["runs"] if x["kind"] == kind]
+            bases = {key(x["positions"]) for x in own if not x["added"]}
+            c = r["comparison"][kind]
+            self.assertEqual(c["distinct_bases"], len(bases))
+            self.assertEqual([row["seed"] for row in c["seeds"]], list(dict.fromkeys(x["seed"] for x in own)))
+            for row in c["seeds"]:
+                base = next(x for x in own if x["seed"] == row["seed"] and not x["added"])
+                now = next(x for x in own if x["seed"] == row["seed"] and x["added"])
+                move = turnover(base["positions"], now["positions"])
+                self.assertEqual([row["base"], row["with_records"], row["status"]], [base["positions"], now["positions"], now["status"]])
+                self.assertAlmostEqual(row["turnover_vs_base"], move, places=12)
+                self.assertEqual(row["holds_added"], [p["symbol"] for p in now["positions"] if p["symbol"] in added])
+                self.assertEqual(row["portfolio_no_base_gives"], move > TOLERANCE and key(now["positions"]) not in bases)
+            moved = sum(row["turnover_vs_base"] > TOLERANCE for row in c["seeds"])
+            self.assertEqual(c["moved_by"], "every_seed" if moved == len(c["seeds"]) else "some_seeds" if moved else "no_seed")
+        self.assertEqual([row["seed"] for row in r["comparison"]["reference"]["seeds"]], SEEDS)
+        self.assertEqual(len(r["comparison"]["web-default"]["seeds"]), 1)
+
+    def test_item_18_quotes_what_the_engine_would_do(self):
+        r, ref, web = self.r, self.rows["reference"], self.rows["web-default"]
+        close = f"{r['date']}T21:00:00Z"  # 16:00 New York in winter
+        self.assertTrue(all(f["usable"] and f["observed_at"] < close and f["age_days"] <= LIMIT for f in ref.values()))
+        us = sorted(s for s, f in ref.items() if f["class"] == "us-equity")
+        abroad = sorted(s for s, f in ref.items() if f["class"] in ("international-equity", "global-equity"))
+        self.assertEqual(len(us) + len(abroad), len(ref))
+        enough = sorted((s for s in us if ref[s]["covered_weight"] >= MIN_COVERAGE), key=lambda s: -ref[s]["covered_weight"])
+        middle = sorted((s for s in us if 0.3 <= ref[s]["covered_weight"] < MIN_COVERAGE), key=lambda s: ref[s]["covered_weight"])
+        low = sorted(s for s in us if ref[s]["covered_weight"] < 0.3)
+        self.assertEqual(enough, ["VV", "IWF"])
+        valued = sorted(s for s in low if ref[s]["before"]["status"] == "studied")
+        self.assertEqual(valued, ["IJH", "IJR"])
+        census = {a["symbol"]: a for a in json.loads(CENSUS.read_text(encoding="utf-8"))["assets"]}
+        self.assertTrue(all(any(w in census[s]["name"] for w in ("Mid-Cap", "Small-Cap", "Small Cap")) for s in low))
+        self.assertFalse(any(any(w in census[s]["name"] for w in ("Mid-Cap", "Small-Cap", "Small Cap")) for s in enough + middle))
+        for kind in KINDS:
+            rows = self.rows[kind]
+            for s in valued:
+                self.assertEqual(rows[s]["before"], rows[s]["after"])
+                self.assertTrue(rows[s]["anchor"]["source"].startswith("iShares, P/E"))
+            for s in middle + [x for x in low if x not in valued]:
+                self.assertEqual([rows[s]["before"]["status"], rows[s]["after"]["status"]], ["excluded", "excluded"])
+                self.assertTrue(rows[s]["after"]["reason"].startswith("ETF sin retorno esperado"))
+            for s in abroad:
+                self.assertTrue(rows[s]["after"]["reason"].startswith("Fuera del mandato"), (kind, s))
+            self.assertEqual(sorted(s for s, f in rows.items() if f["after"] != f["before"]), sorted(enough))
+        t = r["funds"]["reference"]
+        self.assertEqual([ref["VV"]["after"]["status"], ref["IWF"]["after"]["status"]], ["studied", "eligible"])
+        self.assertEqual([web["VV"]["after"]["status"], web["IWF"]["after"]["status"]], ["studied", "studied"])
+        (replaced,) = t["sample_removed"]
+        self.assertEqual([t["sample_added"], census[replaced]["type"]], [["VV"], "etf"])
+        self.assertEqual([r["funds"]["web-default"]["sample_added"], r["funds"]["web-default"]["sample_removed"]], [["IWF", "VV"], []])
+        c = r["comparison"]
+        seeds = c["reference"]["seeds"]
+        own = next(x for x in seeds if x["seed"] == r["seed"])
+        moved = [x for x in seeds if x["turnover_vs_base"] > TOLERANCE]
+        self.assertEqual([own["turnover_vs_base"], len(moved), c["reference"]["distinct_bases"]], [0, 1, 2])
+        (moved,) = moved
+        before = [p for p in moved["base"] if p["symbol"] != "CASH"]
+        self.assertTrue(moved["portfolio_no_base_gives"])
+        market = json.loads(subprocess.run(["git", "show", f"{r['market_commit']}:dist/data/market.json"], cwd=ROOT, check=True,
+                                           capture_output=True).stdout)
+        bonds = {a["symbol"] for a in market["assets"] if a.get("bond_profile")}
+        shape = web_history_fixed_mix_census.classify(
+            {"status": "proposed", "weights": {p["symbol"]: p["weight"] for p in moved["with_records"]}}, bonds)
+        self.assertEqual(shape[0], "trio")
+        self.assertEqual(c["web-default"]["moved_by"], "no_seed")
+        self.assertEqual([x["holds_added"] for kind in KINDS for x in c[kind]["seeds"]], [[]] * 5)
+        anchor = lambda rows, s: es(rows[s]["anchor"]["annual"] * 100, 2)
+        self.assertEqual(ref["VV"]["age_at_cuts"]["2027-01-29"], LIMIT + 1)
+        self.assertIn(
+            f"**Qué haría el motor (28-dic-2026, mercado sellado ese día):** a las entradas congeladas de la propuesta "
+            f"sellada el {short(r['date'])} se añadieron esas {len(ref)} composiciones. Se pidieron ese mismo día, antes del "
+            f"cierre, y tenían menos de {LIMIT} días: el motor podía usarlas todas. De los {len(us)} fondos de EE. UU., solo "
+            f"{enough[0]}, con un {percent(ref[enough[0]]['covered_weight'])} % de su peso en acciones con pronóstico propio, e "
+            f"{enough[1]}, con un {percent(ref[enough[1]]['covered_weight'])} %, llegan al {percent(MIN_COVERAGE)} % que el motor "
+            f"exige. Otros {len(middle)} se quedan entre el {percent(ref[middle[0]]['covered_weight'])} % de {middle[0]} y el "
+            f"{percent(ref[middle[-1]]['covered_weight'])} % de {middle[-1]}, y los {len(low)} de empresas medianas y pequeñas, "
+            f"por debajo del 30 %; de ellos, {valued[0]} e {valued[1]} conservan la valoración por su P/E que ya tenían. Los "
+            f"{len(abroad)} internacionales y globales siguen fuera del mandato. La petición de la sellada estudiaría "
+            f"{enough[0]}, con un ancla del {anchor(ref, enough[0])} %, que en su muestra ocupa el lugar de {replaced}; "
+            f"{enough[1]} sería comprable, pero queda fuera de la muestra. La de la web estudiaría {enough[0]} e {enough[1]}, "
+            f"con un {anchor(web, enough[0])} % y un {anchor(web, enough[1])} %. La sellada sale igual con su semilla y con "
+            f"dos de las otras tres de la auditoría de convergencia. Con la cuarta, que sin las composiciones daba otra "
+            f"cartera, de {len(before)} posiciones además del efectivo, cambia un {percent(moved['turnover_vs_base'])} %, a "
+            f"{portfolio(moved['with_records'])}: otra de las combinaciones fijas del pendiente 20, que ninguna de las cuatro "
+            f"da sin ellas. La de la web sale igual, y ninguna de las cinco corridas compra un fondo añadido "
+            f"([auditoría](auditorias/composicion-anadida-2026-12-28.json)). En el corte del "
+            f"{short(FIRST_CUT_AFTER_ACTIVATION)}, la composición de {enough[0]} tendría {LIMIT + 1} días y el motor ya no la "
+            f"usaría si no llega otra más reciente. Mide lo que el motor haría con esas composiciones ese día, no si sus anclas "
+            f"pronostican retornos; añadirlas al recolector sigue siendo un cambio de universo para después de la activación.",
+            item(18))
 
 
 if __name__ == "__main__":

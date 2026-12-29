@@ -633,6 +633,31 @@ actualizó el de flujos.
     los archivos solo se guarda el SHA-256). Es una copia fiel de los
     archivos de ese día; no muestra que el archivo del emisor sea correcto
     ni dice nada de ningún pronóstico.
+    **Qué haría el motor (28-dic-2026, mercado sellado ese día):** a las
+    entradas congeladas de la propuesta sellada el 28-dic se añadieron esas
+    23 composiciones. Se pidieron ese mismo día, antes del cierre, y tenían
+    menos de 120 días: el motor podía usarlas todas. De los 17 fondos de EE.
+    UU., solo VV, con un 73 % de su peso en acciones con pronóstico propio,
+    e IWF, con un 71 %, llegan al 70 % que el motor exige. Otros 6 se quedan
+    entre el 61 % de IWD y el 68 % de SCHX, y los 9 de empresas medianas y
+    pequeñas, por debajo del 30 %; de ellos, IJH e IJR conservan la
+    valoración por su P/E que ya tenían. Los 6 internacionales y globales
+    siguen fuera del mandato. La petición de la sellada estudiaría VV, con
+    un ancla del 6,55 %, que en su muestra ocupa el lugar de DGRO; IWF sería
+    comprable, pero queda fuera de la muestra. La de la web estudiaría VV e
+    IWF, con un 6,38 % y un 6,47 %. La sellada sale igual con su semilla y
+    con dos de las otras tres de la auditoría de convergencia. Con la
+    cuarta, que sin las composiciones daba otra cartera, de 7 posiciones
+    además del efectivo, cambia un 70 %, a AGG 35 %, SPY 35 %, IGSB 25 % y
+    efectivo 5 %: otra de las combinaciones fijas del pendiente 20, que
+    ninguna de las cuatro da sin ellas. La de la web sale igual, y ninguna
+    de las cinco corridas compra un fondo añadido
+    ([auditoría](auditorias/composicion-anadida-2026-12-28.json)). En el
+    corte del 29-ene, la composición de VV tendría 121 días y el motor ya no
+    la usaría si no llega otra más reciente. Mide lo que el motor haría con
+    esas composiciones ese día, no si sus anclas pronostican retornos;
+    añadirlas al recolector sigue siendo un cambio de universo para después
+    de la activación.
 19. **Flujos y fiscalidad:** desde el 23-dic-2026 los cierres ajustados
     descuentan los pagos que ya publica el emisor y Yahoo aún no lista en 12
     ETF de renta fija de iShares y 21 SPDR; los demás dependen del índice de

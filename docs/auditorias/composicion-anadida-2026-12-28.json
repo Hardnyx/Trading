@@ -1,0 +1,1809 @@
+{
+ "schema": "holdings-addition-v1",
+ "research_only": true,
+ "frozen_inputs": true,
+ "question": "What would the engine do on a sealed day if the collector had also asked its source for the holdings of the equity funds it leaves out?",
+ "engine_version": "0.35.0",
+ "date": "2026-12-28",
+ "sealed": [
+  {
+   "symbol": "LQD",
+   "weight": 0.35
+  },
+  {
+   "symbol": "SPY",
+   "weight": 0.35
+  },
+  {
+   "symbol": "IGSB",
+   "weight": 0.25
+  },
+  {
+   "symbol": "CASH",
+   "weight": 0.05
+  }
+ ],
+ "seed": 20261024,
+ "market_commit": "dbf464d401dcd3f4850c63d2e82bef904d452f9a",
+ "market_sha256": "26366857a952b4447697941c95d46ebb7c92b42401ef18a1206131ae0516cfc6",
+ "volatility_commit": "dbf464d401dcd3f4850c63d2e82bef904d452f9a",
+ "volatility_sha256": "6af39311190514706f1d87cb61cc29d86fdeb611e8b669dc8eeb897b8acd6359",
+ "reference_request": "default-20261024-4-regimes-v2",
+ "reference_search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "web_default": {
+  "request": "scripts/page_default_request.mjs pageDefaultRequest: funds only, curve-conditioned scenarios, seed 20261024",
+  "search": {
+   "starts": 3,
+   "final_choice": "reconcileSession"
+  }
+ },
+ "responses": "docs/auditorias/respuestas-composicion-2026-12-28",
+ "responses_manifest_sha256": "c6a4cabec0d0eaaaf1dcc743a21e3dcae4d0b2ab688228df4ac0a84935bfd9dc",
+ "price_cut": "2026-12-28",
+ "cuts": [
+  "2026-12-31",
+  "2027-01-29",
+  "2027-02-26",
+  "2027-03-31"
+ ],
+ "holdings_max_age_days": 120,
+ "holdings_anchor_min_coverage": 0.7,
+ "seeds": [
+  20261024,
+  20261025,
+  20261026,
+  20261027
+ ],
+ "search": {
+  "candidates": 300,
+  "paths": 600,
+  "finalPaths": 3000
+ },
+ "records": {
+  "added": [
+   "ACWI",
+   "ACWX",
+   "IJH",
+   "IJR",
+   "ITOT",
+   "IWB",
+   "IWD",
+   "IWF",
+   "SCHB",
+   "SCHX",
+   "SPDW",
+   "SPEM",
+   "SPSM",
+   "SPTM",
+   "URTH",
+   "VB",
+   "VBK",
+   "VBR",
+   "VO",
+   "VOE",
+   "VOT",
+   "VT",
+   "VV"
+  ],
+  "kept": [],
+  "missing": [],
+  "refused": {}
+ },
+ "funds": {
+  "reference": {
+   "information_as_of": "2026-12-28",
+   "sample_added": [
+    "VV"
+   ],
+   "sample_removed": [
+    "DGRO"
+   ],
+   "funds": [
+    {
+     "symbol": "ACWI",
+     "class": "global-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:22Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0.46042,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "ACWX",
+     "class": "international-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:24Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "IJH",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:46Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "studied",
+      "reason": null
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.064749,
+      "low": -0.085251,
+      "high": 0.214749,
+      "source": "iShares, P/E 21.3 al 2026-12-24: rendimiento de beneficios 4.7% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.05% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "IJR",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:43Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "studied",
+      "reason": null
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.069997,
+      "low": -0.080003,
+      "high": 0.219997,
+      "source": "iShares, P/E 17.9 al 2026-12-24: rendimiento de beneficios 5.6% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.06% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "ITOT",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:31Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0.630417,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "IWB",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:48Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0.65294,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "IWD",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:53Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0.605873,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "IWF",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:51Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0.708795,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "eligible",
+      "reason": null
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "SCHB",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-08-31",
+     "observed_at": "2026-12-28T06:28:29Z",
+     "age_days": 119,
+     "age_at_cuts": {
+      "2026-12-31": 122,
+      "2027-01-29": 151,
+      "2027-02-26": 179,
+      "2027-03-31": 212
+     },
+     "usable": true,
+     "covered_weight": 0.638823,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "SCHX",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-08-31",
+     "observed_at": "2026-12-28T06:28:34Z",
+     "age_days": 119,
+     "age_at_cuts": {
+      "2026-12-31": 122,
+      "2027-01-29": 151,
+      "2027-02-26": 179,
+      "2027-03-31": 212
+     },
+     "usable": true,
+     "covered_weight": 0.682727,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "SPDW",
+     "class": "international-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-23",
+     "observed_at": "2026-12-28T06:29:05Z",
+     "age_days": 5,
+     "age_at_cuts": {
+      "2026-12-31": 8,
+      "2027-01-29": 37,
+      "2027-02-26": 65,
+      "2027-03-31": 98
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "SPEM",
+     "class": "international-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-23",
+     "observed_at": "2026-12-28T06:29:07Z",
+     "age_days": 5,
+     "age_at_cuts": {
+      "2026-12-31": 8,
+      "2027-01-29": 37,
+      "2027-02-26": 65,
+      "2027-03-31": 98
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "SPSM",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-23",
+     "observed_at": "2026-12-28T06:29:10Z",
+     "age_days": 5,
+     "age_at_cuts": {
+      "2026-12-31": 8,
+      "2027-01-29": 37,
+      "2027-02-26": 65,
+      "2027-03-31": 98
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "SPTM",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-23",
+     "observed_at": "2026-12-28T06:29:12Z",
+     "age_days": 5,
+     "age_at_cuts": {
+      "2026-12-31": 8,
+      "2027-01-29": 37,
+      "2027-02-26": 65,
+      "2027-03-31": 98
+     },
+     "usable": true,
+     "covered_weight": 0.658528,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "URTH",
+     "class": "global-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:27Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0.515968,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VB",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:28:41Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VBK",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:29:02Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VBR",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:28:55Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VO",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:28:38Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0.231586,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VOE",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:28:58Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0.280635,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VOT",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:29:00Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0.163281,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VT",
+     "class": "global-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-10-31",
+     "observed_at": "2026-12-28T06:28:19Z",
+     "age_days": 58,
+     "age_at_cuts": {
+      "2026-12-31": 61,
+      "2027-01-29": 90,
+      "2027-02-26": 118,
+      "2027-03-31": 151
+     },
+     "usable": true,
+     "covered_weight": 0.408203,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VV",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:28:36Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0.730777,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.065477,
+      "low": -0.146441,
+      "high": 0.242522,
+      "source": "Holdings al 2026-09-30: 73% del peso con ancla propia de 148 acciones; resto con prior 6% ±15 pp; gastos del fondo 0.03% descontados"
+     }
+    }
+   ]
+  },
+  "web-default": {
+   "information_as_of": "2026-12-28",
+   "sample_added": [
+    "IWF",
+    "VV"
+   ],
+   "sample_removed": [],
+   "funds": [
+    {
+     "symbol": "ACWI",
+     "class": "global-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:22Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0.46042,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "ACWX",
+     "class": "international-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:24Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "IJH",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:46Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "studied",
+      "reason": null
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.064749,
+      "low": -0.085251,
+      "high": 0.214749,
+      "source": "iShares, P/E 21.3 al 2026-12-24: rendimiento de beneficios 4.7% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.05% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "IJR",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:43Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "studied",
+      "reason": null
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.069997,
+      "low": -0.080003,
+      "high": 0.219997,
+      "source": "iShares, P/E 17.9 al 2026-12-24: rendimiento de beneficios 5.6% + inflación implícita 2.2% (paridad de poder adquisitivo para la divisa), contraído al prior 6% con confianza 60%; gastos 0.06% descontados; banda ±15 pp"
+     }
+    },
+    {
+     "symbol": "ITOT",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:31Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0.630417,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "IWB",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:48Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0.65294,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "IWD",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:53Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0.605873,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "IWF",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:51Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0.708795,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.064666,
+      "low": -0.162827,
+      "high": 0.253502,
+      "source": "Holdings al 2026-12-24: 71% del peso con ancla propia de 70 acciones; resto con prior 6% ±15 pp; gastos del fondo 0.18% descontados"
+     }
+    },
+    {
+     "symbol": "SCHB",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-08-31",
+     "observed_at": "2026-12-28T06:28:29Z",
+     "age_days": 119,
+     "age_at_cuts": {
+      "2026-12-31": 122,
+      "2027-01-29": 151,
+      "2027-02-26": 179,
+      "2027-03-31": 212
+     },
+     "usable": true,
+     "covered_weight": 0.638823,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "SCHX",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-08-31",
+     "observed_at": "2026-12-28T06:28:34Z",
+     "age_days": 119,
+     "age_at_cuts": {
+      "2026-12-31": 122,
+      "2027-01-29": 151,
+      "2027-02-26": 179,
+      "2027-03-31": 212
+     },
+     "usable": true,
+     "covered_weight": 0.682727,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "SPDW",
+     "class": "international-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-23",
+     "observed_at": "2026-12-28T06:29:05Z",
+     "age_days": 5,
+     "age_at_cuts": {
+      "2026-12-31": 8,
+      "2027-01-29": 37,
+      "2027-02-26": 65,
+      "2027-03-31": 98
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "SPEM",
+     "class": "international-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-23",
+     "observed_at": "2026-12-28T06:29:07Z",
+     "age_days": 5,
+     "age_at_cuts": {
+      "2026-12-31": 8,
+      "2027-01-29": 37,
+      "2027-02-26": 65,
+      "2027-03-31": 98
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "SPSM",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-23",
+     "observed_at": "2026-12-28T06:29:10Z",
+     "age_days": 5,
+     "age_at_cuts": {
+      "2026-12-31": 8,
+      "2027-01-29": 37,
+      "2027-02-26": 65,
+      "2027-03-31": 98
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "SPTM",
+     "class": "us-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-23",
+     "observed_at": "2026-12-28T06:29:12Z",
+     "age_days": 5,
+     "age_at_cuts": {
+      "2026-12-31": 8,
+      "2027-01-29": 37,
+      "2027-02-26": 65,
+      "2027-03-31": 98
+     },
+     "usable": true,
+     "covered_weight": 0.658528,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "URTH",
+     "class": "global-equity",
+     "source_layer": "issuer",
+     "as_of": "2026-12-24",
+     "observed_at": "2026-12-28T06:28:27Z",
+     "age_days": 4,
+     "age_at_cuts": {
+      "2026-12-31": 7,
+      "2027-01-29": 36,
+      "2027-02-26": 64,
+      "2027-03-31": 97
+     },
+     "usable": true,
+     "covered_weight": 0.515968,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VB",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:28:41Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VBK",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:29:02Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VBR",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:28:55Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VO",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:28:38Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0.231586,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VOE",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:28:58Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0.280635,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VOT",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:29:00Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0.163281,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VT",
+     "class": "global-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-10-31",
+     "observed_at": "2026-12-28T06:28:19Z",
+     "age_days": 58,
+     "age_at_cuts": {
+      "2026-12-31": 61,
+      "2027-01-29": 90,
+      "2027-02-26": 118,
+      "2027-03-31": 151
+     },
+     "usable": true,
+     "covered_weight": 0.408203,
+     "before": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "after": {
+      "status": "excluded",
+      "reason": "Fuera del mandato: inversión limitada a EE. UU."
+     },
+     "anchor": null
+    },
+    {
+     "symbol": "VV",
+     "class": "us-equity",
+     "source_layer": "sec_nport",
+     "as_of": "2026-09-30",
+     "observed_at": "2026-12-28T06:28:36Z",
+     "age_days": 89,
+     "age_at_cuts": {
+      "2026-12-31": 92,
+      "2027-01-29": 121,
+      "2027-02-26": 149,
+      "2027-03-31": 182
+     },
+     "usable": true,
+     "covered_weight": 0.730777,
+     "before": {
+      "status": "excluded",
+      "reason": "ETF sin retorno esperado fundamentado: holdings insuficientes o antiguas para un ancla compuesta, sin valoración fechada del emisor y sin expectativa explícita. Introduce una expectativa y una incertidumbre explícitas."
+     },
+     "after": {
+      "status": "studied",
+      "reason": null
+     },
+     "anchor": {
+      "annual": 0.063775,
+      "low": -0.148143,
+      "high": 0.24082,
+      "source": "Holdings al 2026-09-30: 73% del peso con ancla propia de 148 acciones; resto con prior 6% ±15 pp; gastos del fondo 0.03% descontados"
+     }
+    }
+   ]
+  }
+ },
+ "base_reproduces_sealed": true,
+ "comparison": {
+  "reference": {
+   "seeds": [
+    {
+     "seed": 20261024,
+     "base": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0,
+     "holds_added": [],
+     "portfolio_no_base_gives": false
+    },
+    {
+     "seed": 20261025,
+     "base": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0,
+     "holds_added": [],
+     "portfolio_no_base_gives": false
+    },
+    {
+     "seed": 20261026,
+     "base": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0,
+     "holds_added": [],
+     "portfolio_no_base_gives": false
+    },
+    {
+     "seed": 20261027,
+     "base": [
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "TLT",
+       "weight": 0.25
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.2
+      },
+      {
+       "symbol": "C",
+       "weight": 0.1
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      },
+      {
+       "symbol": "IJR",
+       "weight": 0.05
+      },
+      {
+       "symbol": "MSFT",
+       "weight": 0.05
+      },
+      {
+       "symbol": "TGT",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "SPY",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0.7000000000000002,
+     "holds_added": [],
+     "portfolio_no_base_gives": true
+    }
+   ],
+   "moved_by": "some_seeds",
+   "distinct_bases": 2
+  },
+  "web-default": {
+   "seeds": [
+    {
+     "seed": 20261024,
+     "base": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "with_records": [
+      {
+       "symbol": "AGG",
+       "weight": 0.35
+      },
+      {
+       "symbol": "LQD",
+       "weight": 0.35
+      },
+      {
+       "symbol": "IGSB",
+       "weight": 0.25
+      },
+      {
+       "symbol": "CASH",
+       "weight": 0.05
+      }
+     ],
+     "status": "proposed",
+     "turnover_vs_base": 0,
+     "holds_added": [],
+     "portfolio_no_base_gives": false
+    }
+   ],
+   "moved_by": "no_seed",
+   "distinct_bases": 1
+  }
+ },
+ "runs": [
+  {
+   "kind": "reference",
+   "seed": 20261024,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261024,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261025,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261025,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261026,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261026,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261027,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "TLT",
+     "weight": 0.25
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.2
+    },
+    {
+     "symbol": "C",
+     "weight": 0.1
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    },
+    {
+     "symbol": "IJR",
+     "weight": 0.05
+    },
+    {
+     "symbol": "MSFT",
+     "weight": 0.05
+    },
+    {
+     "symbol": "TGT",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "reference",
+   "seed": 20261027,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "SPY",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "web-default",
+   "seed": 20261024,
+   "added": false,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "kind": "web-default",
+   "seed": 20261024,
+   "added": true,
+   "status": "proposed",
+   "positions": [
+    {
+     "symbol": "AGG",
+     "weight": 0.35
+    },
+    {
+     "symbol": "LQD",
+     "weight": 0.35
+    },
+    {
+     "symbol": "IGSB",
+     "weight": 0.25
+    },
+    {
+     "symbol": "CASH",
+     "weight": 0.05
+    }
+   ]
+  }
+ ],
+ "limits": "One observation of the source for these funds, made before the sealed day's close; the collector would observe them after it and could get a newer date. The reruns keep the sealed day's prices, forecasts, other holdings and seeds, so they isolate the added records, at the sealed search budget. Only the two requests of the census: a mandate open to other countries would also use the international and global funds. The covered weight counts the stocks with their own forecast on that day; which stocks have one is not changed. It measures what the engine would do with these records, not whether the anchors they give forecast returns."
+}
