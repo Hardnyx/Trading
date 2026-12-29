@@ -574,7 +574,9 @@ actualizó el de flujos.
     llegar al 35 %, si el 70 % de ella tiene pronóstico propio (pendiente 2).
     **Hacer, después de la activación de v3:** añadir esos 23 a la lista si
     la fuente los sirve, con una auditoría de entradas congeladas, porque
-    cambia lo que el motor puede comprar.
+    cambia lo que el motor puede comprar. Las dos condiciones se cumplen
+    desde el 28-dic-2026 (párrafos «Fuente» y «Qué haría el motor», más
+    abajo): falta añadirlos después de la activación, con cohorte nueva.
     **Terminado cuando:** los 23 tengan composición fechada en el mercado,
     o se anote cuáles no la tienen en la fuente.
     **Caducidad (27-dic-2026, mercado sellado del 24-dic):** el motor solo

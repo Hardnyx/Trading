@@ -327,5 +327,12 @@ class Audit(unittest.TestCase):
             item(18))
 
 
+    def test_item_18_says_its_action_waits_only_for_the_activation(self):
+        self.assertEqual([self.r["records"]["added"], self.r["records"]["refused"]], [sorted(self.records), {}])
+        self.assertIn(
+            "Las dos condiciones se cumplen desde el 28-dic-2026 (párrafos «Fuente» y «Qué haría el motor», más abajo): "
+            "falta añadirlos después de la activación, con cohorte nueva.", item(18))
+
+
 if __name__ == "__main__":
     unittest.main()
