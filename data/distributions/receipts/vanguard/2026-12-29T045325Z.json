@@ -1,0 +1,216 @@
+{
+ "schema": "issuer-distribution-receipt-v1",
+ "publisher": "Vanguard",
+ "observed_at": "2026-12-29T04:53:25.209798+00:00",
+ "funds": {
+  "BND": {
+   "history": "data/distributions/histories/BND/188cd1d4d4f2fb7c7327d895c8d5f1c59a4407be5708434695eb9d797db7ebc2.json",
+   "sha256": "4c80cbe6912faf56103faf4acaaf41c4c1ce9f62355603d4909c1cdbeb7263f2",
+   "records": 19,
+   "last_ex_date": "2026-12-17",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/bnd",
+   "source_sha256": "4236897d8b1c4754210b136986c480e81f1b1d021822368234edf9a76e363a46",
+   "source_bytes": 228561
+  },
+  "BNDX": {
+   "history": "data/distributions/histories/BNDX/046874fd4e4a1f3272837650552984cc36b389372a3d7866fa051fc59dfaa1cf.json",
+   "sha256": "d1004f591bf2a3e6151111f9cf3f2ca8dfc571b054d6c9d568eea8038e5468ab",
+   "records": 19,
+   "last_ex_date": "2026-12-17",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/bndx",
+   "source_sha256": "e41bc1d54a3ed9bc3f7586a7d48cf0f37f4d648daa7b9ce93e6889d9d2e4d5c5",
+   "source_bytes": 237669
+  },
+  "VB": {
+   "history": "data/distributions/histories/VB/6c11e055ff571fb1331207eee35a7c55bd3d57035335dd4175db7272c4a8b0e7.json",
+   "sha256": "ced3afd864063617a88a76f209156167546b6d933cedfdbac2c5fde890d6ca78",
+   "records": 7,
+   "last_ex_date": "2026-12-22",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vb",
+   "source_sha256": "caea3a859c64df40041d0678749c101b863fdb7503b1704654917a52a0e5240a",
+   "source_bytes": 219877
+  },
+  "VBK": {
+   "history": "data/distributions/histories/VBK/9a641781f3df0677130b3430c29f5ef0db184e09e6b548610f2b12281d606c76.json",
+   "sha256": "78ec95d2cfbba13fd171c9f62243b2509de7383948abed29bad34fc06ce907d5",
+   "records": 7,
+   "last_ex_date": "2026-12-22",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vbk",
+   "source_sha256": "749761dc9ddfec50e45637d28cfcaf80a45c3e483c0e61754bcf7b8bd1cc2060",
+   "source_bytes": 220650
+  },
+  "VBR": {
+   "history": "data/distributions/histories/VBR/97432f01346ec6c73820430640f17f353d8c3cfdcf17d83f954d0b3b19a3a4e4.json",
+   "sha256": "bbcd4d2eb16cad76fe973075eae393f0a0142c32fc856b072e7cea5b3ab905f9",
+   "records": 7,
+   "last_ex_date": "2026-12-22",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vbr",
+   "source_sha256": "c100764b46632f06ab86c862f4c790d896d802bbe270f2c465b83373335cf676",
+   "source_bytes": 220739
+  },
+  "VCIT": {
+   "history": "data/distributions/histories/VCIT/03fea3e2d77be16f648c9b7edf08d1aad03509ba12d29663e65f2511f7f146a0.json",
+   "sha256": "92a6c1bd1b24f6f09b31fc7c5da1432d59e84a7d2d025a3e29672b59fdc081ce",
+   "records": 19,
+   "last_ex_date": "2026-12-17",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vcit",
+   "source_sha256": "cafa57a453bbbd54e8fe1d0cf6d2c28b7f85ef2a04735d67e05b4f746fbf3118",
+   "source_bytes": 225113
+  },
+  "VCSH": {
+   "history": "data/distributions/histories/VCSH/728e1af4d38382c10af146eafeb946a93a868e2def518ef7b2110ce2b1d82c92.json",
+   "sha256": "58f55981d4e8dd3e7990b80265a1baa878de73fbec0776d31406bd92f9bde54d",
+   "records": 19,
+   "last_ex_date": "2026-12-17",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vcsh",
+   "source_sha256": "57446ba9171e63108abd60984db114a07b08893c92069971562eac13d58b5b81",
+   "source_bytes": 224922
+  },
+  "VEA": {
+   "history": "data/distributions/histories/VEA/fa5561b85c170f74c33f7a42f51451732ea31a6c3b9ab0c5c56abbe22afb4d40.json",
+   "sha256": "d475232ba2d04161dc64f5dbffd0a699e1e7ef526991e0b4f6d0b23dec38a682",
+   "records": 6,
+   "last_ex_date": "2026-12-18",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vea",
+   "source_sha256": "2d2e8aea33d8754dd3b97a31366daa6b14d995101d6623a943156695444d3c5e",
+   "source_bytes": 221351
+  },
+  "VGIT": {
+   "history": "data/distributions/histories/VGIT/00e284a291f9a047851a0e8bc4cc0ac1ef7c8437a57116bc59b1d965a9b8595b.json",
+   "sha256": "d87edfb21a43bb870a5a921d4c67e20cb3a8b8d33ea476885b808a344e5353dc",
+   "records": 19,
+   "last_ex_date": "2026-12-17",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vgit",
+   "source_sha256": "b89e40fe46f859fab2bc6ca8526c172dc2906c4bfd088ca688afbb278846a43e",
+   "source_bytes": 222366
+  },
+  "VGLT": {
+   "history": "data/distributions/histories/VGLT/1ca16436a47335715e5fe9dc4f3aa1b9a4da413874a4e89f62fbc38fec38cafe.json",
+   "sha256": "9d287ce68bae6e2a5540134e78e0d3cee50cb1cd503da8e74cb1d4ce9caf5d6e",
+   "records": 19,
+   "last_ex_date": "2026-12-17",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vglt",
+   "source_sha256": "74086f4570f7ea0875f5a3d3034f3f0a1a21c3e37e1e97aff80b726631ef4f1d",
+   "source_bytes": 222657
+  },
+  "VGSH": {
+   "history": "data/distributions/histories/VGSH/dea948d821391568d325600ec39e9334b68ac461cbabf13e6b120928b5657f68.json",
+   "sha256": "b9905d66c155b9214ffc63859c3cc0cd854237b5f92b481d37ca8a0d8b02045b",
+   "records": 19,
+   "last_ex_date": "2026-12-17",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vgsh",
+   "source_sha256": "131ee52dc814f09ce5bec2d97816593e714841f843d43ae3501c6212d2e34125",
+   "source_bytes": 222449
+  },
+  "VIG": {
+   "history": "data/distributions/histories/VIG/f673642e2e56f8cb00914cd1734406f93eb1bf45c6a6327428f0db14b8f266be.json",
+   "sha256": "7545959b19339e675a9ab2373653c5aa1de0652466b7979f571a0860c73d89ab",
+   "records": 7,
+   "last_ex_date": "2026-12-21",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vig",
+   "source_sha256": "c0fca4ebc9ac671c57ff23bedcd2506ce144c2b45e367a209f16d18fc2a2c9bf",
+   "source_bytes": 217905
+  },
+  "VNQ": {
+   "history": "data/distributions/histories/VNQ/65cf660afddef165d0ef8dee9cb1ed198e26690a43880e8e1de0b182255417ec.json",
+   "sha256": "27ff5f097fbb9a28473223b208fd134878214b2ba0e9a609004fdb76483f9a76",
+   "records": 6,
+   "last_ex_date": "2026-12-21",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vnq",
+   "source_sha256": "ac6cc2be1796782add71692b5b8fbe9e67cb4304dd82908d79f09af4dc9374e6",
+   "source_bytes": 223322
+  },
+  "VO": {
+   "history": "data/distributions/histories/VO/42321e337f0aa8919c1a95f778cced611dec1b35599412fe239ebded5fae2421.json",
+   "sha256": "9df8679ab9a8dbea08dd75eeeb0e64c8bbb652d6f9c9bf9dac9893d93480b074",
+   "records": 7,
+   "last_ex_date": "2026-12-22",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vo",
+   "source_sha256": "5750894108bb0201256c1877dc37a52583fce24c20975ec67185329b2e73d5d5",
+   "source_bytes": 220160
+  },
+  "VOE": {
+   "history": "data/distributions/histories/VOE/7f6dcafa05e7e5cb998033998b4182084f446253786f9bac9122c939355c47cb.json",
+   "sha256": "da4f5c1af8ed9d01aaae96532eb274111af2584558a47b24c0e2e3a1c95f1b0c",
+   "records": 7,
+   "last_ex_date": "2026-12-22",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/voe",
+   "source_sha256": "37a10d200538d0a8c997854760c6e71d8dc0b2ad20525797844199e94b72b619",
+   "source_bytes": 219582
+  },
+  "VOT": {
+   "history": "data/distributions/histories/VOT/1aae6d8a0984e7e5de31791ae36e7c02ab563149d958ad113ac4926982d66496.json",
+   "sha256": "7da6b171affc466a9570e81d428d105fa83cf6fde4b8831d39964774f9e13c66",
+   "records": 7,
+   "last_ex_date": "2026-12-22",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vot",
+   "source_sha256": "b65317f48537fa02eada6318f11253832fa706642456d965c2c0d11ab97f67ae",
+   "source_bytes": 219692
+  },
+  "VT": {
+   "history": "data/distributions/histories/VT/4b1fda3f42ab035210f9fb6cfa4a82cb0a94a2cdab8a68b447450e7bd0c79304.json",
+   "sha256": "15d64ac6dc151cfb2171dbe13077fdf1845355b5b47b8cf6e46981fdf626e88a",
+   "records": 6,
+   "last_ex_date": "2026-12-18",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vt",
+   "source_sha256": "c7d27087a94362c8087d21f10f25e5a222d2bf7454e2fc9f8e678b511a6cd5a2",
+   "source_bytes": 224048
+  },
+  "VTI": {
+   "history": "data/distributions/histories/VTI/6b4390449659b2f2087161cfdd0679c8f0879b0564c742c4fa16ef7e6ba40422.json",
+   "sha256": "b05460fc79afa201d487e456b793fac29ea0db0b3a7abe578ef70c54378fb06b",
+   "records": 7,
+   "last_ex_date": "2026-12-22",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vti",
+   "source_sha256": "800a8f8f5da8214c8d829e6f9d11b84a8d724b9011f28b22f7d3c39f54ada7d9",
+   "source_bytes": 222117
+  },
+  "VTV": {
+   "history": "data/distributions/histories/VTV/c4ca4dfc71f256ea680744a1dae1b606c875f2ccf60337c406facc5bf58c5197.json",
+   "sha256": "590a7f4a55ed2c5428fc351477c48ff0ccd925b897ec3ecb1862094baa5723b3",
+   "records": 7,
+   "last_ex_date": "2026-12-22",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vtv",
+   "source_sha256": "f7935d70a9812d7c3de2dddba9967b18495592fe0d8f6470aed6f488934da786",
+   "source_bytes": 221144
+  },
+  "VUG": {
+   "history": "data/distributions/histories/VUG/e841031cff04e71c8233153ddd042599f3d34393877d945a3fdbe7c7532811a5.json",
+   "sha256": "1c3358f5d32668988c1f35a7ad6ad3c504260bf3529c69f7cd9ab533edeeb0a8",
+   "records": 7,
+   "last_ex_date": "2026-12-22",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vug",
+   "source_sha256": "80e16ecc2024702857da1fe169e1f72e855e8efa9b4c028d02659d1345b89e44",
+   "source_bytes": 223101
+  },
+  "VV": {
+   "history": "data/distributions/histories/VV/9931c68550cbe8a678d0a7aa4e81924212870c334f21e8041d308b748c384a1f.json",
+   "sha256": "6d00c9fb3d50fd2619ba3600422a24c242344d660db8f1a33b3d19dde95f9c05",
+   "records": 7,
+   "last_ex_date": "2026-12-22",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vv",
+   "source_sha256": "098898878e8ab2d2ef17fda75d78de74b0971aa2ca665c14416b6fdd5b524b24",
+   "source_bytes": 219947
+  },
+  "VWO": {
+   "history": "data/distributions/histories/VWO/c8d2c3ce682e880b7a878cbff005f30e5ded12535a2ecee174315b8279232168.json",
+   "sha256": "92686f3c7c47c5e1dff1d039aa05931a7c6637693d4e7e76228860b3c5e9e3b4",
+   "records": 5,
+   "last_ex_date": "2026-12-18",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vwo",
+   "source_sha256": "656966d2fd9f0caa78e691e75e1c65642771f679e79636ca37becd5b696931fe",
+   "source_bytes": 224439
+  },
+  "VXUS": {
+   "history": "data/distributions/histories/VXUS/b0744e0f29109337535bd21c5f748fe259000477fcc1d056358a39bc8f921ea5.json",
+   "sha256": "9ec0b94954a6b42f16f3d241af1f8aec4543fc39144ea818dc21ce546bdd4425",
+   "records": 6,
+   "last_ex_date": "2026-12-18",
+   "source_url": "https://investor.vanguard.com/investment-products/etfs/profile/vxus",
+   "source_sha256": "a76bcb4ddc5bab02dbf51ed6cec6fd661460eb7f997f24f49b764a11edc1f0cf",
+   "source_bytes": 225730
+  }
+ },
+ "errors": {},
+ "engine_input": false
+}
