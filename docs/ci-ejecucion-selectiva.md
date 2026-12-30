@@ -241,6 +241,13 @@ Fuera del repositorio, se ejecutaron los pasos bash del workflow con un `gh` y u
 
 **Pendiente de medir el 30 y el 31-dic.** La espera del vigilante mantiene un runner ocupado desde 27 horas antes del cierre de fin de mes hasta que la captura tiene sus sellos, en ejecuciones encadenadas de hasta 50 minutos: unas 30 horas de runner al mes, más que todos los refresh del mes. Es gratis en un repositorio público y protege la captura mensual, así que no se toca antes del 31-dic. Después se medirá su duración real y se valorará una espera sin runner, por ejemplo un entorno con temporizador.
 
+**Arranque de la espera (30-dic-2026, observado hasta las 20:02 UTC).**
+
+- La espera del cierre del 31-dic se abría a las 18:30 UTC. La última ejecución programada anterior arrancó a las 17:19 ([52801042052](https://github.com/Hardnyx/Trading/actions/runs/52801042052)) y decidió `hold=false` («no month-end close within the hold horizon»): faltaban más de 27 horas para el cierre.
+- A las 19:07 la entrada del cron de las 18:47 no había arrancado y no había ninguna ejecución en cola. El vigilante se lanzó a mano una vez ([52819982233](https://github.com/Hardnyx/Trading/actions/runs/52819982233)). A las 19:09:05 decidió `hold=true` («month-end close settles within the hold horizon»), con corte candidato 2026-12-29, y durmió hasta las 19:59:05.
+- A las 19:59:09 lanzó la siguiente ([52828779824](https://github.com/Hardnyx/Trading/actions/runs/52828779824)), con `github-actions[bot]` como actor. Arrancó a las 19:59:19, 8 segundos después de terminar la primera, y entró en la espera a las 20:00:49. A las 20:02 la entrada del cron de las 18:47 seguía sin arrancar.
+- **Margen frente al límite de 55 minutos.** El trabajo de la primera duró 51 min 34 s. Los 50 minutos de espera cuentan desde la decisión, que llega después del `checkout`. En las 52 ejecuciones del vigilante del 13 al 30-dic, del arranque del trabajo al final del `checkout` pasaron entre 55 y 101 segundos (mediana 73). Con un `checkout` de unos 5 minutos, el límite cancelaría la espera antes de lanzar la siguiente, y la cadena dependería de la siguiente ejecución programada. No pasó en ninguna de las 52.
+
 ## Cambios solo de interfaz (23-dic-2026)
 
 **Observado.** Dos envíos del 23-dic (`ae1edf1` y `ef66b11`) cambiaron un texto del panel del fondo, en `dist/assets/js/ui/`. Los dos lanzaron cuatro investigaciones que no usan la interfaz: evidencia de investigación, incertidumbre del conjunto finito, cuentas TTM y señal de acciones. Son unos 9 minutos de runner por envío.
