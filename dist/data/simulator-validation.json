@@ -1,129 +1,129 @@
 {
  "schema_version": 1,
  "price_kernel_version": "1.0.0",
- "updated_at": "2026-12-30T03:45:06.132Z",
- "sealed": 43,
- "historical_sealed": 43,
+ "updated_at": "2026-12-30T21:52:52.551Z",
+ "sealed": 44,
+ "historical_sealed": 44,
  "excluded_nonprospective": 0,
  "horizons": {
   "1": {
-   "sealed": 43,
+   "sealed": 44,
    "scored_origins": 35,
    "nonoverlapping_origins": 35,
    "asset_observations": 1360,
    "nonoverlapping_asset_observations": 1360,
    "missing_outcomes": 4,
    "kernel": {
-    "crps": 0.009834822564625565,
-    "var95_exception": 0.09338235294117647,
-    "es_residual": 0.012955812314507341,
-    "mean_error": -0.0009653248304476389,
-    "qlike": -7.36592974186052
+    "crps": 0.009821811820869681,
+    "var95_exception": 0.09191176470588236,
+    "es_residual": 0.012836702820422905,
+    "mean_error": -0.0009501428992180838,
+    "qlike": -7.3696054075954605
    },
    "ewma_zero_mean": {
-    "crps": 0.009826931285732808,
-    "var95_exception": 0.09117647058823529,
-    "es_residual": 0.012629686914168565,
-    "mean_error": -0.000771922869064288,
-    "qlike": -7.385389617519978
+    "crps": 0.00981409760860976,
+    "var95_exception": 0.08970588235294118,
+    "es_residual": 0.012541193178828765,
+    "mean_error": -0.0007567409378347336,
+    "qlike": -7.389027661215288
    },
    "portfolios": {
     "PORTFOLIO:reference-decision": {
      "observations": 35,
      "kernel": {
-      "crps": 0.003083731875229095,
+      "crps": 0.0030837318747078853,
       "var95_exception": 0.11428571428571428,
       "es_residual": 0.006394476413582924,
-      "mean_error": -0.000738345026849353,
-      "qlike": -9.279790939607889
+      "mean_error": -0.0007383450007888639,
+      "qlike": -9.279790938380035
      },
      "ewma_zero_mean": {
-      "crps": 0.0030636283453243916,
+      "crps": 0.00306362834793044,
       "var95_exception": 0.14285714285714285,
       "es_residual": 0.005240436700026085,
-      "mean_error": -0.0005695748888611822,
-      "qlike": -9.302130345876964
+      "mean_error": -0.0005695748628006932,
+      "qlike": -9.302130340625874
      }
     },
     "PORTFOLIO:risk-comparator": {
      "observations": 35,
      "kernel": {
-      "crps": 0.0018680907809328926,
+      "crps": 0.001868090811387749,
       "var95_exception": 0.11428571428571428,
       "es_residual": 0.005137823876273322,
-      "mean_error": -0.00032174184111134936,
-      "qlike": -9.441557696941377
+      "mean_error": -0.00032174189750923225,
+      "qlike": -9.441557672796183
      },
      "ewma_zero_mean": {
-      "crps": 0.0018748900725236487,
+      "crps": 0.0018748901029785052,
       "var95_exception": 0.11428571428571428,
       "es_residual": 0.004336358414819209,
-      "mean_error": -0.00017434687894464753,
-      "qlike": -9.393745228170777
+      "mean_error": -0.00017434693534253043,
+      "qlike": -9.393745201286306
      }
     }
    },
-   "origin_paired_crps_gain": -0.000007527377183506891,
+   "origin_paired_crps_gain": -0.000007350959146399063,
    "origin_block95_crps_gain": [
-    -0.00003600625875416791,
-    0.000008343405384325488
+    -0.000035500882052394255,
+    0.000008516597958516223
    ],
    "status": "ready-for-diagnostic-review"
   },
   "5": {
-   "sealed": 43,
+   "sealed": 44,
    "scored_origins": 31,
    "nonoverlapping_origins": 7,
    "asset_observations": 1204,
    "nonoverlapping_asset_observations": 273,
    "missing_outcomes": 4,
    "kernel": {
-    "crps": 0.02147635017746584,
+    "crps": 0.021460556800127737,
     "var95_exception": 0.11046511627906977,
-    "es_residual": 0.03326182649698643,
-    "mean_error": -0.007828603144870707,
-    "qlike": -6.205015834659635
+    "es_residual": 0.032931511955830724,
+    "mean_error": -0.007812087473817535,
+    "qlike": -6.207852469427172
    },
    "ewma_zero_mean": {
-    "crps": 0.02139797128241932,
+    "crps": 0.021382108919481325,
     "var95_exception": 0.10714285714285714,
-    "es_residual": 0.034101894052892365,
-    "mean_error": -0.006432579626404498,
-    "qlike": -6.138545877348682
+    "es_residual": 0.03377157874523519,
+    "mean_error": -0.006416063955351317,
+    "qlike": -6.141743352429319
    },
    "portfolios": {
     "PORTFOLIO:reference-decision": {
      "observations": 31,
      "kernel": {
-      "crps": 0.005710007700266553,
+      "crps": 0.005710008020689578,
       "var95_exception": 0.0967741935483871,
       "es_residual": 0.003107508798841498,
-      "mean_error": -0.003785704157052688,
-      "qlike": -8.72533207089643
+      "mean_error": -0.0037857034604808944,
+      "qlike": -8.725331794192074
      },
      "ewma_zero_mean": {
-      "crps": 0.005486049659602831,
+      "crps": 0.0054860500357516,
       "var95_exception": 0.06451612903225806,
       "es_residual": 0.003138321054115835,
-      "mean_error": -0.0027587166929271844,
-      "qlike": -8.776674537633522
+      "mean_error": -0.002758715996355391,
+      "qlike": -8.776674194311234
      }
     },
     "PORTFOLIO:risk-comparator": {
      "observations": 31,
      "kernel": {
-      "crps": 0.0037647246304507473,
+      "crps": 0.0037647245212201513,
       "var95_exception": 0.16129032258064516,
-      "es_residual": 0.004089233099340578,
-      "mean_error": -0.002213180848933239,
-      "qlike": -8.9964181899173
+      "es_residual": 0.004089230671993995,
+      "mean_error": -0.00221318072756591,
+      "qlike": -8.996418255266388
      },
      "ewma_zero_mean": {
-      "crps": 0.0035927690454940603,
+      "crps": 0.00359276894597285,
       "var95_exception": 0.0967741935483871,
       "es_residual": 0.003637578715634835,
-      "mean_error": -0.0014750843980297654,
-      "qlike": -9.057211722417126
+      "mean_error": -0.0014750842766624362,
+      "qlike": -9.057211771005347
      }
     }
    },
@@ -132,59 +132,59 @@
    "status": "accumulating"
   },
   "21": {
-   "sealed": 43,
+   "sealed": 44,
    "scored_origins": 16,
    "nonoverlapping_origins": 1,
    "asset_observations": 620,
    "nonoverlapping_asset_observations": 39,
    "missing_outcomes": 4,
    "kernel": {
-    "crps": 0.035195617423865094,
+    "crps": 0.03516821369388043,
     "var95_exception": 0.08387096774193549,
-    "es_residual": 0.04655509607540491,
-    "mean_error": -0.03522823239223113,
-    "qlike": -5.416211347917312
+    "es_residual": 0.04625613458803266,
+    "mean_error": -0.035196965579974086,
+    "qlike": -5.418151993127913
    },
    "ewma_zero_mean": {
-    "crps": 0.03464957764180415,
+    "crps": 0.03462270338209966,
     "var95_exception": 0.07903225806451612,
-    "es_residual": 0.04895589243199068,
-    "mean_error": -0.031105862205003543,
-    "qlike": -5.207268515906401
+    "es_residual": 0.04865693167234555,
+    "mean_error": -0.031074595392746523,
+    "qlike": -5.209214795077268
    },
    "portfolios": {
     "PORTFOLIO:reference-decision": {
      "observations": 16,
      "kernel": {
-      "crps": 0.008393769153808775,
+      "crps": 0.008393770257018637,
       "var95_exception": 0,
       "es_residual": -0.007101169809237844,
-      "mean_error": -0.012377628204140415,
-      "qlike": -7.939013102262811
+      "mean_error": -0.012377629694964552,
+      "qlike": -7.939012960092494
      },
      "ewma_zero_mean": {
-      "crps": 0.007137804104644265,
+      "crps": 0.007137805058771712,
       "var95_exception": 0,
       "es_residual": -0.006170004967680366,
-      "mean_error": -0.009097688073940107,
-      "qlike": -8.05678106607776
+      "mean_error": -0.009097689564764247,
+      "qlike": -8.056780953534764
      }
     },
     "PORTFOLIO:risk-comparator": {
      "observations": 16,
      "kernel": {
-      "crps": 0.0058142066307081824,
+      "crps": 0.005814207175738718,
       "var95_exception": 0.0625,
       "es_residual": -0.004007182573567785,
-      "mean_error": -0.008595990834126183,
-      "qlike": -8.250727985867142
+      "mean_error": -0.00859599146788262,
+      "qlike": -8.250727831239214
      },
      "ewma_zero_mean": {
-      "crps": 0.004769019095543751,
+      "crps": 0.0047690195898737716,
       "var95_exception": 0,
       "es_residual": -0.0038867901932856923,
-      "mean_error": -0.0067654011615838625,
-      "qlike": -8.610536061350201
+      "mean_error": -0.0067654017953403,
+      "qlike": -8.610535933839754
      }
     }
    },
