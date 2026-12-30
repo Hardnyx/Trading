@@ -20,6 +20,9 @@ except ImportError:  # discovered from inside tests/
 
 ROOT = Path(__file__).resolve().parents[1]
 LAST_READ = "2026-12-27T033545Z"  # latest manifest when item 28 was written
+# The authorities when item 28 was written. One added later has signed nothing up to
+# LAST_READ and is not part of the history it quotes.
+QUOTED = ("digicert", "sectigo", "freetsa", "sslcom")
 
 
 def manifests(root, rows):
@@ -147,12 +150,12 @@ class RealManifests(unittest.TestCase):
 
     def test_the_history_item_28_quotes(self):
         result = watch.report(ROOT, until=LAST_READ)
-        a = result["authorities"]
+        a = {name: row for name, row in result["authorities"].items() if name in QUOTED}
         self.assertEqual((result["manifests"], result["latest"]), (71, LAST_READ))
         self.assertEqual({name: row["signed"] for name, row in a.items()}, {"digicert": 71, "sectigo": 71, "freetsa": 58, "sslcom": 26})
         self.assertEqual(a["freetsa"]["past_gaps"], [{"from": "2026-12-07T043117Z", "to": "2026-12-13T114825Z", "manifests": 13}])
         self.assertEqual(a["sslcom"]["first"], "2026-12-15T221948Z")
-        self.assertEqual(result["alerts"], [])
+        self.assertEqual([x for x in result["alerts"] if x["authority"] in QUOTED], [])
         first = watch.report(ROOT, until="2026-12-07T043117Z")
         self.assertNotIn("freetsa", [x["authority"] for x in first["alerts"]])
         second = watch.report(ROOT, until="2026-12-08T083534Z")
@@ -173,6 +176,11 @@ class RealManifests(unittest.TestCase):
             "hasta el último, el 13-dic: 12 avisos seguidos.",
         ):
             self.assertIn(phrase, backlog)
+
+
+    def test_an_authority_added_later_leaves_the_quoted_history_alone(self):
+        with mock.patch.dict(te.AUTHORITIES, {"later": {"url": "http://127.0.0.1:9", "ca": "x.pem", "ca_sha256": "0" * 64}}):
+            self.test_the_history_item_28_quotes()
 
 
 if __name__ == "__main__":

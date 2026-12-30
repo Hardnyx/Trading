@@ -1,4 +1,5 @@
 """The rehearsal of the months after a capture: its market, collections and checks."""
+import gzip
 import hashlib
 import json
 import tempfile
@@ -6,6 +7,7 @@ import unittest
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from scripts import sec_dividend_declarations as sd
 from scripts.exchange_calendar import sessions
 from scripts.post_capture_rehearsal import (CUT_ONLY, CYCLE, EVENING, cycle_steps, downstream_checks, later_collections,
                                             listed_distributions, monthly_distributions, next_session)
@@ -97,11 +99,45 @@ class Collections(unittest.TestCase):
 
     def test_a_receipt_pointing_at_other_bytes_is_refused(self):
         self.put("data/distributions/histories/SPY/h.json", {"publisher": "x", "observed_at": "2026-12-01T00:00:00+00:00"})
-        self.put("data/distributions/receipts/sec/2026-12-26T024919Z.json",
+        self.put("data/distributions/receipts/ssga/2026-12-26T024919Z.json",
                  {"observed_at": "2026-12-26T02:49:19+00:00",
-                  "symbols": {"SPY": {"history": "data/distributions/histories/SPY/h.json", "sha256": "0" * 64}}})
+                  "funds": {"SPY": {"history": "data/distributions/histories/SPY/h.json", "sha256": "0" * 64}}})
         with self.assertRaises(ValueError):
             later_collections(self.repo, self.collected, "2027-02-16")
+
+    def test_the_sec_collector_keeps_what_it_read_and_reads_a_new_stock_as_without_filings(self):
+        # A capture holds C, which the collector read before the cut, and COST, which it never read.
+        for folder in ("histories", "receipts"):
+            (self.repo / "data/distributions" / folder).mkdir(parents=True)
+        self.put("dist/data/market.json", {"assets": [{"symbol": "C", "type": "stock", "cik": 831001},
+                                                      {"symbol": "COST", "type": "stock", "cik": 909832},
+                                                      {"symbol": "LQD", "type": "etf"}]})
+        origin = self.repo / sd.CAPTURES / "2026-12-31.json.gz"
+        origin.parent.mkdir(parents=True)
+        proposal = {"positions": [{"symbol": s, "weight": w} for s, w in (("C", 0.5), ("COST", 0.25), ("LQD", 0.25))]}
+        origin.write_bytes(gzip.compress(json.dumps({"proposal_json": json.dumps(proposal)}).encode()))
+        filing = {"accession": "0000831001-26-000001", "filed": "2026-10-13"}
+        content = sd.history_content(831001, [filing], [], [])
+        digest = sd.sha(sd.canonical(content))
+        known = self.put(f"{sd.DECLARATIONS}/C/{digest}.json",
+                         {"schema": "issuer-dividend-declarations-v1", "symbol": "C", "observed_at": "2026-12-30T00:07:52+00:00",
+                          **content, "content_sha256": digest})
+        written, _ = later_collections(self.repo, self.collected, "2027-02-16")
+        names = sorted(p.relative_to(self.repo).as_posix() for p in written)
+        receipt_path = f"{sd.RECEIPTS}/2027-02-16T213500Z.json"
+        self.assertEqual(len(names), 2)
+        self.assertEqual(names[1], receipt_path)
+        self.assertTrue(names[0].startswith(f"{sd.DECLARATIONS}/COST/"))
+        cost = json.loads((self.repo / names[0]).read_text(encoding="utf-8"))
+        self.assertEqual((cost["cik"], cost["filings_examined"], cost["declarations"], cost["observed_at"]),
+                         (909832, [], [], self.collected.isoformat()))
+        self.assertEqual(Path(names[0]).stem, cost["content_sha256"])  # named as the collector names it
+        self.assertEqual(len(list((self.repo / sd.DECLARATIONS / "C").glob("*.json"))), 1)  # C is kept, not reread
+        receipt = json.loads((self.repo / receipt_path).read_text(encoding="utf-8"))
+        self.assertEqual(sorted(receipt["symbols"]), ["C", "COST"])
+        self.assertEqual(receipt["symbols"]["C"]["history"], known.relative_to(self.repo).as_posix())
+        self.assertEqual((receipt["symbols"]["C"]["filings_examined"], receipt["symbols"]["COST"]["declarations"]), (1, 0))
+        self.assertEqual((receipt["observed_at"], receipt["errors"]), (self.collected.isoformat(), {}))
 
 
 PAID = [{"ex_date": ex, "record_date": ex, "pay_date": pay, "amount_per_share": amount, "currency": "USD",

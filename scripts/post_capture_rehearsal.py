@@ -18,8 +18,11 @@ beforehand, after scripts/month_end_rehearsal.py has run the evening of the cut:
   history by the hash of the issuer page, which changes every day, so it writes a new one;
   the 12 funds it reads pay on the first session of each month, three sessions later, and
   the new history adds those distributions at the amount of the last one, so the account
-  meets dividends inside its window. The receipt collectors (issuer pages, State Street,
-  SEC) write a receipt pointing at the history they hold, as when nothing changed;
+  meets dividends inside its window. The issuer page and State Street collectors write a
+  receipt pointing at the history they hold, as when nothing changed. The SEC collector
+  runs against an EDGAR with no filing, since none can be read here: it keeps the history
+  of each stock it already read, and a stock that a capture holds for the first time gets
+  a history with no filing, which pairs only with a window without ex-dates;
 - after the last session: stage 2, the record set of every origin past its decision day
   (committed and stamped), the account, ranking_ic:21, the registered analysis, the
   activation, registry and contract checks, and both suites.
@@ -37,12 +40,14 @@ from pathlib import Path
 
 try:
     from . import month_end_rehearsal as mer
+    from . import sec_dividend_declarations as sd
     from . import v3_admission as va
     from . import v3_ranking_ic as ic
     from .exchange_calendar import month_end_cut, sessions
 except ImportError:  # run as a script
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import month_end_rehearsal as mer
+    import sec_dividend_declarations as sd
     import v3_admission as va
     import v3_ranking_ic as ic
     from exchange_calendar import month_end_cut, sessions
@@ -123,6 +128,17 @@ def monthly_distributions(records, through):
         added.append({**firsts[-1], "ex_date": ex, "record_date": ex, "pay_date": pay})
 
 
+class NoFilings:
+    """EDGAR as the clone sees it: no company has filed anything."""
+
+    def __init__(self):
+        self.requests = 0
+
+    def get(self, url):
+        self.requests += 1
+        return json.dumps({"filings": {"recent": {}, "files": []}}).encode()
+
+
 def later_collections(repo, collected, label):
     """What the collectors leave after a later collection, and the distributions it added."""
     repo, written, added = Path(repo), [], {}
@@ -141,7 +157,7 @@ def later_collections(repo, collected, label):
         written.append(path)
     for folder in sorted(p for p in (repo / va.RECEIPTS).iterdir() if p.is_dir()):
         receipts = [json.loads(p.read_text(encoding="utf-8")) for p in folder.glob("*.json")]
-        if not receipts:
+        if not receipts or folder == repo / sd.RECEIPTS:
             continue
         receipt = dict(max(receipts, key=lambda r: r["observed_at"]), observed_at=collected.isoformat())
         for key in ("funds", "symbols"):
@@ -152,6 +168,12 @@ def later_collections(repo, collected, label):
         path = folder / (collected.strftime("%Y-%m-%dT%H%M%SZ") + ".json")
         path.write_text(json.dumps(receipt, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         written.append(path)
+    market = repo / "dist/data/market.json"
+    assets = {a["symbol"]: a for a in json.loads(market.read_text(encoding="utf-8"))["assets"]} if market.exists() else {}
+    done = sd.collect(NoFilings(), assets, collected.isoformat(), root=repo, today=collected.date())
+    if done["errors"]:
+        raise ValueError(f"SEC collector: {done['errors']}")
+    written += [repo / p for p in done["histories_written"] + ([done["receipt"]] if done["receipt"] else [])]
     return written, added
 
 
