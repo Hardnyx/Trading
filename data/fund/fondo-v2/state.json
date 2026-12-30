@@ -2,7 +2,7 @@
  "schema": "simulated-fund-state-v2",
  "policy": "fondo-v2",
  "inception": "2026-11-13",
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "cash": 5000,
  "positions": [
   {
@@ -11,11 +11,11 @@
   },
   {
    "symbol": "VXUS",
-   "quantity": 345.5468726619665
+   "quantity": 345.5468726619666
   },
   {
    "symbol": "AGG",
-   "quantity": 264.84197747885537
+   "quantity": 264.8419774788553
   }
  ],
  "peak": 100000
