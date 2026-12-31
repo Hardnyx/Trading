@@ -1,9 +1,57 @@
 {
  "schema": "v3-origin-admission-v2",
- "origins": 0,
- "admitted": 0,
+ "origins": 1,
+ "admitted": 1,
  "activation": null,
- "rows": [],
+ "rows": [
+  {
+   "origin": "data/confirmatory/full-engine-v2/origins/2026-12-31.json.gz",
+   "cut": "2026-12-31",
+   "admitted": true,
+   "reasons": [],
+   "stock_signals_status": "sealed",
+   "deadline_utc": "2027-01-01T13:30:00+00:00",
+   "stamped_utc": {
+    "data/confirmatory/full-engine-v2/origins/2026-12-31.json.gz": "2026-12-31T21:47:24+00:00",
+    "data/confirmatory/full-engine-v2/inputs/2026-12-31.market.json.gz": "2026-12-31T21:47:24+00:00",
+    "data/confirmatory/full-engine-v2/inputs/2026-12-31.volatility.json.gz": "2026-12-31T21:47:24+00:00"
+   },
+   "held_symbols": [
+    "IGSB",
+    "SHV",
+    "TIP"
+   ],
+   "held_assets": {
+    "IGSB": {
+     "type": "etf",
+     "cik": null
+    },
+    "SHV": {
+     "type": "etf",
+     "cik": null
+    },
+    "SPY": {
+     "type": "etf",
+     "cik": null
+    },
+    "TIP": {
+     "type": "etf",
+     "cik": null
+    }
+   },
+   "distribution_sources": {
+    "IGSB": "ishares-product-page",
+    "SHV": "ishares-product-page",
+    "SPY": "ssga-workbook",
+    "TIP": "ishares-product-page"
+   },
+   "unregistered_distribution_sources": [],
+   "cashflows": {
+    "ready": false,
+    "reason": "weekday horizon ends 2027-01-29; observations count after 2027-02-12"
+   }
+  }
+ ],
  "month_ends": [
   {
    "month": "2026-11",
