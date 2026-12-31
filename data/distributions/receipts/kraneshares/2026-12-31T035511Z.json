@@ -1,0 +1,18 @@
+{
+ "schema": "issuer-distribution-receipt-v1",
+ "publisher": "KraneShares",
+ "observed_at": "2026-12-31T03:55:11.969727+00:00",
+ "funds": {
+  "KWEB": {
+   "history": "data/distributions/histories/KWEB/5a15e24310c128abeeb709c6eea1ee828ddebd381e655fedc47f4e53c1507319.json",
+   "sha256": "df5549c5e9fe7cad17152cda05242f122d2d79220cdd8bc92e8be86da7539776",
+   "records": 18,
+   "last_ex_date": "2026-12-22",
+   "source_url": "https://kraneshares.com/etf/kweb/",
+   "source_sha256": "15f1b292a159ec141aa7ebd42707d81813ea39ba6fd2d09b31b6dcf571e2c35c",
+   "source_bytes": 206666
+  }
+ },
+ "errors": {},
+ "engine_input": false
+}

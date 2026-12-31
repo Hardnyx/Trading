@@ -1,0 +1,315 @@
+{
+ "schema": "issuer-distribution-receipt-v1",
+ "publisher": "BlackRock (iShares)",
+ "observed_at": "2026-12-31T03:55:12.521007+00:00",
+ "funds": {
+  "ACWI": {
+   "history": "data/distributions/histories/ACWI/6579b327b81154d47346e36881f4f6896fa322ee164ef3e8ec233093d94d774c.json",
+   "sha256": "6df40f6a83506c3d7407522cc03da97b2371d26699724d3f30a7f2a26dbc5d8c",
+   "records": 40,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf",
+   "source_sha256": "63820ef512141955f27ea2bf6f22b478e1b187e6dcd2bb7e77f7ba45ffe3e1d4",
+   "source_bytes": 1911794
+  },
+  "ACWX": {
+   "history": "data/distributions/histories/ACWX/6f3af01b12faa251289b7523bf6564a0432257a8049427037b7c96a5adb6cd0d.json",
+   "sha256": "4468795b4583f9d6f78540e7c932f7a3d1288311df1aa6680d46e6303df25b61",
+   "records": 40,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239594/ishares-msci-acwi-ex-u-s-etf",
+   "source_sha256": "ff0905a1aa38de8774e9fed25530d3bd46f02d133baa016a9e2eae2177559509",
+   "source_bytes": 1911703
+  },
+  "DGRO": {
+   "history": "data/distributions/histories/DGRO/ed09d22a74483bebc23f4597e569b4429ff82c34dc71f010c50795ef4d9c97cb.json",
+   "sha256": "14957963f68e6ea40e4ca900d52d9a8441db9dc0ecdf475eebf071fab22681f2",
+   "records": 51,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/264623/ishares-core-dividend-growth-etf",
+   "source_sha256": "b33378a7c3e4ae55ed12f61fd58585fb4cdb6aeb607ed39b50d836a30f30cb75",
+   "source_bytes": 1890267
+  },
+  "ECH": {
+   "history": "data/distributions/histories/ECH/4f3c4de3c558fefb9546fc96e27a29bdf7cb6b07722702d2f6ce2cea0ccd3d2b.json",
+   "sha256": "7383811976ae15446b2134db426cf6817ae1e95110b82d99cc920541c8afe7c2",
+   "records": 45,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239618/ishares-msci-chile-etf",
+   "source_sha256": "c9f37f83a2e92c28685addbc5248722569bffa0588f69c05af308e2f0e9ff7af",
+   "source_bytes": 1854464
+  },
+  "EEM": {
+   "history": "data/distributions/histories/EEM/09a22420efc2b64899b16319fb688e0821a01d5b6bab36736a68f52c6b5cf8e1.json",
+   "sha256": "cc7eb4c76f98a5133f447c1c2a061d181b94c9d5e246ae588497c69bc91189f5",
+   "records": 48,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf",
+   "source_sha256": "f8c3273c3f48b7beea3fcebbb72523330d8e70fa2447199de84f22294d98c83f",
+   "source_bytes": 1906224
+  },
+  "EFA": {
+   "history": "data/distributions/histories/EFA/fbcef7509607c73206cf8d8173efc8fa5f26b9d4a1413200a1df6bc97d8dfb3f.json",
+   "sha256": "030cf317e6778d984ad0c91c2262fb205ff5ea41c2022584bb9f70c3ef03d304",
+   "records": 47,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239623/ishares-msci-eafe-etf",
+   "source_sha256": "33f81a1863cedbe70f70bfe069a2259cc484ffea07da5eb09917424f696211b9",
+   "source_bytes": 1930214
+  },
+  "EPU": {
+   "history": "data/distributions/histories/EPU/abb91212bf8d7083474798d5da5524dbca22850214d4183c7e3488df92af0410.json",
+   "sha256": "1d8b3f373037252f9fa98003a1aff646a3fb989c263c23d9cbfcaf18260b4e68",
+   "records": 100,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239606/ishares-msci-peru-and-global-exposure-etf",
+   "source_sha256": "4a890fb444749369d3eebb3390e25c93593571dcdf30996a3707d3d1ad9ade5b",
+   "source_bytes": 1900405
+  },
+  "EWA": {
+   "history": "data/distributions/histories/EWA/a27d0272b1446cb074b4bf5e522c9922a43872123ddad46f441716f815be9891.json",
+   "sha256": "e7807afc0d1ab6e2e8ca4a01233bfe0266be8dacd0a65f76483b634da4995ad8",
+   "records": 58,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239607/ishares-msci-australia-etf",
+   "source_sha256": "25d33a9ad5d2989b706faf0f5a2706c9b951f9bf5be1fbbcb228aeeed353eecf",
+   "source_bytes": 1883085
+  },
+  "EWC": {
+   "history": "data/distributions/histories/EWC/24b326422f4867a7c95a9de8e9d8b6c4b18f52ef6191af7aef19194bc4f0daef.json",
+   "sha256": "edb10978f9947e4ae0a659dd1a02a551913041eaf273e980b214740a2e032697",
+   "records": 56,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239615/ishares-msci-canada-etf",
+   "source_sha256": "114e0b79a83a0056497279132e3198ca5c2b3bfdc74abf8c2c779f6ce5da8d38",
+   "source_bytes": 1875861
+  },
+  "EWG": {
+   "history": "data/distributions/histories/EWG/8d686ab71a111614e87a04c225b94b6a27f56013b0f4cf14e9b3b0ef7611e830.json",
+   "sha256": "86af129dc95a0e40ac86bdca124f917008522e9140390c23a11e0f6beed7a151",
+   "records": 52,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239650/ishares-msci-germany-etf",
+   "source_sha256": "d2b3b82c547fa6408f2e8ec585ff0b1a7ae438ac09bbdff79aad78e25311c56f",
+   "source_bytes": 1826615
+  },
+  "EWJ": {
+   "history": "data/distributions/histories/EWJ/b8379b56152c8957b4e006c60c1cdacf4646771594fd35fd0c1ddb9f341a5c22.json",
+   "sha256": "fb248dabb812f58ce3508c983a2e3e41d08b80680f3f8db7d73e4ba2a811e05c",
+   "records": 50,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239665/ishares-msci-japan-etf",
+   "source_sha256": "0277ef2f9ce7f81814b54c890482ca864f66ef8479abacff2bde2049c4df3894",
+   "source_bytes": 1899123
+  },
+  "EWT": {
+   "history": "data/distributions/histories/EWT/ff8ec553da9ff4e415249e615f5f1fd5e2c3c3a513acba5652f5e383094869da.json",
+   "sha256": "37b77daa5ede809172b36cdd9d72a3e9c55448d022b234152344d0cedd21fee4",
+   "records": 32,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+   "source_sha256": "1be7054bf2cfa10462464f541524798c6e92aac66ff99e16dc9a095062024cde",
+   "source_bytes": 1881522
+  },
+  "EWU": {
+   "history": "data/distributions/histories/EWU/0e68a616c1913daa2cc1d649122565ff7ce1ac78624e86af9e26f7520c2fc831.json",
+   "sha256": "3c10713e4e91904ded85f3783446719884a49ec7b660da02c6cd834e4b010d49",
+   "records": 56,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239690/ishares-msci-united-kingdom-etf",
+   "source_sha256": "2cadc48b9af03bf7f46a8ce2ae2d61d1190402f0ae26802cea996a464593b75d",
+   "source_bytes": 1877587
+  },
+  "EWW": {
+   "history": "data/distributions/histories/EWW/45e73269bc55d374936ea557bd11ebc9ed25920402ff725a9d931273a4fae967.json",
+   "sha256": "8b9f7b6c12eb61e82a4785e83a00d70350d437bc77180e48c1853c2fb4f9dddc",
+   "records": 59,
+   "last_ex_date": "2026-12-30",
+   "source_url": "https://www.ishares.com/us/products/239670/ishares-msci-mexico-etf",
+   "source_sha256": "99fb16709907c6716ab39e53f1a8ecd72f7cb1e2044f30db4c19d2e90cae6bfe",
+   "source_bytes": 1873249
+  },
+  "EWZ": {
+   "history": "data/distributions/histories/EWZ/822be0b2465fbcb6612545a72ebf21f1bc32cd93f601c5bdd70a6e61b734b7cc.json",
+   "sha256": "8cc6d2a1620628ab834d56946b9750ad6c9f4b03606c1c81ebe4b6eea9d04945",
+   "records": 57,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf",
+   "source_sha256": "6f662ae5446e29ca10808223e5b67c6457947ce9b55a36a65c8ecd351a745d67",
+   "source_bytes": 1878680
+  },
+  "FXI": {
+   "history": "data/distributions/histories/FXI/b8e770b399dba0a68108e9f2b39fcbc48a936491fc8b25d01eafa7ddba531583.json",
+   "sha256": "500b0d2c9f8631d082e5635830f9e86a3274f21e9436970abb3ff9e592f92cac",
+   "records": 42,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239536/ishares-china-large-cap-etf",
+   "source_sha256": "23b9c924d583d61808915bd67a4124d94687fe492c2fddc71435a66d62e802ff",
+   "source_bytes": 1879082
+  },
+  "IBB": {
+   "history": "data/distributions/histories/IBB/f0445e2481b651d3e1bd9352c524e863f72916fdd05384799b981250950210c3.json",
+   "sha256": "32dc4bc473429b0767e5b1518d9c94ce8ea778286dce07eae8699a2f2f8bf2f1",
+   "records": 99,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239699/ishares-biotechnology-etf",
+   "source_sha256": "d5014405740402d4c5ac95dbbd9ff719fd836b3d795b32eaaa287fcf51394b47",
+   "source_bytes": 1945119
+  },
+  "IJH": {
+   "history": "data/distributions/histories/IJH/b4c2f48b542c43e7a833c77f94c93aad316db30236c984fe4f7c79be6607fbc1.json",
+   "sha256": "3f270c61ede71cf23594ad7d8fccc5d6e739958554ac302f1a0d6a584fc795fc",
+   "records": 108,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239763/ishares-core-s-p-mid-cap-etf",
+   "source_sha256": "d58700450faa38d8fa27e276f3b3f3d995f2b1d00de48cc62e6d4666a79cbc85",
+   "source_bytes": 1957411
+  },
+  "IJR": {
+   "history": "data/distributions/histories/IJR/b215b6c045d9b4a5f5f952c1bf646ee4714e49020c3c07d4f94d3415c0c22783.json",
+   "sha256": "e4e848f0bd18cca6995b8664732949779fa0144811ccf937ac0087411b6dea6c",
+   "records": 107,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239774/ishares-core-s-p-small-cap-etf",
+   "source_sha256": "eb2df58008eadaa15cb236217dfbf116176fd3ea64203579fe76a8bdf4641dc5",
+   "source_bytes": 1957872
+  },
+  "INDA": {
+   "history": "data/distributions/histories/INDA/7d72cfd9210c42bd66b9830a329ee5b9574c9c2573e0c7b0c4df3e18a0933887.json",
+   "sha256": "ee6365e6f48c7181fbdf4e31d664d8c3fed0fad62085b8d5a152647c3f0c4838",
+   "records": 32,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239659/ishares-msci-india-etf",
+   "source_sha256": "e21adfc3b7f3c4a81af63860f1aafe47e2d2c916ca6508a65473651e72df0dc6",
+   "source_bytes": 1854612
+  },
+  "ITOT": {
+   "history": "data/distributions/histories/ITOT/f23a20895723861a32e0738a3227fe5745b1a861798ec1faff18e7f8c898e7a1.json",
+   "sha256": "a26b0714d5f71cb024a4a50664a14bb973a50f73be0a00096dcffc60bfe2bf99",
+   "records": 94,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239724/ishares-core-s-p-total-u-s-stock-market-etf",
+   "source_sha256": "613ffb7fa83e207d4ffcc0409b895c752c79bef67a60ced38685df9c17d3ca0e",
+   "source_bytes": 1943014
+  },
+  "IWB": {
+   "history": "data/distributions/histories/IWB/6507cbff86c4ed33bbf6cb42c6ef88ba76503a8319324dcc934bb3190b7a326a.json",
+   "sha256": "224d96127a3b92c370ef9546d7834eb5e4bd9d86057b9d4d26a85a3c5d2efa68",
+   "records": 108,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239707/ishares-russell-1000-etf",
+   "source_sha256": "58df7088f3fa139d994df46a5fa958a4b0b0654d8b678567582f33386f95346c",
+   "source_bytes": 1946547
+  },
+  "IWD": {
+   "history": "data/distributions/histories/IWD/9def79fa0d212cbeaa42a263602023750856e2a6914d899dbafafc213c8da0f7.json",
+   "sha256": "6c866d5465163b8287065ff5a126f45354da6f6063dae864a6c8b1a8f5c319c5",
+   "records": 107,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239708/ishares-russell-1000-value-etf",
+   "source_sha256": "fda74de06896a7ec30c358546fa46b10420b6e866677d3752e98eda01297161e",
+   "source_bytes": 1946879
+  },
+  "IWF": {
+   "history": "data/distributions/histories/IWF/4c294a34e96c62397e5084c0b31ed7be6c91db53c2a8f357d31d9591a0a3ce1c.json",
+   "sha256": "3f67306d0fce865bdc8b628993ddf478fa4dfe758458dce7537e599533c97e8b",
+   "records": 108,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239706/ishares-russell-1000-growth-etf",
+   "source_sha256": "864ce7d129e11def5627691cdbfddf6cf164efbb49fbe347611a1fbda4de01a0",
+   "source_bytes": 1948964
+  },
+  "IWM": {
+   "history": "data/distributions/histories/IWM/c16d7d93c05442e00cd8260790c3f3815b8b33a53ef71c447be208a345d13ba8.json",
+   "sha256": "fe38bc56c06733af678e9de1fb9ccd77781e4d3d0acaaf7bd8d877aedd7ca40f",
+   "records": 107,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf",
+   "source_sha256": "73ded210fb712ed1dc028eb3bd1710a7328fa47387779e711604a814c19ecc6f",
+   "source_bytes": 1952445
+  },
+  "MCHI": {
+   "history": "data/distributions/histories/MCHI/c3e73d40222de75ed281754effb0eacffab0aeac14ea5278eb4ee03d5188c2dd.json",
+   "sha256": "0c5e01a3beb13e92e71e4bd267ef121670b61f9e6eed95ffc700400db1ad120a",
+   "records": 32,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239619/ishares-msci-china-etf",
+   "source_sha256": "2e14db04f9c2ba3ab7f396966d46c1761c03fecd6441fb226bd4b4f842b5d54e",
+   "source_bytes": 1888111
+  },
+  "MTUM": {
+   "history": "data/distributions/histories/MTUM/cbf4944005c9abf3e3fcc696533689932eeab8bd1b56ec04828056ac511fddd4.json",
+   "sha256": "eeae15201fed321d904d68ef2cb1913df188e19baf1c620a683473f46f7c9fb8",
+   "records": 55,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/251614/ishares-msci-usa-momentum-factor-etf",
+   "source_sha256": "9e32e18e1d0620e79150873c5ad29a070923411303927093c5231cac3c28d36c",
+   "source_bytes": 1880515
+  },
+  "MUB": {
+   "history": "data/distributions/histories/MUB/6749140d9312e85a6404a2e6fa1128effb69245626acb60d27e0f7a48b94f97b.json",
+   "sha256": "a6579dc7c1de4117fe4ff6784f5a04210d3ea60ef7b35d0c6f9e97025838a6df",
+   "records": 231,
+   "last_ex_date": "2026-12-18",
+   "source_url": "https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf",
+   "source_sha256": "e025f7273576ec4441fd488264fd50a400acc5d21cac1e2a22da21bb59b16ca0",
+   "source_bytes": 2117825
+  },
+  "QUAL": {
+   "history": "data/distributions/histories/QUAL/369c80d1a2d23e42b76cc61976b1f88817fe0f31c10c90b24f1358b0dc7760ed.json",
+   "sha256": "16d44cda29296e57c7b790c183616e9da3dc08e7fe628d455777f56d38602e32",
+   "records": 55,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/256101/ishares-msci-usa-quality-factor-etf",
+   "source_sha256": "671d08ccccfe4d29d63c0774da0f8620263ebda3dac343d209eb74582feec379",
+   "source_bytes": 1903785
+  },
+  "SOXX": {
+   "history": "data/distributions/histories/SOXX/db9df7ad85d2737c85bfb5837393eadcf40f2cacee152d40bb308bde551fbe6f.json",
+   "sha256": "7f529359ea3b953e952bbeca9a492315082d8ab2b3e6bdcb23f91bbac94bbc1e",
+   "records": 94,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf",
+   "source_sha256": "6c48683e97e95491cb7d71570a03566546178da45c73aba7804fd42908c70582",
+   "source_bytes": 1910409
+  },
+  "URTH": {
+   "history": "data/distributions/histories/URTH/5401358f6dfe77f7fd678615bf0e150b9996d74c060ea69a446d1379b7e47a35.json",
+   "sha256": "bb480e1a456b2dcd12dea230cb6ab0d7fcdedb6415c21f70d95a934176089c11",
+   "records": 32,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239696/ishares-msci-world-etf",
+   "source_sha256": "491aee0489b1d502aa21e026a3463f75d57881b63bcd68c99985ece5d270bb06",
+   "source_bytes": 1891743
+  },
+  "USMV": {
+   "history": "data/distributions/histories/USMV/5c9151ff4115ce5b0c69a8f2cc7d445774dba34c5da23fc0f37626b10c895939.json",
+   "sha256": "41b8ac21109fb39bcded3c0be8d3f894f1d55e51eee0cf41bbae9b5111e9a949",
+   "records": 63,
+   "last_ex_date": "2026-12-15",
+   "source_url": "https://www.ishares.com/us/products/239695/ishares-msci-usa-min-vol-factor-etf",
+   "source_sha256": "791cb88bb6b199e6da867da9dcec61187d4d33f0726e232c9a4c5d7aea9b28c4",
+   "source_bytes": 1908330
+  },
+  "IAU": {
+   "history": "data/distributions/histories/IAU/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+   "sha256": "c39a4fd829f05453c4c6a349bda5ba144ca1890f2d2262b031af7b4ae5ae6e1e",
+   "records": 0,
+   "last_ex_date": null,
+   "source_url": "https://www.ishares.com/us/products/239561/ishares-gold-trust",
+   "source_sha256": "bea981c1baa57676fc32e0a3888931c5b57f6f95204f78c41e6c9439f104a385",
+   "source_bytes": 1768790
+  },
+  "SLV": {
+   "history": "data/distributions/histories/SLV/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+   "sha256": "7d98d5065c882e08f57fa59cb6dba2872f34c4f520b11b1f2be4ae4c3cbb2a83",
+   "records": 0,
+   "last_ex_date": null,
+   "source_url": "https://www.ishares.com/us/products/239855/ishares-silver-trust",
+   "source_sha256": "79f887773e422c74d4175af7f845cca292be27af3ab2f6988f45bc5604c4e421",
+   "source_bytes": 1770054
+  }
+ },
+ "errors": {},
+ "engine_input": false
+}
