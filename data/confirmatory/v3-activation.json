@@ -1,0 +1,49 @@
+{
+ "schema": "v3-activation-record-v1",
+ "contract": {
+  "path": "docs/protocolo-confirmacion-integral-v3.json",
+  "sha256": "6ee1533b27c8d990fdf64b0b328b8aae19287dfea328797a4b3f9301203d092e"
+ },
+ "recorded_day_utc": "2026-12-31",
+ "first_admitted_capture": {
+  "cut": "2026-12-31",
+  "origin": "data/confirmatory/full-engine-v2/origins/2026-12-31.json.gz",
+  "origin_sha256": "1343604413d1dae013587fcc0283fc5dc76f52c9c34f5e65f0c8bce7c9a6cd3d",
+  "inputs": {
+   "data/confirmatory/full-engine-v2/inputs/2026-12-31.market.json.gz": "28004b1c22cccd5c0a89084e2115f9df5374fc62382405be1e7484e4305c3990",
+   "data/confirmatory/full-engine-v2/inputs/2026-12-31.volatility.json.gz": "8a6d66b3c3fdd2a85f65077410662c2f50d53283bc04eac7a692d6c699f903dc"
+  },
+  "stamped_utc": {
+   "data/confirmatory/full-engine-v2/origins/2026-12-31.json.gz": "2026-12-31T21:47:24+00:00",
+   "data/confirmatory/full-engine-v2/inputs/2026-12-31.market.json.gz": "2026-12-31T21:47:24+00:00",
+   "data/confirmatory/full-engine-v2/inputs/2026-12-31.volatility.json.gz": "2026-12-31T21:47:24+00:00"
+  },
+  "deadline_utc": "2027-01-01T13:30:00+00:00",
+  "forecast_sha256": "394d161290b8c995311759c3687197a75da03b417f365d20e649c389d81a95c6",
+  "held_symbols": [
+   "IGSB",
+   "SHV",
+   "TIP"
+  ],
+  "stage2_observations_count_after": "2027-02-12",
+  "confirmatory_eligible": false
+ },
+ "blockers": {
+  "publish original full-engine forecasts with independently verifiable first capture": "verified by the stage-1 admission of the first admitted capture",
+  "verify all required original source vintages, model fits, holdings and cash flows": "verified per origin as registered on 15-nov-2026: inputs captured by the engine after the close and stamped before the next possible open at stage 1; account cash flows from issuer sources observed and stamped after the 21-session horizon at stage 2, where an origin without them stays without verified cash flows; for ranking_ic:21, the dividends of its realized return from the stamped ex-date index observed after the same margin (docs/protocolo-confirmacion-integral-v3-enmienda-rendimiento.json); every close of the account and the s21 close of ranking_ic:21 from the first-published daily snapshot, or where none exists from the history archived by the admitted month-end capture of that session's month (docs/protocolo-confirmacion-integral-v3-enmienda-cierre.json, docs/protocolo-confirmacion-integral-v3-enmienda-cierre-cuenta.json)"
+ },
+ "code_cohort": {
+  "model_sha256": "edbb30c011f354ad73df60b6662770d090ab4eeb31b7f69bce2a758688eaea60",
+  "source_files": 29,
+  "engine_version": "0.35.0",
+  "price_kernel_version": "1.0.0",
+  "reference_id": "default-20261024-4-regimes-v2"
+ },
+ "first_eligible_cut": "2027-01-29",
+ "first_eligible_close_utc": "2027-01-29T21:00:00+00:00",
+ "eligibility_rule": "an origin enters ranking_ic:21 when its cut is the month-end cut of a month on or after first_eligible_cut, it is admitted at stage 1, its code cohort is model_sha256 and its stock signals are sealed; its account enters net_economic_value:21 when, in addition, its cash flows pass stage 2 (docs/protocolo-confirmacion-integral-v3-enmienda-serie.json); months without one are retained as absent",
+ "confirmatory_collection_open": true,
+ "formal_inference_enabled": false,
+ "outcomes_read": 0,
+ "post_hoc_changes_permitted": false
+}
