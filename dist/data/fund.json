@@ -285,7 +285,7 @@
  "risk": {
   "method": "engine EWMA price kernel, one year, zero-mean risk only",
   "paths": 2000,
-  "var95": 0.214856,
+  "var95": 0.214855,
   "cvar95": 0.272209,
   "volatility": 0.148233,
   "budget": 0.3,
