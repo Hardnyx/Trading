@@ -257,6 +257,14 @@ Fuera del repositorio, se ejecutaron los pasos bash del workflow con un `gh` y u
 - **Cron.** A las 22:37 seguían sin arrancar las entradas de las 18:47 y las 21:47. Desde las 17:19, todas las ejecuciones las lanzó la propia cadena.
 - Es el camino de la tarde del 31-dic sin la captura. Faltan la captura, su sello antes del 2027-01-01T13:30Z y que la cadena dure hasta entonces.
 
+**La cadena durante la noche (30 al 31-dic-2026, observado hasta las 13:02 UTC).**
+
+- **Ejecuciones.** Del 30-dic a las 19:07 al 31-dic a las 12:20 se crearon 21 ejecuciones del vigilante: la primera a mano, 18 lanzadas por `github-actions[bot]` y 2 programadas, creadas a las 00:07 y a las 07:27. Las 20 terminadas acabaron con éxito. La última ([52963543947](https://github.com/Hardnyx/Trading/actions/runs/52963543947)) decidió `hold=true` a las 12:21:56 y seguía en la espera.
+- **Las programadas no duplicaron la cadena.** Cada una esperó en el grupo de concurrencia. La ejecución anterior la vio en cola al despertar y terminó sin lanzar otra («Another watchdog run is queued; it keeps watching.»). La programada decidió `hold=true` y lanzó la siguiente: [52867645326](https://github.com/Hardnyx/Trading/actions/runs/52867645326) tras [52861716859](https://github.com/Hardnyx/Trading/actions/runs/52861716859), y [52923506603](https://github.com/Hardnyx/Trading/actions/runs/52923506603) tras [52921265883](https://github.com/Hardnyx/Trading/actions/runs/52921265883).
+- **Margen.** Los 20 trabajos terminados duraron entre 51 min 23 s y 51 min 52 s, al menos 3 min 8 s por debajo del límite de 55. El `checkout` tardó entre 79 y 107 segundos. En total suman 17,2 horas de runner.
+- **Refresh de respaldo.** El cron del refresh (`30 23 26-31 * *`) arrancó a las 03:48:10, 4 h 18 min tarde, y terminó con éxito a las 03:56:44 ([52896494319](https://github.com/Hardnyx/Trading/actions/runs/52896494319)), con sus sucesores por `workflow_run`. Desde el 30-dic, ningún commit modificó ni borró un archivo de `data/forecasts`, `data/risk-forecasts`, `data/simulator-validation` ni `data/confirmatory/full-engine-v2`.
+- **La tarde del 31-dic.** `sleep_until` toma el menor de dos instantes: 50 minutos después de la decisión o las 21:30, cuando se asienta el cierre de fin de mes. Con el mercado del 30-dic, `close_watchdog.py --now` da `hold=true` y espera hasta las 21:30 para cualquier decisión entre las 20:57 y las 21:29:30. A las 21:31:40 da `dispatch=true` y `dispatch_can_capture=true` para el corte 2026-12-31.
+
 ## Cambios solo de interfaz (23-dic-2026)
 
 **Observado.** Dos envíos del 23-dic (`ae1edf1` y `ef66b11`) cambiaron un texto del panel del fondo, en `dist/assets/js/ui/`. Los dos lanzaron cuatro investigaciones que no usan la interfaz: evidencia de investigación, incertidumbre del conjunto finito, cuentas TTM y señal de acciones. Son unos 9 minutos de runner por envío.
