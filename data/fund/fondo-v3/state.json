@@ -2,20 +2,20 @@
  "schema": "simulated-fund-state-v2",
  "policy": "fondo-v3",
  "inception": "2026-11-13",
- "as_of": "2026-12-30",
- "cash": 4921.4839130568,
+ "as_of": "2026-12-31",
+ "cash": 4921.483858149033,
  "positions": [
   {
    "symbol": "VTI",
-   "quantity": 97.53903819476693
+   "quantity": 97.53903710654818
   },
   {
    "symbol": "VXUS",
-   "quantity": 298.31851900763445
+   "quantity": 298.318515679369
   },
   {
    "symbol": "AGG",
-   "quantity": 363.1280086400686
+   "quantity": 363.1280045887398
   }
  ],
  "peak": 100000
