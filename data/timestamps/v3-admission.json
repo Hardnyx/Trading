@@ -2,7 +2,10 @@
  "schema": "v3-origin-admission-v2",
  "origins": 1,
  "admitted": 1,
- "activation": null,
+ "activation": {
+  "recorded_day_utc": "2026-12-31",
+  "first_eligible_cut": "2027-01-29"
+ },
  "rows": [
   {
    "origin": "data/confirmatory/full-engine-v2/origins/2026-12-31.json.gz",
@@ -64,11 +67,11 @@
   "2026-11"
  ],
  "latest_distribution_receipts": {
-  "ishares": "2026-12-31T03:55:12.521007+00:00",
-  "kraneshares": "2026-12-31T03:55:11.969727+00:00",
-  "sec": "2026-12-31T03:54:22.121135+00:00",
-  "ssga": "2026-12-31T03:54:21.001581+00:00",
-  "vanguard": "2026-12-31T03:54:24.067169+00:00"
+  "ishares": "2027-01-01T04:04:37.819588+00:00",
+  "kraneshares": "2027-01-01T04:04:36.948465+00:00",
+  "sec": "2027-01-01T04:03:44.039456+00:00",
+  "ssga": "2027-01-01T04:03:42.704763+00:00",
+  "vanguard": "2027-01-01T04:03:45.503377+00:00"
  },
  "rules_registration_conflicts": [],
  "scores_read": false
